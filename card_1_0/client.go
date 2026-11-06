@@ -1888,6 +1888,565 @@ func (s *CreateAndDeliverResponse) SetBody(v *CreateAndDeliverResponseBody) *Cre
 	return s
 }
 
+type CreateAndDeliverAICardHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s CreateAndDeliverAICardHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardHeaders) SetCommonHeaders(v map[string]*string) *CreateAndDeliverAICardHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardHeaders) SetXAcsDingtalkAccessToken(v string) *CreateAndDeliverAICardHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequest struct {
+	A2uiAnnotations []*CreateAndDeliverAICardRequestA2uiAnnotations `json:"a2uiAnnotations,omitempty" xml:"a2uiAnnotations,omitempty" type:"Repeated"`
+	// This parameter is required.
+	A2uiMessages     []*string          `json:"a2uiMessages,omitempty" xml:"a2uiMessages,omitempty" type:"Repeated"`
+	AtAll            *bool              `json:"atAll,omitempty" xml:"atAll,omitempty"`
+	BizContext       map[string]*string `json:"bizContext,omitempty" xml:"bizContext,omitempty"`
+	CallbackRouteKey *string            `json:"callbackRouteKey,omitempty" xml:"callbackRouteKey,omitempty"`
+	// example:
+	//
+	// STREAM
+	CallbackType  *string   `json:"callbackType,omitempty" xml:"callbackType,omitempty"`
+	CardAtUserIds []*string `json:"cardAtUserIds,omitempty" xml:"cardAtUserIds,omitempty" type:"Repeated"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// PROCESSING
+	FlowStatus              *string                                               `json:"flowStatus,omitempty" xml:"flowStatus,omitempty"`
+	ImGroupOpenDeliverModel *CreateAndDeliverAICardRequestImGroupOpenDeliverModel `json:"imGroupOpenDeliverModel,omitempty" xml:"imGroupOpenDeliverModel,omitempty" type:"Struct"`
+	ImGroupOpenSpaceModel   *CreateAndDeliverAICardRequestImGroupOpenSpaceModel   `json:"imGroupOpenSpaceModel,omitempty" xml:"imGroupOpenSpaceModel,omitempty" type:"Struct"`
+	ImRobotOpenDeliverModel *CreateAndDeliverAICardRequestImRobotOpenDeliverModel `json:"imRobotOpenDeliverModel,omitempty" xml:"imRobotOpenDeliverModel,omitempty" type:"Struct"`
+	ImRobotOpenSpaceModel   *CreateAndDeliverAICardRequestImRobotOpenSpaceModel   `json:"imRobotOpenSpaceModel,omitempty" xml:"imRobotOpenSpaceModel,omitempty" type:"Struct"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// dtv1.card//im_group.cid_example
+	OpenSpaceId *string `json:"openSpaceId,omitempty" xml:"openSpaceId,omitempty"`
+	// This parameter is required.
+	OutTrackId *string `json:"outTrackId,omitempty" xml:"outTrackId,omitempty"`
+	// example:
+	//
+	// 1.0
+	ProtocolVersion *string `json:"protocolVersion,omitempty" xml:"protocolVersion,omitempty"`
+	Summary         *string `json:"summary,omitempty" xml:"summary,omitempty"`
+	UserId          *string `json:"userId,omitempty" xml:"userId,omitempty"`
+	UserIdType      *int32  `json:"userIdType,omitempty" xml:"userIdType,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequest) SetA2uiAnnotations(v []*CreateAndDeliverAICardRequestA2uiAnnotations) *CreateAndDeliverAICardRequest {
+	s.A2uiAnnotations = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetA2uiMessages(v []*string) *CreateAndDeliverAICardRequest {
+	s.A2uiMessages = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetAtAll(v bool) *CreateAndDeliverAICardRequest {
+	s.AtAll = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetBizContext(v map[string]*string) *CreateAndDeliverAICardRequest {
+	s.BizContext = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetCallbackRouteKey(v string) *CreateAndDeliverAICardRequest {
+	s.CallbackRouteKey = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetCallbackType(v string) *CreateAndDeliverAICardRequest {
+	s.CallbackType = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetCardAtUserIds(v []*string) *CreateAndDeliverAICardRequest {
+	s.CardAtUserIds = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetFlowStatus(v string) *CreateAndDeliverAICardRequest {
+	s.FlowStatus = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetImGroupOpenDeliverModel(v *CreateAndDeliverAICardRequestImGroupOpenDeliverModel) *CreateAndDeliverAICardRequest {
+	s.ImGroupOpenDeliverModel = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetImGroupOpenSpaceModel(v *CreateAndDeliverAICardRequestImGroupOpenSpaceModel) *CreateAndDeliverAICardRequest {
+	s.ImGroupOpenSpaceModel = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetImRobotOpenDeliverModel(v *CreateAndDeliverAICardRequestImRobotOpenDeliverModel) *CreateAndDeliverAICardRequest {
+	s.ImRobotOpenDeliverModel = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetImRobotOpenSpaceModel(v *CreateAndDeliverAICardRequestImRobotOpenSpaceModel) *CreateAndDeliverAICardRequest {
+	s.ImRobotOpenSpaceModel = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetOpenSpaceId(v string) *CreateAndDeliverAICardRequest {
+	s.OpenSpaceId = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetOutTrackId(v string) *CreateAndDeliverAICardRequest {
+	s.OutTrackId = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetProtocolVersion(v string) *CreateAndDeliverAICardRequest {
+	s.ProtocolVersion = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetSummary(v string) *CreateAndDeliverAICardRequest {
+	s.Summary = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetUserId(v string) *CreateAndDeliverAICardRequest {
+	s.UserId = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequest) SetUserIdType(v int32) *CreateAndDeliverAICardRequest {
+	s.UserIdType = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequestA2uiAnnotations struct {
+	// This parameter is required.
+	ComponentId *string `json:"componentId,omitempty" xml:"componentId,omitempty"`
+	// This parameter is required.
+	SurfaceId *string `json:"surfaceId,omitempty" xml:"surfaceId,omitempty"`
+	// This parameter is required.
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequestA2uiAnnotations) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequestA2uiAnnotations) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequestA2uiAnnotations) SetComponentId(v string) *CreateAndDeliverAICardRequestA2uiAnnotations {
+	s.ComponentId = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestA2uiAnnotations) SetSurfaceId(v string) *CreateAndDeliverAICardRequestA2uiAnnotations {
+	s.SurfaceId = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestA2uiAnnotations) SetType(v string) *CreateAndDeliverAICardRequestA2uiAnnotations {
+	s.Type = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequestImGroupOpenDeliverModel struct {
+	AtUserIds  map[string]*string `json:"atUserIds,omitempty" xml:"atUserIds,omitempty"`
+	Extension  map[string]*string `json:"extension,omitempty" xml:"extension,omitempty"`
+	Recipients []*string          `json:"recipients,omitempty" xml:"recipients,omitempty" type:"Repeated"`
+	// This parameter is required.
+	RobotCode *string `json:"robotCode,omitempty" xml:"robotCode,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequestImGroupOpenDeliverModel) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequestImGroupOpenDeliverModel) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenDeliverModel) SetAtUserIds(v map[string]*string) *CreateAndDeliverAICardRequestImGroupOpenDeliverModel {
+	s.AtUserIds = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenDeliverModel) SetExtension(v map[string]*string) *CreateAndDeliverAICardRequestImGroupOpenDeliverModel {
+	s.Extension = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenDeliverModel) SetRecipients(v []*string) *CreateAndDeliverAICardRequestImGroupOpenDeliverModel {
+	s.Recipients = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenDeliverModel) SetRobotCode(v string) *CreateAndDeliverAICardRequestImGroupOpenDeliverModel {
+	s.RobotCode = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequestImGroupOpenSpaceModel struct {
+	LastMessageI18n map[string]*string                                               `json:"lastMessageI18n,omitempty" xml:"lastMessageI18n,omitempty"`
+	Notification    *CreateAndDeliverAICardRequestImGroupOpenSpaceModelNotification  `json:"notification,omitempty" xml:"notification,omitempty" type:"Struct"`
+	SearchSupport   *CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport `json:"searchSupport,omitempty" xml:"searchSupport,omitempty" type:"Struct"`
+	SupportForward  *bool                                                            `json:"supportForward,omitempty" xml:"supportForward,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequestImGroupOpenSpaceModel) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequestImGroupOpenSpaceModel) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenSpaceModel) SetLastMessageI18n(v map[string]*string) *CreateAndDeliverAICardRequestImGroupOpenSpaceModel {
+	s.LastMessageI18n = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenSpaceModel) SetNotification(v *CreateAndDeliverAICardRequestImGroupOpenSpaceModelNotification) *CreateAndDeliverAICardRequestImGroupOpenSpaceModel {
+	s.Notification = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenSpaceModel) SetSearchSupport(v *CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport) *CreateAndDeliverAICardRequestImGroupOpenSpaceModel {
+	s.SearchSupport = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenSpaceModel) SetSupportForward(v bool) *CreateAndDeliverAICardRequestImGroupOpenSpaceModel {
+	s.SupportForward = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequestImGroupOpenSpaceModelNotification struct {
+	AlertContent    *string `json:"alertContent,omitempty" xml:"alertContent,omitempty"`
+	NotificationOff *bool   `json:"notificationOff,omitempty" xml:"notificationOff,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequestImGroupOpenSpaceModelNotification) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequestImGroupOpenSpaceModelNotification) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenSpaceModelNotification) SetAlertContent(v string) *CreateAndDeliverAICardRequestImGroupOpenSpaceModelNotification {
+	s.AlertContent = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenSpaceModelNotification) SetNotificationOff(v bool) *CreateAndDeliverAICardRequestImGroupOpenSpaceModelNotification {
+	s.NotificationOff = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport struct {
+	SearchDesc     *string `json:"searchDesc,omitempty" xml:"searchDesc,omitempty"`
+	SearchIcon     *string `json:"searchIcon,omitempty" xml:"searchIcon,omitempty"`
+	SearchTypeName *string `json:"searchTypeName,omitempty" xml:"searchTypeName,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport) SetSearchDesc(v string) *CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport {
+	s.SearchDesc = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport) SetSearchIcon(v string) *CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport {
+	s.SearchIcon = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport) SetSearchTypeName(v string) *CreateAndDeliverAICardRequestImGroupOpenSpaceModelSearchSupport {
+	s.SearchTypeName = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequestImRobotOpenDeliverModel struct {
+	AtUserIds  map[string]*string `json:"atUserIds,omitempty" xml:"atUserIds,omitempty"`
+	Extension  map[string]*string `json:"extension,omitempty" xml:"extension,omitempty"`
+	Recipients []*string          `json:"recipients,omitempty" xml:"recipients,omitempty" type:"Repeated"`
+	RobotCode  *string            `json:"robotCode,omitempty" xml:"robotCode,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequestImRobotOpenDeliverModel) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequestImRobotOpenDeliverModel) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenDeliverModel) SetAtUserIds(v map[string]*string) *CreateAndDeliverAICardRequestImRobotOpenDeliverModel {
+	s.AtUserIds = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenDeliverModel) SetExtension(v map[string]*string) *CreateAndDeliverAICardRequestImRobotOpenDeliverModel {
+	s.Extension = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenDeliverModel) SetRecipients(v []*string) *CreateAndDeliverAICardRequestImRobotOpenDeliverModel {
+	s.Recipients = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenDeliverModel) SetRobotCode(v string) *CreateAndDeliverAICardRequestImRobotOpenDeliverModel {
+	s.RobotCode = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequestImRobotOpenSpaceModel struct {
+	LastMessageI18n map[string]*string                                               `json:"lastMessageI18n,omitempty" xml:"lastMessageI18n,omitempty"`
+	Notification    *CreateAndDeliverAICardRequestImRobotOpenSpaceModelNotification  `json:"notification,omitempty" xml:"notification,omitempty" type:"Struct"`
+	SearchSupport   *CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport `json:"searchSupport,omitempty" xml:"searchSupport,omitempty" type:"Struct"`
+	SupportForward  *bool                                                            `json:"supportForward,omitempty" xml:"supportForward,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequestImRobotOpenSpaceModel) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequestImRobotOpenSpaceModel) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenSpaceModel) SetLastMessageI18n(v map[string]*string) *CreateAndDeliverAICardRequestImRobotOpenSpaceModel {
+	s.LastMessageI18n = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenSpaceModel) SetNotification(v *CreateAndDeliverAICardRequestImRobotOpenSpaceModelNotification) *CreateAndDeliverAICardRequestImRobotOpenSpaceModel {
+	s.Notification = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenSpaceModel) SetSearchSupport(v *CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport) *CreateAndDeliverAICardRequestImRobotOpenSpaceModel {
+	s.SearchSupport = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenSpaceModel) SetSupportForward(v bool) *CreateAndDeliverAICardRequestImRobotOpenSpaceModel {
+	s.SupportForward = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequestImRobotOpenSpaceModelNotification struct {
+	AlertContent    *string `json:"alertContent,omitempty" xml:"alertContent,omitempty"`
+	NotificationOff *bool   `json:"notificationOff,omitempty" xml:"notificationOff,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequestImRobotOpenSpaceModelNotification) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequestImRobotOpenSpaceModelNotification) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenSpaceModelNotification) SetAlertContent(v string) *CreateAndDeliverAICardRequestImRobotOpenSpaceModelNotification {
+	s.AlertContent = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenSpaceModelNotification) SetNotificationOff(v bool) *CreateAndDeliverAICardRequestImRobotOpenSpaceModelNotification {
+	s.NotificationOff = &v
+	return s
+}
+
+type CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport struct {
+	SearchDesc     *string `json:"searchDesc,omitempty" xml:"searchDesc,omitempty"`
+	SearchIcon     *string `json:"searchIcon,omitempty" xml:"searchIcon,omitempty"`
+	SearchTypeName *string `json:"searchTypeName,omitempty" xml:"searchTypeName,omitempty"`
+}
+
+func (s CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport) SetSearchDesc(v string) *CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport {
+	s.SearchDesc = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport) SetSearchIcon(v string) *CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport {
+	s.SearchIcon = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport) SetSearchTypeName(v string) *CreateAndDeliverAICardRequestImRobotOpenSpaceModelSearchSupport {
+	s.SearchTypeName = &v
+	return s
+}
+
+type CreateAndDeliverAICardResponseBody struct {
+	Result  *CreateAndDeliverAICardResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success *bool                                     `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s CreateAndDeliverAICardResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardResponseBody) SetResult(v *CreateAndDeliverAICardResponseBodyResult) *CreateAndDeliverAICardResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardResponseBody) SetSuccess(v bool) *CreateAndDeliverAICardResponseBody {
+	s.Success = &v
+	return s
+}
+
+type CreateAndDeliverAICardResponseBodyResult struct {
+	DeliverResults []*CreateAndDeliverAICardResponseBodyResultDeliverResults `json:"deliverResults,omitempty" xml:"deliverResults,omitempty" type:"Repeated"`
+	// example:
+	//
+	// a2ui_order_001
+	OutTrackId *string `json:"outTrackId,omitempty" xml:"outTrackId,omitempty"`
+}
+
+func (s CreateAndDeliverAICardResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardResponseBodyResult) SetDeliverResults(v []*CreateAndDeliverAICardResponseBodyResultDeliverResults) *CreateAndDeliverAICardResponseBodyResult {
+	s.DeliverResults = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardResponseBodyResult) SetOutTrackId(v string) *CreateAndDeliverAICardResponseBodyResult {
+	s.OutTrackId = &v
+	return s
+}
+
+type CreateAndDeliverAICardResponseBodyResultDeliverResults struct {
+	CarrierId *string `json:"carrierId,omitempty" xml:"carrierId,omitempty"`
+	ErrorMsg  *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	SpaceId   *string `json:"spaceId,omitempty" xml:"spaceId,omitempty"`
+	// example:
+	//
+	// IM_GROUP
+	SpaceType *string `json:"spaceType,omitempty" xml:"spaceType,omitempty"`
+	Success   *bool   `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s CreateAndDeliverAICardResponseBodyResultDeliverResults) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardResponseBodyResultDeliverResults) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardResponseBodyResultDeliverResults) SetCarrierId(v string) *CreateAndDeliverAICardResponseBodyResultDeliverResults {
+	s.CarrierId = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardResponseBodyResultDeliverResults) SetErrorMsg(v string) *CreateAndDeliverAICardResponseBodyResultDeliverResults {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardResponseBodyResultDeliverResults) SetSpaceId(v string) *CreateAndDeliverAICardResponseBodyResultDeliverResults {
+	s.SpaceId = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardResponseBodyResultDeliverResults) SetSpaceType(v string) *CreateAndDeliverAICardResponseBodyResultDeliverResults {
+	s.SpaceType = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardResponseBodyResultDeliverResults) SetSuccess(v bool) *CreateAndDeliverAICardResponseBodyResultDeliverResults {
+	s.Success = &v
+	return s
+}
+
+type CreateAndDeliverAICardResponse struct {
+	Headers    map[string]*string                  `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                              `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateAndDeliverAICardResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateAndDeliverAICardResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAndDeliverAICardResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAndDeliverAICardResponse) SetHeaders(v map[string]*string) *CreateAndDeliverAICardResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateAndDeliverAICardResponse) SetStatusCode(v int32) *CreateAndDeliverAICardResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateAndDeliverAICardResponse) SetBody(v *CreateAndDeliverAICardResponseBody) *CreateAndDeliverAICardResponse {
+	s.Body = v
+	return s
+}
+
 type CreateAndDeliverWithDelegateHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -6214,6 +6773,208 @@ func (s *StreamingUpdateResponse) SetBody(v *StreamingUpdateResponseBody) *Strea
 	return s
 }
 
+type UpdateAICardHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s UpdateAICardHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateAICardHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateAICardHeaders) SetCommonHeaders(v map[string]*string) *UpdateAICardHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *UpdateAICardHeaders) SetXAcsDingtalkAccessToken(v string) *UpdateAICardHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type UpdateAICardRequest struct {
+	A2uiAnnotations []*UpdateAICardRequestA2uiAnnotations `json:"a2uiAnnotations,omitempty" xml:"a2uiAnnotations,omitempty" type:"Repeated"`
+	// This parameter is required.
+	A2uiMessages []*string `json:"a2uiMessages,omitempty" xml:"a2uiMessages,omitempty" type:"Repeated"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// PROCESSING
+	FlowStatus *string `json:"flowStatus,omitempty" xml:"flowStatus,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// a2ui_order_001
+	OutTrackId *string `json:"outTrackId,omitempty" xml:"outTrackId,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// update_001
+	OutUpdateId *string `json:"outUpdateId,omitempty" xml:"outUpdateId,omitempty"`
+}
+
+func (s UpdateAICardRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateAICardRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateAICardRequest) SetA2uiAnnotations(v []*UpdateAICardRequestA2uiAnnotations) *UpdateAICardRequest {
+	s.A2uiAnnotations = v
+	return s
+}
+
+func (s *UpdateAICardRequest) SetA2uiMessages(v []*string) *UpdateAICardRequest {
+	s.A2uiMessages = v
+	return s
+}
+
+func (s *UpdateAICardRequest) SetFlowStatus(v string) *UpdateAICardRequest {
+	s.FlowStatus = &v
+	return s
+}
+
+func (s *UpdateAICardRequest) SetOutTrackId(v string) *UpdateAICardRequest {
+	s.OutTrackId = &v
+	return s
+}
+
+func (s *UpdateAICardRequest) SetOutUpdateId(v string) *UpdateAICardRequest {
+	s.OutUpdateId = &v
+	return s
+}
+
+type UpdateAICardRequestA2uiAnnotations struct {
+	// This parameter is required.
+	ComponentId *string `json:"componentId,omitempty" xml:"componentId,omitempty"`
+	// This parameter is required.
+	SurfaceId *string `json:"surfaceId,omitempty" xml:"surfaceId,omitempty"`
+	// This parameter is required.
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s UpdateAICardRequestA2uiAnnotations) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateAICardRequestA2uiAnnotations) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateAICardRequestA2uiAnnotations) SetComponentId(v string) *UpdateAICardRequestA2uiAnnotations {
+	s.ComponentId = &v
+	return s
+}
+
+func (s *UpdateAICardRequestA2uiAnnotations) SetSurfaceId(v string) *UpdateAICardRequestA2uiAnnotations {
+	s.SurfaceId = &v
+	return s
+}
+
+func (s *UpdateAICardRequestA2uiAnnotations) SetType(v string) *UpdateAICardRequestA2uiAnnotations {
+	s.Type = &v
+	return s
+}
+
+type UpdateAICardResponseBody struct {
+	Result  *UpdateAICardResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success *bool                           `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s UpdateAICardResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateAICardResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateAICardResponseBody) SetResult(v *UpdateAICardResponseBodyResult) *UpdateAICardResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *UpdateAICardResponseBody) SetSuccess(v bool) *UpdateAICardResponseBody {
+	s.Success = &v
+	return s
+}
+
+type UpdateAICardResponseBodyResult struct {
+	// example:
+	//
+	// FINISH
+	FlowStatus *string `json:"flowStatus,omitempty" xml:"flowStatus,omitempty"`
+	// example:
+	//
+	// a2ui_order_001
+	OutTrackId *string `json:"outTrackId,omitempty" xml:"outTrackId,omitempty"`
+	// example:
+	//
+	// update_001
+	OutUpdateId *string `json:"outUpdateId,omitempty" xml:"outUpdateId,omitempty"`
+}
+
+func (s UpdateAICardResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateAICardResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateAICardResponseBodyResult) SetFlowStatus(v string) *UpdateAICardResponseBodyResult {
+	s.FlowStatus = &v
+	return s
+}
+
+func (s *UpdateAICardResponseBodyResult) SetOutTrackId(v string) *UpdateAICardResponseBodyResult {
+	s.OutTrackId = &v
+	return s
+}
+
+func (s *UpdateAICardResponseBodyResult) SetOutUpdateId(v string) *UpdateAICardResponseBodyResult {
+	s.OutUpdateId = &v
+	return s
+}
+
+type UpdateAICardResponse struct {
+	Headers    map[string]*string        `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                    `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpdateAICardResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpdateAICardResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateAICardResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateAICardResponse) SetHeaders(v map[string]*string) *UpdateAICardResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpdateAICardResponse) SetStatusCode(v int32) *UpdateAICardResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpdateAICardResponse) SetBody(v *UpdateAICardResponseBody) *UpdateAICardResponse {
+	s.Body = v
+	return s
+}
+
 type UpdateCardHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -7047,6 +7808,147 @@ func (client *Client) CreateAndDeliver(request *CreateAndDeliverRequest) (_resul
 	headers := &CreateAndDeliverHeaders{}
 	_result = &CreateAndDeliverResponse{}
 	_body, _err := client.CreateAndDeliverWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建并投放 AI 卡片
+//
+// @param request - CreateAndDeliverAICardRequest
+//
+// @param headers - CreateAndDeliverAICardHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAndDeliverAICardResponse
+func (client *Client) CreateAndDeliverAICardWithOptions(request *CreateAndDeliverAICardRequest, headers *CreateAndDeliverAICardHeaders, runtime *util.RuntimeOptions) (_result *CreateAndDeliverAICardResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.A2uiAnnotations)) {
+		body["a2uiAnnotations"] = request.A2uiAnnotations
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.A2uiMessages)) {
+		body["a2uiMessages"] = request.A2uiMessages
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.AtAll)) {
+		body["atAll"] = request.AtAll
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.BizContext)) {
+		body["bizContext"] = request.BizContext
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.CallbackRouteKey)) {
+		body["callbackRouteKey"] = request.CallbackRouteKey
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.CallbackType)) {
+		body["callbackType"] = request.CallbackType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.CardAtUserIds)) {
+		body["cardAtUserIds"] = request.CardAtUserIds
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FlowStatus)) {
+		body["flowStatus"] = request.FlowStatus
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ImGroupOpenDeliverModel)) {
+		body["imGroupOpenDeliverModel"] = request.ImGroupOpenDeliverModel
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ImGroupOpenSpaceModel)) {
+		body["imGroupOpenSpaceModel"] = request.ImGroupOpenSpaceModel
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ImRobotOpenDeliverModel)) {
+		body["imRobotOpenDeliverModel"] = request.ImRobotOpenDeliverModel
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ImRobotOpenSpaceModel)) {
+		body["imRobotOpenSpaceModel"] = request.ImRobotOpenSpaceModel
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.OpenSpaceId)) {
+		body["openSpaceId"] = request.OpenSpaceId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.OutTrackId)) {
+		body["outTrackId"] = request.OutTrackId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ProtocolVersion)) {
+		body["protocolVersion"] = request.ProtocolVersion
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Summary)) {
+		body["summary"] = request.Summary
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		body["userId"] = request.UserId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserIdType)) {
+		body["userIdType"] = request.UserIdType
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateAndDeliverAICard"),
+		Version:     tea.String("card_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/card/ai/instances/createAndDeliver"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateAndDeliverAICardResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建并投放 AI 卡片
+//
+// @param request - CreateAndDeliverAICardRequest
+//
+// @return CreateAndDeliverAICardResponse
+func (client *Client) CreateAndDeliverAICard(request *CreateAndDeliverAICardRequest) (_result *CreateAndDeliverAICardResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &CreateAndDeliverAICardHeaders{}
+	_result = &CreateAndDeliverAICardResponse{}
+	_body, _err := client.CreateAndDeliverAICardWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8405,6 +9307,95 @@ func (client *Client) StreamingUpdate(request *StreamingUpdateRequest) (_result 
 	headers := &StreamingUpdateHeaders{}
 	_result = &StreamingUpdateResponse{}
 	_body, _err := client.StreamingUpdateWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新 AI 卡片
+//
+// @param request - UpdateAICardRequest
+//
+// @param headers - UpdateAICardHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAICardResponse
+func (client *Client) UpdateAICardWithOptions(request *UpdateAICardRequest, headers *UpdateAICardHeaders, runtime *util.RuntimeOptions) (_result *UpdateAICardResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.A2uiAnnotations)) {
+		body["a2uiAnnotations"] = request.A2uiAnnotations
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.A2uiMessages)) {
+		body["a2uiMessages"] = request.A2uiMessages
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FlowStatus)) {
+		body["flowStatus"] = request.FlowStatus
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.OutTrackId)) {
+		body["outTrackId"] = request.OutTrackId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.OutUpdateId)) {
+		body["outUpdateId"] = request.OutUpdateId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpdateAICard"),
+		Version:     tea.String("card_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/card/ai/instances/update"),
+		Method:      tea.String("PUT"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpdateAICardResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新 AI 卡片
+//
+// @param request - UpdateAICardRequest
+//
+// @return UpdateAICardResponse
+func (client *Client) UpdateAICard(request *UpdateAICardRequest) (_result *UpdateAICardResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &UpdateAICardHeaders{}
+	_result = &UpdateAICardResponse{}
+	_body, _err := client.UpdateAICardWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

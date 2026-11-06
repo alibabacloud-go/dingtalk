@@ -680,6 +680,145 @@ func (s *BanOrOpenGroupWordsResponse) SetBody(v *BanOrOpenGroupWordsResponseBody
 	return s
 }
 
+type BatchChangePrivateStorageOpenAppsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchChangePrivateStorageOpenAppsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchChangePrivateStorageOpenAppsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchChangePrivateStorageOpenAppsHeaders) SetCommonHeaders(v map[string]*string) *BatchChangePrivateStorageOpenAppsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchChangePrivateStorageOpenAppsHeaders) SetXAcsDingtalkAccessToken(v string) *BatchChangePrivateStorageOpenAppsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchChangePrivateStorageOpenAppsRequest struct {
+	DeleteClientIds []*string `json:"deleteClientIds,omitempty" xml:"deleteClientIds,omitempty" type:"Repeated"`
+	SaveClientIds   []*string `json:"saveClientIds,omitempty" xml:"saveClientIds,omitempty" type:"Repeated"`
+}
+
+func (s BatchChangePrivateStorageOpenAppsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchChangePrivateStorageOpenAppsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchChangePrivateStorageOpenAppsRequest) SetDeleteClientIds(v []*string) *BatchChangePrivateStorageOpenAppsRequest {
+	s.DeleteClientIds = v
+	return s
+}
+
+func (s *BatchChangePrivateStorageOpenAppsRequest) SetSaveClientIds(v []*string) *BatchChangePrivateStorageOpenAppsRequest {
+	s.SaveClientIds = v
+	return s
+}
+
+type BatchChangePrivateStorageOpenAppsResponseBody struct {
+	DeletedClientIds []*string                                                `json:"deletedClientIds,omitempty" xml:"deletedClientIds,omitempty" type:"Repeated"`
+	Failures         []*BatchChangePrivateStorageOpenAppsResponseBodyFailures `json:"failures,omitempty" xml:"failures,omitempty" type:"Repeated"`
+	SavedClientIds   []*string                                                `json:"savedClientIds,omitempty" xml:"savedClientIds,omitempty" type:"Repeated"`
+}
+
+func (s BatchChangePrivateStorageOpenAppsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchChangePrivateStorageOpenAppsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponseBody) SetDeletedClientIds(v []*string) *BatchChangePrivateStorageOpenAppsResponseBody {
+	s.DeletedClientIds = v
+	return s
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponseBody) SetFailures(v []*BatchChangePrivateStorageOpenAppsResponseBodyFailures) *BatchChangePrivateStorageOpenAppsResponseBody {
+	s.Failures = v
+	return s
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponseBody) SetSavedClientIds(v []*string) *BatchChangePrivateStorageOpenAppsResponseBody {
+	s.SavedClientIds = v
+	return s
+}
+
+type BatchChangePrivateStorageOpenAppsResponseBodyFailures struct {
+	ClientId  *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
+	Code      *string `json:"code,omitempty" xml:"code,omitempty"`
+	Message   *string `json:"message,omitempty" xml:"message,omitempty"`
+	Operation *string `json:"operation,omitempty" xml:"operation,omitempty"`
+}
+
+func (s BatchChangePrivateStorageOpenAppsResponseBodyFailures) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchChangePrivateStorageOpenAppsResponseBodyFailures) GoString() string {
+	return s.String()
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponseBodyFailures) SetClientId(v string) *BatchChangePrivateStorageOpenAppsResponseBodyFailures {
+	s.ClientId = &v
+	return s
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponseBodyFailures) SetCode(v string) *BatchChangePrivateStorageOpenAppsResponseBodyFailures {
+	s.Code = &v
+	return s
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponseBodyFailures) SetMessage(v string) *BatchChangePrivateStorageOpenAppsResponseBodyFailures {
+	s.Message = &v
+	return s
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponseBodyFailures) SetOperation(v string) *BatchChangePrivateStorageOpenAppsResponseBodyFailures {
+	s.Operation = &v
+	return s
+}
+
+type BatchChangePrivateStorageOpenAppsResponse struct {
+	Headers    map[string]*string                             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchChangePrivateStorageOpenAppsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchChangePrivateStorageOpenAppsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchChangePrivateStorageOpenAppsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponse) SetHeaders(v map[string]*string) *BatchChangePrivateStorageOpenAppsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponse) SetStatusCode(v int32) *BatchChangePrivateStorageOpenAppsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchChangePrivateStorageOpenAppsResponse) SetBody(v *BatchChangePrivateStorageOpenAppsResponseBody) *BatchChangePrivateStorageOpenAppsResponse {
+	s.Body = v
+	return s
+}
+
 type BusinessEventUpdateHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -5449,7 +5588,8 @@ type GetClassTagResponseBody struct {
 	// example:
 	//
 	// 1
-	Rank *int32 `json:"rank,omitempty" xml:"rank,omitempty"`
+	Rank          *int32 `json:"rank,omitempty" xml:"rank,omitempty"`
+	SecurityLevel *int32 `json:"securityLevel,omitempty" xml:"securityLevel,omitempty"`
 	// example:
 	//
 	// 1
@@ -5510,6 +5650,11 @@ func (s *GetClassTagResponseBody) SetOutOp(v string) *GetClassTagResponseBody {
 
 func (s *GetClassTagResponseBody) SetRank(v int32) *GetClassTagResponseBody {
 	s.Rank = &v
+	return s
+}
+
+func (s *GetClassTagResponseBody) SetSecurityLevel(v int32) *GetClassTagResponseBody {
+	s.SecurityLevel = &v
 	return s
 }
 
@@ -15314,6 +15459,133 @@ func (s *ListPartnerRolesResponse) SetBody(v *ListPartnerRolesResponseBody) *Lis
 	return s
 }
 
+type ListPrivateStorageOpenAppsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListPrivateStorageOpenAppsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListPrivateStorageOpenAppsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListPrivateStorageOpenAppsHeaders) SetCommonHeaders(v map[string]*string) *ListPrivateStorageOpenAppsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListPrivateStorageOpenAppsHeaders) SetXAcsDingtalkAccessToken(v string) *ListPrivateStorageOpenAppsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListPrivateStorageOpenAppsRequest struct {
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	PageSize  *int32  `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+}
+
+func (s ListPrivateStorageOpenAppsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListPrivateStorageOpenAppsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListPrivateStorageOpenAppsRequest) SetNextToken(v string) *ListPrivateStorageOpenAppsRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListPrivateStorageOpenAppsRequest) SetPageSize(v int32) *ListPrivateStorageOpenAppsRequest {
+	s.PageSize = &v
+	return s
+}
+
+type ListPrivateStorageOpenAppsResponseBody struct {
+	Apps      []*ListPrivateStorageOpenAppsResponseBodyApps `json:"apps,omitempty" xml:"apps,omitempty" type:"Repeated"`
+	HasMore   *bool                                         `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
+	NextToken *string                                       `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+}
+
+func (s ListPrivateStorageOpenAppsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListPrivateStorageOpenAppsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListPrivateStorageOpenAppsResponseBody) SetApps(v []*ListPrivateStorageOpenAppsResponseBodyApps) *ListPrivateStorageOpenAppsResponseBody {
+	s.Apps = v
+	return s
+}
+
+func (s *ListPrivateStorageOpenAppsResponseBody) SetHasMore(v bool) *ListPrivateStorageOpenAppsResponseBody {
+	s.HasMore = &v
+	return s
+}
+
+func (s *ListPrivateStorageOpenAppsResponseBody) SetNextToken(v string) *ListPrivateStorageOpenAppsResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+type ListPrivateStorageOpenAppsResponseBodyApps struct {
+	AppName  *string `json:"appName,omitempty" xml:"appName,omitempty"`
+	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
+}
+
+func (s ListPrivateStorageOpenAppsResponseBodyApps) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListPrivateStorageOpenAppsResponseBodyApps) GoString() string {
+	return s.String()
+}
+
+func (s *ListPrivateStorageOpenAppsResponseBodyApps) SetAppName(v string) *ListPrivateStorageOpenAppsResponseBodyApps {
+	s.AppName = &v
+	return s
+}
+
+func (s *ListPrivateStorageOpenAppsResponseBodyApps) SetClientId(v string) *ListPrivateStorageOpenAppsResponseBodyApps {
+	s.ClientId = &v
+	return s
+}
+
+type ListPrivateStorageOpenAppsResponse struct {
+	Headers    map[string]*string                      `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                  `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListPrivateStorageOpenAppsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListPrivateStorageOpenAppsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListPrivateStorageOpenAppsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListPrivateStorageOpenAppsResponse) SetHeaders(v map[string]*string) *ListPrivateStorageOpenAppsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListPrivateStorageOpenAppsResponse) SetStatusCode(v int32) *ListPrivateStorageOpenAppsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListPrivateStorageOpenAppsResponse) SetBody(v *ListPrivateStorageOpenAppsResponseBody) *ListPrivateStorageOpenAppsResponse {
+	s.Body = v
+	return s
+}
+
 type ListPunchScheduleByConditionWithPagingHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -24725,6 +24997,83 @@ func (client *Client) BanOrOpenGroupWords(request *BanOrOpenGroupWordsRequest) (
 
 // Summary:
 //
+// 批量配置企业专属存储开放应用
+//
+// @param request - BatchChangePrivateStorageOpenAppsRequest
+//
+// @param headers - BatchChangePrivateStorageOpenAppsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchChangePrivateStorageOpenAppsResponse
+func (client *Client) BatchChangePrivateStorageOpenAppsWithOptions(request *BatchChangePrivateStorageOpenAppsRequest, headers *BatchChangePrivateStorageOpenAppsHeaders, runtime *util.RuntimeOptions) (_result *BatchChangePrivateStorageOpenAppsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.DeleteClientIds)) {
+		body["deleteClientIds"] = request.DeleteClientIds
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SaveClientIds)) {
+		body["saveClientIds"] = request.SaveClientIds
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchChangePrivateStorageOpenApps"),
+		Version:     tea.String("exclusive_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/exclusive/privateStores/openApps/batchChange"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchChangePrivateStorageOpenAppsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量配置企业专属存储开放应用
+//
+// @param request - BatchChangePrivateStorageOpenAppsRequest
+//
+// @return BatchChangePrivateStorageOpenAppsResponse
+func (client *Client) BatchChangePrivateStorageOpenApps(request *BatchChangePrivateStorageOpenAppsRequest) (_result *BatchChangePrivateStorageOpenAppsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchChangePrivateStorageOpenAppsHeaders{}
+	_result = &BatchChangePrivateStorageOpenAppsResponse{}
+	_body, _err := client.BatchChangePrivateStorageOpenAppsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 业务融合群业务事件变更
 //
 // @param request - BusinessEventUpdateRequest
@@ -31766,6 +32115,83 @@ func (client *Client) ListPartnerRoles(parentId *string) (_result *ListPartnerRo
 	headers := &ListPartnerRolesHeaders{}
 	_result = &ListPartnerRolesResponse{}
 	_body, _err := client.ListPartnerRolesWithOptions(parentId, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询企业专属存储开放应用配置
+//
+// @param request - ListPrivateStorageOpenAppsRequest
+//
+// @param headers - ListPrivateStorageOpenAppsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListPrivateStorageOpenAppsResponse
+func (client *Client) ListPrivateStorageOpenAppsWithOptions(request *ListPrivateStorageOpenAppsRequest, headers *ListPrivateStorageOpenAppsHeaders, runtime *util.RuntimeOptions) (_result *ListPrivateStorageOpenAppsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		body["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PageSize)) {
+		body["pageSize"] = request.PageSize
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListPrivateStorageOpenApps"),
+		Version:     tea.String("exclusive_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/exclusive/privateStores/openApps/query"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListPrivateStorageOpenAppsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询企业专属存储开放应用配置
+//
+// @param request - ListPrivateStorageOpenAppsRequest
+//
+// @return ListPrivateStorageOpenAppsResponse
+func (client *Client) ListPrivateStorageOpenApps(request *ListPrivateStorageOpenAppsRequest) (_result *ListPrivateStorageOpenAppsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListPrivateStorageOpenAppsHeaders{}
+	_result = &ListPrivateStorageOpenAppsResponse{}
+	_body, _err := client.ListPrivateStorageOpenAppsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

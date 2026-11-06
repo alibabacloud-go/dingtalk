@@ -948,6 +948,111 @@ func (s *DeleteCustomRobotResponse) SetBody(v *DeleteCustomRobotResponseBody) *D
 	return s
 }
 
+type EnableCustomRobotHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s EnableCustomRobotHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s EnableCustomRobotHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *EnableCustomRobotHeaders) SetCommonHeaders(v map[string]*string) *EnableCustomRobotHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *EnableCustomRobotHeaders) SetXAcsDingtalkAccessToken(v string) *EnableCustomRobotHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type EnableCustomRobotRequest struct {
+	// This parameter is required.
+	//
+	// example:
+	//
+	// enable
+	ActionType *string `json:"actionType,omitempty" xml:"actionType,omitempty"`
+	// This parameter is required.
+	SendNotification *bool `json:"sendNotification,omitempty" xml:"sendNotification,omitempty"`
+	// This parameter is required.
+	Token *string `json:"token,omitempty" xml:"token,omitempty"`
+}
+
+func (s EnableCustomRobotRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s EnableCustomRobotRequest) GoString() string {
+	return s.String()
+}
+
+func (s *EnableCustomRobotRequest) SetActionType(v string) *EnableCustomRobotRequest {
+	s.ActionType = &v
+	return s
+}
+
+func (s *EnableCustomRobotRequest) SetSendNotification(v bool) *EnableCustomRobotRequest {
+	s.SendNotification = &v
+	return s
+}
+
+func (s *EnableCustomRobotRequest) SetToken(v string) *EnableCustomRobotRequest {
+	s.Token = &v
+	return s
+}
+
+type EnableCustomRobotResponseBody struct {
+	Result *bool `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s EnableCustomRobotResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s EnableCustomRobotResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *EnableCustomRobotResponseBody) SetResult(v bool) *EnableCustomRobotResponseBody {
+	s.Result = &v
+	return s
+}
+
+type EnableCustomRobotResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *EnableCustomRobotResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s EnableCustomRobotResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s EnableCustomRobotResponse) GoString() string {
+	return s.String()
+}
+
+func (s *EnableCustomRobotResponse) SetHeaders(v map[string]*string) *EnableCustomRobotResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *EnableCustomRobotResponse) SetStatusCode(v int32) *EnableCustomRobotResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *EnableCustomRobotResponse) SetBody(v *EnableCustomRobotResponseBody) *EnableCustomRobotResponse {
+	s.Body = v
+	return s
+}
+
 type ExecuteRobotAiSkillHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -1123,6 +1228,7 @@ func (s *GetBotListInGroupResponseBody) SetChatbotInstanceVOList(v []*GetBotList
 }
 
 type GetBotListInGroupResponseBodyChatbotInstanceVOList struct {
+	CreatorUserId   *string `json:"creatorUserId,omitempty" xml:"creatorUserId,omitempty"`
 	DownloadIconURL *string `json:"downloadIconURL,omitempty" xml:"downloadIconURL,omitempty"`
 	Name            *string `json:"name,omitempty" xml:"name,omitempty"`
 	OpenRobotType   *int32  `json:"openRobotType,omitempty" xml:"openRobotType,omitempty"`
@@ -1135,6 +1241,11 @@ func (s GetBotListInGroupResponseBodyChatbotInstanceVOList) String() string {
 
 func (s GetBotListInGroupResponseBodyChatbotInstanceVOList) GoString() string {
 	return s.String()
+}
+
+func (s *GetBotListInGroupResponseBodyChatbotInstanceVOList) SetCreatorUserId(v string) *GetBotListInGroupResponseBodyChatbotInstanceVOList {
+	s.CreatorUserId = &v
+	return s
 }
 
 func (s *GetBotListInGroupResponseBodyChatbotInstanceVOList) SetDownloadIconURL(v string) *GetBotListInGroupResponseBodyChatbotInstanceVOList {
@@ -1182,6 +1293,144 @@ func (s *GetBotListInGroupResponse) SetStatusCode(v int32) *GetBotListInGroupRes
 }
 
 func (s *GetBotListInGroupResponse) SetBody(v *GetBotListInGroupResponseBody) *GetBotListInGroupResponse {
+	s.Body = v
+	return s
+}
+
+type GroupBotWebhookQueryHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GroupBotWebhookQueryHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GroupBotWebhookQueryHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GroupBotWebhookQueryHeaders) SetCommonHeaders(v map[string]*string) *GroupBotWebhookQueryHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GroupBotWebhookQueryHeaders) SetXAcsDingtalkAccessToken(v string) *GroupBotWebhookQueryHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GroupBotWebhookQueryRequest struct {
+	// This parameter is required.
+	//
+	// example:
+	//
+	// cidjknasndcbaXXXXX
+	OpenConversationId *string `json:"openConversationId,omitempty" xml:"openConversationId,omitempty"`
+}
+
+func (s GroupBotWebhookQueryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GroupBotWebhookQueryRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GroupBotWebhookQueryRequest) SetOpenConversationId(v string) *GroupBotWebhookQueryRequest {
+	s.OpenConversationId = &v
+	return s
+}
+
+type GroupBotWebhookQueryResponseBody struct {
+	ChatbotInstanceVOList []*GroupBotWebhookQueryResponseBodyChatbotInstanceVOList `json:"chatbotInstanceVOList,omitempty" xml:"chatbotInstanceVOList,omitempty" type:"Repeated"`
+}
+
+func (s GroupBotWebhookQueryResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GroupBotWebhookQueryResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GroupBotWebhookQueryResponseBody) SetChatbotInstanceVOList(v []*GroupBotWebhookQueryResponseBodyChatbotInstanceVOList) *GroupBotWebhookQueryResponseBody {
+	s.ChatbotInstanceVOList = v
+	return s
+}
+
+type GroupBotWebhookQueryResponseBodyChatbotInstanceVOList struct {
+	CreatorUserId   *string `json:"creatorUserId,omitempty" xml:"creatorUserId,omitempty"`
+	DownloadIconURL *string `json:"downloadIconURL,omitempty" xml:"downloadIconURL,omitempty"`
+	Name            *string `json:"name,omitempty" xml:"name,omitempty"`
+	OpenRobotType   *int32  `json:"openRobotType,omitempty" xml:"openRobotType,omitempty"`
+	RobotCode       *string `json:"robotCode,omitempty" xml:"robotCode,omitempty"`
+	Webhook         *string `json:"webhook,omitempty" xml:"webhook,omitempty"`
+}
+
+func (s GroupBotWebhookQueryResponseBodyChatbotInstanceVOList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GroupBotWebhookQueryResponseBodyChatbotInstanceVOList) GoString() string {
+	return s.String()
+}
+
+func (s *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList) SetCreatorUserId(v string) *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList {
+	s.CreatorUserId = &v
+	return s
+}
+
+func (s *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList) SetDownloadIconURL(v string) *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList {
+	s.DownloadIconURL = &v
+	return s
+}
+
+func (s *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList) SetName(v string) *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList {
+	s.Name = &v
+	return s
+}
+
+func (s *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList) SetOpenRobotType(v int32) *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList {
+	s.OpenRobotType = &v
+	return s
+}
+
+func (s *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList) SetRobotCode(v string) *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList {
+	s.RobotCode = &v
+	return s
+}
+
+func (s *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList) SetWebhook(v string) *GroupBotWebhookQueryResponseBodyChatbotInstanceVOList {
+	s.Webhook = &v
+	return s
+}
+
+type GroupBotWebhookQueryResponse struct {
+	Headers    map[string]*string                `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                            `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GroupBotWebhookQueryResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GroupBotWebhookQueryResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GroupBotWebhookQueryResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GroupBotWebhookQueryResponse) SetHeaders(v map[string]*string) *GroupBotWebhookQueryResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GroupBotWebhookQueryResponse) SetStatusCode(v int32) *GroupBotWebhookQueryResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GroupBotWebhookQueryResponse) SetBody(v *GroupBotWebhookQueryResponseBody) *GroupBotWebhookQueryResponse {
 	s.Body = v
 	return s
 }
@@ -4427,6 +4676,87 @@ func (client *Client) DeleteCustomRobot(request *DeleteCustomRobotRequest) (_res
 
 // Summary:
 //
+// 启用自定义机器人
+//
+// @param request - EnableCustomRobotRequest
+//
+// @param headers - EnableCustomRobotHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return EnableCustomRobotResponse
+func (client *Client) EnableCustomRobotWithOptions(request *EnableCustomRobotRequest, headers *EnableCustomRobotHeaders, runtime *util.RuntimeOptions) (_result *EnableCustomRobotResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ActionType)) {
+		body["actionType"] = request.ActionType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SendNotification)) {
+		body["sendNotification"] = request.SendNotification
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Token)) {
+		body["token"] = request.Token
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("EnableCustomRobot"),
+		Version:     tea.String("robot_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/robot/custom/enable"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &EnableCustomRobotResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 启用自定义机器人
+//
+// @param request - EnableCustomRobotRequest
+//
+// @return EnableCustomRobotResponse
+func (client *Client) EnableCustomRobot(request *EnableCustomRobotRequest) (_result *EnableCustomRobotResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &EnableCustomRobotHeaders{}
+	_result = &EnableCustomRobotResponse{}
+	_body, _err := client.EnableCustomRobotWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 执行机器人的AI技能
 //
 // @param request - ExecuteRobotAiSkillRequest
@@ -4576,6 +4906,79 @@ func (client *Client) GetBotListInGroup(request *GetBotListInGroupRequest) (_res
 	headers := &GetBotListInGroupHeaders{}
 	_result = &GetBotListInGroupResponse{}
 	_body, _err := client.GetBotListInGroupWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取群中机器人webhook信息
+//
+// @param request - GroupBotWebhookQueryRequest
+//
+// @param headers - GroupBotWebhookQueryHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GroupBotWebhookQueryResponse
+func (client *Client) GroupBotWebhookQueryWithOptions(request *GroupBotWebhookQueryRequest, headers *GroupBotWebhookQueryHeaders, runtime *util.RuntimeOptions) (_result *GroupBotWebhookQueryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.OpenConversationId)) {
+		body["openConversationId"] = request.OpenConversationId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GroupBotWebhookQuery"),
+		Version:     tea.String("robot_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/robot/groups/webhooks/query"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GroupBotWebhookQueryResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取群中机器人webhook信息
+//
+// @param request - GroupBotWebhookQueryRequest
+//
+// @return GroupBotWebhookQueryResponse
+func (client *Client) GroupBotWebhookQuery(request *GroupBotWebhookQueryRequest) (_result *GroupBotWebhookQueryResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GroupBotWebhookQueryHeaders{}
+	_result = &GroupBotWebhookQueryResponse{}
+	_body, _err := client.GroupBotWebhookQueryWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

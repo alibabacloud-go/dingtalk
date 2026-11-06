@@ -761,6 +761,14 @@ type CreateMinutesByUploadFileRequest struct {
 	//
 	// audio
 	MediaType *string `json:"mediaType,omitempty" xml:"mediaType,omitempty"`
+	// example:
+	//
+	// visual-summary
+	SummaryTemplateId *string `json:"summaryTemplateId,omitempty" xml:"summaryTemplateId,omitempty"`
+	// example:
+	//
+	// 0
+	SummaryTemplateType *string `json:"summaryTemplateType,omitempty" xml:"summaryTemplateType,omitempty"`
 	// This parameter is required.
 	//
 	// example:
@@ -815,6 +823,16 @@ func (s *CreateMinutesByUploadFileRequest) SetMediaFileUrl(v string) *CreateMinu
 
 func (s *CreateMinutesByUploadFileRequest) SetMediaType(v string) *CreateMinutesByUploadFileRequest {
 	s.MediaType = &v
+	return s
+}
+
+func (s *CreateMinutesByUploadFileRequest) SetSummaryTemplateId(v string) *CreateMinutesByUploadFileRequest {
+	s.SummaryTemplateId = &v
+	return s
+}
+
+func (s *CreateMinutesByUploadFileRequest) SetSummaryTemplateType(v string) *CreateMinutesByUploadFileRequest {
+	s.SummaryTemplateType = &v
 	return s
 }
 
@@ -1806,7 +1824,11 @@ func (s *OpenQueryMinutesSummaryRequest) SetUnionId(v string) *OpenQueryMinutesS
 }
 
 type OpenQueryMinutesSummaryResponseBody struct {
-	FullSummary *string `json:"fullSummary,omitempty" xml:"fullSummary,omitempty"`
+	CurrentTemplate      *OpenQueryMinutesSummaryResponseBodyCurrentTemplate      `json:"currentTemplate,omitempty" xml:"currentTemplate,omitempty" type:"Struct"`
+	FullSummary          *string                                                  `json:"fullSummary,omitempty" xml:"fullSummary,omitempty"`
+	GeneratingStatus     *string                                                  `json:"generatingStatus,omitempty" xml:"generatingStatus,omitempty"`
+	TextGenerationInfo   *OpenQueryMinutesSummaryResponseBodyTextGenerationInfo   `json:"textGenerationInfo,omitempty" xml:"textGenerationInfo,omitempty" type:"Struct"`
+	VisualGenerationInfo *OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo `json:"visualGenerationInfo,omitempty" xml:"visualGenerationInfo,omitempty" type:"Struct"`
 }
 
 func (s OpenQueryMinutesSummaryResponseBody) String() string {
@@ -1817,8 +1839,109 @@ func (s OpenQueryMinutesSummaryResponseBody) GoString() string {
 	return s.String()
 }
 
+func (s *OpenQueryMinutesSummaryResponseBody) SetCurrentTemplate(v *OpenQueryMinutesSummaryResponseBodyCurrentTemplate) *OpenQueryMinutesSummaryResponseBody {
+	s.CurrentTemplate = v
+	return s
+}
+
 func (s *OpenQueryMinutesSummaryResponseBody) SetFullSummary(v string) *OpenQueryMinutesSummaryResponseBody {
 	s.FullSummary = &v
+	return s
+}
+
+func (s *OpenQueryMinutesSummaryResponseBody) SetGeneratingStatus(v string) *OpenQueryMinutesSummaryResponseBody {
+	s.GeneratingStatus = &v
+	return s
+}
+
+func (s *OpenQueryMinutesSummaryResponseBody) SetTextGenerationInfo(v *OpenQueryMinutesSummaryResponseBodyTextGenerationInfo) *OpenQueryMinutesSummaryResponseBody {
+	s.TextGenerationInfo = v
+	return s
+}
+
+func (s *OpenQueryMinutesSummaryResponseBody) SetVisualGenerationInfo(v *OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo) *OpenQueryMinutesSummaryResponseBody {
+	s.VisualGenerationInfo = v
+	return s
+}
+
+type OpenQueryMinutesSummaryResponseBodyCurrentTemplate struct {
+	SummaryTemplateId   *string `json:"summaryTemplateId,omitempty" xml:"summaryTemplateId,omitempty"`
+	SummaryTemplateType *string `json:"summaryTemplateType,omitempty" xml:"summaryTemplateType,omitempty"`
+}
+
+func (s OpenQueryMinutesSummaryResponseBodyCurrentTemplate) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenQueryMinutesSummaryResponseBodyCurrentTemplate) GoString() string {
+	return s.String()
+}
+
+func (s *OpenQueryMinutesSummaryResponseBodyCurrentTemplate) SetSummaryTemplateId(v string) *OpenQueryMinutesSummaryResponseBodyCurrentTemplate {
+	s.SummaryTemplateId = &v
+	return s
+}
+
+func (s *OpenQueryMinutesSummaryResponseBodyCurrentTemplate) SetSummaryTemplateType(v string) *OpenQueryMinutesSummaryResponseBodyCurrentTemplate {
+	s.SummaryTemplateType = &v
+	return s
+}
+
+type OpenQueryMinutesSummaryResponseBodyTextGenerationInfo struct {
+	Reason   *string `json:"reason,omitempty" xml:"reason,omitempty"`
+	State    *string `json:"state,omitempty" xml:"state,omitempty"`
+	Terminal *bool   `json:"terminal,omitempty" xml:"terminal,omitempty"`
+}
+
+func (s OpenQueryMinutesSummaryResponseBodyTextGenerationInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenQueryMinutesSummaryResponseBodyTextGenerationInfo) GoString() string {
+	return s.String()
+}
+
+func (s *OpenQueryMinutesSummaryResponseBodyTextGenerationInfo) SetReason(v string) *OpenQueryMinutesSummaryResponseBodyTextGenerationInfo {
+	s.Reason = &v
+	return s
+}
+
+func (s *OpenQueryMinutesSummaryResponseBodyTextGenerationInfo) SetState(v string) *OpenQueryMinutesSummaryResponseBodyTextGenerationInfo {
+	s.State = &v
+	return s
+}
+
+func (s *OpenQueryMinutesSummaryResponseBodyTextGenerationInfo) SetTerminal(v bool) *OpenQueryMinutesSummaryResponseBodyTextGenerationInfo {
+	s.Terminal = &v
+	return s
+}
+
+type OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo struct {
+	Reason   *string `json:"reason,omitempty" xml:"reason,omitempty"`
+	State    *string `json:"state,omitempty" xml:"state,omitempty"`
+	Terminal *bool   `json:"terminal,omitempty" xml:"terminal,omitempty"`
+}
+
+func (s OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo) GoString() string {
+	return s.String()
+}
+
+func (s *OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo) SetReason(v string) *OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo {
+	s.Reason = &v
+	return s
+}
+
+func (s *OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo) SetState(v string) *OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo {
+	s.State = &v
+	return s
+}
+
+func (s *OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo) SetTerminal(v bool) *OpenQueryMinutesSummaryResponseBodyVisualGenerationInfo {
+	s.Terminal = &v
 	return s
 }
 
@@ -3336,8 +3459,9 @@ func (s *QueryMinutesTodoRequest) SetUnionId(v string) *QueryMinutesTodoRequest 
 }
 
 type QueryMinutesTodoResponseBody struct {
-	Actions          []*string                                       `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
-	DingtalkTodoList []*QueryMinutesTodoResponseBodyDingtalkTodoList `json:"dingtalkTodoList,omitempty" xml:"dingtalkTodoList,omitempty" type:"Repeated"`
+	Actions            []*string                                       `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+	DingtalkTodoList   []*QueryMinutesTodoResponseBodyDingtalkTodoList `json:"dingtalkTodoList,omitempty" xml:"dingtalkTodoList,omitempty" type:"Repeated"`
+	TodoGenerationInfo *QueryMinutesTodoResponseBodyTodoGenerationInfo `json:"todoGenerationInfo,omitempty" xml:"todoGenerationInfo,omitempty" type:"Struct"`
 }
 
 func (s QueryMinutesTodoResponseBody) String() string {
@@ -3355,6 +3479,11 @@ func (s *QueryMinutesTodoResponseBody) SetActions(v []*string) *QueryMinutesTodo
 
 func (s *QueryMinutesTodoResponseBody) SetDingtalkTodoList(v []*QueryMinutesTodoResponseBodyDingtalkTodoList) *QueryMinutesTodoResponseBody {
 	s.DingtalkTodoList = v
+	return s
+}
+
+func (s *QueryMinutesTodoResponseBody) SetTodoGenerationInfo(v *QueryMinutesTodoResponseBodyTodoGenerationInfo) *QueryMinutesTodoResponseBody {
+	s.TodoGenerationInfo = v
 	return s
 }
 
@@ -3449,6 +3578,35 @@ func (s *QueryMinutesTodoResponseBodyDingtalkTodoListExecutorList) SetNick(v str
 
 func (s *QueryMinutesTodoResponseBodyDingtalkTodoListExecutorList) SetUnionId(v string) *QueryMinutesTodoResponseBodyDingtalkTodoListExecutorList {
 	s.UnionId = &v
+	return s
+}
+
+type QueryMinutesTodoResponseBodyTodoGenerationInfo struct {
+	Reason   *string `json:"reason,omitempty" xml:"reason,omitempty"`
+	State    *string `json:"state,omitempty" xml:"state,omitempty"`
+	Terminal *bool   `json:"terminal,omitempty" xml:"terminal,omitempty"`
+}
+
+func (s QueryMinutesTodoResponseBodyTodoGenerationInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryMinutesTodoResponseBodyTodoGenerationInfo) GoString() string {
+	return s.String()
+}
+
+func (s *QueryMinutesTodoResponseBodyTodoGenerationInfo) SetReason(v string) *QueryMinutesTodoResponseBodyTodoGenerationInfo {
+	s.Reason = &v
+	return s
+}
+
+func (s *QueryMinutesTodoResponseBodyTodoGenerationInfo) SetState(v string) *QueryMinutesTodoResponseBodyTodoGenerationInfo {
+	s.State = &v
+	return s
+}
+
+func (s *QueryMinutesTodoResponseBodyTodoGenerationInfo) SetTerminal(v bool) *QueryMinutesTodoResponseBodyTodoGenerationInfo {
+	s.Terminal = &v
 	return s
 }
 
@@ -4800,9 +4958,11 @@ func (s *QuerySummaryWithTemplateRequest) SetUnionId(v string) *QuerySummaryWith
 }
 
 type QuerySummaryWithTemplateResponseBody struct {
-	GeneratingStatus       *string `json:"generatingStatus,omitempty" xml:"generatingStatus,omitempty"`
-	SummaryText            *string `json:"summaryText,omitempty" xml:"summaryText,omitempty"`
-	VisualGeneratingStatus *string `json:"visualGeneratingStatus,omitempty" xml:"visualGeneratingStatus,omitempty"`
+	GeneratingStatus       *string                                                   `json:"generatingStatus,omitempty" xml:"generatingStatus,omitempty"`
+	SummaryText            *string                                                   `json:"summaryText,omitempty" xml:"summaryText,omitempty"`
+	TextGenerationInfo     *QuerySummaryWithTemplateResponseBodyTextGenerationInfo   `json:"textGenerationInfo,omitempty" xml:"textGenerationInfo,omitempty" type:"Struct"`
+	VisualGeneratingStatus *string                                                   `json:"visualGeneratingStatus,omitempty" xml:"visualGeneratingStatus,omitempty"`
+	VisualGenerationInfo   *QuerySummaryWithTemplateResponseBodyVisualGenerationInfo `json:"visualGenerationInfo,omitempty" xml:"visualGenerationInfo,omitempty" type:"Struct"`
 }
 
 func (s QuerySummaryWithTemplateResponseBody) String() string {
@@ -4823,8 +4983,76 @@ func (s *QuerySummaryWithTemplateResponseBody) SetSummaryText(v string) *QuerySu
 	return s
 }
 
+func (s *QuerySummaryWithTemplateResponseBody) SetTextGenerationInfo(v *QuerySummaryWithTemplateResponseBodyTextGenerationInfo) *QuerySummaryWithTemplateResponseBody {
+	s.TextGenerationInfo = v
+	return s
+}
+
 func (s *QuerySummaryWithTemplateResponseBody) SetVisualGeneratingStatus(v string) *QuerySummaryWithTemplateResponseBody {
 	s.VisualGeneratingStatus = &v
+	return s
+}
+
+func (s *QuerySummaryWithTemplateResponseBody) SetVisualGenerationInfo(v *QuerySummaryWithTemplateResponseBodyVisualGenerationInfo) *QuerySummaryWithTemplateResponseBody {
+	s.VisualGenerationInfo = v
+	return s
+}
+
+type QuerySummaryWithTemplateResponseBodyTextGenerationInfo struct {
+	Reason   *string `json:"reason,omitempty" xml:"reason,omitempty"`
+	State    *string `json:"state,omitempty" xml:"state,omitempty"`
+	Terminal *bool   `json:"terminal,omitempty" xml:"terminal,omitempty"`
+}
+
+func (s QuerySummaryWithTemplateResponseBodyTextGenerationInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySummaryWithTemplateResponseBodyTextGenerationInfo) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySummaryWithTemplateResponseBodyTextGenerationInfo) SetReason(v string) *QuerySummaryWithTemplateResponseBodyTextGenerationInfo {
+	s.Reason = &v
+	return s
+}
+
+func (s *QuerySummaryWithTemplateResponseBodyTextGenerationInfo) SetState(v string) *QuerySummaryWithTemplateResponseBodyTextGenerationInfo {
+	s.State = &v
+	return s
+}
+
+func (s *QuerySummaryWithTemplateResponseBodyTextGenerationInfo) SetTerminal(v bool) *QuerySummaryWithTemplateResponseBodyTextGenerationInfo {
+	s.Terminal = &v
+	return s
+}
+
+type QuerySummaryWithTemplateResponseBodyVisualGenerationInfo struct {
+	Reason   *string `json:"reason,omitempty" xml:"reason,omitempty"`
+	State    *string `json:"state,omitempty" xml:"state,omitempty"`
+	Terminal *bool   `json:"terminal,omitempty" xml:"terminal,omitempty"`
+}
+
+func (s QuerySummaryWithTemplateResponseBodyVisualGenerationInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySummaryWithTemplateResponseBodyVisualGenerationInfo) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySummaryWithTemplateResponseBodyVisualGenerationInfo) SetReason(v string) *QuerySummaryWithTemplateResponseBodyVisualGenerationInfo {
+	s.Reason = &v
+	return s
+}
+
+func (s *QuerySummaryWithTemplateResponseBodyVisualGenerationInfo) SetState(v string) *QuerySummaryWithTemplateResponseBodyVisualGenerationInfo {
+	s.State = &v
+	return s
+}
+
+func (s *QuerySummaryWithTemplateResponseBodyVisualGenerationInfo) SetTerminal(v bool) *QuerySummaryWithTemplateResponseBodyVisualGenerationInfo {
+	s.Terminal = &v
 	return s
 }
 
@@ -5251,7 +5479,8 @@ type QueryUserMinutesPermissionResponseBody struct {
 	HasPermission      *bool     `json:"hasPermission,omitempty" xml:"hasPermission,omitempty"`
 	RoleSubResourceIds []*string `json:"roleSubResourceIds,omitempty" xml:"roleSubResourceIds,omitempty" type:"Repeated"`
 	// 角色类型：manager-管理员, owner-所有者, editor-可编辑, read_download-可查看/下载, read-仅查看, none-无权限
-	RoleType *string `json:"roleType,omitempty" xml:"roleType,omitempty"`
+	RoleType          *string `json:"roleType,omitempty" xml:"roleType,omitempty"`
+	ShareScopeVersion *int32  `json:"shareScopeVersion,omitempty" xml:"shareScopeVersion,omitempty"`
 }
 
 func (s QueryUserMinutesPermissionResponseBody) String() string {
@@ -5274,6 +5503,11 @@ func (s *QueryUserMinutesPermissionResponseBody) SetRoleSubResourceIds(v []*stri
 
 func (s *QueryUserMinutesPermissionResponseBody) SetRoleType(v string) *QueryUserMinutesPermissionResponseBody {
 	s.RoleType = &v
+	return s
+}
+
+func (s *QueryUserMinutesPermissionResponseBody) SetShareScopeVersion(v int32) *QueryUserMinutesPermissionResponseBody {
+	s.ShareScopeVersion = &v
 	return s
 }
 
@@ -6126,7 +6360,8 @@ type UpdatePermissionRequest struct {
 	// example:
 	//
 	// 0
-	OpType *int32 `json:"opType,omitempty" xml:"opType,omitempty"`
+	OpType    *int32  `json:"opType,omitempty" xml:"opType,omitempty"`
+	ResetMode *string `json:"resetMode,omitempty" xml:"resetMode,omitempty"`
 	// example:
 	//
 	// 1000
@@ -6165,6 +6400,11 @@ func (s *UpdatePermissionRequest) SetMemberPermissionOperations(v []*UpdatePermi
 
 func (s *UpdatePermissionRequest) SetOpType(v int32) *UpdatePermissionRequest {
 	s.OpType = &v
+	return s
+}
+
+func (s *UpdatePermissionRequest) SetResetMode(v string) *UpdatePermissionRequest {
+	s.ResetMode = &v
 	return s
 }
 
@@ -6336,9 +6576,11 @@ type UpdatePermissionResponseBody struct {
 	// example:
 	//
 	// v2
-	ModelVersion     *string                                       `json:"modelVersion,omitempty" xml:"modelVersion,omitempty"`
-	PartialSuccess   *bool                                         `json:"partialSuccess,omitempty" xml:"partialSuccess,omitempty"`
-	ShareScopeResult *UpdatePermissionResponseBodyShareScopeResult `json:"shareScopeResult,omitempty" xml:"shareScopeResult,omitempty" type:"Struct"`
+	ModelVersion      *string                                       `json:"modelVersion,omitempty" xml:"modelVersion,omitempty"`
+	PartialSuccess    *bool                                         `json:"partialSuccess,omitempty" xml:"partialSuccess,omitempty"`
+	ResetResult       *UpdatePermissionResponseBodyResetResult      `json:"resetResult,omitempty" xml:"resetResult,omitempty" type:"Struct"`
+	ShareScopeResult  *UpdatePermissionResponseBodyShareScopeResult `json:"shareScopeResult,omitempty" xml:"shareScopeResult,omitempty" type:"Struct"`
+	ShareScopeVersion *int32                                        `json:"shareScopeVersion,omitempty" xml:"shareScopeVersion,omitempty"`
 }
 
 func (s UpdatePermissionResponseBody) String() string {
@@ -6374,8 +6616,18 @@ func (s *UpdatePermissionResponseBody) SetPartialSuccess(v bool) *UpdatePermissi
 	return s
 }
 
+func (s *UpdatePermissionResponseBody) SetResetResult(v *UpdatePermissionResponseBodyResetResult) *UpdatePermissionResponseBody {
+	s.ResetResult = v
+	return s
+}
+
 func (s *UpdatePermissionResponseBody) SetShareScopeResult(v *UpdatePermissionResponseBodyShareScopeResult) *UpdatePermissionResponseBody {
 	s.ShareScopeResult = v
+	return s
+}
+
+func (s *UpdatePermissionResponseBody) SetShareScopeVersion(v int32) *UpdatePermissionResponseBody {
+	s.ShareScopeVersion = &v
 	return s
 }
 
@@ -6472,6 +6724,41 @@ func (s *UpdatePermissionResponseBodyMemberPermissionOperationResults) SetPolicy
 }
 
 func (s *UpdatePermissionResponseBodyMemberPermissionOperationResults) SetSuccess(v bool) *UpdatePermissionResponseBodyMemberPermissionOperationResults {
+	s.Success = &v
+	return s
+}
+
+type UpdatePermissionResponseBodyResetResult struct {
+	ErrorCode    *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
+	ResetMode    *string `json:"resetMode,omitempty" xml:"resetMode,omitempty"`
+	Success      *bool   `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s UpdatePermissionResponseBodyResetResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdatePermissionResponseBodyResetResult) GoString() string {
+	return s.String()
+}
+
+func (s *UpdatePermissionResponseBodyResetResult) SetErrorCode(v string) *UpdatePermissionResponseBodyResetResult {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *UpdatePermissionResponseBodyResetResult) SetErrorMessage(v string) *UpdatePermissionResponseBodyResetResult {
+	s.ErrorMessage = &v
+	return s
+}
+
+func (s *UpdatePermissionResponseBodyResetResult) SetResetMode(v string) *UpdatePermissionResponseBodyResetResult {
+	s.ResetMode = &v
+	return s
+}
+
+func (s *UpdatePermissionResponseBodyResetResult) SetSuccess(v bool) *UpdatePermissionResponseBodyResetResult {
 	s.Success = &v
 	return s
 }
@@ -6939,6 +7226,14 @@ func (client *Client) CreateMinutesByUploadFileWithOptions(request *CreateMinute
 
 	if !tea.BoolValue(util.IsUnset(request.MediaType)) {
 		body["mediaType"] = request.MediaType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SummaryTemplateId)) {
+		body["summaryTemplateId"] = request.SummaryTemplateId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SummaryTemplateType)) {
+		body["summaryTemplateType"] = request.SummaryTemplateType
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.Title)) {
@@ -9639,6 +9934,10 @@ func (client *Client) UpdatePermissionWithOptions(taskUuid *string, request *Upd
 
 	if !tea.BoolValue(util.IsUnset(request.OpType)) {
 		body["opType"] = request.OpType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ResetMode)) {
+		body["resetMode"] = request.ResetMode
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.RoleCode)) {

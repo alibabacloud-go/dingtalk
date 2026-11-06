@@ -633,6 +633,7 @@ type AsyncCreateContractAnalysisRequestFileInfo struct {
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
 	FileType *string `json:"fileType,omitempty" xml:"fileType,omitempty"`
 	SpaceId  *string `json:"spaceId,omitempty" xml:"spaceId,omitempty"`
+	Url      *string `json:"url,omitempty" xml:"url,omitempty"`
 }
 
 func (s AsyncCreateContractAnalysisRequestFileInfo) String() string {
@@ -660,6 +661,11 @@ func (s *AsyncCreateContractAnalysisRequestFileInfo) SetFileType(v string) *Asyn
 
 func (s *AsyncCreateContractAnalysisRequestFileInfo) SetSpaceId(v string) *AsyncCreateContractAnalysisRequestFileInfo {
 	s.SpaceId = &v
+	return s
+}
+
+func (s *AsyncCreateContractAnalysisRequestFileInfo) SetUrl(v string) *AsyncCreateContractAnalysisRequestFileInfo {
+	s.Url = &v
 	return s
 }
 
@@ -1072,6 +1078,349 @@ func (s *CheckEsignFileResponse) SetBody(v *CheckEsignFileResponseBody) *CheckEs
 	return s
 }
 
+type ConfirmContractReviewHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ConfirmContractReviewHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfirmContractReviewHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ConfirmContractReviewHeaders) SetCommonHeaders(v map[string]*string) *ConfirmContractReviewHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ConfirmContractReviewHeaders) SetXAcsDingtalkAccessToken(v string) *ConfirmContractReviewHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ConfirmContractReviewRequest struct {
+	Action       *string                                    `json:"action,omitempty" xml:"action,omitempty"`
+	ChecklistId  *string                                    `json:"checklist_id,omitempty" xml:"checklist_id,omitempty"`
+	ContractType *string                                    `json:"contract_type,omitempty" xml:"contract_type,omitempty"`
+	CustomRules  []*ConfirmContractReviewRequestCustomRules `json:"custom_rules,omitempty" xml:"custom_rules,omitempty" type:"Repeated"`
+	// This parameter is required.
+	ReviewId *string `json:"review_id,omitempty" xml:"review_id,omitempty"`
+	Scale    *string `json:"scale,omitempty" xml:"scale,omitempty"`
+	// This parameter is required.
+	SessionId  *string `json:"session_id,omitempty" xml:"session_id,omitempty"`
+	Standpoint *string `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s ConfirmContractReviewRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfirmContractReviewRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ConfirmContractReviewRequest) SetAction(v string) *ConfirmContractReviewRequest {
+	s.Action = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequest) SetChecklistId(v string) *ConfirmContractReviewRequest {
+	s.ChecklistId = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequest) SetContractType(v string) *ConfirmContractReviewRequest {
+	s.ContractType = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequest) SetCustomRules(v []*ConfirmContractReviewRequestCustomRules) *ConfirmContractReviewRequest {
+	s.CustomRules = v
+	return s
+}
+
+func (s *ConfirmContractReviewRequest) SetReviewId(v string) *ConfirmContractReviewRequest {
+	s.ReviewId = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequest) SetScale(v string) *ConfirmContractReviewRequest {
+	s.Scale = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequest) SetSessionId(v string) *ConfirmContractReviewRequest {
+	s.SessionId = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequest) SetStandpoint(v string) *ConfirmContractReviewRequest {
+	s.Standpoint = &v
+	return s
+}
+
+type ConfirmContractReviewRequestCustomRules struct {
+	ContractType *string                                         `json:"contract_type,omitempty" xml:"contract_type,omitempty"`
+	Description  *string                                         `json:"description,omitempty" xml:"description,omitempty"`
+	Id           *string                                         `json:"id,omitempty" xml:"id,omitempty"`
+	Items        []*ConfirmContractReviewRequestCustomRulesItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name         *string                                         `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel    *string                                         `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint   *string                                         `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s ConfirmContractReviewRequestCustomRules) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfirmContractReviewRequestCustomRules) GoString() string {
+	return s.String()
+}
+
+func (s *ConfirmContractReviewRequestCustomRules) SetContractType(v string) *ConfirmContractReviewRequestCustomRules {
+	s.ContractType = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRules) SetDescription(v string) *ConfirmContractReviewRequestCustomRules {
+	s.Description = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRules) SetId(v string) *ConfirmContractReviewRequestCustomRules {
+	s.Id = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRules) SetItems(v []*ConfirmContractReviewRequestCustomRulesItems) *ConfirmContractReviewRequestCustomRules {
+	s.Items = v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRules) SetName(v string) *ConfirmContractReviewRequestCustomRules {
+	s.Name = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRules) SetRiskLevel(v string) *ConfirmContractReviewRequestCustomRules {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRules) SetStandpoint(v string) *ConfirmContractReviewRequestCustomRules {
+	s.Standpoint = &v
+	return s
+}
+
+type ConfirmContractReviewRequestCustomRulesItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s ConfirmContractReviewRequestCustomRulesItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfirmContractReviewRequestCustomRulesItems) GoString() string {
+	return s.String()
+}
+
+func (s *ConfirmContractReviewRequestCustomRulesItems) SetCriteria(v string) *ConfirmContractReviewRequestCustomRulesItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRulesItems) SetEnabled(v bool) *ConfirmContractReviewRequestCustomRulesItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRulesItems) SetId(v string) *ConfirmContractReviewRequestCustomRulesItems {
+	s.Id = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRulesItems) SetName(v string) *ConfirmContractReviewRequestCustomRulesItems {
+	s.Name = &v
+	return s
+}
+
+func (s *ConfirmContractReviewRequestCustomRulesItems) SetSeverity(v string) *ConfirmContractReviewRequestCustomRulesItems {
+	s.Severity = &v
+	return s
+}
+
+type ConfirmContractReviewShrinkRequest struct {
+	Action            *string `json:"action,omitempty" xml:"action,omitempty"`
+	ChecklistId       *string `json:"checklist_id,omitempty" xml:"checklist_id,omitempty"`
+	ContractType      *string `json:"contract_type,omitempty" xml:"contract_type,omitempty"`
+	CustomRulesShrink *string `json:"custom_rules,omitempty" xml:"custom_rules,omitempty"`
+	// This parameter is required.
+	ReviewId *string `json:"review_id,omitempty" xml:"review_id,omitempty"`
+	Scale    *string `json:"scale,omitempty" xml:"scale,omitempty"`
+	// This parameter is required.
+	SessionId  *string `json:"session_id,omitempty" xml:"session_id,omitempty"`
+	Standpoint *string `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s ConfirmContractReviewShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfirmContractReviewShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ConfirmContractReviewShrinkRequest) SetAction(v string) *ConfirmContractReviewShrinkRequest {
+	s.Action = &v
+	return s
+}
+
+func (s *ConfirmContractReviewShrinkRequest) SetChecklistId(v string) *ConfirmContractReviewShrinkRequest {
+	s.ChecklistId = &v
+	return s
+}
+
+func (s *ConfirmContractReviewShrinkRequest) SetContractType(v string) *ConfirmContractReviewShrinkRequest {
+	s.ContractType = &v
+	return s
+}
+
+func (s *ConfirmContractReviewShrinkRequest) SetCustomRulesShrink(v string) *ConfirmContractReviewShrinkRequest {
+	s.CustomRulesShrink = &v
+	return s
+}
+
+func (s *ConfirmContractReviewShrinkRequest) SetReviewId(v string) *ConfirmContractReviewShrinkRequest {
+	s.ReviewId = &v
+	return s
+}
+
+func (s *ConfirmContractReviewShrinkRequest) SetScale(v string) *ConfirmContractReviewShrinkRequest {
+	s.Scale = &v
+	return s
+}
+
+func (s *ConfirmContractReviewShrinkRequest) SetSessionId(v string) *ConfirmContractReviewShrinkRequest {
+	s.SessionId = &v
+	return s
+}
+
+func (s *ConfirmContractReviewShrinkRequest) SetStandpoint(v string) *ConfirmContractReviewShrinkRequest {
+	s.Standpoint = &v
+	return s
+}
+
+type ConfirmContractReviewResponseBody struct {
+	Data *ConfirmContractReviewResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s ConfirmContractReviewResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfirmContractReviewResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ConfirmContractReviewResponseBody) SetData(v *ConfirmContractReviewResponseBodyData) *ConfirmContractReviewResponseBody {
+	s.Data = v
+	return s
+}
+
+type ConfirmContractReviewResponseBodyData struct {
+	Recommended *ConfirmContractReviewResponseBodyDataRecommended `json:"recommended,omitempty" xml:"recommended,omitempty" type:"Struct"`
+	ReviewId    *string                                           `json:"review_id,omitempty" xml:"review_id,omitempty"`
+	Status      *string                                           `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s ConfirmContractReviewResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfirmContractReviewResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *ConfirmContractReviewResponseBodyData) SetRecommended(v *ConfirmContractReviewResponseBodyDataRecommended) *ConfirmContractReviewResponseBodyData {
+	s.Recommended = v
+	return s
+}
+
+func (s *ConfirmContractReviewResponseBodyData) SetReviewId(v string) *ConfirmContractReviewResponseBodyData {
+	s.ReviewId = &v
+	return s
+}
+
+func (s *ConfirmContractReviewResponseBodyData) SetStatus(v string) *ConfirmContractReviewResponseBodyData {
+	s.Status = &v
+	return s
+}
+
+type ConfirmContractReviewResponseBodyDataRecommended struct {
+	ContractType *string `json:"contract_type,omitempty" xml:"contract_type,omitempty"`
+	Scale        *string `json:"scale,omitempty" xml:"scale,omitempty"`
+	Standpoint   *string `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s ConfirmContractReviewResponseBodyDataRecommended) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfirmContractReviewResponseBodyDataRecommended) GoString() string {
+	return s.String()
+}
+
+func (s *ConfirmContractReviewResponseBodyDataRecommended) SetContractType(v string) *ConfirmContractReviewResponseBodyDataRecommended {
+	s.ContractType = &v
+	return s
+}
+
+func (s *ConfirmContractReviewResponseBodyDataRecommended) SetScale(v string) *ConfirmContractReviewResponseBodyDataRecommended {
+	s.Scale = &v
+	return s
+}
+
+func (s *ConfirmContractReviewResponseBodyDataRecommended) SetStandpoint(v string) *ConfirmContractReviewResponseBodyDataRecommended {
+	s.Standpoint = &v
+	return s
+}
+
+type ConfirmContractReviewResponse struct {
+	Headers    map[string]*string                 `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ConfirmContractReviewResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ConfirmContractReviewResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfirmContractReviewResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ConfirmContractReviewResponse) SetHeaders(v map[string]*string) *ConfirmContractReviewResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ConfirmContractReviewResponse) SetStatusCode(v int32) *ConfirmContractReviewResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ConfirmContractReviewResponse) SetBody(v *ConfirmContractReviewResponseBody) *ConfirmContractReviewResponse {
+	s.Body = v
+	return s
+}
+
 type ContractAiReviewResultNotifyHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -1441,6 +1790,333 @@ func (s *ContractBenefitConsumeResponse) SetStatusCode(v int32) *ContractBenefit
 }
 
 func (s *ContractBenefitConsumeResponse) SetBody(v *ContractBenefitConsumeResponseBody) *ContractBenefitConsumeResponse {
+	s.Body = v
+	return s
+}
+
+type CreateChecklistRuleHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s CreateChecklistRuleHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChecklistRuleHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChecklistRuleHeaders) SetCommonHeaders(v map[string]*string) *CreateChecklistRuleHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *CreateChecklistRuleHeaders) SetXAcsDingtalkAccessToken(v string) *CreateChecklistRuleHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type CreateChecklistRuleRequest struct {
+	ContractType *string                            `json:"contract_type,omitempty" xml:"contract_type,omitempty"`
+	CorpId       *string                            `json:"corp_id,omitempty" xml:"corp_id,omitempty"`
+	Description  *string                            `json:"description,omitempty" xml:"description,omitempty"`
+	Items        []*CreateChecklistRuleRequestItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name         *string                            `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel    *string                            `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint   *string                            `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s CreateChecklistRuleRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChecklistRuleRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChecklistRuleRequest) SetContractType(v string) *CreateChecklistRuleRequest {
+	s.ContractType = &v
+	return s
+}
+
+func (s *CreateChecklistRuleRequest) SetCorpId(v string) *CreateChecklistRuleRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *CreateChecklistRuleRequest) SetDescription(v string) *CreateChecklistRuleRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateChecklistRuleRequest) SetItems(v []*CreateChecklistRuleRequestItems) *CreateChecklistRuleRequest {
+	s.Items = v
+	return s
+}
+
+func (s *CreateChecklistRuleRequest) SetName(v string) *CreateChecklistRuleRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateChecklistRuleRequest) SetRiskLevel(v string) *CreateChecklistRuleRequest {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *CreateChecklistRuleRequest) SetStandpoint(v string) *CreateChecklistRuleRequest {
+	s.Standpoint = &v
+	return s
+}
+
+type CreateChecklistRuleRequestItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s CreateChecklistRuleRequestItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChecklistRuleRequestItems) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChecklistRuleRequestItems) SetCriteria(v string) *CreateChecklistRuleRequestItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *CreateChecklistRuleRequestItems) SetEnabled(v bool) *CreateChecklistRuleRequestItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *CreateChecklistRuleRequestItems) SetId(v string) *CreateChecklistRuleRequestItems {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateChecklistRuleRequestItems) SetName(v string) *CreateChecklistRuleRequestItems {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateChecklistRuleRequestItems) SetSeverity(v string) *CreateChecklistRuleRequestItems {
+	s.Severity = &v
+	return s
+}
+
+type CreateChecklistRuleShrinkRequest struct {
+	ContractType *string `json:"contract_type,omitempty" xml:"contract_type,omitempty"`
+	CorpId       *string `json:"corp_id,omitempty" xml:"corp_id,omitempty"`
+	Description  *string `json:"description,omitempty" xml:"description,omitempty"`
+	ItemsShrink  *string `json:"items,omitempty" xml:"items,omitempty"`
+	Name         *string `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel    *string `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint   *string `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s CreateChecklistRuleShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChecklistRuleShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChecklistRuleShrinkRequest) SetContractType(v string) *CreateChecklistRuleShrinkRequest {
+	s.ContractType = &v
+	return s
+}
+
+func (s *CreateChecklistRuleShrinkRequest) SetCorpId(v string) *CreateChecklistRuleShrinkRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *CreateChecklistRuleShrinkRequest) SetDescription(v string) *CreateChecklistRuleShrinkRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateChecklistRuleShrinkRequest) SetItemsShrink(v string) *CreateChecklistRuleShrinkRequest {
+	s.ItemsShrink = &v
+	return s
+}
+
+func (s *CreateChecklistRuleShrinkRequest) SetName(v string) *CreateChecklistRuleShrinkRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateChecklistRuleShrinkRequest) SetRiskLevel(v string) *CreateChecklistRuleShrinkRequest {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *CreateChecklistRuleShrinkRequest) SetStandpoint(v string) *CreateChecklistRuleShrinkRequest {
+	s.Standpoint = &v
+	return s
+}
+
+type CreateChecklistRuleResponseBody struct {
+	Data *CreateChecklistRuleResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s CreateChecklistRuleResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChecklistRuleResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChecklistRuleResponseBody) SetData(v *CreateChecklistRuleResponseBodyData) *CreateChecklistRuleResponseBody {
+	s.Data = v
+	return s
+}
+
+type CreateChecklistRuleResponseBodyData struct {
+	Rule *CreateChecklistRuleResponseBodyDataRule `json:"rule,omitempty" xml:"rule,omitempty" type:"Struct"`
+}
+
+func (s CreateChecklistRuleResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChecklistRuleResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChecklistRuleResponseBodyData) SetRule(v *CreateChecklistRuleResponseBodyDataRule) *CreateChecklistRuleResponseBodyData {
+	s.Rule = v
+	return s
+}
+
+type CreateChecklistRuleResponseBodyDataRule struct {
+	Custom      *bool                                           `json:"custom,omitempty" xml:"custom,omitempty"`
+	Description *string                                         `json:"description,omitempty" xml:"description,omitempty"`
+	Id          *string                                         `json:"id,omitempty" xml:"id,omitempty"`
+	Items       []*CreateChecklistRuleResponseBodyDataRuleItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name        *string                                         `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel   *string                                         `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint  *string                                         `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s CreateChecklistRuleResponseBodyDataRule) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChecklistRuleResponseBodyDataRule) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRule) SetCustom(v bool) *CreateChecklistRuleResponseBodyDataRule {
+	s.Custom = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRule) SetDescription(v string) *CreateChecklistRuleResponseBodyDataRule {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRule) SetId(v string) *CreateChecklistRuleResponseBodyDataRule {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRule) SetItems(v []*CreateChecklistRuleResponseBodyDataRuleItems) *CreateChecklistRuleResponseBodyDataRule {
+	s.Items = v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRule) SetName(v string) *CreateChecklistRuleResponseBodyDataRule {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRule) SetRiskLevel(v string) *CreateChecklistRuleResponseBodyDataRule {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRule) SetStandpoint(v string) *CreateChecklistRuleResponseBodyDataRule {
+	s.Standpoint = &v
+	return s
+}
+
+type CreateChecklistRuleResponseBodyDataRuleItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s CreateChecklistRuleResponseBodyDataRuleItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChecklistRuleResponseBodyDataRuleItems) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRuleItems) SetCriteria(v string) *CreateChecklistRuleResponseBodyDataRuleItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRuleItems) SetEnabled(v bool) *CreateChecklistRuleResponseBodyDataRuleItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRuleItems) SetId(v string) *CreateChecklistRuleResponseBodyDataRuleItems {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRuleItems) SetName(v string) *CreateChecklistRuleResponseBodyDataRuleItems {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponseBodyDataRuleItems) SetSeverity(v string) *CreateChecklistRuleResponseBodyDataRuleItems {
+	s.Severity = &v
+	return s
+}
+
+type CreateChecklistRuleResponse struct {
+	Headers    map[string]*string               `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                           `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateChecklistRuleResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateChecklistRuleResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChecklistRuleResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChecklistRuleResponse) SetHeaders(v map[string]*string) *CreateChecklistRuleResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateChecklistRuleResponse) SetStatusCode(v int32) *CreateChecklistRuleResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateChecklistRuleResponse) SetBody(v *CreateChecklistRuleResponseBody) *CreateChecklistRuleResponse {
 	s.Body = v
 	return s
 }
@@ -3001,6 +3677,7 @@ type CreateContractReviewRequestFileInfo struct {
 	FileType *string `json:"fileType,omitempty" xml:"fileType,omitempty"`
 	// This parameter is required.
 	SpaceId *string `json:"spaceId,omitempty" xml:"spaceId,omitempty"`
+	Url     *string `json:"url,omitempty" xml:"url,omitempty"`
 }
 
 func (s CreateContractReviewRequestFileInfo) String() string {
@@ -3033,6 +3710,11 @@ func (s *CreateContractReviewRequestFileInfo) SetFileType(v string) *CreateContr
 
 func (s *CreateContractReviewRequestFileInfo) SetSpaceId(v string) *CreateContractReviewRequestFileInfo {
 	s.SpaceId = &v
+	return s
+}
+
+func (s *CreateContractReviewRequestFileInfo) SetUrl(v string) *CreateContractReviewRequestFileInfo {
+	s.Url = &v
 	return s
 }
 
@@ -3399,6 +4081,385 @@ func (s *CreateContractReviewTaskResponse) SetStatusCode(v int32) *CreateContrac
 }
 
 func (s *CreateContractReviewTaskResponse) SetBody(v *CreateContractReviewTaskResponseBody) *CreateContractReviewTaskResponse {
+	s.Body = v
+	return s
+}
+
+type CreateReviewChecklistHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s CreateReviewChecklistHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistHeaders) SetCommonHeaders(v map[string]*string) *CreateReviewChecklistHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *CreateReviewChecklistHeaders) SetXAcsDingtalkAccessToken(v string) *CreateReviewChecklistHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type CreateReviewChecklistRequest struct {
+	CorpId *string                              `json:"corp_id,omitempty" xml:"corp_id,omitempty"`
+	Name   *string                              `json:"name,omitempty" xml:"name,omitempty"`
+	Rules  []*CreateReviewChecklistRequestRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
+}
+
+func (s CreateReviewChecklistRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistRequest) SetCorpId(v string) *CreateReviewChecklistRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequest) SetName(v string) *CreateReviewChecklistRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequest) SetRules(v []*CreateReviewChecklistRequestRules) *CreateReviewChecklistRequest {
+	s.Rules = v
+	return s
+}
+
+type CreateReviewChecklistRequestRules struct {
+	Custom      *bool                                     `json:"custom,omitempty" xml:"custom,omitempty"`
+	Description *string                                   `json:"description,omitempty" xml:"description,omitempty"`
+	Id          *string                                   `json:"id,omitempty" xml:"id,omitempty"`
+	Items       []*CreateReviewChecklistRequestRulesItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name        *string                                   `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel   *string                                   `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint  *string                                   `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s CreateReviewChecklistRequestRules) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistRequestRules) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistRequestRules) SetCustom(v bool) *CreateReviewChecklistRequestRules {
+	s.Custom = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRules) SetDescription(v string) *CreateReviewChecklistRequestRules {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRules) SetId(v string) *CreateReviewChecklistRequestRules {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRules) SetItems(v []*CreateReviewChecklistRequestRulesItems) *CreateReviewChecklistRequestRules {
+	s.Items = v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRules) SetName(v string) *CreateReviewChecklistRequestRules {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRules) SetRiskLevel(v string) *CreateReviewChecklistRequestRules {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRules) SetStandpoint(v string) *CreateReviewChecklistRequestRules {
+	s.Standpoint = &v
+	return s
+}
+
+type CreateReviewChecklistRequestRulesItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s CreateReviewChecklistRequestRulesItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistRequestRulesItems) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistRequestRulesItems) SetCriteria(v string) *CreateReviewChecklistRequestRulesItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRulesItems) SetEnabled(v bool) *CreateReviewChecklistRequestRulesItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRulesItems) SetId(v string) *CreateReviewChecklistRequestRulesItems {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRulesItems) SetName(v string) *CreateReviewChecklistRequestRulesItems {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateReviewChecklistRequestRulesItems) SetSeverity(v string) *CreateReviewChecklistRequestRulesItems {
+	s.Severity = &v
+	return s
+}
+
+type CreateReviewChecklistShrinkRequest struct {
+	CorpId      *string `json:"corp_id,omitempty" xml:"corp_id,omitempty"`
+	Name        *string `json:"name,omitempty" xml:"name,omitempty"`
+	RulesShrink *string `json:"rules,omitempty" xml:"rules,omitempty"`
+}
+
+func (s CreateReviewChecklistShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistShrinkRequest) SetCorpId(v string) *CreateReviewChecklistShrinkRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *CreateReviewChecklistShrinkRequest) SetName(v string) *CreateReviewChecklistShrinkRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateReviewChecklistShrinkRequest) SetRulesShrink(v string) *CreateReviewChecklistShrinkRequest {
+	s.RulesShrink = &v
+	return s
+}
+
+type CreateReviewChecklistResponseBody struct {
+	Data *CreateReviewChecklistResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s CreateReviewChecklistResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistResponseBody) SetData(v *CreateReviewChecklistResponseBodyData) *CreateReviewChecklistResponseBody {
+	s.Data = v
+	return s
+}
+
+type CreateReviewChecklistResponseBodyData struct {
+	Checklist *CreateReviewChecklistResponseBodyDataChecklist `json:"checklist,omitempty" xml:"checklist,omitempty" type:"Struct"`
+}
+
+func (s CreateReviewChecklistResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistResponseBodyData) SetChecklist(v *CreateReviewChecklistResponseBodyDataChecklist) *CreateReviewChecklistResponseBodyData {
+	s.Checklist = v
+	return s
+}
+
+type CreateReviewChecklistResponseBodyDataChecklist struct {
+	CreatedAt *string                                                `json:"created_at,omitempty" xml:"created_at,omitempty"`
+	Id        *string                                                `json:"id,omitempty" xml:"id,omitempty"`
+	Name      *string                                                `json:"name,omitempty" xml:"name,omitempty"`
+	Rules     []*CreateReviewChecklistResponseBodyDataChecklistRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
+	UpdatedAt *string                                                `json:"updated_at,omitempty" xml:"updated_at,omitempty"`
+	Version   *int64                                                 `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s CreateReviewChecklistResponseBodyDataChecklist) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistResponseBodyDataChecklist) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklist) SetCreatedAt(v string) *CreateReviewChecklistResponseBodyDataChecklist {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklist) SetId(v string) *CreateReviewChecklistResponseBodyDataChecklist {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklist) SetName(v string) *CreateReviewChecklistResponseBodyDataChecklist {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklist) SetRules(v []*CreateReviewChecklistResponseBodyDataChecklistRules) *CreateReviewChecklistResponseBodyDataChecklist {
+	s.Rules = v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklist) SetUpdatedAt(v string) *CreateReviewChecklistResponseBodyDataChecklist {
+	s.UpdatedAt = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklist) SetVersion(v int64) *CreateReviewChecklistResponseBodyDataChecklist {
+	s.Version = &v
+	return s
+}
+
+type CreateReviewChecklistResponseBodyDataChecklistRules struct {
+	Custom      *bool                                                       `json:"custom,omitempty" xml:"custom,omitempty"`
+	Description *string                                                     `json:"description,omitempty" xml:"description,omitempty"`
+	Id          *string                                                     `json:"id,omitempty" xml:"id,omitempty"`
+	Items       []*CreateReviewChecklistResponseBodyDataChecklistRulesItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name        *string                                                     `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel   *string                                                     `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint  *string                                                     `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s CreateReviewChecklistResponseBodyDataChecklistRules) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistResponseBodyDataChecklistRules) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRules) SetCustom(v bool) *CreateReviewChecklistResponseBodyDataChecklistRules {
+	s.Custom = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRules) SetDescription(v string) *CreateReviewChecklistResponseBodyDataChecklistRules {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRules) SetId(v string) *CreateReviewChecklistResponseBodyDataChecklistRules {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRules) SetItems(v []*CreateReviewChecklistResponseBodyDataChecklistRulesItems) *CreateReviewChecklistResponseBodyDataChecklistRules {
+	s.Items = v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRules) SetName(v string) *CreateReviewChecklistResponseBodyDataChecklistRules {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRules) SetRiskLevel(v string) *CreateReviewChecklistResponseBodyDataChecklistRules {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRules) SetStandpoint(v string) *CreateReviewChecklistResponseBodyDataChecklistRules {
+	s.Standpoint = &v
+	return s
+}
+
+type CreateReviewChecklistResponseBodyDataChecklistRulesItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s CreateReviewChecklistResponseBodyDataChecklistRulesItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistResponseBodyDataChecklistRulesItems) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRulesItems) SetCriteria(v string) *CreateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRulesItems) SetEnabled(v bool) *CreateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRulesItems) SetId(v string) *CreateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRulesItems) SetName(v string) *CreateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponseBodyDataChecklistRulesItems) SetSeverity(v string) *CreateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Severity = &v
+	return s
+}
+
+type CreateReviewChecklistResponse struct {
+	Headers    map[string]*string                 `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateReviewChecklistResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateReviewChecklistResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateReviewChecklistResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateReviewChecklistResponse) SetHeaders(v map[string]*string) *CreateReviewChecklistResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateReviewChecklistResponse) SetStatusCode(v int32) *CreateReviewChecklistResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateReviewChecklistResponse) SetBody(v *CreateReviewChecklistResponseBody) *CreateReviewChecklistResponse {
 	s.Body = v
 	return s
 }
@@ -4090,6 +5151,144 @@ func (s *CreateTemplateProcessTaskResponse) SetStatusCode(v int32) *CreateTempla
 }
 
 func (s *CreateTemplateProcessTaskResponse) SetBody(v *CreateTemplateProcessTaskResponseBody) *CreateTemplateProcessTaskResponse {
+	s.Body = v
+	return s
+}
+
+type DeleteChecklistRuleHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s DeleteChecklistRuleHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteChecklistRuleHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteChecklistRuleHeaders) SetCommonHeaders(v map[string]*string) *DeleteChecklistRuleHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *DeleteChecklistRuleHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteChecklistRuleHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type DeleteChecklistRuleResponseBody struct {
+	Data *string `json:"data,omitempty" xml:"data,omitempty"`
+}
+
+func (s DeleteChecklistRuleResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteChecklistRuleResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteChecklistRuleResponseBody) SetData(v string) *DeleteChecklistRuleResponseBody {
+	s.Data = &v
+	return s
+}
+
+type DeleteChecklistRuleResponse struct {
+	Headers    map[string]*string               `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                           `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *DeleteChecklistRuleResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s DeleteChecklistRuleResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteChecklistRuleResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteChecklistRuleResponse) SetHeaders(v map[string]*string) *DeleteChecklistRuleResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteChecklistRuleResponse) SetStatusCode(v int32) *DeleteChecklistRuleResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *DeleteChecklistRuleResponse) SetBody(v *DeleteChecklistRuleResponseBody) *DeleteChecklistRuleResponse {
+	s.Body = v
+	return s
+}
+
+type DeleteReviewChecklistHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s DeleteReviewChecklistHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteReviewChecklistHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteReviewChecklistHeaders) SetCommonHeaders(v map[string]*string) *DeleteReviewChecklistHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *DeleteReviewChecklistHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteReviewChecklistHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type DeleteReviewChecklistResponseBody struct {
+	Data *string `json:"data,omitempty" xml:"data,omitempty"`
+}
+
+func (s DeleteReviewChecklistResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteReviewChecklistResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteReviewChecklistResponseBody) SetData(v string) *DeleteReviewChecklistResponseBody {
+	s.Data = &v
+	return s
+}
+
+type DeleteReviewChecklistResponse struct {
+	Headers    map[string]*string                 `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *DeleteReviewChecklistResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s DeleteReviewChecklistResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteReviewChecklistResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteReviewChecklistResponse) SetHeaders(v map[string]*string) *DeleteReviewChecklistResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteReviewChecklistResponse) SetStatusCode(v int32) *DeleteReviewChecklistResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *DeleteReviewChecklistResponse) SetBody(v *DeleteReviewChecklistResponseBody) *DeleteReviewChecklistResponse {
 	s.Body = v
 	return s
 }
@@ -5039,6 +6238,7 @@ type GetAsyncCreateContractAnalysisRequestFileInfo struct {
 	FileSize *int64  `json:"fileSize,omitempty" xml:"fileSize,omitempty"`
 	FileType *string `json:"fileType,omitempty" xml:"fileType,omitempty"`
 	SpaceId  *string `json:"spaceId,omitempty" xml:"spaceId,omitempty"`
+	Url      *string `json:"url,omitempty" xml:"url,omitempty"`
 }
 
 func (s GetAsyncCreateContractAnalysisRequestFileInfo) String() string {
@@ -5071,6 +6271,11 @@ func (s *GetAsyncCreateContractAnalysisRequestFileInfo) SetFileType(v string) *G
 
 func (s *GetAsyncCreateContractAnalysisRequestFileInfo) SetSpaceId(v string) *GetAsyncCreateContractAnalysisRequestFileInfo {
 	s.SpaceId = &v
+	return s
+}
+
+func (s *GetAsyncCreateContractAnalysisRequestFileInfo) SetUrl(v string) *GetAsyncCreateContractAnalysisRequestFileInfo {
+	s.Url = &v
 	return s
 }
 
@@ -5196,6 +6401,7 @@ type GetContractAnalysisResultRequestFileInfo struct {
 	FileSize *int64  `json:"fileSize,omitempty" xml:"fileSize,omitempty"`
 	FileType *string `json:"fileType,omitempty" xml:"fileType,omitempty"`
 	SpaceId  *string `json:"spaceId,omitempty" xml:"spaceId,omitempty"`
+	Url      *string `json:"url,omitempty" xml:"url,omitempty"`
 }
 
 func (s GetContractAnalysisResultRequestFileInfo) String() string {
@@ -5228,6 +6434,11 @@ func (s *GetContractAnalysisResultRequestFileInfo) SetFileType(v string) *GetCon
 
 func (s *GetContractAnalysisResultRequestFileInfo) SetSpaceId(v string) *GetContractAnalysisResultRequestFileInfo {
 	s.SpaceId = &v
+	return s
+}
+
+func (s *GetContractAnalysisResultRequestFileInfo) SetUrl(v string) *GetContractAnalysisResultRequestFileInfo {
+	s.Url = &v
 	return s
 }
 
@@ -5717,6 +6928,687 @@ func (s *GetContractReviewResultResponse) SetStatusCode(v int32) *GetContractRev
 }
 
 func (s *GetContractReviewResultResponse) SetBody(v *GetContractReviewResultResponseBody) *GetContractReviewResultResponse {
+	s.Body = v
+	return s
+}
+
+type GetContractReviewResultsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetContractReviewResultsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewResultsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewResultsHeaders) SetCommonHeaders(v map[string]*string) *GetContractReviewResultsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetContractReviewResultsHeaders) SetXAcsDingtalkAccessToken(v string) *GetContractReviewResultsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetContractReviewResultsRequest struct {
+	ReviewId  *string `json:"review_id,omitempty" xml:"review_id,omitempty"`
+	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty"`
+}
+
+func (s GetContractReviewResultsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewResultsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewResultsRequest) SetReviewId(v string) *GetContractReviewResultsRequest {
+	s.ReviewId = &v
+	return s
+}
+
+func (s *GetContractReviewResultsRequest) SetSessionId(v string) *GetContractReviewResultsRequest {
+	s.SessionId = &v
+	return s
+}
+
+type GetContractReviewResultsResponseBody struct {
+	Data *GetContractReviewResultsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s GetContractReviewResultsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewResultsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewResultsResponseBody) SetData(v *GetContractReviewResultsResponseBodyData) *GetContractReviewResultsResponseBody {
+	s.Data = v
+	return s
+}
+
+type GetContractReviewResultsResponseBodyData struct {
+	AnnotatedExportUrl *string                                             `json:"annotated_export_url,omitempty" xml:"annotated_export_url,omitempty"`
+	Message            *string                                             `json:"message,omitempty" xml:"message,omitempty"`
+	Report             *GetContractReviewResultsResponseBodyDataReport     `json:"report,omitempty" xml:"report,omitempty" type:"Struct"`
+	ReportExportUrl    *string                                             `json:"report_export_url,omitempty" xml:"report_export_url,omitempty"`
+	ReviewId           *string                                             `json:"review_id,omitempty" xml:"review_id,omitempty"`
+	RiskCounts         *GetContractReviewResultsResponseBodyDataRiskCounts `json:"risk_counts,omitempty" xml:"risk_counts,omitempty" type:"Struct"`
+	Status             *string                                             `json:"status,omitempty" xml:"status,omitempty"`
+	TotalRisks         *int64                                              `json:"total_risks,omitempty" xml:"total_risks,omitempty"`
+	WebofficeUrl       *string                                             `json:"weboffice_url,omitempty" xml:"weboffice_url,omitempty"`
+}
+
+func (s GetContractReviewResultsResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewResultsResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewResultsResponseBodyData) SetAnnotatedExportUrl(v string) *GetContractReviewResultsResponseBodyData {
+	s.AnnotatedExportUrl = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyData) SetMessage(v string) *GetContractReviewResultsResponseBodyData {
+	s.Message = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyData) SetReport(v *GetContractReviewResultsResponseBodyDataReport) *GetContractReviewResultsResponseBodyData {
+	s.Report = v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyData) SetReportExportUrl(v string) *GetContractReviewResultsResponseBodyData {
+	s.ReportExportUrl = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyData) SetReviewId(v string) *GetContractReviewResultsResponseBodyData {
+	s.ReviewId = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyData) SetRiskCounts(v *GetContractReviewResultsResponseBodyDataRiskCounts) *GetContractReviewResultsResponseBodyData {
+	s.RiskCounts = v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyData) SetStatus(v string) *GetContractReviewResultsResponseBodyData {
+	s.Status = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyData) SetTotalRisks(v int64) *GetContractReviewResultsResponseBodyData {
+	s.TotalRisks = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyData) SetWebofficeUrl(v string) *GetContractReviewResultsResponseBodyData {
+	s.WebofficeUrl = &v
+	return s
+}
+
+type GetContractReviewResultsResponseBodyDataReport struct {
+	AllIssues             []*GetContractReviewResultsResponseBodyDataReportAllIssues `json:"all_issues,omitempty" xml:"all_issues,omitempty" type:"Repeated"`
+	Conclusion            *string                                                    `json:"conclusion,omitempty" xml:"conclusion,omitempty"`
+	CrossClauseFindings   []*string                                                  `json:"cross_clause_findings,omitempty" xml:"cross_clause_findings,omitempty" type:"Repeated"`
+	DeterministicFindings []*string                                                  `json:"deterministic_findings,omitempty" xml:"deterministic_findings,omitempty" type:"Repeated"`
+	FileName              *string                                                    `json:"file_name,omitempty" xml:"file_name,omitempty"`
+	GeneratedAt           *string                                                    `json:"generated_at,omitempty" xml:"generated_at,omitempty"`
+	MissingClauses        []*string                                                  `json:"missing_clauses,omitempty" xml:"missing_clauses,omitempty" type:"Repeated"`
+	ReviewId              *string                                                    `json:"review_id,omitempty" xml:"review_id,omitempty"`
+	RiskIssues            []*string                                                  `json:"risk_issues,omitempty" xml:"risk_issues,omitempty" type:"Repeated"`
+	Summary               *GetContractReviewResultsResponseBodyDataReportSummary     `json:"summary,omitempty" xml:"summary,omitempty" type:"Struct"`
+	Version               *string                                                    `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s GetContractReviewResultsResponseBodyDataReport) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewResultsResponseBodyDataReport) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetAllIssues(v []*GetContractReviewResultsResponseBodyDataReportAllIssues) *GetContractReviewResultsResponseBodyDataReport {
+	s.AllIssues = v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetConclusion(v string) *GetContractReviewResultsResponseBodyDataReport {
+	s.Conclusion = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetCrossClauseFindings(v []*string) *GetContractReviewResultsResponseBodyDataReport {
+	s.CrossClauseFindings = v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetDeterministicFindings(v []*string) *GetContractReviewResultsResponseBodyDataReport {
+	s.DeterministicFindings = v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetFileName(v string) *GetContractReviewResultsResponseBodyDataReport {
+	s.FileName = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetGeneratedAt(v string) *GetContractReviewResultsResponseBodyDataReport {
+	s.GeneratedAt = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetMissingClauses(v []*string) *GetContractReviewResultsResponseBodyDataReport {
+	s.MissingClauses = v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetReviewId(v string) *GetContractReviewResultsResponseBodyDataReport {
+	s.ReviewId = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetRiskIssues(v []*string) *GetContractReviewResultsResponseBodyDataReport {
+	s.RiskIssues = v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetSummary(v *GetContractReviewResultsResponseBodyDataReportSummary) *GetContractReviewResultsResponseBodyDataReport {
+	s.Summary = v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReport) SetVersion(v string) *GetContractReviewResultsResponseBodyDataReport {
+	s.Version = &v
+	return s
+}
+
+type GetContractReviewResultsResponseBodyDataReportAllIssues struct {
+	Builtin           *bool   `json:"builtin,omitempty" xml:"builtin,omitempty"`
+	CheckType         *string `json:"check_type,omitempty" xml:"check_type,omitempty"`
+	ClauseLocation    *string `json:"clause_location,omitempty" xml:"clause_location,omitempty"`
+	ClauseQuote       *string `json:"clause_quote,omitempty" xml:"clause_quote,omitempty"`
+	Custom            *bool   `json:"custom,omitempty" xml:"custom,omitempty"`
+	Fallback          *string `json:"fallback,omitempty" xml:"fallback,omitempty"`
+	Id                *string `json:"id,omitempty" xml:"id,omitempty"`
+	Impact            *string `json:"impact,omitempty" xml:"impact,omitempty"`
+	LegalBasis        *string `json:"legal_basis,omitempty" xml:"legal_basis,omitempty"`
+	Pack              *string `json:"pack,omitempty" xml:"pack,omitempty"`
+	PracticeReference *string `json:"practice_reference,omitempty" xml:"practice_reference,omitempty"`
+	Problem           *string `json:"problem,omitempty" xml:"problem,omitempty"`
+	RevisionText      *string `json:"revision_text,omitempty" xml:"revision_text,omitempty"`
+	RiskLevel         *string `json:"riskLevel,omitempty" xml:"riskLevel,omitempty"`
+	RuleName          *string `json:"rule_name,omitempty" xml:"rule_name,omitempty"`
+	Source            *string `json:"source,omitempty" xml:"source,omitempty"`
+	Suggestion        *string `json:"suggestion,omitempty" xml:"suggestion,omitempty"`
+	Tier              *string `json:"tier,omitempty" xml:"tier,omitempty"`
+}
+
+func (s GetContractReviewResultsResponseBodyDataReportAllIssues) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewResultsResponseBodyDataReportAllIssues) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetBuiltin(v bool) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Builtin = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetCheckType(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.CheckType = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetClauseLocation(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.ClauseLocation = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetClauseQuote(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.ClauseQuote = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetCustom(v bool) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Custom = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetFallback(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Fallback = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetId(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Id = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetImpact(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Impact = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetLegalBasis(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.LegalBasis = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetPack(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Pack = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetPracticeReference(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.PracticeReference = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetProblem(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Problem = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetRevisionText(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.RevisionText = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetRiskLevel(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetRuleName(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.RuleName = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetSource(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Source = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetSuggestion(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Suggestion = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportAllIssues) SetTier(v string) *GetContractReviewResultsResponseBodyDataReportAllIssues {
+	s.Tier = &v
+	return s
+}
+
+type GetContractReviewResultsResponseBodyDataReportSummary struct {
+	ContractType       *string `json:"contract_type,omitempty" xml:"contract_type,omitempty"`
+	CrossClauseCount   *int64  `json:"cross_clause_count,omitempty" xml:"cross_clause_count,omitempty"`
+	DeterministicCount *int64  `json:"deterministic_count,omitempty" xml:"deterministic_count,omitempty"`
+	FormalHintCount    *int64  `json:"formal_hint_count,omitempty" xml:"formal_hint_count,omitempty"`
+	HardIssueCount     *int64  `json:"hard_issue_count,omitempty" xml:"hard_issue_count,omitempty"`
+	High               *int64  `json:"high,omitempty" xml:"high,omitempty"`
+	IssueCount         *int64  `json:"issue_count,omitempty" xml:"issue_count,omitempty"`
+	Low                *int64  `json:"low,omitempty" xml:"low,omitempty"`
+	Medium             *int64  `json:"medium,omitempty" xml:"medium,omitempty"`
+	MissingClauseCount *int64  `json:"missing_clause_count,omitempty" xml:"missing_clause_count,omitempty"`
+	OverallRiskLevel   *string `json:"overall_risk_level,omitempty" xml:"overall_risk_level,omitempty"`
+	RiskIssueCount     *int64  `json:"risk_issue_count,omitempty" xml:"risk_issue_count,omitempty"`
+	Scale              *string `json:"scale,omitempty" xml:"scale,omitempty"`
+	Standpoint         *string `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s GetContractReviewResultsResponseBodyDataReportSummary) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewResultsResponseBodyDataReportSummary) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetContractType(v string) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.ContractType = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetCrossClauseCount(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.CrossClauseCount = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetDeterministicCount(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.DeterministicCount = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetFormalHintCount(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.FormalHintCount = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetHardIssueCount(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.HardIssueCount = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetHigh(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.High = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetIssueCount(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.IssueCount = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetLow(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.Low = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetMedium(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.Medium = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetMissingClauseCount(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.MissingClauseCount = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetOverallRiskLevel(v string) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.OverallRiskLevel = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetRiskIssueCount(v int64) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.RiskIssueCount = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetScale(v string) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.Scale = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataReportSummary) SetStandpoint(v string) *GetContractReviewResultsResponseBodyDataReportSummary {
+	s.Standpoint = &v
+	return s
+}
+
+type GetContractReviewResultsResponseBodyDataRiskCounts struct {
+	High   *int64 `json:"high,omitempty" xml:"high,omitempty"`
+	Low    *int64 `json:"low,omitempty" xml:"low,omitempty"`
+	Medium *int64 `json:"medium,omitempty" xml:"medium,omitempty"`
+}
+
+func (s GetContractReviewResultsResponseBodyDataRiskCounts) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewResultsResponseBodyDataRiskCounts) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewResultsResponseBodyDataRiskCounts) SetHigh(v int64) *GetContractReviewResultsResponseBodyDataRiskCounts {
+	s.High = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataRiskCounts) SetLow(v int64) *GetContractReviewResultsResponseBodyDataRiskCounts {
+	s.Low = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponseBodyDataRiskCounts) SetMedium(v int64) *GetContractReviewResultsResponseBodyDataRiskCounts {
+	s.Medium = &v
+	return s
+}
+
+type GetContractReviewResultsResponse struct {
+	Headers    map[string]*string                    `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetContractReviewResultsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetContractReviewResultsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewResultsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewResultsResponse) SetHeaders(v map[string]*string) *GetContractReviewResultsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetContractReviewResultsResponse) SetStatusCode(v int32) *GetContractReviewResultsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetContractReviewResultsResponse) SetBody(v *GetContractReviewResultsResponseBody) *GetContractReviewResultsResponse {
+	s.Body = v
+	return s
+}
+
+type GetContractReviewStatusHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetContractReviewStatusHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewStatusHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewStatusHeaders) SetCommonHeaders(v map[string]*string) *GetContractReviewStatusHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetContractReviewStatusHeaders) SetXAcsDingtalkAccessToken(v string) *GetContractReviewStatusHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetContractReviewStatusRequest struct {
+	ReviewId *string `json:"review_id,omitempty" xml:"review_id,omitempty"`
+	// This parameter is required.
+	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty"`
+}
+
+func (s GetContractReviewStatusRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewStatusRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewStatusRequest) SetReviewId(v string) *GetContractReviewStatusRequest {
+	s.ReviewId = &v
+	return s
+}
+
+func (s *GetContractReviewStatusRequest) SetSessionId(v string) *GetContractReviewStatusRequest {
+	s.SessionId = &v
+	return s
+}
+
+type GetContractReviewStatusResponseBody struct {
+	Data *GetContractReviewStatusResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s GetContractReviewStatusResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewStatusResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewStatusResponseBody) SetData(v *GetContractReviewStatusResponseBodyData) *GetContractReviewStatusResponseBody {
+	s.Data = v
+	return s
+}
+
+type GetContractReviewStatusResponseBodyData struct {
+	Message      *string                                            `json:"message,omitempty" xml:"message,omitempty"`
+	ProgressPct  *int64                                             `json:"progress_pct,omitempty" xml:"progress_pct,omitempty"`
+	ReviewId     *string                                            `json:"review_id,omitempty" xml:"review_id,omitempty"`
+	RiskCounts   *GetContractReviewStatusResponseBodyDataRiskCounts `json:"risk_counts,omitempty" xml:"risk_counts,omitempty" type:"Struct"`
+	Status       *string                                            `json:"status,omitempty" xml:"status,omitempty"`
+	TopRisks     []*GetContractReviewStatusResponseBodyDataTopRisks `json:"top_risks,omitempty" xml:"top_risks,omitempty" type:"Repeated"`
+	WebofficeUrl *string                                            `json:"weboffice_url,omitempty" xml:"weboffice_url,omitempty"`
+}
+
+func (s GetContractReviewStatusResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewStatusResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewStatusResponseBodyData) SetMessage(v string) *GetContractReviewStatusResponseBodyData {
+	s.Message = &v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyData) SetProgressPct(v int64) *GetContractReviewStatusResponseBodyData {
+	s.ProgressPct = &v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyData) SetReviewId(v string) *GetContractReviewStatusResponseBodyData {
+	s.ReviewId = &v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyData) SetRiskCounts(v *GetContractReviewStatusResponseBodyDataRiskCounts) *GetContractReviewStatusResponseBodyData {
+	s.RiskCounts = v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyData) SetStatus(v string) *GetContractReviewStatusResponseBodyData {
+	s.Status = &v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyData) SetTopRisks(v []*GetContractReviewStatusResponseBodyDataTopRisks) *GetContractReviewStatusResponseBodyData {
+	s.TopRisks = v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyData) SetWebofficeUrl(v string) *GetContractReviewStatusResponseBodyData {
+	s.WebofficeUrl = &v
+	return s
+}
+
+type GetContractReviewStatusResponseBodyDataRiskCounts struct {
+	High   *int64 `json:"high,omitempty" xml:"high,omitempty"`
+	Low    *int64 `json:"low,omitempty" xml:"low,omitempty"`
+	Medium *int64 `json:"medium,omitempty" xml:"medium,omitempty"`
+}
+
+func (s GetContractReviewStatusResponseBodyDataRiskCounts) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewStatusResponseBodyDataRiskCounts) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewStatusResponseBodyDataRiskCounts) SetHigh(v int64) *GetContractReviewStatusResponseBodyDataRiskCounts {
+	s.High = &v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyDataRiskCounts) SetLow(v int64) *GetContractReviewStatusResponseBodyDataRiskCounts {
+	s.Low = &v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyDataRiskCounts) SetMedium(v int64) *GetContractReviewStatusResponseBodyDataRiskCounts {
+	s.Medium = &v
+	return s
+}
+
+type GetContractReviewStatusResponseBodyDataTopRisks struct {
+	Level      *string `json:"level,omitempty" xml:"level,omitempty"`
+	Suggestion *string `json:"suggestion,omitempty" xml:"suggestion,omitempty"`
+	Title      *string `json:"title,omitempty" xml:"title,omitempty"`
+}
+
+func (s GetContractReviewStatusResponseBodyDataTopRisks) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewStatusResponseBodyDataTopRisks) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewStatusResponseBodyDataTopRisks) SetLevel(v string) *GetContractReviewStatusResponseBodyDataTopRisks {
+	s.Level = &v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyDataTopRisks) SetSuggestion(v string) *GetContractReviewStatusResponseBodyDataTopRisks {
+	s.Suggestion = &v
+	return s
+}
+
+func (s *GetContractReviewStatusResponseBodyDataTopRisks) SetTitle(v string) *GetContractReviewStatusResponseBodyDataTopRisks {
+	s.Title = &v
+	return s
+}
+
+type GetContractReviewStatusResponse struct {
+	Headers    map[string]*string                   `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                               `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetContractReviewStatusResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetContractReviewStatusResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContractReviewStatusResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetContractReviewStatusResponse) SetHeaders(v map[string]*string) *GetContractReviewStatusResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetContractReviewStatusResponse) SetStatusCode(v int32) *GetContractReviewStatusResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetContractReviewStatusResponse) SetBody(v *GetContractReviewStatusResponseBody) *GetContractReviewStatusResponse {
 	s.Body = v
 	return s
 }
@@ -6529,6 +8421,466 @@ func (s *GetFileDownloadUrlResponse) SetStatusCode(v int32) *GetFileDownloadUrlR
 }
 
 func (s *GetFileDownloadUrlResponse) SetBody(v *GetFileDownloadUrlResponseBody) *GetFileDownloadUrlResponse {
+	s.Body = v
+	return s
+}
+
+type GetReviewChecklistHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetReviewChecklistHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetReviewChecklistHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetReviewChecklistHeaders) SetCommonHeaders(v map[string]*string) *GetReviewChecklistHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetReviewChecklistHeaders) SetXAcsDingtalkAccessToken(v string) *GetReviewChecklistHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetReviewChecklistResponseBody struct {
+	Data *GetReviewChecklistResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s GetReviewChecklistResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetReviewChecklistResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetReviewChecklistResponseBody) SetData(v *GetReviewChecklistResponseBodyData) *GetReviewChecklistResponseBody {
+	s.Data = v
+	return s
+}
+
+type GetReviewChecklistResponseBodyData struct {
+	Checklist *GetReviewChecklistResponseBodyDataChecklist `json:"checklist,omitempty" xml:"checklist,omitempty" type:"Struct"`
+}
+
+func (s GetReviewChecklistResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetReviewChecklistResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *GetReviewChecklistResponseBodyData) SetChecklist(v *GetReviewChecklistResponseBodyDataChecklist) *GetReviewChecklistResponseBodyData {
+	s.Checklist = v
+	return s
+}
+
+type GetReviewChecklistResponseBodyDataChecklist struct {
+	CreatedAt *string                                             `json:"created_at,omitempty" xml:"created_at,omitempty"`
+	Id        *string                                             `json:"id,omitempty" xml:"id,omitempty"`
+	Name      *string                                             `json:"name,omitempty" xml:"name,omitempty"`
+	Rules     []*GetReviewChecklistResponseBodyDataChecklistRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
+	UpdatedAt *string                                             `json:"updated_at,omitempty" xml:"updated_at,omitempty"`
+	Version   *int64                                              `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s GetReviewChecklistResponseBodyDataChecklist) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetReviewChecklistResponseBodyDataChecklist) GoString() string {
+	return s.String()
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklist) SetCreatedAt(v string) *GetReviewChecklistResponseBodyDataChecklist {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklist) SetId(v string) *GetReviewChecklistResponseBodyDataChecklist {
+	s.Id = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklist) SetName(v string) *GetReviewChecklistResponseBodyDataChecklist {
+	s.Name = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklist) SetRules(v []*GetReviewChecklistResponseBodyDataChecklistRules) *GetReviewChecklistResponseBodyDataChecklist {
+	s.Rules = v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklist) SetUpdatedAt(v string) *GetReviewChecklistResponseBodyDataChecklist {
+	s.UpdatedAt = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklist) SetVersion(v int64) *GetReviewChecklistResponseBodyDataChecklist {
+	s.Version = &v
+	return s
+}
+
+type GetReviewChecklistResponseBodyDataChecklistRules struct {
+	Custom      *bool                                                    `json:"custom,omitempty" xml:"custom,omitempty"`
+	Description *string                                                  `json:"description,omitempty" xml:"description,omitempty"`
+	Id          *string                                                  `json:"id,omitempty" xml:"id,omitempty"`
+	Items       []*GetReviewChecklistResponseBodyDataChecklistRulesItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name        *string                                                  `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel   *string                                                  `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint  *string                                                  `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s GetReviewChecklistResponseBodyDataChecklistRules) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetReviewChecklistResponseBodyDataChecklistRules) GoString() string {
+	return s.String()
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRules) SetCustom(v bool) *GetReviewChecklistResponseBodyDataChecklistRules {
+	s.Custom = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRules) SetDescription(v string) *GetReviewChecklistResponseBodyDataChecklistRules {
+	s.Description = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRules) SetId(v string) *GetReviewChecklistResponseBodyDataChecklistRules {
+	s.Id = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRules) SetItems(v []*GetReviewChecklistResponseBodyDataChecklistRulesItems) *GetReviewChecklistResponseBodyDataChecklistRules {
+	s.Items = v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRules) SetName(v string) *GetReviewChecklistResponseBodyDataChecklistRules {
+	s.Name = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRules) SetRiskLevel(v string) *GetReviewChecklistResponseBodyDataChecklistRules {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRules) SetStandpoint(v string) *GetReviewChecklistResponseBodyDataChecklistRules {
+	s.Standpoint = &v
+	return s
+}
+
+type GetReviewChecklistResponseBodyDataChecklistRulesItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s GetReviewChecklistResponseBodyDataChecklistRulesItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetReviewChecklistResponseBodyDataChecklistRulesItems) GoString() string {
+	return s.String()
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRulesItems) SetCriteria(v string) *GetReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRulesItems) SetEnabled(v bool) *GetReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRulesItems) SetId(v string) *GetReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Id = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRulesItems) SetName(v string) *GetReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Name = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponseBodyDataChecklistRulesItems) SetSeverity(v string) *GetReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Severity = &v
+	return s
+}
+
+type GetReviewChecklistResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetReviewChecklistResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetReviewChecklistResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetReviewChecklistResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetReviewChecklistResponse) SetHeaders(v map[string]*string) *GetReviewChecklistResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetReviewChecklistResponse) SetStatusCode(v int32) *GetReviewChecklistResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetReviewChecklistResponse) SetBody(v *GetReviewChecklistResponseBody) *GetReviewChecklistResponse {
+	s.Body = v
+	return s
+}
+
+type ListReviewChecklistsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListReviewChecklistsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListReviewChecklistsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListReviewChecklistsHeaders) SetCommonHeaders(v map[string]*string) *ListReviewChecklistsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListReviewChecklistsHeaders) SetXAcsDingtalkAccessToken(v string) *ListReviewChecklistsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListReviewChecklistsResponseBody struct {
+	Data *ListReviewChecklistsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s ListReviewChecklistsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListReviewChecklistsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListReviewChecklistsResponseBody) SetData(v *ListReviewChecklistsResponseBodyData) *ListReviewChecklistsResponseBody {
+	s.Data = v
+	return s
+}
+
+type ListReviewChecklistsResponseBodyData struct {
+	Checklists []*ListReviewChecklistsResponseBodyDataChecklists `json:"checklists,omitempty" xml:"checklists,omitempty" type:"Repeated"`
+	CorpId     *string                                           `json:"corp_id,omitempty" xml:"corp_id,omitempty"`
+}
+
+func (s ListReviewChecklistsResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListReviewChecklistsResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *ListReviewChecklistsResponseBodyData) SetChecklists(v []*ListReviewChecklistsResponseBodyDataChecklists) *ListReviewChecklistsResponseBodyData {
+	s.Checklists = v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyData) SetCorpId(v string) *ListReviewChecklistsResponseBodyData {
+	s.CorpId = &v
+	return s
+}
+
+type ListReviewChecklistsResponseBodyDataChecklists struct {
+	CreatedAt *string                                                `json:"created_at,omitempty" xml:"created_at,omitempty"`
+	Id        *string                                                `json:"id,omitempty" xml:"id,omitempty"`
+	Name      *string                                                `json:"name,omitempty" xml:"name,omitempty"`
+	Rules     []*ListReviewChecklistsResponseBodyDataChecklistsRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
+	UpdatedAt *string                                                `json:"updated_at,omitempty" xml:"updated_at,omitempty"`
+	Version   *int64                                                 `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s ListReviewChecklistsResponseBodyDataChecklists) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListReviewChecklistsResponseBodyDataChecklists) GoString() string {
+	return s.String()
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklists) SetCreatedAt(v string) *ListReviewChecklistsResponseBodyDataChecklists {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklists) SetId(v string) *ListReviewChecklistsResponseBodyDataChecklists {
+	s.Id = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklists) SetName(v string) *ListReviewChecklistsResponseBodyDataChecklists {
+	s.Name = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklists) SetRules(v []*ListReviewChecklistsResponseBodyDataChecklistsRules) *ListReviewChecklistsResponseBodyDataChecklists {
+	s.Rules = v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklists) SetUpdatedAt(v string) *ListReviewChecklistsResponseBodyDataChecklists {
+	s.UpdatedAt = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklists) SetVersion(v int64) *ListReviewChecklistsResponseBodyDataChecklists {
+	s.Version = &v
+	return s
+}
+
+type ListReviewChecklistsResponseBodyDataChecklistsRules struct {
+	Custom      *bool                                                       `json:"custom,omitempty" xml:"custom,omitempty"`
+	Description *string                                                     `json:"description,omitempty" xml:"description,omitempty"`
+	Id          *string                                                     `json:"id,omitempty" xml:"id,omitempty"`
+	Items       []*ListReviewChecklistsResponseBodyDataChecklistsRulesItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name        *string                                                     `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel   *string                                                     `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint  *string                                                     `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s ListReviewChecklistsResponseBodyDataChecklistsRules) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListReviewChecklistsResponseBodyDataChecklistsRules) GoString() string {
+	return s.String()
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRules) SetCustom(v bool) *ListReviewChecklistsResponseBodyDataChecklistsRules {
+	s.Custom = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRules) SetDescription(v string) *ListReviewChecklistsResponseBodyDataChecklistsRules {
+	s.Description = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRules) SetId(v string) *ListReviewChecklistsResponseBodyDataChecklistsRules {
+	s.Id = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRules) SetItems(v []*ListReviewChecklistsResponseBodyDataChecklistsRulesItems) *ListReviewChecklistsResponseBodyDataChecklistsRules {
+	s.Items = v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRules) SetName(v string) *ListReviewChecklistsResponseBodyDataChecklistsRules {
+	s.Name = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRules) SetRiskLevel(v string) *ListReviewChecklistsResponseBodyDataChecklistsRules {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRules) SetStandpoint(v string) *ListReviewChecklistsResponseBodyDataChecklistsRules {
+	s.Standpoint = &v
+	return s
+}
+
+type ListReviewChecklistsResponseBodyDataChecklistsRulesItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s ListReviewChecklistsResponseBodyDataChecklistsRulesItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListReviewChecklistsResponseBodyDataChecklistsRulesItems) GoString() string {
+	return s.String()
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRulesItems) SetCriteria(v string) *ListReviewChecklistsResponseBodyDataChecklistsRulesItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRulesItems) SetEnabled(v bool) *ListReviewChecklistsResponseBodyDataChecklistsRulesItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRulesItems) SetId(v string) *ListReviewChecklistsResponseBodyDataChecklistsRulesItems {
+	s.Id = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRulesItems) SetName(v string) *ListReviewChecklistsResponseBodyDataChecklistsRulesItems {
+	s.Name = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponseBodyDataChecklistsRulesItems) SetSeverity(v string) *ListReviewChecklistsResponseBodyDataChecklistsRulesItems {
+	s.Severity = &v
+	return s
+}
+
+type ListReviewChecklistsResponse struct {
+	Headers    map[string]*string                `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                            `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListReviewChecklistsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListReviewChecklistsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListReviewChecklistsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListReviewChecklistsResponse) SetHeaders(v map[string]*string) *ListReviewChecklistsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListReviewChecklistsResponse) SetStatusCode(v int32) *ListReviewChecklistsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListReviewChecklistsResponse) SetBody(v *ListReviewChecklistsResponseBody) *ListReviewChecklistsResponse {
 	s.Body = v
 	return s
 }
@@ -11775,6 +14127,791 @@ func (s *SyncSignEventResponse) SetBody(v *SyncSignEventResponseBody) *SyncSignE
 	return s
 }
 
+type UpdateChecklistRuleHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s UpdateChecklistRuleHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateChecklistRuleHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateChecklistRuleHeaders) SetCommonHeaders(v map[string]*string) *UpdateChecklistRuleHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *UpdateChecklistRuleHeaders) SetXAcsDingtalkAccessToken(v string) *UpdateChecklistRuleHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type UpdateChecklistRuleRequest struct {
+	CorpId      *string `json:"corp_id,omitempty" xml:"corp_id,omitempty"`
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	Name        *string `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel   *string `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint  *string `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s UpdateChecklistRuleRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateChecklistRuleRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateChecklistRuleRequest) SetCorpId(v string) *UpdateChecklistRuleRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleRequest) SetDescription(v string) *UpdateChecklistRuleRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleRequest) SetName(v string) *UpdateChecklistRuleRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleRequest) SetRiskLevel(v string) *UpdateChecklistRuleRequest {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleRequest) SetStandpoint(v string) *UpdateChecklistRuleRequest {
+	s.Standpoint = &v
+	return s
+}
+
+type UpdateChecklistRuleResponseBody struct {
+	Data *UpdateChecklistRuleResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s UpdateChecklistRuleResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateChecklistRuleResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateChecklistRuleResponseBody) SetData(v *UpdateChecklistRuleResponseBodyData) *UpdateChecklistRuleResponseBody {
+	s.Data = v
+	return s
+}
+
+type UpdateChecklistRuleResponseBodyData struct {
+	Rule *UpdateChecklistRuleResponseBodyDataRule `json:"rule,omitempty" xml:"rule,omitempty" type:"Struct"`
+}
+
+func (s UpdateChecklistRuleResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateChecklistRuleResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateChecklistRuleResponseBodyData) SetRule(v *UpdateChecklistRuleResponseBodyDataRule) *UpdateChecklistRuleResponseBodyData {
+	s.Rule = v
+	return s
+}
+
+type UpdateChecklistRuleResponseBodyDataRule struct {
+	Custom      *bool                                           `json:"custom,omitempty" xml:"custom,omitempty"`
+	Description *string                                         `json:"description,omitempty" xml:"description,omitempty"`
+	Id          *string                                         `json:"id,omitempty" xml:"id,omitempty"`
+	Items       []*UpdateChecklistRuleResponseBodyDataRuleItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name        *string                                         `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel   *string                                         `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint  *string                                         `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s UpdateChecklistRuleResponseBodyDataRule) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateChecklistRuleResponseBodyDataRule) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRule) SetCustom(v bool) *UpdateChecklistRuleResponseBodyDataRule {
+	s.Custom = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRule) SetDescription(v string) *UpdateChecklistRuleResponseBodyDataRule {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRule) SetId(v string) *UpdateChecklistRuleResponseBodyDataRule {
+	s.Id = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRule) SetItems(v []*UpdateChecklistRuleResponseBodyDataRuleItems) *UpdateChecklistRuleResponseBodyDataRule {
+	s.Items = v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRule) SetName(v string) *UpdateChecklistRuleResponseBodyDataRule {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRule) SetRiskLevel(v string) *UpdateChecklistRuleResponseBodyDataRule {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRule) SetStandpoint(v string) *UpdateChecklistRuleResponseBodyDataRule {
+	s.Standpoint = &v
+	return s
+}
+
+type UpdateChecklistRuleResponseBodyDataRuleItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s UpdateChecklistRuleResponseBodyDataRuleItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateChecklistRuleResponseBodyDataRuleItems) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRuleItems) SetCriteria(v string) *UpdateChecklistRuleResponseBodyDataRuleItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRuleItems) SetEnabled(v bool) *UpdateChecklistRuleResponseBodyDataRuleItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRuleItems) SetId(v string) *UpdateChecklistRuleResponseBodyDataRuleItems {
+	s.Id = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRuleItems) SetName(v string) *UpdateChecklistRuleResponseBodyDataRuleItems {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponseBodyDataRuleItems) SetSeverity(v string) *UpdateChecklistRuleResponseBodyDataRuleItems {
+	s.Severity = &v
+	return s
+}
+
+type UpdateChecklistRuleResponse struct {
+	Headers    map[string]*string               `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                           `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpdateChecklistRuleResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpdateChecklistRuleResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateChecklistRuleResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateChecklistRuleResponse) SetHeaders(v map[string]*string) *UpdateChecklistRuleResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponse) SetStatusCode(v int32) *UpdateChecklistRuleResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpdateChecklistRuleResponse) SetBody(v *UpdateChecklistRuleResponseBody) *UpdateChecklistRuleResponse {
+	s.Body = v
+	return s
+}
+
+type UpdateReviewChecklistHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s UpdateReviewChecklistHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistHeaders) SetCommonHeaders(v map[string]*string) *UpdateReviewChecklistHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *UpdateReviewChecklistHeaders) SetXAcsDingtalkAccessToken(v string) *UpdateReviewChecklistHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type UpdateReviewChecklistRequest struct {
+	CorpId *string                              `json:"corp_id,omitempty" xml:"corp_id,omitempty"`
+	Name   *string                              `json:"name,omitempty" xml:"name,omitempty"`
+	Rules  []*UpdateReviewChecklistRequestRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
+}
+
+func (s UpdateReviewChecklistRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistRequest) SetCorpId(v string) *UpdateReviewChecklistRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequest) SetName(v string) *UpdateReviewChecklistRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequest) SetRules(v []*UpdateReviewChecklistRequestRules) *UpdateReviewChecklistRequest {
+	s.Rules = v
+	return s
+}
+
+type UpdateReviewChecklistRequestRules struct {
+	Custom      *bool                                     `json:"custom,omitempty" xml:"custom,omitempty"`
+	Description *string                                   `json:"description,omitempty" xml:"description,omitempty"`
+	Id          *string                                   `json:"id,omitempty" xml:"id,omitempty"`
+	Items       []*UpdateReviewChecklistRequestRulesItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name        *string                                   `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel   *string                                   `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint  *string                                   `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s UpdateReviewChecklistRequestRules) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistRequestRules) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistRequestRules) SetCustom(v bool) *UpdateReviewChecklistRequestRules {
+	s.Custom = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRules) SetDescription(v string) *UpdateReviewChecklistRequestRules {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRules) SetId(v string) *UpdateReviewChecklistRequestRules {
+	s.Id = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRules) SetItems(v []*UpdateReviewChecklistRequestRulesItems) *UpdateReviewChecklistRequestRules {
+	s.Items = v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRules) SetName(v string) *UpdateReviewChecklistRequestRules {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRules) SetRiskLevel(v string) *UpdateReviewChecklistRequestRules {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRules) SetStandpoint(v string) *UpdateReviewChecklistRequestRules {
+	s.Standpoint = &v
+	return s
+}
+
+type UpdateReviewChecklistRequestRulesItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s UpdateReviewChecklistRequestRulesItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistRequestRulesItems) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistRequestRulesItems) SetCriteria(v string) *UpdateReviewChecklistRequestRulesItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRulesItems) SetEnabled(v bool) *UpdateReviewChecklistRequestRulesItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRulesItems) SetId(v string) *UpdateReviewChecklistRequestRulesItems {
+	s.Id = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRulesItems) SetName(v string) *UpdateReviewChecklistRequestRulesItems {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistRequestRulesItems) SetSeverity(v string) *UpdateReviewChecklistRequestRulesItems {
+	s.Severity = &v
+	return s
+}
+
+type UpdateReviewChecklistShrinkRequest struct {
+	CorpId      *string `json:"corp_id,omitempty" xml:"corp_id,omitempty"`
+	Name        *string `json:"name,omitempty" xml:"name,omitempty"`
+	RulesShrink *string `json:"rules,omitempty" xml:"rules,omitempty"`
+}
+
+func (s UpdateReviewChecklistShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistShrinkRequest) SetCorpId(v string) *UpdateReviewChecklistShrinkRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistShrinkRequest) SetName(v string) *UpdateReviewChecklistShrinkRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistShrinkRequest) SetRulesShrink(v string) *UpdateReviewChecklistShrinkRequest {
+	s.RulesShrink = &v
+	return s
+}
+
+type UpdateReviewChecklistResponseBody struct {
+	Data *UpdateReviewChecklistResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s UpdateReviewChecklistResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistResponseBody) SetData(v *UpdateReviewChecklistResponseBodyData) *UpdateReviewChecklistResponseBody {
+	s.Data = v
+	return s
+}
+
+type UpdateReviewChecklistResponseBodyData struct {
+	Checklist *UpdateReviewChecklistResponseBodyDataChecklist `json:"checklist,omitempty" xml:"checklist,omitempty" type:"Struct"`
+}
+
+func (s UpdateReviewChecklistResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistResponseBodyData) SetChecklist(v *UpdateReviewChecklistResponseBodyDataChecklist) *UpdateReviewChecklistResponseBodyData {
+	s.Checklist = v
+	return s
+}
+
+type UpdateReviewChecklistResponseBodyDataChecklist struct {
+	CreatedAt *string                                                `json:"created_at,omitempty" xml:"created_at,omitempty"`
+	Id        *string                                                `json:"id,omitempty" xml:"id,omitempty"`
+	Name      *string                                                `json:"name,omitempty" xml:"name,omitempty"`
+	Rules     []*UpdateReviewChecklistResponseBodyDataChecklistRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
+	UpdatedAt *string                                                `json:"updated_at,omitempty" xml:"updated_at,omitempty"`
+	Version   *int64                                                 `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s UpdateReviewChecklistResponseBodyDataChecklist) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistResponseBodyDataChecklist) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklist) SetCreatedAt(v string) *UpdateReviewChecklistResponseBodyDataChecklist {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklist) SetId(v string) *UpdateReviewChecklistResponseBodyDataChecklist {
+	s.Id = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklist) SetName(v string) *UpdateReviewChecklistResponseBodyDataChecklist {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklist) SetRules(v []*UpdateReviewChecklistResponseBodyDataChecklistRules) *UpdateReviewChecklistResponseBodyDataChecklist {
+	s.Rules = v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklist) SetUpdatedAt(v string) *UpdateReviewChecklistResponseBodyDataChecklist {
+	s.UpdatedAt = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklist) SetVersion(v int64) *UpdateReviewChecklistResponseBodyDataChecklist {
+	s.Version = &v
+	return s
+}
+
+type UpdateReviewChecklistResponseBodyDataChecklistRules struct {
+	Custom      *bool                                                       `json:"custom,omitempty" xml:"custom,omitempty"`
+	Description *string                                                     `json:"description,omitempty" xml:"description,omitempty"`
+	Id          *string                                                     `json:"id,omitempty" xml:"id,omitempty"`
+	Items       []*UpdateReviewChecklistResponseBodyDataChecklistRulesItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	Name        *string                                                     `json:"name,omitempty" xml:"name,omitempty"`
+	RiskLevel   *string                                                     `json:"risk_level,omitempty" xml:"risk_level,omitempty"`
+	Standpoint  *string                                                     `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s UpdateReviewChecklistResponseBodyDataChecklistRules) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistResponseBodyDataChecklistRules) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRules) SetCustom(v bool) *UpdateReviewChecklistResponseBodyDataChecklistRules {
+	s.Custom = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRules) SetDescription(v string) *UpdateReviewChecklistResponseBodyDataChecklistRules {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRules) SetId(v string) *UpdateReviewChecklistResponseBodyDataChecklistRules {
+	s.Id = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRules) SetItems(v []*UpdateReviewChecklistResponseBodyDataChecklistRulesItems) *UpdateReviewChecklistResponseBodyDataChecklistRules {
+	s.Items = v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRules) SetName(v string) *UpdateReviewChecklistResponseBodyDataChecklistRules {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRules) SetRiskLevel(v string) *UpdateReviewChecklistResponseBodyDataChecklistRules {
+	s.RiskLevel = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRules) SetStandpoint(v string) *UpdateReviewChecklistResponseBodyDataChecklistRules {
+	s.Standpoint = &v
+	return s
+}
+
+type UpdateReviewChecklistResponseBodyDataChecklistRulesItems struct {
+	Criteria *string `json:"criteria,omitempty" xml:"criteria,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	Name     *string `json:"name,omitempty" xml:"name,omitempty"`
+	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
+}
+
+func (s UpdateReviewChecklistResponseBodyDataChecklistRulesItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistResponseBodyDataChecklistRulesItems) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRulesItems) SetCriteria(v string) *UpdateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Criteria = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRulesItems) SetEnabled(v bool) *UpdateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Enabled = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRulesItems) SetId(v string) *UpdateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Id = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRulesItems) SetName(v string) *UpdateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponseBodyDataChecklistRulesItems) SetSeverity(v string) *UpdateReviewChecklistResponseBodyDataChecklistRulesItems {
+	s.Severity = &v
+	return s
+}
+
+type UpdateReviewChecklistResponse struct {
+	Headers    map[string]*string                 `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpdateReviewChecklistResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpdateReviewChecklistResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateReviewChecklistResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateReviewChecklistResponse) SetHeaders(v map[string]*string) *UpdateReviewChecklistResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponse) SetStatusCode(v int32) *UpdateReviewChecklistResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpdateReviewChecklistResponse) SetBody(v *UpdateReviewChecklistResponseBody) *UpdateReviewChecklistResponse {
+	s.Body = v
+	return s
+}
+
+type UploadContractReviewByUrlHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s UploadContractReviewByUrlHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadContractReviewByUrlHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *UploadContractReviewByUrlHeaders) SetCommonHeaders(v map[string]*string) *UploadContractReviewByUrlHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *UploadContractReviewByUrlHeaders) SetXAcsDingtalkAccessToken(v string) *UploadContractReviewByUrlHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type UploadContractReviewByUrlRequest struct {
+	FileUrl   *string `json:"file_url,omitempty" xml:"file_url,omitempty"`
+	Filename  *string `json:"filename,omitempty" xml:"filename,omitempty"`
+	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty"`
+}
+
+func (s UploadContractReviewByUrlRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadContractReviewByUrlRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UploadContractReviewByUrlRequest) SetFileUrl(v string) *UploadContractReviewByUrlRequest {
+	s.FileUrl = &v
+	return s
+}
+
+func (s *UploadContractReviewByUrlRequest) SetFilename(v string) *UploadContractReviewByUrlRequest {
+	s.Filename = &v
+	return s
+}
+
+func (s *UploadContractReviewByUrlRequest) SetSessionId(v string) *UploadContractReviewByUrlRequest {
+	s.SessionId = &v
+	return s
+}
+
+type UploadContractReviewByUrlResponseBody struct {
+	Data *UploadContractReviewByUrlResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+}
+
+func (s UploadContractReviewByUrlResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadContractReviewByUrlResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UploadContractReviewByUrlResponseBody) SetData(v *UploadContractReviewByUrlResponseBodyData) *UploadContractReviewByUrlResponseBody {
+	s.Data = v
+	return s
+}
+
+type UploadContractReviewByUrlResponseBodyData struct {
+	OverviewSummary        *string                                               `json:"overview_summary,omitempty" xml:"overview_summary,omitempty"`
+	RecommendationFallback *bool                                                 `json:"recommendation_fallback,omitempty" xml:"recommendation_fallback,omitempty"`
+	Recommended            *UploadContractReviewByUrlResponseBodyDataRecommended `json:"recommended,omitempty" xml:"recommended,omitempty" type:"Struct"`
+	ReviewId               *string                                               `json:"review_id,omitempty" xml:"review_id,omitempty"`
+	Weboffice              *UploadContractReviewByUrlResponseBodyDataWeboffice   `json:"weboffice,omitempty" xml:"weboffice,omitempty" type:"Struct"`
+}
+
+func (s UploadContractReviewByUrlResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadContractReviewByUrlResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *UploadContractReviewByUrlResponseBodyData) SetOverviewSummary(v string) *UploadContractReviewByUrlResponseBodyData {
+	s.OverviewSummary = &v
+	return s
+}
+
+func (s *UploadContractReviewByUrlResponseBodyData) SetRecommendationFallback(v bool) *UploadContractReviewByUrlResponseBodyData {
+	s.RecommendationFallback = &v
+	return s
+}
+
+func (s *UploadContractReviewByUrlResponseBodyData) SetRecommended(v *UploadContractReviewByUrlResponseBodyDataRecommended) *UploadContractReviewByUrlResponseBodyData {
+	s.Recommended = v
+	return s
+}
+
+func (s *UploadContractReviewByUrlResponseBodyData) SetReviewId(v string) *UploadContractReviewByUrlResponseBodyData {
+	s.ReviewId = &v
+	return s
+}
+
+func (s *UploadContractReviewByUrlResponseBodyData) SetWeboffice(v *UploadContractReviewByUrlResponseBodyDataWeboffice) *UploadContractReviewByUrlResponseBodyData {
+	s.Weboffice = v
+	return s
+}
+
+type UploadContractReviewByUrlResponseBodyDataRecommended struct {
+	ContractType *string `json:"contract_type,omitempty" xml:"contract_type,omitempty"`
+	Scale        *string `json:"scale,omitempty" xml:"scale,omitempty"`
+	Standpoint   *string `json:"standpoint,omitempty" xml:"standpoint,omitempty"`
+}
+
+func (s UploadContractReviewByUrlResponseBodyDataRecommended) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadContractReviewByUrlResponseBodyDataRecommended) GoString() string {
+	return s.String()
+}
+
+func (s *UploadContractReviewByUrlResponseBodyDataRecommended) SetContractType(v string) *UploadContractReviewByUrlResponseBodyDataRecommended {
+	s.ContractType = &v
+	return s
+}
+
+func (s *UploadContractReviewByUrlResponseBodyDataRecommended) SetScale(v string) *UploadContractReviewByUrlResponseBodyDataRecommended {
+	s.Scale = &v
+	return s
+}
+
+func (s *UploadContractReviewByUrlResponseBodyDataRecommended) SetStandpoint(v string) *UploadContractReviewByUrlResponseBodyDataRecommended {
+	s.Standpoint = &v
+	return s
+}
+
+type UploadContractReviewByUrlResponseBodyDataWeboffice struct {
+	Url *string `json:"url,omitempty" xml:"url,omitempty"`
+}
+
+func (s UploadContractReviewByUrlResponseBodyDataWeboffice) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadContractReviewByUrlResponseBodyDataWeboffice) GoString() string {
+	return s.String()
+}
+
+func (s *UploadContractReviewByUrlResponseBodyDataWeboffice) SetUrl(v string) *UploadContractReviewByUrlResponseBodyDataWeboffice {
+	s.Url = &v
+	return s
+}
+
+type UploadContractReviewByUrlResponse struct {
+	Headers    map[string]*string                     `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UploadContractReviewByUrlResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UploadContractReviewByUrlResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadContractReviewByUrlResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UploadContractReviewByUrlResponse) SetHeaders(v map[string]*string) *UploadContractReviewByUrlResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UploadContractReviewByUrlResponse) SetStatusCode(v int32) *UploadContractReviewByUrlResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UploadContractReviewByUrlResponse) SetBody(v *UploadContractReviewByUrlResponseBody) *UploadContractReviewByUrlResponse {
+	s.Body = v
+	return s
+}
+
 type Client struct {
 	openapi.Client
 }
@@ -12220,6 +15357,113 @@ func (client *Client) CheckEsignFile(request *CheckEsignFileRequest) (_result *C
 
 // Summary:
 //
+// 确认发起合同审查
+//
+// @param tmpReq - ConfirmContractReviewRequest
+//
+// @param headers - ConfirmContractReviewHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ConfirmContractReviewResponse
+func (client *Client) ConfirmContractReviewWithOptions(tmpReq *ConfirmContractReviewRequest, headers *ConfirmContractReviewHeaders, runtime *util.RuntimeOptions) (_result *ConfirmContractReviewResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
+	if _err != nil {
+		return _result, _err
+	}
+	request := &ConfirmContractReviewShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.CustomRules)) {
+		request.CustomRulesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CustomRules, tea.String("custom_rules"), tea.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Action)) {
+		body["action"] = request.Action
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ChecklistId)) {
+		body["checklist_id"] = request.ChecklistId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ContractType)) {
+		body["contract_type"] = request.ContractType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.CustomRulesShrink)) {
+		body["custom_rules"] = request.CustomRulesShrink
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ReviewId)) {
+		body["review_id"] = request.ReviewId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Scale)) {
+		body["scale"] = request.Scale
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SessionId)) {
+		body["session_id"] = request.SessionId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Standpoint)) {
+		body["standpoint"] = request.Standpoint
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ConfirmContractReview"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review/confirm"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ConfirmContractReviewResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 确认发起合同审查
+//
+// @param request - ConfirmContractReviewRequest
+//
+// @return ConfirmContractReviewResponse
+func (client *Client) ConfirmContractReview(request *ConfirmContractReviewRequest) (_result *ConfirmContractReviewResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ConfirmContractReviewHeaders{}
+	_result = &ConfirmContractReviewResponse{}
+	_body, _err := client.ConfirmContractReviewWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // ai合同审查结果回调
 //
 // @param request - ContractAiReviewResultNotifyRequest
@@ -12405,6 +15649,109 @@ func (client *Client) ContractBenefitConsume(request *ContractBenefitConsumeRequ
 	headers := &ContractBenefitConsumeHeaders{}
 	_result = &ContractBenefitConsumeResponse{}
 	_body, _err := client.ContractBenefitConsumeWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 在审查清单里创建自定义规则
+//
+// @param tmpReq - CreateChecklistRuleRequest
+//
+// @param headers - CreateChecklistRuleHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateChecklistRuleResponse
+func (client *Client) CreateChecklistRuleWithOptions(checklistId *string, tmpReq *CreateChecklistRuleRequest, headers *CreateChecklistRuleHeaders, runtime *util.RuntimeOptions) (_result *CreateChecklistRuleResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
+	if _err != nil {
+		return _result, _err
+	}
+	request := &CreateChecklistRuleShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.Items)) {
+		request.ItemsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Items, tea.String("items"), tea.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ContractType)) {
+		body["contract_type"] = request.ContractType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.CorpId)) {
+		body["corp_id"] = request.CorpId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Description)) {
+		body["description"] = request.Description
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ItemsShrink)) {
+		body["items"] = request.ItemsShrink
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Name)) {
+		body["name"] = request.Name
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RiskLevel)) {
+		body["risk_level"] = request.RiskLevel
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Standpoint)) {
+		body["standpoint"] = request.Standpoint
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateChecklistRule"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review-rules/checklists/" + tea.StringValue(checklistId) + "/rules"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateChecklistRuleResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 在审查清单里创建自定义规则
+//
+// @param request - CreateChecklistRuleRequest
+//
+// @return CreateChecklistRuleResponse
+func (client *Client) CreateChecklistRule(checklistId *string, request *CreateChecklistRuleRequest) (_result *CreateChecklistRuleResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &CreateChecklistRuleHeaders{}
+	_result = &CreateChecklistRuleResponse{}
+	_body, _err := client.CreateChecklistRuleWithOptions(checklistId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13210,6 +16557,93 @@ func (client *Client) CreateContractReviewTask(request *CreateContractReviewTask
 
 // Summary:
 //
+// 创建自定义审查清单
+//
+// @param tmpReq - CreateReviewChecklistRequest
+//
+// @param headers - CreateReviewChecklistHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateReviewChecklistResponse
+func (client *Client) CreateReviewChecklistWithOptions(tmpReq *CreateReviewChecklistRequest, headers *CreateReviewChecklistHeaders, runtime *util.RuntimeOptions) (_result *CreateReviewChecklistResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
+	if _err != nil {
+		return _result, _err
+	}
+	request := &CreateReviewChecklistShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.Rules)) {
+		request.RulesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Rules, tea.String("rules"), tea.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.CorpId)) {
+		body["corp_id"] = request.CorpId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Name)) {
+		body["name"] = request.Name
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RulesShrink)) {
+		body["rules"] = request.RulesShrink
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateReviewChecklist"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review-rules/checklists"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateReviewChecklistResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建自定义审查清单
+//
+// @param request - CreateReviewChecklistRequest
+//
+// @return CreateReviewChecklistResponse
+func (client *Client) CreateReviewChecklist(request *CreateReviewChecklistRequest) (_result *CreateReviewChecklistResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &CreateReviewChecklistHeaders{}
+	_result = &CreateReviewChecklistResponse{}
+	_body, _err := client.CreateReviewChecklistWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 创建签署流程
 //
 // @param request - CreateSignFlowRequest
@@ -13375,6 +16809,124 @@ func (client *Client) CreateTemplateProcessTask(request *CreateTemplateProcessTa
 	headers := &CreateTemplateProcessTaskHeaders{}
 	_result = &CreateTemplateProcessTaskResponse{}
 	_body, _err := client.CreateTemplateProcessTaskWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 删除审查清单里的自定义规则
+//
+// @param headers - DeleteChecklistRuleHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteChecklistRuleResponse
+func (client *Client) DeleteChecklistRuleWithOptions(ruleId *string, checklistId *string, headers *DeleteChecklistRuleHeaders, runtime *util.RuntimeOptions) (_result *DeleteChecklistRuleResponse, _err error) {
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteChecklistRule"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review-rules/checklists/" + tea.StringValue(checklistId) + "/rules/" + tea.StringValue(ruleId)),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &DeleteChecklistRuleResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 删除审查清单里的自定义规则
+//
+// @return DeleteChecklistRuleResponse
+func (client *Client) DeleteChecklistRule(ruleId *string, checklistId *string) (_result *DeleteChecklistRuleResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &DeleteChecklistRuleHeaders{}
+	_result = &DeleteChecklistRuleResponse{}
+	_body, _err := client.DeleteChecklistRuleWithOptions(ruleId, checklistId, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 删除自定义审查清单
+//
+// @param headers - DeleteReviewChecklistHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteReviewChecklistResponse
+func (client *Client) DeleteReviewChecklistWithOptions(checklistId *string, headers *DeleteReviewChecklistHeaders, runtime *util.RuntimeOptions) (_result *DeleteReviewChecklistResponse, _err error) {
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteReviewChecklist"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review-rules/checklists/" + tea.StringValue(checklistId)),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &DeleteReviewChecklistResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 删除自定义审查清单
+//
+// @return DeleteReviewChecklistResponse
+func (client *Client) DeleteReviewChecklist(checklistId *string) (_result *DeleteReviewChecklistResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &DeleteReviewChecklistHeaders{}
+	_result = &DeleteReviewChecklistResponse{}
+	_body, _err := client.DeleteReviewChecklistWithOptions(checklistId, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14184,6 +17736,160 @@ func (client *Client) GetContractReviewResult(request *GetContractReviewResultRe
 
 // Summary:
 //
+// 获取合同的审查结果
+//
+// @param request - GetContractReviewResultsRequest
+//
+// @param headers - GetContractReviewResultsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetContractReviewResultsResponse
+func (client *Client) GetContractReviewResultsWithOptions(request *GetContractReviewResultsRequest, headers *GetContractReviewResultsHeaders, runtime *util.RuntimeOptions) (_result *GetContractReviewResultsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ReviewId)) {
+		query["review_id"] = request.ReviewId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SessionId)) {
+		query["session_id"] = request.SessionId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetContractReviewResults"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review/result"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetContractReviewResultsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取合同的审查结果
+//
+// @param request - GetContractReviewResultsRequest
+//
+// @return GetContractReviewResultsResponse
+func (client *Client) GetContractReviewResults(request *GetContractReviewResultsRequest) (_result *GetContractReviewResultsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetContractReviewResultsHeaders{}
+	_result = &GetContractReviewResultsResponse{}
+	_body, _err := client.GetContractReviewResultsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取合同的审查状态
+//
+// @param request - GetContractReviewStatusRequest
+//
+// @param headers - GetContractReviewStatusHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetContractReviewStatusResponse
+func (client *Client) GetContractReviewStatusWithOptions(request *GetContractReviewStatusRequest, headers *GetContractReviewStatusHeaders, runtime *util.RuntimeOptions) (_result *GetContractReviewStatusResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ReviewId)) {
+		query["review_id"] = request.ReviewId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SessionId)) {
+		query["session_id"] = request.SessionId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetContractReviewStatus"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review/status"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetContractReviewStatusResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取合同的审查状态
+//
+// @param request - GetContractReviewStatusRequest
+//
+// @return GetContractReviewStatusResponse
+func (client *Client) GetContractReviewStatus(request *GetContractReviewStatusRequest) (_result *GetContractReviewStatusResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetContractReviewStatusHeaders{}
+	_result = &GetContractReviewStatusResponse{}
+	_body, _err := client.GetContractReviewStatusWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 获取合同主体风险结果
 //
 // @param request - GetContractSubjectRiskResultRequest
@@ -14337,6 +18043,124 @@ func (client *Client) GetFileDownloadUrl(request *GetFileDownloadUrlRequest) (_r
 	headers := &GetFileDownloadUrlHeaders{}
 	_result = &GetFileDownloadUrlResponse{}
 	_body, _err := client.GetFileDownloadUrlWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取自定义审查清单
+//
+// @param headers - GetReviewChecklistHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetReviewChecklistResponse
+func (client *Client) GetReviewChecklistWithOptions(checklistId *string, headers *GetReviewChecklistHeaders, runtime *util.RuntimeOptions) (_result *GetReviewChecklistResponse, _err error) {
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetReviewChecklist"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review-rules/checklists/" + tea.StringValue(checklistId)),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetReviewChecklistResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取自定义审查清单
+//
+// @return GetReviewChecklistResponse
+func (client *Client) GetReviewChecklist(checklistId *string) (_result *GetReviewChecklistResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetReviewChecklistHeaders{}
+	_result = &GetReviewChecklistResponse{}
+	_body, _err := client.GetReviewChecklistWithOptions(checklistId, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 列出企业审查清单
+//
+// @param headers - ListReviewChecklistsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListReviewChecklistsResponse
+func (client *Client) ListReviewChecklistsWithOptions(headers *ListReviewChecklistsHeaders, runtime *util.RuntimeOptions) (_result *ListReviewChecklistsResponse, _err error) {
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListReviewChecklists"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review-rules/checklists"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListReviewChecklistsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 列出企业审查清单
+//
+// @return ListReviewChecklistsResponse
+func (client *Client) ListReviewChecklists() (_result *ListReviewChecklistsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListReviewChecklistsHeaders{}
+	_result = &ListReviewChecklistsResponse{}
+	_body, _err := client.ListReviewChecklistsWithOptions(headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15876,6 +19700,263 @@ func (client *Client) SyncSignEvent(request *SyncSignEventRequest) (_result *Syn
 	headers := &SyncSignEventHeaders{}
 	_result = &SyncSignEventResponse{}
 	_body, _err := client.SyncSignEventWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 修改更新审查清单里的自定义规则
+//
+// @param request - UpdateChecklistRuleRequest
+//
+// @param headers - UpdateChecklistRuleHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateChecklistRuleResponse
+func (client *Client) UpdateChecklistRuleWithOptions(checklistId *string, ruleId *string, request *UpdateChecklistRuleRequest, headers *UpdateChecklistRuleHeaders, runtime *util.RuntimeOptions) (_result *UpdateChecklistRuleResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.CorpId)) {
+		body["corp_id"] = request.CorpId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Description)) {
+		body["description"] = request.Description
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Name)) {
+		body["name"] = request.Name
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RiskLevel)) {
+		body["risk_level"] = request.RiskLevel
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Standpoint)) {
+		body["standpoint"] = request.Standpoint
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpdateChecklistRule"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review-rules/checklists/" + tea.StringValue(checklistId) + "/rules/" + tea.StringValue(ruleId)),
+		Method:      tea.String("PUT"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpdateChecklistRuleResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 修改更新审查清单里的自定义规则
+//
+// @param request - UpdateChecklistRuleRequest
+//
+// @return UpdateChecklistRuleResponse
+func (client *Client) UpdateChecklistRule(checklistId *string, ruleId *string, request *UpdateChecklistRuleRequest) (_result *UpdateChecklistRuleResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &UpdateChecklistRuleHeaders{}
+	_result = &UpdateChecklistRuleResponse{}
+	_body, _err := client.UpdateChecklistRuleWithOptions(checklistId, ruleId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新修改自定义审查清单
+//
+// @param tmpReq - UpdateReviewChecklistRequest
+//
+// @param headers - UpdateReviewChecklistHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateReviewChecklistResponse
+func (client *Client) UpdateReviewChecklistWithOptions(checklistId *string, tmpReq *UpdateReviewChecklistRequest, headers *UpdateReviewChecklistHeaders, runtime *util.RuntimeOptions) (_result *UpdateReviewChecklistResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
+	if _err != nil {
+		return _result, _err
+	}
+	request := &UpdateReviewChecklistShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.Rules)) {
+		request.RulesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Rules, tea.String("rules"), tea.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.CorpId)) {
+		body["corp_id"] = request.CorpId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Name)) {
+		body["name"] = request.Name
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RulesShrink)) {
+		body["rules"] = request.RulesShrink
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpdateReviewChecklist"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review-rules/checklists/" + tea.StringValue(checklistId)),
+		Method:      tea.String("PUT"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpdateReviewChecklistResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新修改自定义审查清单
+//
+// @param request - UpdateReviewChecklistRequest
+//
+// @return UpdateReviewChecklistResponse
+func (client *Client) UpdateReviewChecklist(checklistId *string, request *UpdateReviewChecklistRequest) (_result *UpdateReviewChecklistResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &UpdateReviewChecklistHeaders{}
+	_result = &UpdateReviewChecklistResponse{}
+	_body, _err := client.UpdateReviewChecklistWithOptions(checklistId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 用户上传合同文件，发起解析
+//
+// @param request - UploadContractReviewByUrlRequest
+//
+// @param headers - UploadContractReviewByUrlHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UploadContractReviewByUrlResponse
+func (client *Client) UploadContractReviewByUrlWithOptions(request *UploadContractReviewByUrlRequest, headers *UploadContractReviewByUrlHeaders, runtime *util.RuntimeOptions) (_result *UploadContractReviewByUrlResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.FileUrl)) {
+		body["file_url"] = request.FileUrl
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Filename)) {
+		body["filename"] = request.Filename
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SessionId)) {
+		body["session_id"] = request.SessionId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UploadContractReviewByUrl"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/api/review/upload-by-url"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UploadContractReviewByUrlResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 用户上传合同文件，发起解析
+//
+// @param request - UploadContractReviewByUrlRequest
+//
+// @return UploadContractReviewByUrlResponse
+func (client *Client) UploadContractReviewByUrl(request *UploadContractReviewByUrlRequest) (_result *UploadContractReviewByUrlResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &UploadContractReviewByUrlHeaders{}
+	_result = &UploadContractReviewByUrlResponse{}
+	_body, _err := client.UploadContractReviewByUrlWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

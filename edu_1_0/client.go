@@ -30818,22 +30818,23 @@ func (s *QueryOrgCorrectTaskDetailResponseBody) SetSuccess(v bool) *QueryOrgCorr
 }
 
 type QueryOrgCorrectTaskDetailResponseBodyResult struct {
-	AiMarkId     *int64   `json:"aiMarkId,omitempty" xml:"aiMarkId,omitempty"`
-	AiMarkTime   *int64   `json:"aiMarkTime,omitempty" xml:"aiMarkTime,omitempty"`
-	AiModel      *string  `json:"aiModel,omitempty" xml:"aiModel,omitempty"`
-	ClassName    *string  `json:"className,omitempty" xml:"className,omitempty"`
-	GradeLevel   *int64   `json:"gradeLevel,omitempty" xml:"gradeLevel,omitempty"`
-	GradeName    *string  `json:"gradeName,omitempty" xml:"gradeName,omitempty"`
-	PeriodCode   *string  `json:"periodCode,omitempty" xml:"periodCode,omitempty"`
-	ScanDeviceId *string  `json:"scanDeviceId,omitempty" xml:"scanDeviceId,omitempty"`
-	ScanTime     *int64   `json:"scanTime,omitempty" xml:"scanTime,omitempty"`
-	SchoolName   *string  `json:"schoolName,omitempty" xml:"schoolName,omitempty"`
-	Score        *float64 `json:"score,omitempty" xml:"score,omitempty"`
-	StudentName  *string  `json:"studentName,omitempty" xml:"studentName,omitempty"`
-	TaskCode     *string  `json:"taskCode,omitempty" xml:"taskCode,omitempty"`
-	TaskName     *string  `json:"taskName,omitempty" xml:"taskName,omitempty"`
-	TeacherName  *string  `json:"teacherName,omitempty" xml:"teacherName,omitempty"`
-	TotalScore   *float64 `json:"totalScore,omitempty" xml:"totalScore,omitempty"`
+	AiMarkId     *int64             `json:"aiMarkId,omitempty" xml:"aiMarkId,omitempty"`
+	AiMarkTime   *int64             `json:"aiMarkTime,omitempty" xml:"aiMarkTime,omitempty"`
+	AiModel      *string            `json:"aiModel,omitempty" xml:"aiModel,omitempty"`
+	ClassName    *string            `json:"className,omitempty" xml:"className,omitempty"`
+	ExtraFields  map[string]*string `json:"extraFields,omitempty" xml:"extraFields,omitempty"`
+	GradeLevel   *int64             `json:"gradeLevel,omitempty" xml:"gradeLevel,omitempty"`
+	GradeName    *string            `json:"gradeName,omitempty" xml:"gradeName,omitempty"`
+	PeriodCode   *string            `json:"periodCode,omitempty" xml:"periodCode,omitempty"`
+	ScanDeviceId *string            `json:"scanDeviceId,omitempty" xml:"scanDeviceId,omitempty"`
+	ScanTime     *int64             `json:"scanTime,omitempty" xml:"scanTime,omitempty"`
+	SchoolName   *string            `json:"schoolName,omitempty" xml:"schoolName,omitempty"`
+	Score        *float64           `json:"score,omitempty" xml:"score,omitempty"`
+	StudentName  *string            `json:"studentName,omitempty" xml:"studentName,omitempty"`
+	TaskCode     *string            `json:"taskCode,omitempty" xml:"taskCode,omitempty"`
+	TaskName     *string            `json:"taskName,omitempty" xml:"taskName,omitempty"`
+	TeacherName  *string            `json:"teacherName,omitempty" xml:"teacherName,omitempty"`
+	TotalScore   *float64           `json:"totalScore,omitempty" xml:"totalScore,omitempty"`
 }
 
 func (s QueryOrgCorrectTaskDetailResponseBodyResult) String() string {
@@ -30861,6 +30862,11 @@ func (s *QueryOrgCorrectTaskDetailResponseBodyResult) SetAiModel(v string) *Quer
 
 func (s *QueryOrgCorrectTaskDetailResponseBodyResult) SetClassName(v string) *QueryOrgCorrectTaskDetailResponseBodyResult {
 	s.ClassName = &v
+	return s
+}
+
+func (s *QueryOrgCorrectTaskDetailResponseBodyResult) SetExtraFields(v map[string]*string) *QueryOrgCorrectTaskDetailResponseBodyResult {
+	s.ExtraFields = v
 	return s
 }
 
@@ -31164,6 +31170,7 @@ type QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestions
 	AssignmentPicUrlList []*string                                                                                          `json:"assignmentPicUrlList,omitempty" xml:"assignmentPicUrlList,omitempty" type:"Repeated"`
 	StudentId            *string                                                                                            `json:"studentId,omitempty" xml:"studentId,omitempty"`
 	StudentName          *string                                                                                            `json:"studentName,omitempty" xml:"studentName,omitempty"`
+	StudentNoOcr         *string                                                                                            `json:"studentNoOcr,omitempty" xml:"studentNoOcr,omitempty"`
 	WrongQuestionRecords []*QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestionsWrongQuestionRecords `json:"wrongQuestionRecords,omitempty" xml:"wrongQuestionRecords,omitempty" type:"Repeated"`
 }
 
@@ -31187,6 +31194,11 @@ func (s *QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuest
 
 func (s *QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestions) SetStudentName(v string) *QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestions {
 	s.StudentName = &v
+	return s
+}
+
+func (s *QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestions) SetStudentNoOcr(v string) *QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestions {
+	s.StudentNoOcr = &v
 	return s
 }
 

@@ -907,6 +907,242 @@ func (s *AnnualCertificationAuditResponse) SetBody(v *AnnualCertificationAuditRe
 	return s
 }
 
+type BatchAddActingManagerRelationsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchAddActingManagerRelationsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchAddActingManagerRelationsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchAddActingManagerRelationsHeaders) SetCommonHeaders(v map[string]*string) *BatchAddActingManagerRelationsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsHeaders) SetXAcsDingtalkAccessToken(v string) *BatchAddActingManagerRelationsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchAddActingManagerRelationsRequest struct {
+	// This parameter is required.
+	Items []*BatchAddActingManagerRelationsRequestItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+}
+
+func (s BatchAddActingManagerRelationsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchAddActingManagerRelationsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchAddActingManagerRelationsRequest) SetItems(v []*BatchAddActingManagerRelationsRequestItems) *BatchAddActingManagerRelationsRequest {
+	s.Items = v
+	return s
+}
+
+type BatchAddActingManagerRelationsRequestItems struct {
+	// This parameter is required.
+	FromStaffId *string `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	// This parameter is required.
+	ToStaffId *string                                            `json:"toStaffId,omitempty" xml:"toStaffId,omitempty"`
+	VOrgs     []*BatchAddActingManagerRelationsRequestItemsVOrgs `json:"vOrgs,omitempty" xml:"vOrgs,omitempty" type:"Repeated"`
+}
+
+func (s BatchAddActingManagerRelationsRequestItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchAddActingManagerRelationsRequestItems) GoString() string {
+	return s.String()
+}
+
+func (s *BatchAddActingManagerRelationsRequestItems) SetFromStaffId(v string) *BatchAddActingManagerRelationsRequestItems {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsRequestItems) SetToStaffId(v string) *BatchAddActingManagerRelationsRequestItems {
+	s.ToStaffId = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsRequestItems) SetVOrgs(v []*BatchAddActingManagerRelationsRequestItemsVOrgs) *BatchAddActingManagerRelationsRequestItems {
+	s.VOrgs = v
+	return s
+}
+
+type BatchAddActingManagerRelationsRequestItemsVOrgs struct {
+	FullChain       *bool     `json:"fullChain,omitempty" xml:"fullChain,omitempty"`
+	FullDeptName    *string   `json:"fullDeptName,omitempty" xml:"fullDeptName,omitempty"`
+	ManagerStaffIds []*string `json:"managerStaffIds,omitempty" xml:"managerStaffIds,omitempty" type:"Repeated"`
+	// This parameter is required.
+	VOrgNo        *string                                                       `json:"vOrgNo,omitempty" xml:"vOrgNo,omitempty"`
+	VisibleConfig *BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig `json:"visibleConfig,omitempty" xml:"visibleConfig,omitempty" type:"Struct"`
+}
+
+func (s BatchAddActingManagerRelationsRequestItemsVOrgs) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchAddActingManagerRelationsRequestItemsVOrgs) GoString() string {
+	return s.String()
+}
+
+func (s *BatchAddActingManagerRelationsRequestItemsVOrgs) SetFullChain(v bool) *BatchAddActingManagerRelationsRequestItemsVOrgs {
+	s.FullChain = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsRequestItemsVOrgs) SetFullDeptName(v string) *BatchAddActingManagerRelationsRequestItemsVOrgs {
+	s.FullDeptName = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsRequestItemsVOrgs) SetManagerStaffIds(v []*string) *BatchAddActingManagerRelationsRequestItemsVOrgs {
+	s.ManagerStaffIds = v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsRequestItemsVOrgs) SetVOrgNo(v string) *BatchAddActingManagerRelationsRequestItemsVOrgs {
+	s.VOrgNo = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsRequestItemsVOrgs) SetVisibleConfig(v *BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig) *BatchAddActingManagerRelationsRequestItemsVOrgs {
+	s.VisibleConfig = v
+	return s
+}
+
+type BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig struct {
+	AllowDeptIds  []*int64  `json:"allowDeptIds,omitempty" xml:"allowDeptIds,omitempty" type:"Repeated"`
+	AllowStaffIds []*string `json:"allowStaffIds,omitempty" xml:"allowStaffIds,omitempty" type:"Repeated"`
+	SelfVisible   *bool     `json:"selfVisible,omitempty" xml:"selfVisible,omitempty"`
+}
+
+func (s BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig) GoString() string {
+	return s.String()
+}
+
+func (s *BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig) SetAllowDeptIds(v []*int64) *BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig {
+	s.AllowDeptIds = v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig) SetAllowStaffIds(v []*string) *BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig {
+	s.AllowStaffIds = v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig) SetSelfVisible(v bool) *BatchAddActingManagerRelationsRequestItemsVOrgsVisibleConfig {
+	s.SelfVisible = &v
+	return s
+}
+
+type BatchAddActingManagerRelationsResponseBody struct {
+	Data   []*BatchAddActingManagerRelationsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	Result *bool                                             `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s BatchAddActingManagerRelationsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchAddActingManagerRelationsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchAddActingManagerRelationsResponseBody) SetData(v []*BatchAddActingManagerRelationsResponseBodyData) *BatchAddActingManagerRelationsResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsResponseBody) SetResult(v bool) *BatchAddActingManagerRelationsResponseBody {
+	s.Result = &v
+	return s
+}
+
+type BatchAddActingManagerRelationsResponseBodyData struct {
+	ErrorCode   *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg    *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	FromStaffId *string `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	Success     *bool   `json:"success,omitempty" xml:"success,omitempty"`
+	ToStaffId   *string `json:"toStaffId,omitempty" xml:"toStaffId,omitempty"`
+}
+
+func (s BatchAddActingManagerRelationsResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchAddActingManagerRelationsResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *BatchAddActingManagerRelationsResponseBodyData) SetErrorCode(v string) *BatchAddActingManagerRelationsResponseBodyData {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsResponseBodyData) SetErrorMsg(v string) *BatchAddActingManagerRelationsResponseBodyData {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsResponseBodyData) SetFromStaffId(v string) *BatchAddActingManagerRelationsResponseBodyData {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsResponseBodyData) SetSuccess(v bool) *BatchAddActingManagerRelationsResponseBodyData {
+	s.Success = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsResponseBodyData) SetToStaffId(v string) *BatchAddActingManagerRelationsResponseBodyData {
+	s.ToStaffId = &v
+	return s
+}
+
+type BatchAddActingManagerRelationsResponse struct {
+	Headers    map[string]*string                          `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                      `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchAddActingManagerRelationsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchAddActingManagerRelationsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchAddActingManagerRelationsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchAddActingManagerRelationsResponse) SetHeaders(v map[string]*string) *BatchAddActingManagerRelationsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsResponse) SetStatusCode(v int32) *BatchAddActingManagerRelationsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchAddActingManagerRelationsResponse) SetBody(v *BatchAddActingManagerRelationsResponseBody) *BatchAddActingManagerRelationsResponse {
+	s.Body = v
+	return s
+}
+
 type BatchApproveUnionApplyHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -1027,6 +1263,532 @@ func (s *BatchApproveUnionApplyResponse) SetStatusCode(v int32) *BatchApproveUni
 }
 
 func (s *BatchApproveUnionApplyResponse) SetBody(v *BatchApproveUnionApplyResponseBody) *BatchApproveUnionApplyResponse {
+	s.Body = v
+	return s
+}
+
+type BatchDelActingManagerRelationsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchDelActingManagerRelationsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchDelActingManagerRelationsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchDelActingManagerRelationsHeaders) SetCommonHeaders(v map[string]*string) *BatchDelActingManagerRelationsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchDelActingManagerRelationsHeaders) SetXAcsDingtalkAccessToken(v string) *BatchDelActingManagerRelationsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchDelActingManagerRelationsRequest struct {
+	// This parameter is required.
+	Items []*BatchDelActingManagerRelationsRequestItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+}
+
+func (s BatchDelActingManagerRelationsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchDelActingManagerRelationsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchDelActingManagerRelationsRequest) SetItems(v []*BatchDelActingManagerRelationsRequestItems) *BatchDelActingManagerRelationsRequest {
+	s.Items = v
+	return s
+}
+
+type BatchDelActingManagerRelationsRequestItems struct {
+	// This parameter is required.
+	FromStaffId *string `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	// This parameter is required.
+	ToStaffId *string `json:"toStaffId,omitempty" xml:"toStaffId,omitempty"`
+}
+
+func (s BatchDelActingManagerRelationsRequestItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchDelActingManagerRelationsRequestItems) GoString() string {
+	return s.String()
+}
+
+func (s *BatchDelActingManagerRelationsRequestItems) SetFromStaffId(v string) *BatchDelActingManagerRelationsRequestItems {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchDelActingManagerRelationsRequestItems) SetToStaffId(v string) *BatchDelActingManagerRelationsRequestItems {
+	s.ToStaffId = &v
+	return s
+}
+
+type BatchDelActingManagerRelationsResponseBody struct {
+	Data   []*BatchDelActingManagerRelationsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	Result *bool                                             `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s BatchDelActingManagerRelationsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchDelActingManagerRelationsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchDelActingManagerRelationsResponseBody) SetData(v []*BatchDelActingManagerRelationsResponseBodyData) *BatchDelActingManagerRelationsResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *BatchDelActingManagerRelationsResponseBody) SetResult(v bool) *BatchDelActingManagerRelationsResponseBody {
+	s.Result = &v
+	return s
+}
+
+type BatchDelActingManagerRelationsResponseBodyData struct {
+	ErrorCode   *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg    *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	FromStaffId *string `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	Success     *bool   `json:"success,omitempty" xml:"success,omitempty"`
+	ToStaffId   *string `json:"toStaffId,omitempty" xml:"toStaffId,omitempty"`
+}
+
+func (s BatchDelActingManagerRelationsResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchDelActingManagerRelationsResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *BatchDelActingManagerRelationsResponseBodyData) SetErrorCode(v string) *BatchDelActingManagerRelationsResponseBodyData {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *BatchDelActingManagerRelationsResponseBodyData) SetErrorMsg(v string) *BatchDelActingManagerRelationsResponseBodyData {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *BatchDelActingManagerRelationsResponseBodyData) SetFromStaffId(v string) *BatchDelActingManagerRelationsResponseBodyData {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchDelActingManagerRelationsResponseBodyData) SetSuccess(v bool) *BatchDelActingManagerRelationsResponseBodyData {
+	s.Success = &v
+	return s
+}
+
+func (s *BatchDelActingManagerRelationsResponseBodyData) SetToStaffId(v string) *BatchDelActingManagerRelationsResponseBodyData {
+	s.ToStaffId = &v
+	return s
+}
+
+type BatchDelActingManagerRelationsResponse struct {
+	Headers    map[string]*string                          `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                      `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchDelActingManagerRelationsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchDelActingManagerRelationsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchDelActingManagerRelationsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchDelActingManagerRelationsResponse) SetHeaders(v map[string]*string) *BatchDelActingManagerRelationsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchDelActingManagerRelationsResponse) SetStatusCode(v int32) *BatchDelActingManagerRelationsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchDelActingManagerRelationsResponse) SetBody(v *BatchDelActingManagerRelationsResponseBody) *BatchDelActingManagerRelationsResponse {
+	s.Body = v
+	return s
+}
+
+type BatchGetActingManagerRelationsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchGetActingManagerRelationsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetActingManagerRelationsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetActingManagerRelationsHeaders) SetCommonHeaders(v map[string]*string) *BatchGetActingManagerRelationsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsHeaders) SetXAcsDingtalkAccessToken(v string) *BatchGetActingManagerRelationsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchGetActingManagerRelationsRequest struct {
+	// This parameter is required.
+	StaffIds []*string `json:"staffIds,omitempty" xml:"staffIds,omitempty" type:"Repeated"`
+}
+
+func (s BatchGetActingManagerRelationsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetActingManagerRelationsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetActingManagerRelationsRequest) SetStaffIds(v []*string) *BatchGetActingManagerRelationsRequest {
+	s.StaffIds = v
+	return s
+}
+
+type BatchGetActingManagerRelationsResponseBody struct {
+	Data   []*BatchGetActingManagerRelationsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	Result *bool                                             `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s BatchGetActingManagerRelationsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetActingManagerRelationsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetActingManagerRelationsResponseBody) SetData(v []*BatchGetActingManagerRelationsResponseBodyData) *BatchGetActingManagerRelationsResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBody) SetResult(v bool) *BatchGetActingManagerRelationsResponseBody {
+	s.Result = &v
+	return s
+}
+
+type BatchGetActingManagerRelationsResponseBodyData struct {
+	ErrorCode *string                                                    `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg  *string                                                    `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	Relations []*BatchGetActingManagerRelationsResponseBodyDataRelations `json:"relations,omitempty" xml:"relations,omitempty" type:"Repeated"`
+	StaffId   *string                                                    `json:"staffId,omitempty" xml:"staffId,omitempty"`
+	Success   *bool                                                      `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s BatchGetActingManagerRelationsResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetActingManagerRelationsResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyData) SetErrorCode(v string) *BatchGetActingManagerRelationsResponseBodyData {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyData) SetErrorMsg(v string) *BatchGetActingManagerRelationsResponseBodyData {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyData) SetRelations(v []*BatchGetActingManagerRelationsResponseBodyDataRelations) *BatchGetActingManagerRelationsResponseBodyData {
+	s.Relations = v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyData) SetStaffId(v string) *BatchGetActingManagerRelationsResponseBodyData {
+	s.StaffId = &v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyData) SetSuccess(v bool) *BatchGetActingManagerRelationsResponseBodyData {
+	s.Success = &v
+	return s
+}
+
+type BatchGetActingManagerRelationsResponseBodyDataRelations struct {
+	FromStaffId *string                                                         `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	VOrgs       []*BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs `json:"vOrgs,omitempty" xml:"vOrgs,omitempty" type:"Repeated"`
+}
+
+func (s BatchGetActingManagerRelationsResponseBodyDataRelations) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetActingManagerRelationsResponseBodyDataRelations) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelations) SetFromStaffId(v string) *BatchGetActingManagerRelationsResponseBodyDataRelations {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelations) SetVOrgs(v []*BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs) *BatchGetActingManagerRelationsResponseBodyDataRelations {
+	s.VOrgs = v
+	return s
+}
+
+type BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs struct {
+	FullChain       *bool                                                                      `json:"fullChain,omitempty" xml:"fullChain,omitempty"`
+	FullDeptName    *string                                                                    `json:"fullDeptName,omitempty" xml:"fullDeptName,omitempty"`
+	ManagerStaffIds []*string                                                                  `json:"managerStaffIds,omitempty" xml:"managerStaffIds,omitempty" type:"Repeated"`
+	VOrgNo          *string                                                                    `json:"vOrgNo,omitempty" xml:"vOrgNo,omitempty"`
+	VisibleConfig   *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig `json:"visibleConfig,omitempty" xml:"visibleConfig,omitempty" type:"Struct"`
+}
+
+func (s BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs) SetFullChain(v bool) *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs {
+	s.FullChain = &v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs) SetFullDeptName(v string) *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs {
+	s.FullDeptName = &v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs) SetManagerStaffIds(v []*string) *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs {
+	s.ManagerStaffIds = v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs) SetVOrgNo(v string) *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs {
+	s.VOrgNo = &v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs) SetVisibleConfig(v *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig) *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgs {
+	s.VisibleConfig = v
+	return s
+}
+
+type BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig struct {
+	AllowDeptIds  []*int64  `json:"allowDeptIds,omitempty" xml:"allowDeptIds,omitempty" type:"Repeated"`
+	AllowStaffIds []*string `json:"allowStaffIds,omitempty" xml:"allowStaffIds,omitempty" type:"Repeated"`
+	SelfVisible   *bool     `json:"selfVisible,omitempty" xml:"selfVisible,omitempty"`
+}
+
+func (s BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig) SetAllowDeptIds(v []*int64) *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig {
+	s.AllowDeptIds = v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig) SetAllowStaffIds(v []*string) *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig {
+	s.AllowStaffIds = v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig) SetSelfVisible(v bool) *BatchGetActingManagerRelationsResponseBodyDataRelationsVOrgsVisibleConfig {
+	s.SelfVisible = &v
+	return s
+}
+
+type BatchGetActingManagerRelationsResponse struct {
+	Headers    map[string]*string                          `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                      `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchGetActingManagerRelationsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchGetActingManagerRelationsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetActingManagerRelationsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetActingManagerRelationsResponse) SetHeaders(v map[string]*string) *BatchGetActingManagerRelationsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponse) SetStatusCode(v int32) *BatchGetActingManagerRelationsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchGetActingManagerRelationsResponse) SetBody(v *BatchGetActingManagerRelationsResponseBody) *BatchGetActingManagerRelationsResponse {
+	s.Body = v
+	return s
+}
+
+type BatchGetCustomReportLinesHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchGetCustomReportLinesHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetCustomReportLinesHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetCustomReportLinesHeaders) SetCommonHeaders(v map[string]*string) *BatchGetCustomReportLinesHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchGetCustomReportLinesHeaders) SetXAcsDingtalkAccessToken(v string) *BatchGetCustomReportLinesHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchGetCustomReportLinesRequest struct {
+	// This parameter is required.
+	StaffIds []*string `json:"staffIds,omitempty" xml:"staffIds,omitempty" type:"Repeated"`
+}
+
+func (s BatchGetCustomReportLinesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetCustomReportLinesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetCustomReportLinesRequest) SetStaffIds(v []*string) *BatchGetCustomReportLinesRequest {
+	s.StaffIds = v
+	return s
+}
+
+type BatchGetCustomReportLinesResponseBody struct {
+	Data   []*BatchGetCustomReportLinesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	Result *bool                                        `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s BatchGetCustomReportLinesResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetCustomReportLinesResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetCustomReportLinesResponseBody) SetData(v []*BatchGetCustomReportLinesResponseBodyData) *BatchGetCustomReportLinesResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *BatchGetCustomReportLinesResponseBody) SetResult(v bool) *BatchGetCustomReportLinesResponseBody {
+	s.Result = &v
+	return s
+}
+
+type BatchGetCustomReportLinesResponseBodyData struct {
+	ErrorCode       *string   `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg        *string   `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	ManagerStaffId  *string   `json:"managerStaffId,omitempty" xml:"managerStaffId,omitempty"`
+	ManagerStaffIds []*string `json:"managerStaffIds,omitempty" xml:"managerStaffIds,omitempty" type:"Repeated"`
+	StaffId         *string   `json:"staffId,omitempty" xml:"staffId,omitempty"`
+	Success         *bool     `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s BatchGetCustomReportLinesResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetCustomReportLinesResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetCustomReportLinesResponseBodyData) SetErrorCode(v string) *BatchGetCustomReportLinesResponseBodyData {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *BatchGetCustomReportLinesResponseBodyData) SetErrorMsg(v string) *BatchGetCustomReportLinesResponseBodyData {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *BatchGetCustomReportLinesResponseBodyData) SetManagerStaffId(v string) *BatchGetCustomReportLinesResponseBodyData {
+	s.ManagerStaffId = &v
+	return s
+}
+
+func (s *BatchGetCustomReportLinesResponseBodyData) SetManagerStaffIds(v []*string) *BatchGetCustomReportLinesResponseBodyData {
+	s.ManagerStaffIds = v
+	return s
+}
+
+func (s *BatchGetCustomReportLinesResponseBodyData) SetStaffId(v string) *BatchGetCustomReportLinesResponseBodyData {
+	s.StaffId = &v
+	return s
+}
+
+func (s *BatchGetCustomReportLinesResponseBodyData) SetSuccess(v bool) *BatchGetCustomReportLinesResponseBodyData {
+	s.Success = &v
+	return s
+}
+
+type BatchGetCustomReportLinesResponse struct {
+	Headers    map[string]*string                     `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchGetCustomReportLinesResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchGetCustomReportLinesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetCustomReportLinesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetCustomReportLinesResponse) SetHeaders(v map[string]*string) *BatchGetCustomReportLinesResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchGetCustomReportLinesResponse) SetStatusCode(v int32) *BatchGetCustomReportLinesResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchGetCustomReportLinesResponse) SetBody(v *BatchGetCustomReportLinesResponseBody) *BatchGetCustomReportLinesResponse {
 	s.Body = v
 	return s
 }
@@ -1221,6 +1983,806 @@ func (s *BatchGetUserResponse) SetStatusCode(v int32) *BatchGetUserResponse {
 }
 
 func (s *BatchGetUserResponse) SetBody(v *BatchGetUserResponseBody) *BatchGetUserResponse {
+	s.Body = v
+	return s
+}
+
+type BatchGetVOrgVisibleConfigsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchGetVOrgVisibleConfigsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetVOrgVisibleConfigsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetVOrgVisibleConfigsHeaders) SetCommonHeaders(v map[string]*string) *BatchGetVOrgVisibleConfigsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsHeaders) SetXAcsDingtalkAccessToken(v string) *BatchGetVOrgVisibleConfigsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchGetVOrgVisibleConfigsRequest struct {
+	// This parameter is required.
+	StaffIds []*string `json:"staffIds,omitempty" xml:"staffIds,omitempty" type:"Repeated"`
+}
+
+func (s BatchGetVOrgVisibleConfigsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetVOrgVisibleConfigsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetVOrgVisibleConfigsRequest) SetStaffIds(v []*string) *BatchGetVOrgVisibleConfigsRequest {
+	s.StaffIds = v
+	return s
+}
+
+type BatchGetVOrgVisibleConfigsResponseBody struct {
+	Data   []*BatchGetVOrgVisibleConfigsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	Result *bool                                         `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s BatchGetVOrgVisibleConfigsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetVOrgVisibleConfigsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBody) SetData(v []*BatchGetVOrgVisibleConfigsResponseBodyData) *BatchGetVOrgVisibleConfigsResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBody) SetResult(v bool) *BatchGetVOrgVisibleConfigsResponseBody {
+	s.Result = &v
+	return s
+}
+
+type BatchGetVOrgVisibleConfigsResponseBodyData struct {
+	Configs   []*BatchGetVOrgVisibleConfigsResponseBodyDataConfigs `json:"configs,omitempty" xml:"configs,omitempty" type:"Repeated"`
+	ErrorCode *string                                              `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg  *string                                              `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	StaffId   *string                                              `json:"staffId,omitempty" xml:"staffId,omitempty"`
+	Success   *bool                                                `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s BatchGetVOrgVisibleConfigsResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetVOrgVisibleConfigsResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyData) SetConfigs(v []*BatchGetVOrgVisibleConfigsResponseBodyDataConfigs) *BatchGetVOrgVisibleConfigsResponseBodyData {
+	s.Configs = v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyData) SetErrorCode(v string) *BatchGetVOrgVisibleConfigsResponseBodyData {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyData) SetErrorMsg(v string) *BatchGetVOrgVisibleConfigsResponseBodyData {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyData) SetStaffId(v string) *BatchGetVOrgVisibleConfigsResponseBodyData {
+	s.StaffId = &v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyData) SetSuccess(v bool) *BatchGetVOrgVisibleConfigsResponseBodyData {
+	s.Success = &v
+	return s
+}
+
+type BatchGetVOrgVisibleConfigsResponseBodyDataConfigs struct {
+	FromStaffId   *string                                                         `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	VOrgNo        *string                                                         `json:"vOrgNo,omitempty" xml:"vOrgNo,omitempty"`
+	VisibleConfig *BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig `json:"visibleConfig,omitempty" xml:"visibleConfig,omitempty" type:"Struct"`
+}
+
+func (s BatchGetVOrgVisibleConfigsResponseBodyDataConfigs) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetVOrgVisibleConfigsResponseBodyDataConfigs) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyDataConfigs) SetFromStaffId(v string) *BatchGetVOrgVisibleConfigsResponseBodyDataConfigs {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyDataConfigs) SetVOrgNo(v string) *BatchGetVOrgVisibleConfigsResponseBodyDataConfigs {
+	s.VOrgNo = &v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyDataConfigs) SetVisibleConfig(v *BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig) *BatchGetVOrgVisibleConfigsResponseBodyDataConfigs {
+	s.VisibleConfig = v
+	return s
+}
+
+type BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig struct {
+	AllowDeptIds  []*int64  `json:"allowDeptIds,omitempty" xml:"allowDeptIds,omitempty" type:"Repeated"`
+	AllowStaffIds []*string `json:"allowStaffIds,omitempty" xml:"allowStaffIds,omitempty" type:"Repeated"`
+	SelfVisible   *bool     `json:"selfVisible,omitempty" xml:"selfVisible,omitempty"`
+}
+
+func (s BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig) SetAllowDeptIds(v []*int64) *BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig {
+	s.AllowDeptIds = v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig) SetAllowStaffIds(v []*string) *BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig {
+	s.AllowStaffIds = v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig) SetSelfVisible(v bool) *BatchGetVOrgVisibleConfigsResponseBodyDataConfigsVisibleConfig {
+	s.SelfVisible = &v
+	return s
+}
+
+type BatchGetVOrgVisibleConfigsResponse struct {
+	Headers    map[string]*string                      `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                  `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchGetVOrgVisibleConfigsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchGetVOrgVisibleConfigsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchGetVOrgVisibleConfigsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponse) SetHeaders(v map[string]*string) *BatchGetVOrgVisibleConfigsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponse) SetStatusCode(v int32) *BatchGetVOrgVisibleConfigsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchGetVOrgVisibleConfigsResponse) SetBody(v *BatchGetVOrgVisibleConfigsResponseBody) *BatchGetVOrgVisibleConfigsResponse {
+	s.Body = v
+	return s
+}
+
+type BatchSetActingManagerRelationVOrgsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchSetActingManagerRelationVOrgsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetActingManagerRelationVOrgsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetActingManagerRelationVOrgsHeaders) SetCommonHeaders(v map[string]*string) *BatchSetActingManagerRelationVOrgsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsHeaders) SetXAcsDingtalkAccessToken(v string) *BatchSetActingManagerRelationVOrgsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchSetActingManagerRelationVOrgsRequest struct {
+	// This parameter is required.
+	Items []*BatchSetActingManagerRelationVOrgsRequestItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+}
+
+func (s BatchSetActingManagerRelationVOrgsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetActingManagerRelationVOrgsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequest) SetItems(v []*BatchSetActingManagerRelationVOrgsRequestItems) *BatchSetActingManagerRelationVOrgsRequest {
+	s.Items = v
+	return s
+}
+
+type BatchSetActingManagerRelationVOrgsRequestItems struct {
+	// This parameter is required.
+	FromStaffId *string `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	// This parameter is required.
+	ToStaffId *string                                                `json:"toStaffId,omitempty" xml:"toStaffId,omitempty"`
+	VOrgs     []*BatchSetActingManagerRelationVOrgsRequestItemsVOrgs `json:"vOrgs,omitempty" xml:"vOrgs,omitempty" type:"Repeated"`
+}
+
+func (s BatchSetActingManagerRelationVOrgsRequestItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetActingManagerRelationVOrgsRequestItems) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItems) SetFromStaffId(v string) *BatchSetActingManagerRelationVOrgsRequestItems {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItems) SetToStaffId(v string) *BatchSetActingManagerRelationVOrgsRequestItems {
+	s.ToStaffId = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItems) SetVOrgs(v []*BatchSetActingManagerRelationVOrgsRequestItemsVOrgs) *BatchSetActingManagerRelationVOrgsRequestItems {
+	s.VOrgs = v
+	return s
+}
+
+type BatchSetActingManagerRelationVOrgsRequestItemsVOrgs struct {
+	FullChain       *bool     `json:"fullChain,omitempty" xml:"fullChain,omitempty"`
+	FullDeptName    *string   `json:"fullDeptName,omitempty" xml:"fullDeptName,omitempty"`
+	ManagerStaffIds []*string `json:"managerStaffIds,omitempty" xml:"managerStaffIds,omitempty" type:"Repeated"`
+	// This parameter is required.
+	VOrgNo        *string                                                           `json:"vOrgNo,omitempty" xml:"vOrgNo,omitempty"`
+	VisibleConfig *BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig `json:"visibleConfig,omitempty" xml:"visibleConfig,omitempty" type:"Struct"`
+}
+
+func (s BatchSetActingManagerRelationVOrgsRequestItemsVOrgs) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetActingManagerRelationVOrgsRequestItemsVOrgs) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs) SetFullChain(v bool) *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs {
+	s.FullChain = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs) SetFullDeptName(v string) *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs {
+	s.FullDeptName = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs) SetManagerStaffIds(v []*string) *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs {
+	s.ManagerStaffIds = v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs) SetVOrgNo(v string) *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs {
+	s.VOrgNo = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs) SetVisibleConfig(v *BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig) *BatchSetActingManagerRelationVOrgsRequestItemsVOrgs {
+	s.VisibleConfig = v
+	return s
+}
+
+type BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig struct {
+	AllowDeptIds  []*int64  `json:"allowDeptIds,omitempty" xml:"allowDeptIds,omitempty" type:"Repeated"`
+	AllowStaffIds []*string `json:"allowStaffIds,omitempty" xml:"allowStaffIds,omitempty" type:"Repeated"`
+	SelfVisible   *bool     `json:"selfVisible,omitempty" xml:"selfVisible,omitempty"`
+}
+
+func (s BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig) SetAllowDeptIds(v []*int64) *BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig {
+	s.AllowDeptIds = v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig) SetAllowStaffIds(v []*string) *BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig {
+	s.AllowStaffIds = v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig) SetSelfVisible(v bool) *BatchSetActingManagerRelationVOrgsRequestItemsVOrgsVisibleConfig {
+	s.SelfVisible = &v
+	return s
+}
+
+type BatchSetActingManagerRelationVOrgsResponseBody struct {
+	Data   []*BatchSetActingManagerRelationVOrgsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	Result *bool                                                 `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s BatchSetActingManagerRelationVOrgsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetActingManagerRelationVOrgsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponseBody) SetData(v []*BatchSetActingManagerRelationVOrgsResponseBodyData) *BatchSetActingManagerRelationVOrgsResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponseBody) SetResult(v bool) *BatchSetActingManagerRelationVOrgsResponseBody {
+	s.Result = &v
+	return s
+}
+
+type BatchSetActingManagerRelationVOrgsResponseBodyData struct {
+	ErrorCode   *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg    *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	FromStaffId *string `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	Success     *bool   `json:"success,omitempty" xml:"success,omitempty"`
+	ToStaffId   *string `json:"toStaffId,omitempty" xml:"toStaffId,omitempty"`
+}
+
+func (s BatchSetActingManagerRelationVOrgsResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetActingManagerRelationVOrgsResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponseBodyData) SetErrorCode(v string) *BatchSetActingManagerRelationVOrgsResponseBodyData {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponseBodyData) SetErrorMsg(v string) *BatchSetActingManagerRelationVOrgsResponseBodyData {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponseBodyData) SetFromStaffId(v string) *BatchSetActingManagerRelationVOrgsResponseBodyData {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponseBodyData) SetSuccess(v bool) *BatchSetActingManagerRelationVOrgsResponseBodyData {
+	s.Success = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponseBodyData) SetToStaffId(v string) *BatchSetActingManagerRelationVOrgsResponseBodyData {
+	s.ToStaffId = &v
+	return s
+}
+
+type BatchSetActingManagerRelationVOrgsResponse struct {
+	Headers    map[string]*string                              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchSetActingManagerRelationVOrgsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchSetActingManagerRelationVOrgsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetActingManagerRelationVOrgsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponse) SetHeaders(v map[string]*string) *BatchSetActingManagerRelationVOrgsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponse) SetStatusCode(v int32) *BatchSetActingManagerRelationVOrgsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchSetActingManagerRelationVOrgsResponse) SetBody(v *BatchSetActingManagerRelationVOrgsResponseBody) *BatchSetActingManagerRelationVOrgsResponse {
+	s.Body = v
+	return s
+}
+
+type BatchSetCustomReportLinesHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchSetCustomReportLinesHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetCustomReportLinesHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetCustomReportLinesHeaders) SetCommonHeaders(v map[string]*string) *BatchSetCustomReportLinesHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesHeaders) SetXAcsDingtalkAccessToken(v string) *BatchSetCustomReportLinesHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchSetCustomReportLinesRequest struct {
+	// This parameter is required.
+	Items []*BatchSetCustomReportLinesRequestItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+}
+
+func (s BatchSetCustomReportLinesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetCustomReportLinesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetCustomReportLinesRequest) SetItems(v []*BatchSetCustomReportLinesRequestItems) *BatchSetCustomReportLinesRequest {
+	s.Items = v
+	return s
+}
+
+type BatchSetCustomReportLinesRequestItems struct {
+	// This parameter is required.
+	ManagerStaffId  *string   `json:"managerStaffId,omitempty" xml:"managerStaffId,omitempty"`
+	ManagerStaffIds []*string `json:"managerStaffIds,omitempty" xml:"managerStaffIds,omitempty" type:"Repeated"`
+	// This parameter is required.
+	StaffId *string `json:"staffId,omitempty" xml:"staffId,omitempty"`
+}
+
+func (s BatchSetCustomReportLinesRequestItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetCustomReportLinesRequestItems) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetCustomReportLinesRequestItems) SetManagerStaffId(v string) *BatchSetCustomReportLinesRequestItems {
+	s.ManagerStaffId = &v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesRequestItems) SetManagerStaffIds(v []*string) *BatchSetCustomReportLinesRequestItems {
+	s.ManagerStaffIds = v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesRequestItems) SetStaffId(v string) *BatchSetCustomReportLinesRequestItems {
+	s.StaffId = &v
+	return s
+}
+
+type BatchSetCustomReportLinesResponseBody struct {
+	Data   []*BatchSetCustomReportLinesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	Result *bool                                        `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s BatchSetCustomReportLinesResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetCustomReportLinesResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetCustomReportLinesResponseBody) SetData(v []*BatchSetCustomReportLinesResponseBodyData) *BatchSetCustomReportLinesResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesResponseBody) SetResult(v bool) *BatchSetCustomReportLinesResponseBody {
+	s.Result = &v
+	return s
+}
+
+type BatchSetCustomReportLinesResponseBodyData struct {
+	ErrorCode      *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg       *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	ManagerStaffId *string `json:"managerStaffId,omitempty" xml:"managerStaffId,omitempty"`
+	StaffId        *string `json:"staffId,omitempty" xml:"staffId,omitempty"`
+	Success        *bool   `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s BatchSetCustomReportLinesResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetCustomReportLinesResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetCustomReportLinesResponseBodyData) SetErrorCode(v string) *BatchSetCustomReportLinesResponseBodyData {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesResponseBodyData) SetErrorMsg(v string) *BatchSetCustomReportLinesResponseBodyData {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesResponseBodyData) SetManagerStaffId(v string) *BatchSetCustomReportLinesResponseBodyData {
+	s.ManagerStaffId = &v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesResponseBodyData) SetStaffId(v string) *BatchSetCustomReportLinesResponseBodyData {
+	s.StaffId = &v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesResponseBodyData) SetSuccess(v bool) *BatchSetCustomReportLinesResponseBodyData {
+	s.Success = &v
+	return s
+}
+
+type BatchSetCustomReportLinesResponse struct {
+	Headers    map[string]*string                     `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchSetCustomReportLinesResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchSetCustomReportLinesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetCustomReportLinesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetCustomReportLinesResponse) SetHeaders(v map[string]*string) *BatchSetCustomReportLinesResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesResponse) SetStatusCode(v int32) *BatchSetCustomReportLinesResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchSetCustomReportLinesResponse) SetBody(v *BatchSetCustomReportLinesResponseBody) *BatchSetCustomReportLinesResponse {
+	s.Body = v
+	return s
+}
+
+type BatchSetVOrgVisibleConfigsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchSetVOrgVisibleConfigsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetVOrgVisibleConfigsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetVOrgVisibleConfigsHeaders) SetCommonHeaders(v map[string]*string) *BatchSetVOrgVisibleConfigsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsHeaders) SetXAcsDingtalkAccessToken(v string) *BatchSetVOrgVisibleConfigsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchSetVOrgVisibleConfigsRequest struct {
+	// This parameter is required.
+	Items []*BatchSetVOrgVisibleConfigsRequestItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+}
+
+func (s BatchSetVOrgVisibleConfigsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetVOrgVisibleConfigsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetVOrgVisibleConfigsRequest) SetItems(v []*BatchSetVOrgVisibleConfigsRequestItems) *BatchSetVOrgVisibleConfigsRequest {
+	s.Items = v
+	return s
+}
+
+type BatchSetVOrgVisibleConfigsRequestItems struct {
+	// This parameter is required.
+	FromStaffId *string `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	// This parameter is required.
+	StaffId *string `json:"staffId,omitempty" xml:"staffId,omitempty"`
+	// This parameter is required.
+	VOrgNo        *string                                              `json:"vOrgNo,omitempty" xml:"vOrgNo,omitempty"`
+	VisibleConfig *BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig `json:"visibleConfig,omitempty" xml:"visibleConfig,omitempty" type:"Struct"`
+}
+
+func (s BatchSetVOrgVisibleConfigsRequestItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetVOrgVisibleConfigsRequestItems) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetVOrgVisibleConfigsRequestItems) SetFromStaffId(v string) *BatchSetVOrgVisibleConfigsRequestItems {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsRequestItems) SetStaffId(v string) *BatchSetVOrgVisibleConfigsRequestItems {
+	s.StaffId = &v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsRequestItems) SetVOrgNo(v string) *BatchSetVOrgVisibleConfigsRequestItems {
+	s.VOrgNo = &v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsRequestItems) SetVisibleConfig(v *BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig) *BatchSetVOrgVisibleConfigsRequestItems {
+	s.VisibleConfig = v
+	return s
+}
+
+type BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig struct {
+	AllowDeptIds  []*int64  `json:"allowDeptIds,omitempty" xml:"allowDeptIds,omitempty" type:"Repeated"`
+	AllowStaffIds []*string `json:"allowStaffIds,omitempty" xml:"allowStaffIds,omitempty" type:"Repeated"`
+	SelfVisible   *bool     `json:"selfVisible,omitempty" xml:"selfVisible,omitempty"`
+}
+
+func (s BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig) SetAllowDeptIds(v []*int64) *BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig {
+	s.AllowDeptIds = v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig) SetAllowStaffIds(v []*string) *BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig {
+	s.AllowStaffIds = v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig) SetSelfVisible(v bool) *BatchSetVOrgVisibleConfigsRequestItemsVisibleConfig {
+	s.SelfVisible = &v
+	return s
+}
+
+type BatchSetVOrgVisibleConfigsResponseBody struct {
+	Data   []*BatchSetVOrgVisibleConfigsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	Result *bool                                         `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s BatchSetVOrgVisibleConfigsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetVOrgVisibleConfigsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponseBody) SetData(v []*BatchSetVOrgVisibleConfigsResponseBodyData) *BatchSetVOrgVisibleConfigsResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponseBody) SetResult(v bool) *BatchSetVOrgVisibleConfigsResponseBody {
+	s.Result = &v
+	return s
+}
+
+type BatchSetVOrgVisibleConfigsResponseBodyData struct {
+	ErrorCode   *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg    *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	FromStaffId *string `json:"fromStaffId,omitempty" xml:"fromStaffId,omitempty"`
+	StaffId     *string `json:"staffId,omitempty" xml:"staffId,omitempty"`
+	Success     *bool   `json:"success,omitempty" xml:"success,omitempty"`
+	VOrgNo      *string `json:"vOrgNo,omitempty" xml:"vOrgNo,omitempty"`
+}
+
+func (s BatchSetVOrgVisibleConfigsResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetVOrgVisibleConfigsResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponseBodyData) SetErrorCode(v string) *BatchSetVOrgVisibleConfigsResponseBodyData {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponseBodyData) SetErrorMsg(v string) *BatchSetVOrgVisibleConfigsResponseBodyData {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponseBodyData) SetFromStaffId(v string) *BatchSetVOrgVisibleConfigsResponseBodyData {
+	s.FromStaffId = &v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponseBodyData) SetStaffId(v string) *BatchSetVOrgVisibleConfigsResponseBodyData {
+	s.StaffId = &v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponseBodyData) SetSuccess(v bool) *BatchSetVOrgVisibleConfigsResponseBodyData {
+	s.Success = &v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponseBodyData) SetVOrgNo(v string) *BatchSetVOrgVisibleConfigsResponseBodyData {
+	s.VOrgNo = &v
+	return s
+}
+
+type BatchSetVOrgVisibleConfigsResponse struct {
+	Headers    map[string]*string                      `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                  `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchSetVOrgVisibleConfigsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchSetVOrgVisibleConfigsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchSetVOrgVisibleConfigsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponse) SetHeaders(v map[string]*string) *BatchSetVOrgVisibleConfigsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponse) SetStatusCode(v int32) *BatchSetVOrgVisibleConfigsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchSetVOrgVisibleConfigsResponse) SetBody(v *BatchSetVOrgVisibleConfigsResponseBody) *BatchSetVOrgVisibleConfigsResponse {
 	s.Body = v
 	return s
 }
@@ -5897,6 +7459,152 @@ func (s *GetUserCardHolderListResponse) SetBody(v *GetUserCardHolderListResponse
 	return s
 }
 
+type GetUserGroupHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetUserGroupHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUserGroupHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetUserGroupHeaders) SetCommonHeaders(v map[string]*string) *GetUserGroupHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetUserGroupHeaders) SetXAcsDingtalkAccessToken(v string) *GetUserGroupHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetUserGroupRequest struct {
+	// This parameter is required.
+	GroupCode *string `json:"groupCode,omitempty" xml:"groupCode,omitempty"`
+}
+
+func (s GetUserGroupRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUserGroupRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetUserGroupRequest) SetGroupCode(v string) *GetUserGroupRequest {
+	s.GroupCode = &v
+	return s
+}
+
+type GetUserGroupResponseBody struct {
+	Result *GetUserGroupResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+}
+
+func (s GetUserGroupResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUserGroupResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetUserGroupResponseBody) SetResult(v *GetUserGroupResponseBodyResult) *GetUserGroupResponseBody {
+	s.Result = v
+	return s
+}
+
+type GetUserGroupResponseBodyResult struct {
+	ClientShow  *bool   `json:"clientShow,omitempty" xml:"clientShow,omitempty"`
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	GmtCreate   *int64  `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
+	GmtModified *int64  `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
+	GroupCode   *string `json:"groupCode,omitempty" xml:"groupCode,omitempty"`
+	GroupType   *string `json:"groupType,omitempty" xml:"groupType,omitempty"`
+	Name        *string `json:"name,omitempty" xml:"name,omitempty"`
+	Status      *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s GetUserGroupResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUserGroupResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *GetUserGroupResponseBodyResult) SetClientShow(v bool) *GetUserGroupResponseBodyResult {
+	s.ClientShow = &v
+	return s
+}
+
+func (s *GetUserGroupResponseBodyResult) SetDescription(v string) *GetUserGroupResponseBodyResult {
+	s.Description = &v
+	return s
+}
+
+func (s *GetUserGroupResponseBodyResult) SetGmtCreate(v int64) *GetUserGroupResponseBodyResult {
+	s.GmtCreate = &v
+	return s
+}
+
+func (s *GetUserGroupResponseBodyResult) SetGmtModified(v int64) *GetUserGroupResponseBodyResult {
+	s.GmtModified = &v
+	return s
+}
+
+func (s *GetUserGroupResponseBodyResult) SetGroupCode(v string) *GetUserGroupResponseBodyResult {
+	s.GroupCode = &v
+	return s
+}
+
+func (s *GetUserGroupResponseBodyResult) SetGroupType(v string) *GetUserGroupResponseBodyResult {
+	s.GroupType = &v
+	return s
+}
+
+func (s *GetUserGroupResponseBodyResult) SetName(v string) *GetUserGroupResponseBodyResult {
+	s.Name = &v
+	return s
+}
+
+func (s *GetUserGroupResponseBodyResult) SetStatus(v string) *GetUserGroupResponseBodyResult {
+	s.Status = &v
+	return s
+}
+
+type GetUserGroupResponse struct {
+	Headers    map[string]*string        `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                    `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetUserGroupResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetUserGroupResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUserGroupResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetUserGroupResponse) SetHeaders(v map[string]*string) *GetUserGroupResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetUserGroupResponse) SetStatusCode(v int32) *GetUserGroupResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetUserGroupResponse) SetBody(v *GetUserGroupResponseBody) *GetUserGroupResponse {
+	s.Body = v
+	return s
+}
+
 type InitVerifyEventHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -7777,6 +9485,209 @@ func (s *ListSeniorSettingsResponse) SetStatusCode(v int32) *ListSeniorSettingsR
 }
 
 func (s *ListSeniorSettingsResponse) SetBody(v *ListSeniorSettingsResponseBody) *ListSeniorSettingsResponse {
+	s.Body = v
+	return s
+}
+
+type ListSimpleByRoleBatchHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListSimpleByRoleBatchHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSimpleByRoleBatchHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListSimpleByRoleBatchHeaders) SetCommonHeaders(v map[string]*string) *ListSimpleByRoleBatchHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchHeaders) SetXAcsDingtalkAccessToken(v string) *ListSimpleByRoleBatchHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListSimpleByRoleBatchRequest struct {
+	Offset         *int32  `json:"offset,omitempty" xml:"offset,omitempty"`
+	PermissionCode *string `json:"permissionCode,omitempty" xml:"permissionCode,omitempty"`
+	// This parameter is required.
+	RoleIds []*int64 `json:"roleIds,omitempty" xml:"roleIds,omitempty" type:"Repeated"`
+	Size    *int32   `json:"size,omitempty" xml:"size,omitempty"`
+}
+
+func (s ListSimpleByRoleBatchRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSimpleByRoleBatchRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListSimpleByRoleBatchRequest) SetOffset(v int32) *ListSimpleByRoleBatchRequest {
+	s.Offset = &v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchRequest) SetPermissionCode(v string) *ListSimpleByRoleBatchRequest {
+	s.PermissionCode = &v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchRequest) SetRoleIds(v []*int64) *ListSimpleByRoleBatchRequest {
+	s.RoleIds = v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchRequest) SetSize(v int32) *ListSimpleByRoleBatchRequest {
+	s.Size = &v
+	return s
+}
+
+type ListSimpleByRoleBatchResponseBody struct {
+	Result *ListSimpleByRoleBatchResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+}
+
+func (s ListSimpleByRoleBatchResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSimpleByRoleBatchResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListSimpleByRoleBatchResponseBody) SetResult(v *ListSimpleByRoleBatchResponseBodyResult) *ListSimpleByRoleBatchResponseBody {
+	s.Result = v
+	return s
+}
+
+type ListSimpleByRoleBatchResponseBodyResult struct {
+	HasMore      *bool                                                  `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
+	RoleUserList []*ListSimpleByRoleBatchResponseBodyResultRoleUserList `json:"roleUserList,omitempty" xml:"roleUserList,omitempty" type:"Repeated"`
+}
+
+func (s ListSimpleByRoleBatchResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSimpleByRoleBatchResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *ListSimpleByRoleBatchResponseBodyResult) SetHasMore(v bool) *ListSimpleByRoleBatchResponseBodyResult {
+	s.HasMore = &v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchResponseBodyResult) SetRoleUserList(v []*ListSimpleByRoleBatchResponseBodyResultRoleUserList) *ListSimpleByRoleBatchResponseBodyResult {
+	s.RoleUserList = v
+	return s
+}
+
+type ListSimpleByRoleBatchResponseBodyResultRoleUserList struct {
+	Emp    *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp `json:"emp,omitempty" xml:"emp,omitempty" type:"Struct"`
+	RoleId *int64                                                  `json:"roleId,omitempty" xml:"roleId,omitempty"`
+}
+
+func (s ListSimpleByRoleBatchResponseBodyResultRoleUserList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSimpleByRoleBatchResponseBodyResultRoleUserList) GoString() string {
+	return s.String()
+}
+
+func (s *ListSimpleByRoleBatchResponseBodyResultRoleUserList) SetEmp(v *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp) *ListSimpleByRoleBatchResponseBodyResultRoleUserList {
+	s.Emp = v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchResponseBodyResultRoleUserList) SetRoleId(v int64) *ListSimpleByRoleBatchResponseBodyResultRoleUserList {
+	s.RoleId = &v
+	return s
+}
+
+type ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp struct {
+	ManageScopes []*ListSimpleByRoleBatchResponseBodyResultRoleUserListEmpManageScopes `json:"manageScopes,omitempty" xml:"manageScopes,omitempty" type:"Repeated"`
+	Name         *string                                                               `json:"name,omitempty" xml:"name,omitempty"`
+	UserId       *string                                                               `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp) GoString() string {
+	return s.String()
+}
+
+func (s *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp) SetManageScopes(v []*ListSimpleByRoleBatchResponseBodyResultRoleUserListEmpManageScopes) *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp {
+	s.ManageScopes = v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp) SetName(v string) *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp {
+	s.Name = &v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp) SetUserId(v string) *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmp {
+	s.UserId = &v
+	return s
+}
+
+type ListSimpleByRoleBatchResponseBodyResultRoleUserListEmpManageScopes struct {
+	DeptId *int64  `json:"deptId,omitempty" xml:"deptId,omitempty"`
+	Name   *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s ListSimpleByRoleBatchResponseBodyResultRoleUserListEmpManageScopes) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSimpleByRoleBatchResponseBodyResultRoleUserListEmpManageScopes) GoString() string {
+	return s.String()
+}
+
+func (s *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmpManageScopes) SetDeptId(v int64) *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmpManageScopes {
+	s.DeptId = &v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmpManageScopes) SetName(v string) *ListSimpleByRoleBatchResponseBodyResultRoleUserListEmpManageScopes {
+	s.Name = &v
+	return s
+}
+
+type ListSimpleByRoleBatchResponse struct {
+	Headers    map[string]*string                 `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListSimpleByRoleBatchResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListSimpleByRoleBatchResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSimpleByRoleBatchResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListSimpleByRoleBatchResponse) SetHeaders(v map[string]*string) *ListSimpleByRoleBatchResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchResponse) SetStatusCode(v int32) *ListSimpleByRoleBatchResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListSimpleByRoleBatchResponse) SetBody(v *ListSimpleByRoleBatchResponseBody) *ListSimpleByRoleBatchResponse {
 	s.Body = v
 	return s
 }
@@ -15408,6 +17319,79 @@ func (client *Client) AnnualCertificationAudit(request *AnnualCertificationAudit
 
 // Summary:
 //
+// 批量添加虚线归属关系
+//
+// @param request - BatchAddActingManagerRelationsRequest
+//
+// @param headers - BatchAddActingManagerRelationsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchAddActingManagerRelationsResponse
+func (client *Client) BatchAddActingManagerRelationsWithOptions(request *BatchAddActingManagerRelationsRequest, headers *BatchAddActingManagerRelationsHeaders, runtime *util.RuntimeOptions) (_result *BatchAddActingManagerRelationsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Items)) {
+		body["items"] = request.Items
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchAddActingManagerRelations"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/empRelation/batchAddActingManagerRelations"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchAddActingManagerRelationsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量添加虚线归属关系
+//
+// @param request - BatchAddActingManagerRelationsRequest
+//
+// @return BatchAddActingManagerRelationsResponse
+func (client *Client) BatchAddActingManagerRelations(request *BatchAddActingManagerRelationsRequest) (_result *BatchAddActingManagerRelationsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchAddActingManagerRelationsHeaders{}
+	_result = &BatchAddActingManagerRelationsResponse{}
+	_body, _err := client.BatchAddActingManagerRelationsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 批量同意(合作空间/集团)的关联申请
 //
 // @param request - BatchApproveUnionApplyRequest
@@ -15467,6 +17451,225 @@ func (client *Client) BatchApproveUnionApply(request *BatchApproveUnionApplyRequ
 	headers := &BatchApproveUnionApplyHeaders{}
 	_result = &BatchApproveUnionApplyResponse{}
 	_body, _err := client.BatchApproveUnionApplyWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量删除虚线归属关系
+//
+// @param request - BatchDelActingManagerRelationsRequest
+//
+// @param headers - BatchDelActingManagerRelationsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchDelActingManagerRelationsResponse
+func (client *Client) BatchDelActingManagerRelationsWithOptions(request *BatchDelActingManagerRelationsRequest, headers *BatchDelActingManagerRelationsHeaders, runtime *util.RuntimeOptions) (_result *BatchDelActingManagerRelationsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Items)) {
+		body["items"] = request.Items
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchDelActingManagerRelations"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/empRelation/batchDelActingManagerRelations"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchDelActingManagerRelationsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量删除虚线归属关系
+//
+// @param request - BatchDelActingManagerRelationsRequest
+//
+// @return BatchDelActingManagerRelationsResponse
+func (client *Client) BatchDelActingManagerRelations(request *BatchDelActingManagerRelationsRequest) (_result *BatchDelActingManagerRelationsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchDelActingManagerRelationsHeaders{}
+	_result = &BatchDelActingManagerRelationsResponse{}
+	_body, _err := client.BatchDelActingManagerRelationsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量查询虚线归属关系（含vOrg数据）
+//
+// @param request - BatchGetActingManagerRelationsRequest
+//
+// @param headers - BatchGetActingManagerRelationsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchGetActingManagerRelationsResponse
+func (client *Client) BatchGetActingManagerRelationsWithOptions(request *BatchGetActingManagerRelationsRequest, headers *BatchGetActingManagerRelationsHeaders, runtime *util.RuntimeOptions) (_result *BatchGetActingManagerRelationsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.StaffIds)) {
+		body["staffIds"] = request.StaffIds
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchGetActingManagerRelations"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/empRelation/batchGetActingManagerRelations"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchGetActingManagerRelationsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量查询虚线归属关系（含vOrg数据）
+//
+// @param request - BatchGetActingManagerRelationsRequest
+//
+// @return BatchGetActingManagerRelationsResponse
+func (client *Client) BatchGetActingManagerRelations(request *BatchGetActingManagerRelationsRequest) (_result *BatchGetActingManagerRelationsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchGetActingManagerRelationsHeaders{}
+	_result = &BatchGetActingManagerRelationsResponse{}
+	_body, _err := client.BatchGetActingManagerRelationsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量查询自定义汇报线
+//
+// @param request - BatchGetCustomReportLinesRequest
+//
+// @param headers - BatchGetCustomReportLinesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchGetCustomReportLinesResponse
+func (client *Client) BatchGetCustomReportLinesWithOptions(request *BatchGetCustomReportLinesRequest, headers *BatchGetCustomReportLinesHeaders, runtime *util.RuntimeOptions) (_result *BatchGetCustomReportLinesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.StaffIds)) {
+		body["staffIds"] = request.StaffIds
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchGetCustomReportLines"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/empRelation/batchGetCustomReportLines"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchGetCustomReportLinesResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量查询自定义汇报线
+//
+// @param request - BatchGetCustomReportLinesRequest
+//
+// @return BatchGetCustomReportLinesResponse
+func (client *Client) BatchGetCustomReportLines(request *BatchGetCustomReportLinesRequest) (_result *BatchGetCustomReportLinesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchGetCustomReportLinesHeaders{}
+	_result = &BatchGetCustomReportLinesResponse{}
+	_body, _err := client.BatchGetCustomReportLinesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15550,6 +17753,298 @@ func (client *Client) BatchGetUser(request *BatchGetUserRequest) (_result *Batch
 	headers := &BatchGetUserHeaders{}
 	_result = &BatchGetUserResponse{}
 	_body, _err := client.BatchGetUserWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量查询vOrg可见性白名单
+//
+// @param request - BatchGetVOrgVisibleConfigsRequest
+//
+// @param headers - BatchGetVOrgVisibleConfigsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchGetVOrgVisibleConfigsResponse
+func (client *Client) BatchGetVOrgVisibleConfigsWithOptions(request *BatchGetVOrgVisibleConfigsRequest, headers *BatchGetVOrgVisibleConfigsHeaders, runtime *util.RuntimeOptions) (_result *BatchGetVOrgVisibleConfigsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.StaffIds)) {
+		body["staffIds"] = request.StaffIds
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchGetVOrgVisibleConfigs"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/empRelation/batchGetVOrgVisibleConfigs"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchGetVOrgVisibleConfigsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量查询vOrg可见性白名单
+//
+// @param request - BatchGetVOrgVisibleConfigsRequest
+//
+// @return BatchGetVOrgVisibleConfigsResponse
+func (client *Client) BatchGetVOrgVisibleConfigs(request *BatchGetVOrgVisibleConfigsRequest) (_result *BatchGetVOrgVisibleConfigsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchGetVOrgVisibleConfigsHeaders{}
+	_result = &BatchGetVOrgVisibleConfigsResponse{}
+	_body, _err := client.BatchGetVOrgVisibleConfigsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量设置虚线归属关系vOrg数据
+//
+// @param request - BatchSetActingManagerRelationVOrgsRequest
+//
+// @param headers - BatchSetActingManagerRelationVOrgsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchSetActingManagerRelationVOrgsResponse
+func (client *Client) BatchSetActingManagerRelationVOrgsWithOptions(request *BatchSetActingManagerRelationVOrgsRequest, headers *BatchSetActingManagerRelationVOrgsHeaders, runtime *util.RuntimeOptions) (_result *BatchSetActingManagerRelationVOrgsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Items)) {
+		body["items"] = request.Items
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchSetActingManagerRelationVOrgs"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/empRelation/batchSetActingManagerRelationVOrgs"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchSetActingManagerRelationVOrgsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量设置虚线归属关系vOrg数据
+//
+// @param request - BatchSetActingManagerRelationVOrgsRequest
+//
+// @return BatchSetActingManagerRelationVOrgsResponse
+func (client *Client) BatchSetActingManagerRelationVOrgs(request *BatchSetActingManagerRelationVOrgsRequest) (_result *BatchSetActingManagerRelationVOrgsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchSetActingManagerRelationVOrgsHeaders{}
+	_result = &BatchSetActingManagerRelationVOrgsResponse{}
+	_body, _err := client.BatchSetActingManagerRelationVOrgsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量设置自定义汇报线
+//
+// @param request - BatchSetCustomReportLinesRequest
+//
+// @param headers - BatchSetCustomReportLinesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchSetCustomReportLinesResponse
+func (client *Client) BatchSetCustomReportLinesWithOptions(request *BatchSetCustomReportLinesRequest, headers *BatchSetCustomReportLinesHeaders, runtime *util.RuntimeOptions) (_result *BatchSetCustomReportLinesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Items)) {
+		body["items"] = request.Items
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchSetCustomReportLines"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/empRelation/batchSetCustomReportLines"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchSetCustomReportLinesResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量设置自定义汇报线
+//
+// @param request - BatchSetCustomReportLinesRequest
+//
+// @return BatchSetCustomReportLinesResponse
+func (client *Client) BatchSetCustomReportLines(request *BatchSetCustomReportLinesRequest) (_result *BatchSetCustomReportLinesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchSetCustomReportLinesHeaders{}
+	_result = &BatchSetCustomReportLinesResponse{}
+	_body, _err := client.BatchSetCustomReportLinesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量设置vOrg可见性白名单
+//
+// @param request - BatchSetVOrgVisibleConfigsRequest
+//
+// @param headers - BatchSetVOrgVisibleConfigsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchSetVOrgVisibleConfigsResponse
+func (client *Client) BatchSetVOrgVisibleConfigsWithOptions(request *BatchSetVOrgVisibleConfigsRequest, headers *BatchSetVOrgVisibleConfigsHeaders, runtime *util.RuntimeOptions) (_result *BatchSetVOrgVisibleConfigsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Items)) {
+		body["items"] = request.Items
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchSetVOrgVisibleConfigs"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/empRelation/batchSetVOrgVisibleConfigs"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchSetVOrgVisibleConfigsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量设置vOrg可见性白名单
+//
+// @param request - BatchSetVOrgVisibleConfigsRequest
+//
+// @return BatchSetVOrgVisibleConfigsResponse
+func (client *Client) BatchSetVOrgVisibleConfigs(request *BatchSetVOrgVisibleConfigsRequest) (_result *BatchSetVOrgVisibleConfigsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchSetVOrgVisibleConfigsHeaders{}
+	_result = &BatchSetVOrgVisibleConfigsResponse{}
+	_body, _err := client.BatchSetVOrgVisibleConfigsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18277,6 +20772,79 @@ func (client *Client) GetUserCardHolderList(request *GetUserCardHolderListReques
 
 // Summary:
 //
+// 查询用户组详情
+//
+// @param request - GetUserGroupRequest
+//
+// @param headers - GetUserGroupHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetUserGroupResponse
+func (client *Client) GetUserGroupWithOptions(request *GetUserGroupRequest, headers *GetUserGroupHeaders, runtime *util.RuntimeOptions) (_result *GetUserGroupResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.GroupCode)) {
+		query["groupCode"] = request.GroupCode
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetUserGroup"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/userGroups/getUserGroup"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetUserGroupResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询用户组详情
+//
+// @param request - GetUserGroupRequest
+//
+// @return GetUserGroupResponse
+func (client *Client) GetUserGroup(request *GetUserGroupRequest) (_result *GetUserGroupResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetUserGroupHeaders{}
+	_result = &GetUserGroupResponse{}
+	_body, _err := client.GetUserGroupWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 初始化核身事件
 //
 // @param request - InitVerifyEventRequest
@@ -19145,6 +21713,91 @@ func (client *Client) ListSeniorSettings(request *ListSeniorSettingsRequest) (_r
 	headers := &ListSeniorSettingsHeaders{}
 	_result = &ListSeniorSettingsResponse{}
 	_body, _err := client.ListSeniorSettingsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取批量角色下的员工列表
+//
+// @param request - ListSimpleByRoleBatchRequest
+//
+// @param headers - ListSimpleByRoleBatchHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSimpleByRoleBatchResponse
+func (client *Client) ListSimpleByRoleBatchWithOptions(request *ListSimpleByRoleBatchRequest, headers *ListSimpleByRoleBatchHeaders, runtime *util.RuntimeOptions) (_result *ListSimpleByRoleBatchResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Offset)) {
+		body["offset"] = request.Offset
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PermissionCode)) {
+		body["permissionCode"] = request.PermissionCode
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RoleIds)) {
+		body["roleIds"] = request.RoleIds
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Size)) {
+		body["size"] = request.Size
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListSimpleByRoleBatch"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/role/listEmpsByRoles"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListSimpleByRoleBatchResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取批量角色下的员工列表
+//
+// @param request - ListSimpleByRoleBatchRequest
+//
+// @return ListSimpleByRoleBatchResponse
+func (client *Client) ListSimpleByRoleBatch(request *ListSimpleByRoleBatchRequest) (_result *ListSimpleByRoleBatchResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListSimpleByRoleBatchHeaders{}
+	_result = &ListSimpleByRoleBatchResponse{}
+	_body, _err := client.ListSimpleByRoleBatchWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

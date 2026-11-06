@@ -527,6 +527,10 @@ type CommitFileRequestOption struct {
 	AppProperties []*CommitFileRequestOptionAppProperties `json:"appProperties,omitempty" xml:"appProperties,omitempty" type:"Repeated"`
 	// example:
 	//
+	// 7e0f2ec5-1d22-4d8a-a1c7-7b608f401f17
+	ClassificationLabelId *string `json:"classificationLabelId,omitempty" xml:"classificationLabelId,omitempty"`
+	// example:
+	//
 	// AUTO_RENAME
 	ConflictStrategy *string `json:"conflictStrategy,omitempty" xml:"conflictStrategy,omitempty"`
 	// example:
@@ -553,6 +557,11 @@ func (s CommitFileRequestOption) GoString() string {
 
 func (s *CommitFileRequestOption) SetAppProperties(v []*CommitFileRequestOptionAppProperties) *CommitFileRequestOption {
 	s.AppProperties = v
+	return s
+}
+
+func (s *CommitFileRequestOption) SetClassificationLabelId(v string) *CommitFileRequestOption {
+	s.ClassificationLabelId = &v
 	return s
 }
 

@@ -1019,6 +1019,10 @@ func (s *OpenAgoalOrgObjectiveListDTO) SetTotalCount(v int64) *OpenAgoalOrgObjec
 }
 
 type OpenAgoalPeriodDTO struct {
+	// example:
+	//
+	// 6a5db73efa2a9558286f29e5xxx
+	BizCode *string `json:"bizCode,omitempty" xml:"bizCode,omitempty"`
 	// This parameter is required.
 	//
 	// example:
@@ -1057,6 +1061,11 @@ func (s OpenAgoalPeriodDTO) String() string {
 
 func (s OpenAgoalPeriodDTO) GoString() string {
 	return s.String()
+}
+
+func (s *OpenAgoalPeriodDTO) SetBizCode(v string) *OpenAgoalPeriodDTO {
+	s.BizCode = &v
+	return s
 }
 
 func (s *OpenAgoalPeriodDTO) SetEndDate(v int64) *OpenAgoalPeriodDTO {
@@ -1236,6 +1245,97 @@ func (s *OpenAgoalUserDTO) SetName(v string) *OpenAgoalUserDTO {
 
 func (s *OpenAgoalUserDTO) SetUserId(v string) *OpenAgoalUserDTO {
 	s.UserId = &v
+	return s
+}
+
+type OpenFiscalYearSchemeDTO struct {
+	// example:
+	//
+	// true
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// example:
+	//
+	// 12起财年方案
+	SchemeName *string `json:"schemeName,omitempty" xml:"schemeName,omitempty"`
+	// example:
+	//
+	// xxxxxxx
+	SchemeUid *string `json:"schemeUid,omitempty" xml:"schemeUid,omitempty"`
+	// example:
+	//
+	// 12
+	StartMonth       *int64                                     `json:"startMonth,omitempty" xml:"startMonth,omitempty"`
+	SubPeriodConfigs []*OpenFiscalYearSchemeDTOSubPeriodConfigs `json:"subPeriodConfigs,omitempty" xml:"subPeriodConfigs,omitempty" type:"Repeated"`
+}
+
+func (s OpenFiscalYearSchemeDTO) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenFiscalYearSchemeDTO) GoString() string {
+	return s.String()
+}
+
+func (s *OpenFiscalYearSchemeDTO) SetEnabled(v bool) *OpenFiscalYearSchemeDTO {
+	s.Enabled = &v
+	return s
+}
+
+func (s *OpenFiscalYearSchemeDTO) SetSchemeName(v string) *OpenFiscalYearSchemeDTO {
+	s.SchemeName = &v
+	return s
+}
+
+func (s *OpenFiscalYearSchemeDTO) SetSchemeUid(v string) *OpenFiscalYearSchemeDTO {
+	s.SchemeUid = &v
+	return s
+}
+
+func (s *OpenFiscalYearSchemeDTO) SetStartMonth(v int64) *OpenFiscalYearSchemeDTO {
+	s.StartMonth = &v
+	return s
+}
+
+func (s *OpenFiscalYearSchemeDTO) SetSubPeriodConfigs(v []*OpenFiscalYearSchemeDTOSubPeriodConfigs) *OpenFiscalYearSchemeDTO {
+	s.SubPeriodConfigs = v
+	return s
+}
+
+type OpenFiscalYearSchemeDTOSubPeriodConfigs struct {
+	// example:
+	//
+	// true
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// example:
+	//
+	// 3
+	IntervalMonth *int64 `json:"intervalMonth,omitempty" xml:"intervalMonth,omitempty"`
+	// example:
+	//
+	// FY_HALF_YEAR
+	SubPeriodType *string `json:"subPeriodType,omitempty" xml:"subPeriodType,omitempty"`
+}
+
+func (s OpenFiscalYearSchemeDTOSubPeriodConfigs) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenFiscalYearSchemeDTOSubPeriodConfigs) GoString() string {
+	return s.String()
+}
+
+func (s *OpenFiscalYearSchemeDTOSubPeriodConfigs) SetEnabled(v bool) *OpenFiscalYearSchemeDTOSubPeriodConfigs {
+	s.Enabled = &v
+	return s
+}
+
+func (s *OpenFiscalYearSchemeDTOSubPeriodConfigs) SetIntervalMonth(v int64) *OpenFiscalYearSchemeDTOSubPeriodConfigs {
+	s.IntervalMonth = &v
+	return s
+}
+
+func (s *OpenFiscalYearSchemeDTOSubPeriodConfigs) SetSubPeriodType(v string) *OpenFiscalYearSchemeDTOSubPeriodConfigs {
+	s.SubPeriodType = &v
 	return s
 }
 
@@ -2463,6 +2563,87 @@ func (s *AgoalFieldUpdateResponse) SetBody(v *AgoalFieldUpdateResponseBody) *Ago
 	return s
 }
 
+type AgoalFiscalYearschemeListHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s AgoalFiscalYearschemeListHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AgoalFiscalYearschemeListHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *AgoalFiscalYearschemeListHeaders) SetCommonHeaders(v map[string]*string) *AgoalFiscalYearschemeListHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *AgoalFiscalYearschemeListHeaders) SetXAcsDingtalkAccessToken(v string) *AgoalFiscalYearschemeListHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type AgoalFiscalYearschemeListResponseBody struct {
+	Content []*OpenFiscalYearSchemeDTO `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
+	Success *bool                      `json:"success,omitempty" xml:"success,omitempty"`
+	TraceId *string                    `json:"traceId,omitempty" xml:"traceId,omitempty"`
+}
+
+func (s AgoalFiscalYearschemeListResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AgoalFiscalYearschemeListResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *AgoalFiscalYearschemeListResponseBody) SetContent(v []*OpenFiscalYearSchemeDTO) *AgoalFiscalYearschemeListResponseBody {
+	s.Content = v
+	return s
+}
+
+func (s *AgoalFiscalYearschemeListResponseBody) SetSuccess(v bool) *AgoalFiscalYearschemeListResponseBody {
+	s.Success = &v
+	return s
+}
+
+func (s *AgoalFiscalYearschemeListResponseBody) SetTraceId(v string) *AgoalFiscalYearschemeListResponseBody {
+	s.TraceId = &v
+	return s
+}
+
+type AgoalFiscalYearschemeListResponse struct {
+	Headers    map[string]*string                     `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *AgoalFiscalYearschemeListResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s AgoalFiscalYearschemeListResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AgoalFiscalYearschemeListResponse) GoString() string {
+	return s.String()
+}
+
+func (s *AgoalFiscalYearschemeListResponse) SetHeaders(v map[string]*string) *AgoalFiscalYearschemeListResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *AgoalFiscalYearschemeListResponse) SetStatusCode(v int32) *AgoalFiscalYearschemeListResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *AgoalFiscalYearschemeListResponse) SetBody(v *AgoalFiscalYearschemeListResponseBody) *AgoalFiscalYearschemeListResponse {
+	s.Body = v
+	return s
+}
+
 type AgoalIndicatorBatchQueryHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -2659,6 +2840,10 @@ func (s *AgoalIndicatorDataPushRequest) SetData(v []*AgoalIndicatorDataPushReque
 type AgoalIndicatorDataPushRequestData struct {
 	// example:
 	//
+	// 6a5db73efa2a9558286f29e5
+	BizCode *string `json:"bizCode,omitempty" xml:"bizCode,omitempty"`
+	// example:
+	//
 	// 111
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
 	// example:
@@ -2677,6 +2862,11 @@ func (s AgoalIndicatorDataPushRequestData) String() string {
 
 func (s AgoalIndicatorDataPushRequestData) GoString() string {
 	return s.String()
+}
+
+func (s *AgoalIndicatorDataPushRequestData) SetBizCode(v string) *AgoalIndicatorDataPushRequestData {
+	s.BizCode = &v
+	return s
 }
 
 func (s *AgoalIndicatorDataPushRequestData) SetData(v string) *AgoalIndicatorDataPushRequestData {
@@ -5515,6 +5705,65 @@ func (client *Client) AgoalFieldUpdate(request *AgoalFieldUpdateRequest) (_resul
 	headers := &AgoalFieldUpdateHeaders{}
 	_result = &AgoalFieldUpdateResponse{}
 	_body, _err := client.AgoalFieldUpdateWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// agoal财年方案列表
+//
+// @param headers - AgoalFiscalYearschemeListHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AgoalFiscalYearschemeListResponse
+func (client *Client) AgoalFiscalYearschemeListWithOptions(headers *AgoalFiscalYearschemeListHeaders, runtime *util.RuntimeOptions) (_result *AgoalFiscalYearschemeListResponse, _err error) {
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("AgoalFiscalYearschemeList"),
+		Version:     tea.String("agoal_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/agoal/period/scheme/list"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &AgoalFiscalYearschemeListResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// agoal财年方案列表
+//
+// @return AgoalFiscalYearschemeListResponse
+func (client *Client) AgoalFiscalYearschemeList() (_result *AgoalFiscalYearschemeListResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &AgoalFiscalYearschemeListHeaders{}
+	_result = &AgoalFiscalYearschemeListResponse{}
+	_body, _err := client.AgoalFiscalYearschemeListWithOptions(headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

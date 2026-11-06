@@ -8947,6 +8947,10 @@ type ProcessApproveFinishRequestTopCalculateApproveDurationParam struct {
 	LeaveCode *string `json:"leaveCode,omitempty" xml:"leaveCode,omitempty"`
 	// example:
 	//
+	// Asia/Shanghai
+	TimeZoneId *string `json:"timeZoneId,omitempty" xml:"timeZoneId,omitempty"`
+	// example:
+	//
 	// 2019-08-15
 	ToTime *string `json:"toTime,omitempty" xml:"toTime,omitempty"`
 }
@@ -8981,6 +8985,11 @@ func (s *ProcessApproveFinishRequestTopCalculateApproveDurationParam) SetFromTim
 
 func (s *ProcessApproveFinishRequestTopCalculateApproveDurationParam) SetLeaveCode(v string) *ProcessApproveFinishRequestTopCalculateApproveDurationParam {
 	s.LeaveCode = &v
+	return s
+}
+
+func (s *ProcessApproveFinishRequestTopCalculateApproveDurationParam) SetTimeZoneId(v string) *ProcessApproveFinishRequestTopCalculateApproveDurationParam {
+	s.TimeZoneId = &v
 	return s
 }
 

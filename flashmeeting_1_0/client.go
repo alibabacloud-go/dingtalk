@@ -1177,6 +1177,247 @@ func (s *GetTaskFromShanhuiDocResponse) SetBody(v *GetTaskFromShanhuiDocResponse
 	return s
 }
 
+type ListUserMeetingsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListUserMeetingsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListUserMeetingsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListUserMeetingsHeaders) SetCommonHeaders(v map[string]*string) *ListUserMeetingsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListUserMeetingsHeaders) SetXAcsDingtalkAccessToken(v string) *ListUserMeetingsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListUserMeetingsRequest struct {
+	CreateTimeFrom *int64  `json:"createTimeFrom,omitempty" xml:"createTimeFrom,omitempty"`
+	CreateTimeTo   *int64  `json:"createTimeTo,omitempty" xml:"createTimeTo,omitempty"`
+	Keyword        *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
+	// This parameter is required.
+	ListType  *string `json:"listType,omitempty" xml:"listType,omitempty"`
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// This parameter is required.
+	Order *string `json:"order,omitempty" xml:"order,omitempty"`
+	// This parameter is required.
+	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+	// This parameter is required.
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s ListUserMeetingsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListUserMeetingsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListUserMeetingsRequest) SetCreateTimeFrom(v int64) *ListUserMeetingsRequest {
+	s.CreateTimeFrom = &v
+	return s
+}
+
+func (s *ListUserMeetingsRequest) SetCreateTimeTo(v int64) *ListUserMeetingsRequest {
+	s.CreateTimeTo = &v
+	return s
+}
+
+func (s *ListUserMeetingsRequest) SetKeyword(v string) *ListUserMeetingsRequest {
+	s.Keyword = &v
+	return s
+}
+
+func (s *ListUserMeetingsRequest) SetListType(v string) *ListUserMeetingsRequest {
+	s.ListType = &v
+	return s
+}
+
+func (s *ListUserMeetingsRequest) SetNextToken(v string) *ListUserMeetingsRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListUserMeetingsRequest) SetOrder(v string) *ListUserMeetingsRequest {
+	s.Order = &v
+	return s
+}
+
+func (s *ListUserMeetingsRequest) SetPageSize(v int64) *ListUserMeetingsRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListUserMeetingsRequest) SetUserId(v string) *ListUserMeetingsRequest {
+	s.UserId = &v
+	return s
+}
+
+type ListUserMeetingsResponseBody struct {
+	// This parameter is required.
+	Result *ListUserMeetingsResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	// This parameter is required.
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s ListUserMeetingsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListUserMeetingsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListUserMeetingsResponseBody) SetResult(v *ListUserMeetingsResponseBodyResult) *ListUserMeetingsResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBody) SetSuccess(v bool) *ListUserMeetingsResponseBody {
+	s.Success = &v
+	return s
+}
+
+type ListUserMeetingsResponseBodyResult struct {
+	// This parameter is required.
+	HasMore *bool `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
+	// This parameter is required.
+	Items []*ListUserMeetingsResponseBodyResultItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	// This parameter is required.
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// This parameter is required.
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty"`
+}
+
+func (s ListUserMeetingsResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListUserMeetingsResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *ListUserMeetingsResponseBodyResult) SetHasMore(v bool) *ListUserMeetingsResponseBodyResult {
+	s.HasMore = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResult) SetItems(v []*ListUserMeetingsResponseBodyResultItems) *ListUserMeetingsResponseBodyResult {
+	s.Items = v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResult) SetNextToken(v string) *ListUserMeetingsResponseBodyResult {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResult) SetTotal(v int64) *ListUserMeetingsResponseBodyResult {
+	s.Total = &v
+	return s
+}
+
+type ListUserMeetingsResponseBodyResultItems struct {
+	CreateTime *int64  `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	Creator    *string `json:"creator,omitempty" xml:"creator,omitempty"`
+	EndTime    *int64  `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	// This parameter is required.
+	FlashmeetingKey *string `json:"flashmeetingKey,omitempty" xml:"flashmeetingKey,omitempty"`
+	HasSummary      *string `json:"hasSummary,omitempty" xml:"hasSummary,omitempty"`
+	StartTime       *int64  `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	// This parameter is required.
+	Title *string `json:"title,omitempty" xml:"title,omitempty"`
+	// This parameter is required.
+	Url *string `json:"url,omitempty" xml:"url,omitempty"`
+}
+
+func (s ListUserMeetingsResponseBodyResultItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListUserMeetingsResponseBodyResultItems) GoString() string {
+	return s.String()
+}
+
+func (s *ListUserMeetingsResponseBodyResultItems) SetCreateTime(v int64) *ListUserMeetingsResponseBodyResultItems {
+	s.CreateTime = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResultItems) SetCreator(v string) *ListUserMeetingsResponseBodyResultItems {
+	s.Creator = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResultItems) SetEndTime(v int64) *ListUserMeetingsResponseBodyResultItems {
+	s.EndTime = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResultItems) SetFlashmeetingKey(v string) *ListUserMeetingsResponseBodyResultItems {
+	s.FlashmeetingKey = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResultItems) SetHasSummary(v string) *ListUserMeetingsResponseBodyResultItems {
+	s.HasSummary = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResultItems) SetStartTime(v int64) *ListUserMeetingsResponseBodyResultItems {
+	s.StartTime = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResultItems) SetTitle(v string) *ListUserMeetingsResponseBodyResultItems {
+	s.Title = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponseBodyResultItems) SetUrl(v string) *ListUserMeetingsResponseBodyResultItems {
+	s.Url = &v
+	return s
+}
+
+type ListUserMeetingsResponse struct {
+	Headers    map[string]*string            `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                        `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListUserMeetingsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListUserMeetingsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListUserMeetingsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListUserMeetingsResponse) SetHeaders(v map[string]*string) *ListUserMeetingsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListUserMeetingsResponse) SetStatusCode(v int32) *ListUserMeetingsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListUserMeetingsResponse) SetBody(v *ListUserMeetingsResponseBody) *ListUserMeetingsResponse {
+	s.Body = v
+	return s
+}
+
 type Client struct {
 	openapi.Client
 }
@@ -1752,6 +1993,107 @@ func (client *Client) GetTaskFromShanhuiDoc(request *GetTaskFromShanhuiDocReques
 	headers := &GetTaskFromShanhuiDocHeaders{}
 	_result = &GetTaskFromShanhuiDocResponse{}
 	_body, _err := client.GetTaskFromShanhuiDocWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询指定用户的闪会或会议纪要列表
+//
+// @param request - ListUserMeetingsRequest
+//
+// @param headers - ListUserMeetingsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListUserMeetingsResponse
+func (client *Client) ListUserMeetingsWithOptions(request *ListUserMeetingsRequest, headers *ListUserMeetingsHeaders, runtime *util.RuntimeOptions) (_result *ListUserMeetingsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.CreateTimeFrom)) {
+		query["createTimeFrom"] = request.CreateTimeFrom
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.CreateTimeTo)) {
+		query["createTimeTo"] = request.CreateTimeTo
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Keyword)) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ListType)) {
+		query["listType"] = request.ListType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Order)) {
+		query["order"] = request.Order
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PageSize)) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		query["userId"] = request.UserId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListUserMeetings"),
+		Version:     tea.String("flashmeeting_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/flashmeeting/meetings/listUserMeetings"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListUserMeetingsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询指定用户的闪会或会议纪要列表
+//
+// @param request - ListUserMeetingsRequest
+//
+// @return ListUserMeetingsResponse
+func (client *Client) ListUserMeetings(request *ListUserMeetingsRequest) (_result *ListUserMeetingsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListUserMeetingsHeaders{}
+	_result = &ListUserMeetingsResponse{}
+	_body, _err := client.ListUserMeetingsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

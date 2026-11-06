@@ -3548,6 +3548,7 @@ func (s *MarkExternalAuthControlledSheetHeaders) SetXAcsDingtalkAccessToken(v st
 }
 
 type MarkExternalAuthControlledSheetRequest struct {
+	DataLevel *string `json:"dataLevel,omitempty" xml:"dataLevel,omitempty"`
 	// This parameter is required.
 	ExternalAuthType *string `json:"externalAuthType,omitempty" xml:"externalAuthType,omitempty"`
 	ExternalConfig   *string `json:"externalConfig,omitempty" xml:"externalConfig,omitempty"`
@@ -3566,6 +3567,11 @@ func (s MarkExternalAuthControlledSheetRequest) String() string {
 
 func (s MarkExternalAuthControlledSheetRequest) GoString() string {
 	return s.String()
+}
+
+func (s *MarkExternalAuthControlledSheetRequest) SetDataLevel(v string) *MarkExternalAuthControlledSheetRequest {
+	s.DataLevel = &v
+	return s
 }
 
 func (s *MarkExternalAuthControlledSheetRequest) SetExternalAuthType(v string) *MarkExternalAuthControlledSheetRequest {
@@ -7546,6 +7552,10 @@ func (client *Client) MarkExternalAuthControlledSheetWithOptions(baseId *string,
 	}
 
 	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.DataLevel)) {
+		body["dataLevel"] = request.DataLevel
+	}
+
 	if !tea.BoolValue(util.IsUnset(request.ExternalAuthType)) {
 		body["externalAuthType"] = request.ExternalAuthType
 	}

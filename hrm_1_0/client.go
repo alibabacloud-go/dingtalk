@@ -8267,6 +8267,10 @@ type HrmProcessTerminationAndHandoverRequest struct {
 	//
 	// 1704074400000
 	LastWorkDate *int64 `json:"lastWorkDate,omitempty" xml:"lastWorkDate,omitempty"`
+	// example:
+	//
+	// user123
+	MinutesHandoverUserId *string `json:"minutesHandoverUserId,omitempty" xml:"minutesHandoverUserId,omitempty"`
 	// This parameter is required.
 	//
 	// example:
@@ -8327,6 +8331,11 @@ func (s *HrmProcessTerminationAndHandoverRequest) SetDocNoteHandoverUserId(v str
 
 func (s *HrmProcessTerminationAndHandoverRequest) SetLastWorkDate(v int64) *HrmProcessTerminationAndHandoverRequest {
 	s.LastWorkDate = &v
+	return s
+}
+
+func (s *HrmProcessTerminationAndHandoverRequest) SetMinutesHandoverUserId(v string) *HrmProcessTerminationAndHandoverRequest {
+	s.MinutesHandoverUserId = &v
 	return s
 }
 
@@ -18774,6 +18783,10 @@ func (client *Client) HrmProcessTerminationAndHandoverWithOptions(request *HrmPr
 
 	if !tea.BoolValue(util.IsUnset(request.LastWorkDate)) {
 		body["lastWorkDate"] = request.LastWorkDate
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MinutesHandoverUserId)) {
+		body["minutesHandoverUserId"] = request.MinutesHandoverUserId
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.OptUserId)) {

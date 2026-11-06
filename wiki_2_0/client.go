@@ -1880,7 +1880,8 @@ func (s *GetNodesRequestOption) SetWithStatisticalInfo(v bool) *GetNodesRequestO
 }
 
 type GetNodesResponseBody struct {
-	Nodes []*GetNodesResponseBodyNodes `json:"nodes,omitempty" xml:"nodes,omitempty" type:"Repeated"`
+	FailedNodes []*GetNodesResponseBodyFailedNodes `json:"failedNodes,omitempty" xml:"failedNodes,omitempty" type:"Repeated"`
+	Nodes       []*GetNodesResponseBodyNodes       `json:"nodes,omitempty" xml:"nodes,omitempty" type:"Repeated"`
 }
 
 func (s GetNodesResponseBody) String() string {
@@ -1891,8 +1892,42 @@ func (s GetNodesResponseBody) GoString() string {
 	return s.String()
 }
 
+func (s *GetNodesResponseBody) SetFailedNodes(v []*GetNodesResponseBodyFailedNodes) *GetNodesResponseBody {
+	s.FailedNodes = v
+	return s
+}
+
 func (s *GetNodesResponseBody) SetNodes(v []*GetNodesResponseBodyNodes) *GetNodesResponseBody {
 	s.Nodes = v
+	return s
+}
+
+type GetNodesResponseBodyFailedNodes struct {
+	ErrorCode    *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
+	NodeId       *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
+}
+
+func (s GetNodesResponseBodyFailedNodes) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetNodesResponseBodyFailedNodes) GoString() string {
+	return s.String()
+}
+
+func (s *GetNodesResponseBodyFailedNodes) SetErrorCode(v string) *GetNodesResponseBodyFailedNodes {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *GetNodesResponseBodyFailedNodes) SetErrorMessage(v string) *GetNodesResponseBodyFailedNodes {
+	s.ErrorMessage = &v
+	return s
+}
+
+func (s *GetNodesResponseBodyFailedNodes) SetNodeId(v string) *GetNodesResponseBodyFailedNodes {
+	s.NodeId = &v
 	return s
 }
 

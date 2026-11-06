@@ -4107,6 +4107,277 @@ func (s *ListInnerAppVersionResponse) SetBody(v *ListInnerAppVersionResponseBody
 	return s
 }
 
+type ListInnerWebAppsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListInnerWebAppsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListInnerWebAppsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListInnerWebAppsHeaders) SetCommonHeaders(v map[string]*string) *ListInnerWebAppsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListInnerWebAppsHeaders) SetXAcsDingtalkAccessToken(v string) *ListInnerWebAppsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListInnerWebAppsRequest struct {
+	AppType *string `json:"app_type,omitempty" xml:"app_type,omitempty"`
+	Offset  *int32  `json:"offset,omitempty" xml:"offset,omitempty"`
+	Size    *int32  `json:"size,omitempty" xml:"size,omitempty"`
+}
+
+func (s ListInnerWebAppsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListInnerWebAppsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListInnerWebAppsRequest) SetAppType(v string) *ListInnerWebAppsRequest {
+	s.AppType = &v
+	return s
+}
+
+func (s *ListInnerWebAppsRequest) SetOffset(v int32) *ListInnerWebAppsRequest {
+	s.Offset = &v
+	return s
+}
+
+func (s *ListInnerWebAppsRequest) SetSize(v int32) *ListInnerWebAppsRequest {
+	s.Size = &v
+	return s
+}
+
+type ListInnerWebAppsResponseBody struct {
+	AppList []*ListInnerWebAppsResponseBodyAppList `json:"appList,omitempty" xml:"appList,omitempty" type:"Repeated"`
+}
+
+func (s ListInnerWebAppsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListInnerWebAppsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListInnerWebAppsResponseBody) SetAppList(v []*ListInnerWebAppsResponseBodyAppList) *ListInnerWebAppsResponseBody {
+	s.AppList = v
+	return s
+}
+
+type ListInnerWebAppsResponseBodyAppList struct {
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 1
+	AgentId *int64 `json:"agentId,omitempty" xml:"agentId,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 111
+	AppId *int64 `json:"appId,omitempty" xml:"appId,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 1
+	AppStatus   *int32                                            `json:"appStatus,omitempty" xml:"appStatus,omitempty"`
+	CoolAppInfo []*ListInnerWebAppsResponseBodyAppListCoolAppInfo `json:"coolAppInfo,omitempty" xml:"coolAppInfo,omitempty" type:"Repeated"`
+	// example:
+	//
+	// desc
+	Desc *string `json:"desc,omitempty" xml:"desc,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 0
+	DevelopType *int32 `json:"developType,omitempty" xml:"developType,omitempty"`
+	// example:
+	//
+	// https://www.dingtalk.com
+	HomepageLink *string `json:"homepageLink,omitempty" xml:"homepageLink,omitempty"`
+	// example:
+	//
+	// icon
+	Icon *string `json:"icon,omitempty" xml:"icon,omitempty"`
+	// example:
+	//
+	// name
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// example:
+	//
+	// https://www.dingtalk.com
+	OmpLink *string `json:"ompLink,omitempty" xml:"ompLink,omitempty"`
+	// example:
+	//
+	// https://www.dingtalk.com
+	PcHomepageLink *string                                       `json:"pcHomepageLink,omitempty" xml:"pcHomepageLink,omitempty"`
+	RobotInfo      *ListInnerWebAppsResponseBodyAppListRobotInfo `json:"robotInfo,omitempty" xml:"robotInfo,omitempty" type:"Struct"`
+	UnifiedAppId   *string                                       `json:"unifiedAppId,omitempty" xml:"unifiedAppId,omitempty"`
+}
+
+func (s ListInnerWebAppsResponseBodyAppList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListInnerWebAppsResponseBodyAppList) GoString() string {
+	return s.String()
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetAgentId(v int64) *ListInnerWebAppsResponseBodyAppList {
+	s.AgentId = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetAppId(v int64) *ListInnerWebAppsResponseBodyAppList {
+	s.AppId = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetAppStatus(v int32) *ListInnerWebAppsResponseBodyAppList {
+	s.AppStatus = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetCoolAppInfo(v []*ListInnerWebAppsResponseBodyAppListCoolAppInfo) *ListInnerWebAppsResponseBodyAppList {
+	s.CoolAppInfo = v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetDesc(v string) *ListInnerWebAppsResponseBodyAppList {
+	s.Desc = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetDevelopType(v int32) *ListInnerWebAppsResponseBodyAppList {
+	s.DevelopType = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetHomepageLink(v string) *ListInnerWebAppsResponseBodyAppList {
+	s.HomepageLink = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetIcon(v string) *ListInnerWebAppsResponseBodyAppList {
+	s.Icon = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetName(v string) *ListInnerWebAppsResponseBodyAppList {
+	s.Name = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetOmpLink(v string) *ListInnerWebAppsResponseBodyAppList {
+	s.OmpLink = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetPcHomepageLink(v string) *ListInnerWebAppsResponseBodyAppList {
+	s.PcHomepageLink = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetRobotInfo(v *ListInnerWebAppsResponseBodyAppListRobotInfo) *ListInnerWebAppsResponseBodyAppList {
+	s.RobotInfo = v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppList) SetUnifiedAppId(v string) *ListInnerWebAppsResponseBodyAppList {
+	s.UnifiedAppId = &v
+	return s
+}
+
+type ListInnerWebAppsResponseBodyAppListCoolAppInfo struct {
+	CoolAppCode *string `json:"coolAppCode,omitempty" xml:"coolAppCode,omitempty"`
+	Name        *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s ListInnerWebAppsResponseBodyAppListCoolAppInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListInnerWebAppsResponseBodyAppListCoolAppInfo) GoString() string {
+	return s.String()
+}
+
+func (s *ListInnerWebAppsResponseBodyAppListCoolAppInfo) SetCoolAppCode(v string) *ListInnerWebAppsResponseBodyAppListCoolAppInfo {
+	s.CoolAppCode = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppListCoolAppInfo) SetName(v string) *ListInnerWebAppsResponseBodyAppListCoolAppInfo {
+	s.Name = &v
+	return s
+}
+
+type ListInnerWebAppsResponseBodyAppListRobotInfo struct {
+	Name      *string `json:"name,omitempty" xml:"name,omitempty"`
+	RobotCode *string `json:"robotCode,omitempty" xml:"robotCode,omitempty"`
+}
+
+func (s ListInnerWebAppsResponseBodyAppListRobotInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListInnerWebAppsResponseBodyAppListRobotInfo) GoString() string {
+	return s.String()
+}
+
+func (s *ListInnerWebAppsResponseBodyAppListRobotInfo) SetName(v string) *ListInnerWebAppsResponseBodyAppListRobotInfo {
+	s.Name = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponseBodyAppListRobotInfo) SetRobotCode(v string) *ListInnerWebAppsResponseBodyAppListRobotInfo {
+	s.RobotCode = &v
+	return s
+}
+
+type ListInnerWebAppsResponse struct {
+	Headers    map[string]*string            `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                        `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListInnerWebAppsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListInnerWebAppsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListInnerWebAppsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListInnerWebAppsResponse) SetHeaders(v map[string]*string) *ListInnerWebAppsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListInnerWebAppsResponse) SetStatusCode(v int32) *ListInnerWebAppsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListInnerWebAppsResponse) SetBody(v *ListInnerWebAppsResponseBody) *ListInnerWebAppsResponse {
+	s.Body = v
+	return s
+}
+
 type ListPendingPublishAuditsHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -8222,7 +8493,7 @@ func (client *Client) GetInnerAppInfo(agentId *string) (_result *GetInnerAppInfo
 
 // Summary:
 //
-// 获取应用可见范围
+// 获取企业应用的可使用范围
 //
 // @param headers - GetMicroAppScopeHeaders
 //
@@ -8264,7 +8535,7 @@ func (client *Client) GetMicroAppScopeWithOptions(agentId *string, headers *GetM
 
 // Summary:
 //
-// 获取应用可见范围
+// 获取企业应用的可使用范围
 //
 // @return GetMicroAppScopeResponse
 func (client *Client) GetMicroAppScope(agentId *string) (_result *GetMicroAppScopeResponse, _err error) {
@@ -9075,6 +9346,87 @@ func (client *Client) ListInnerAppVersion(agentId *string) (_result *ListInnerAp
 	headers := &ListInnerAppVersionHeaders{}
 	_result = &ListInnerAppVersionResponse{}
 	_body, _err := client.ListInnerAppVersionWithOptions(agentId, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取企业内部网页应用列表
+//
+// @param request - ListInnerWebAppsRequest
+//
+// @param headers - ListInnerWebAppsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListInnerWebAppsResponse
+func (client *Client) ListInnerWebAppsWithOptions(request *ListInnerWebAppsRequest, headers *ListInnerWebAppsHeaders, runtime *util.RuntimeOptions) (_result *ListInnerWebAppsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.AppType)) {
+		query["app_type"] = request.AppType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Offset)) {
+		query["offset"] = request.Offset
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Size)) {
+		query["size"] = request.Size
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListInnerWebApps"),
+		Version:     tea.String("microApp_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/microApp/innerWebApps"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListInnerWebAppsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取企业内部网页应用列表
+//
+// @param request - ListInnerWebAppsRequest
+//
+// @return ListInnerWebAppsResponse
+func (client *Client) ListInnerWebApps(request *ListInnerWebAppsRequest) (_result *ListInnerWebAppsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListInnerWebAppsHeaders{}
+	_result = &ListInnerWebAppsResponse{}
+	_body, _err := client.ListInnerWebAppsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10004,7 +10356,7 @@ func (client *Client) RollbackInnerAppVersion(agentId *string, request *Rollback
 
 // Summary:
 //
-// 设置应用可见范围
+// 设置企业应用的可使用范围
 //
 // @param request - SetMicroAppScopeRequest
 //
@@ -10082,7 +10434,7 @@ func (client *Client) SetMicroAppScopeWithOptions(agentId *string, request *SetM
 
 // Summary:
 //
-// 设置应用可见范围
+// 设置企业应用的可使用范围
 //
 // @param request - SetMicroAppScopeRequest
 //

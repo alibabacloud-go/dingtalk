@@ -981,6 +981,358 @@ func (s *BatchQueryPaymentRecallFileResponse) SetBody(v *BatchQueryPaymentRecall
 	return s
 }
 
+type BatchQueryPaymentStatusForLinkHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchQueryPaymentStatusForLinkHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkHeaders) SetCommonHeaders(v map[string]*string) *BatchQueryPaymentStatusForLinkHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkHeaders) SetXAcsDingtalkAccessToken(v string) *BatchQueryPaymentStatusForLinkHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchQueryPaymentStatusForLinkRequest struct {
+	// This parameter is required.
+	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
+	// This parameter is required.
+	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
+	UserId     *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s BatchQueryPaymentStatusForLinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkRequest) SetCorpId(v string) *BatchQueryPaymentStatusForLinkRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkRequest) SetInstanceId(v string) *BatchQueryPaymentStatusForLinkRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkRequest) SetUserId(v string) *BatchQueryPaymentStatusForLinkRequest {
+	s.UserId = &v
+	return s
+}
+
+type BatchQueryPaymentStatusForLinkResponseBody struct {
+	Result  *BatchQueryPaymentStatusForLinkResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success *bool                                             `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBody) SetResult(v *BatchQueryPaymentStatusForLinkResponseBodyResult) *BatchQueryPaymentStatusForLinkResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBody) SetSuccess(v bool) *BatchQueryPaymentStatusForLinkResponseBody {
+	s.Success = &v
+	return s
+}
+
+type BatchQueryPaymentStatusForLinkResponseBodyResult struct {
+	CorpId          *string                                                         `json:"corpId,omitempty" xml:"corpId,omitempty"`
+	InstanceId      *string                                                         `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
+	MainOrderNo     *string                                                         `json:"mainOrderNo,omitempty" xml:"mainOrderNo,omitempty"`
+	MainOrderStatus *string                                                         `json:"mainOrderStatus,omitempty" xml:"mainOrderStatus,omitempty"`
+	SubOrderList    []*BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList `json:"subOrderList,omitempty" xml:"subOrderList,omitempty" type:"Repeated"`
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResult) SetCorpId(v string) *BatchQueryPaymentStatusForLinkResponseBodyResult {
+	s.CorpId = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResult) SetInstanceId(v string) *BatchQueryPaymentStatusForLinkResponseBodyResult {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResult) SetMainOrderNo(v string) *BatchQueryPaymentStatusForLinkResponseBodyResult {
+	s.MainOrderNo = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResult) SetMainOrderStatus(v string) *BatchQueryPaymentStatusForLinkResponseBodyResult {
+	s.MainOrderStatus = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResult) SetSubOrderList(v []*BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) *BatchQueryPaymentStatusForLinkResponseBodyResult {
+	s.SubOrderList = v
+	return s
+}
+
+type BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList struct {
+	Amount           *string                                                                       `json:"amount,omitempty" xml:"amount,omitempty"`
+	CorpId           *string                                                                       `json:"corpId,omitempty" xml:"corpId,omitempty"`
+	InstanceId       *string                                                                       `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
+	OrderNo          *string                                                                       `json:"orderNo,omitempty" xml:"orderNo,omitempty"`
+	PayeeAccountInfo *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfo `json:"payeeAccountInfo,omitempty" xml:"payeeAccountInfo,omitempty" type:"Struct"`
+	PayerAccountInfo *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfo `json:"payerAccountInfo,omitempty" xml:"payerAccountInfo,omitempty" type:"Struct"`
+	PaymentStatus    *string                                                                       `json:"paymentStatus,omitempty" xml:"paymentStatus,omitempty"`
+	Remark           *string                                                                       `json:"remark,omitempty" xml:"remark,omitempty"`
+	Source           *string                                                                       `json:"source,omitempty" xml:"source,omitempty"`
+	SubOutBizNo      *string                                                                       `json:"subOutBizNo,omitempty" xml:"subOutBizNo,omitempty"`
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetAmount(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.Amount = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetCorpId(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.CorpId = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetInstanceId(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetOrderNo(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.OrderNo = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetPayeeAccountInfo(v *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfo) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.PayeeAccountInfo = v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetPayerAccountInfo(v *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfo) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.PayerAccountInfo = v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetPaymentStatus(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.PaymentStatus = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetRemark(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.Remark = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetSource(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.Source = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList) SetSubOutBizNo(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderList {
+	s.SubOutBizNo = &v
+	return s
+}
+
+type BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfo struct {
+	BankOpenDTO *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO `json:"bankOpenDTO,omitempty" xml:"bankOpenDTO,omitempty" type:"Struct"`
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfo) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfo) SetBankOpenDTO(v *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfo {
+	s.BankOpenDTO = v
+	return s
+}
+
+type BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO struct {
+	AccountName    *string `json:"accountName,omitempty" xml:"accountName,omitempty"`
+	BankBranchCode *string `json:"bankBranchCode,omitempty" xml:"bankBranchCode,omitempty"`
+	BankCardNo     *string `json:"bankCardNo,omitempty" xml:"bankCardNo,omitempty"`
+	BankName       *string `json:"bankName,omitempty" xml:"bankName,omitempty"`
+	Type           *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO) SetAccountName(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO {
+	s.AccountName = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO) SetBankBranchCode(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO {
+	s.BankBranchCode = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO) SetBankCardNo(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO {
+	s.BankCardNo = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO) SetBankName(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO {
+	s.BankName = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO) SetType(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayeeAccountInfoBankOpenDTO {
+	s.Type = &v
+	return s
+}
+
+type BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfo struct {
+	AccountType *string                                                                                  `json:"accountType,omitempty" xml:"accountType,omitempty"`
+	BankOpenDTO *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO `json:"bankOpenDTO,omitempty" xml:"bankOpenDTO,omitempty" type:"Struct"`
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfo) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfo) SetAccountType(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfo {
+	s.AccountType = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfo) SetBankOpenDTO(v *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfo {
+	s.BankOpenDTO = v
+	return s
+}
+
+type BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO struct {
+	AccountName    *string `json:"accountName,omitempty" xml:"accountName,omitempty"`
+	BankBranchCode *string `json:"bankBranchCode,omitempty" xml:"bankBranchCode,omitempty"`
+	BankBranchName *string `json:"bankBranchName,omitempty" xml:"bankBranchName,omitempty"`
+	BankCardNo     *string `json:"bankCardNo,omitempty" xml:"bankCardNo,omitempty"`
+	BankCode       *string `json:"bankCode,omitempty" xml:"bankCode,omitempty"`
+	BankName       *string `json:"bankName,omitempty" xml:"bankName,omitempty"`
+	Type           *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) SetAccountName(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO {
+	s.AccountName = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) SetBankBranchCode(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO {
+	s.BankBranchCode = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) SetBankBranchName(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO {
+	s.BankBranchName = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) SetBankCardNo(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO {
+	s.BankCardNo = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) SetBankCode(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO {
+	s.BankCode = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) SetBankName(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO {
+	s.BankName = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO) SetType(v string) *BatchQueryPaymentStatusForLinkResponseBodyResultSubOrderListPayerAccountInfoBankOpenDTO {
+	s.Type = &v
+	return s
+}
+
+type BatchQueryPaymentStatusForLinkResponse struct {
+	Headers    map[string]*string                          `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                      `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchQueryPaymentStatusForLinkResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchQueryPaymentStatusForLinkResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryPaymentStatusForLinkResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponse) SetHeaders(v map[string]*string) *BatchQueryPaymentStatusForLinkResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponse) SetStatusCode(v int32) *BatchQueryPaymentStatusForLinkResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchQueryPaymentStatusForLinkResponse) SetBody(v *BatchQueryPaymentStatusForLinkResponseBody) *BatchQueryPaymentStatusForLinkResponse {
+	s.Body = v
+	return s
+}
+
 type BatchSyncBankReceiptHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -1473,6 +1825,431 @@ func (s *ConfirmPaymentOrderResponse) SetStatusCode(v int32) *ConfirmPaymentOrde
 }
 
 func (s *ConfirmPaymentOrderResponse) SetBody(v *ConfirmPaymentOrderResponseBody) *ConfirmPaymentOrderResponse {
+	s.Body = v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderHeaders) SetCommonHeaders(v map[string]*string) *CreateBatchPaymentWaitPayOrderHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderHeaders) SetXAcsDingtalkAccessToken(v string) *CreateBatchPaymentWaitPayOrderHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderRequest struct {
+	// example:
+	//
+	// dingxxx
+	OrgId *string `json:"orgId,omitempty" xml:"orgId,omitempty"`
+	// example:
+	//
+	// xxabc
+	OutBizNo        *string                                               `json:"outBizNo,omitempty" xml:"outBizNo,omitempty"`
+	PayerAccountDTO *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO `json:"payerAccountDTO,omitempty" xml:"payerAccountDTO,omitempty" type:"Struct"`
+	// This parameter is required.
+	PaymentDetailList *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList `json:"paymentDetailList,omitempty" xml:"paymentDetailList,omitempty" type:"Struct"`
+	// This parameter is required.
+	PaymentOrderTitle *string `json:"paymentOrderTitle,omitempty" xml:"paymentOrderTitle,omitempty"`
+	// This parameter is required.
+	PaymentUserId *string `json:"paymentUserId,omitempty" xml:"paymentUserId,omitempty"`
+	Remark        *string `json:"remark,omitempty" xml:"remark,omitempty"`
+	Usage         *string `json:"usage,omitempty" xml:"usage,omitempty"`
+	// This parameter is required.
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequest) SetOrgId(v string) *CreateBatchPaymentWaitPayOrderRequest {
+	s.OrgId = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequest) SetOutBizNo(v string) *CreateBatchPaymentWaitPayOrderRequest {
+	s.OutBizNo = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequest) SetPayerAccountDTO(v *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO) *CreateBatchPaymentWaitPayOrderRequest {
+	s.PayerAccountDTO = v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequest) SetPaymentDetailList(v *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList) *CreateBatchPaymentWaitPayOrderRequest {
+	s.PaymentDetailList = v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequest) SetPaymentOrderTitle(v string) *CreateBatchPaymentWaitPayOrderRequest {
+	s.PaymentOrderTitle = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequest) SetPaymentUserId(v string) *CreateBatchPaymentWaitPayOrderRequest {
+	s.PaymentUserId = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequest) SetRemark(v string) *CreateBatchPaymentWaitPayOrderRequest {
+	s.Remark = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequest) SetUsage(v string) *CreateBatchPaymentWaitPayOrderRequest {
+	s.Usage = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequest) SetUserId(v string) *CreateBatchPaymentWaitPayOrderRequest {
+	s.UserId = &v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO struct {
+	AccountType           *string                                                          `json:"accountType,omitempty" xml:"accountType,omitempty"`
+	BankOpenDTO           *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO `json:"bankOpenDTO,omitempty" xml:"bankOpenDTO,omitempty" type:"Struct"`
+	EnterpriseAccountCode *string                                                          `json:"enterpriseAccountCode,omitempty" xml:"enterpriseAccountCode,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO) SetAccountType(v string) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO {
+	s.AccountType = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO) SetBankOpenDTO(v *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO {
+	s.BankOpenDTO = v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO) SetEnterpriseAccountCode(v string) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTO {
+	s.EnterpriseAccountCode = &v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO struct {
+	AccountName    *string `json:"accountName,omitempty" xml:"accountName,omitempty"`
+	BankBranchCode *string `json:"bankBranchCode,omitempty" xml:"bankBranchCode,omitempty"`
+	BankBranchName *string `json:"bankBranchName,omitempty" xml:"bankBranchName,omitempty"`
+	BankCardNo     *string `json:"bankCardNo,omitempty" xml:"bankCardNo,omitempty"`
+	BankCode       *string `json:"bankCode,omitempty" xml:"bankCode,omitempty"`
+	BankName       *string `json:"bankName,omitempty" xml:"bankName,omitempty"`
+	Type           *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) SetAccountName(v string) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO {
+	s.AccountName = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) SetBankBranchCode(v string) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO {
+	s.BankBranchCode = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) SetBankBranchName(v string) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO {
+	s.BankBranchName = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) SetBankCardNo(v string) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO {
+	s.BankCardNo = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) SetBankCode(v string) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO {
+	s.BankCode = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) SetBankName(v string) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO {
+	s.BankName = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO) SetType(v string) *CreateBatchPaymentWaitPayOrderRequestPayerAccountDTOBankOpenDTO {
+	s.Type = &v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderRequestPaymentDetailList struct {
+	Amount          *string                                                                `json:"amount,omitempty" xml:"amount,omitempty"`
+	PayeeAccountDTO *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTO `json:"payeeAccountDTO,omitempty" xml:"payeeAccountDTO,omitempty" type:"Struct"`
+	Remark          *string                                                                `json:"remark,omitempty" xml:"remark,omitempty"`
+	SubOutBizNo     *string                                                                `json:"subOutBizNo,omitempty" xml:"subOutBizNo,omitempty"`
+	Usage           *string                                                                `json:"usage,omitempty" xml:"usage,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPaymentDetailList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPaymentDetailList) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList) SetAmount(v string) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList {
+	s.Amount = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList) SetPayeeAccountDTO(v *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTO) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList {
+	s.PayeeAccountDTO = v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList) SetRemark(v string) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList {
+	s.Remark = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList) SetSubOutBizNo(v string) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList {
+	s.SubOutBizNo = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList) SetUsage(v string) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailList {
+	s.Usage = &v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTO struct {
+	BankOpenDTO *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO `json:"bankOpenDTO,omitempty" xml:"bankOpenDTO,omitempty" type:"Struct"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTO) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTO) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTO) SetBankOpenDTO(v *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTO {
+	s.BankOpenDTO = v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO struct {
+	AccountName    *string `json:"accountName,omitempty" xml:"accountName,omitempty"`
+	BankBranchCode *string `json:"bankBranchCode,omitempty" xml:"bankBranchCode,omitempty"`
+	BankCardNo     *string `json:"bankCardNo,omitempty" xml:"bankCardNo,omitempty"`
+	BankName       *string `json:"bankName,omitempty" xml:"bankName,omitempty"`
+	Type           *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO) SetAccountName(v string) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO {
+	s.AccountName = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO) SetBankBranchCode(v string) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO {
+	s.BankBranchCode = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO) SetBankCardNo(v string) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO {
+	s.BankCardNo = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO) SetBankName(v string) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO {
+	s.BankName = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO) SetType(v string) *CreateBatchPaymentWaitPayOrderRequestPaymentDetailListPayeeAccountDTOBankOpenDTO {
+	s.Type = &v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderResponseBody struct {
+	ErrorCode *string                                           `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg  *string                                           `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	Result    *CreateBatchPaymentWaitPayOrderResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success   *bool                                             `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBody) SetErrorCode(v string) *CreateBatchPaymentWaitPayOrderResponseBody {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBody) SetErrorMsg(v string) *CreateBatchPaymentWaitPayOrderResponseBody {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBody) SetResult(v *CreateBatchPaymentWaitPayOrderResponseBodyResult) *CreateBatchPaymentWaitPayOrderResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBody) SetSuccess(v bool) *CreateBatchPaymentWaitPayOrderResponseBody {
+	s.Success = &v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderResponseBodyResult struct {
+	Amount       *string                                                       `json:"amount,omitempty" xml:"amount,omitempty"`
+	OrderNo      *string                                                       `json:"orderNo,omitempty" xml:"orderNo,omitempty"`
+	OutBizNo     *string                                                       `json:"outBizNo,omitempty" xml:"outBizNo,omitempty"`
+	Status       *string                                                       `json:"status,omitempty" xml:"status,omitempty"`
+	SubOrderList *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList `json:"subOrderList,omitempty" xml:"subOrderList,omitempty" type:"Struct"`
+	TotalCount   *int64                                                        `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResult) SetAmount(v string) *CreateBatchPaymentWaitPayOrderResponseBodyResult {
+	s.Amount = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResult) SetOrderNo(v string) *CreateBatchPaymentWaitPayOrderResponseBodyResult {
+	s.OrderNo = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResult) SetOutBizNo(v string) *CreateBatchPaymentWaitPayOrderResponseBodyResult {
+	s.OutBizNo = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResult) SetStatus(v string) *CreateBatchPaymentWaitPayOrderResponseBodyResult {
+	s.Status = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResult) SetSubOrderList(v *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList) *CreateBatchPaymentWaitPayOrderResponseBodyResult {
+	s.SubOrderList = v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResult) SetTotalCount(v int64) *CreateBatchPaymentWaitPayOrderResponseBodyResult {
+	s.TotalCount = &v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList struct {
+	Amount      *string `json:"amount,omitempty" xml:"amount,omitempty"`
+	OrderNo     *string `json:"orderNo,omitempty" xml:"orderNo,omitempty"`
+	Status      *string `json:"status,omitempty" xml:"status,omitempty"`
+	SubOutBizNo *string `json:"subOutBizNo,omitempty" xml:"subOutBizNo,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList) SetAmount(v string) *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList {
+	s.Amount = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList) SetOrderNo(v string) *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList {
+	s.OrderNo = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList) SetStatus(v string) *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList {
+	s.Status = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList) SetSubOutBizNo(v string) *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList {
+	s.SubOutBizNo = &v
+	return s
+}
+
+type CreateBatchPaymentWaitPayOrderResponse struct {
+	Headers    map[string]*string                          `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                      `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateBatchPaymentWaitPayOrderResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateBatchPaymentWaitPayOrderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBatchPaymentWaitPayOrderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponse) SetHeaders(v map[string]*string) *CreateBatchPaymentWaitPayOrderResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponse) SetStatusCode(v int32) *CreateBatchPaymentWaitPayOrderResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateBatchPaymentWaitPayOrderResponse) SetBody(v *CreateBatchPaymentWaitPayOrderResponseBody) *CreateBatchPaymentWaitPayOrderResponse {
 	s.Body = v
 	return s
 }
@@ -5055,6 +5832,7 @@ func (s *QueryAccountTradeByPageResponseBody) SetTotalCount(v int64) *QueryAccou
 
 type QueryAccountTradeByPageResponseBodyResult struct {
 	Balance          *string                                               `json:"balance,omitempty" xml:"balance,omitempty"`
+	Comments         *string                                               `json:"comments,omitempty" xml:"comments,omitempty"`
 	DetailId         *string                                               `json:"detailId,omitempty" xml:"detailId,omitempty"`
 	InstanceId       *string                                               `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
 	InstanceTitle    *string                                               `json:"instanceTitle,omitempty" xml:"instanceTitle,omitempty"`
@@ -5063,6 +5841,7 @@ type QueryAccountTradeByPageResponseBodyResult struct {
 	OtherAccountNo   *string                                               `json:"otherAccountNo,omitempty" xml:"otherAccountNo,omitempty"`
 	ReceiptFile      *QueryAccountTradeByPageResponseBodyResultReceiptFile `json:"receiptFile,omitempty" xml:"receiptFile,omitempty" type:"Struct"`
 	Remark           *string                                               `json:"remark,omitempty" xml:"remark,omitempty"`
+	Summary          *string                                               `json:"summary,omitempty" xml:"summary,omitempty"`
 	TradeAmount      *string                                               `json:"tradeAmount,omitempty" xml:"tradeAmount,omitempty"`
 	TradeNo          *string                                               `json:"tradeNo,omitempty" xml:"tradeNo,omitempty"`
 	TradeTime        *int64                                                `json:"tradeTime,omitempty" xml:"tradeTime,omitempty"`
@@ -5080,6 +5859,11 @@ func (s QueryAccountTradeByPageResponseBodyResult) GoString() string {
 
 func (s *QueryAccountTradeByPageResponseBodyResult) SetBalance(v string) *QueryAccountTradeByPageResponseBodyResult {
 	s.Balance = &v
+	return s
+}
+
+func (s *QueryAccountTradeByPageResponseBodyResult) SetComments(v string) *QueryAccountTradeByPageResponseBodyResult {
+	s.Comments = &v
 	return s
 }
 
@@ -5120,6 +5904,11 @@ func (s *QueryAccountTradeByPageResponseBodyResult) SetReceiptFile(v *QueryAccou
 
 func (s *QueryAccountTradeByPageResponseBodyResult) SetRemark(v string) *QueryAccountTradeByPageResponseBodyResult {
 	s.Remark = &v
+	return s
+}
+
+func (s *QueryAccountTradeByPageResponseBodyResult) SetSummary(v string) *QueryAccountTradeByPageResponseBodyResult {
+	s.Summary = &v
 	return s
 }
 
@@ -5329,6 +6118,159 @@ func (s *QueryAlipayUserIdResponse) SetStatusCode(v int32) *QueryAlipayUserIdRes
 }
 
 func (s *QueryAlipayUserIdResponse) SetBody(v *QueryAlipayUserIdResponseBody) *QueryAlipayUserIdResponse {
+	s.Body = v
+	return s
+}
+
+type QueryAttachmentHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryAttachmentHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAttachmentHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAttachmentHeaders) SetCommonHeaders(v map[string]*string) *QueryAttachmentHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryAttachmentHeaders) SetXAcsDingtalkAccessToken(v string) *QueryAttachmentHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryAttachmentRequest struct {
+	AttachmentType *string `json:"attachmentType,omitempty" xml:"attachmentType,omitempty"`
+	// This parameter is required.
+	BusinessId *string `json:"businessId,omitempty" xml:"businessId,omitempty"`
+	// This parameter is required.
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s QueryAttachmentRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAttachmentRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAttachmentRequest) SetAttachmentType(v string) *QueryAttachmentRequest {
+	s.AttachmentType = &v
+	return s
+}
+
+func (s *QueryAttachmentRequest) SetBusinessId(v string) *QueryAttachmentRequest {
+	s.BusinessId = &v
+	return s
+}
+
+func (s *QueryAttachmentRequest) SetUserId(v string) *QueryAttachmentRequest {
+	s.UserId = &v
+	return s
+}
+
+type QueryAttachmentResponseBody struct {
+	AttachmentList    []*QueryAttachmentResponseBodyAttachmentList `json:"attachmentList,omitempty" xml:"attachmentList,omitempty" type:"Repeated"`
+	ProcessInstanceId *string                                      `json:"processInstanceId,omitempty" xml:"processInstanceId,omitempty"`
+}
+
+func (s QueryAttachmentResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAttachmentResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAttachmentResponseBody) SetAttachmentList(v []*QueryAttachmentResponseBodyAttachmentList) *QueryAttachmentResponseBody {
+	s.AttachmentList = v
+	return s
+}
+
+func (s *QueryAttachmentResponseBody) SetProcessInstanceId(v string) *QueryAttachmentResponseBody {
+	s.ProcessInstanceId = &v
+	return s
+}
+
+type QueryAttachmentResponseBodyAttachmentList struct {
+	AttachmentType *string `json:"attachmentType,omitempty" xml:"attachmentType,omitempty"`
+	DownloadUrl    *string `json:"downloadUrl,omitempty" xml:"downloadUrl,omitempty"`
+	FileName       *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	FileSize       *string `json:"fileSize,omitempty" xml:"fileSize,omitempty"`
+	FileType       *string `json:"fileType,omitempty" xml:"fileType,omitempty"`
+	Location       *string `json:"location,omitempty" xml:"location,omitempty"`
+}
+
+func (s QueryAttachmentResponseBodyAttachmentList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAttachmentResponseBodyAttachmentList) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAttachmentResponseBodyAttachmentList) SetAttachmentType(v string) *QueryAttachmentResponseBodyAttachmentList {
+	s.AttachmentType = &v
+	return s
+}
+
+func (s *QueryAttachmentResponseBodyAttachmentList) SetDownloadUrl(v string) *QueryAttachmentResponseBodyAttachmentList {
+	s.DownloadUrl = &v
+	return s
+}
+
+func (s *QueryAttachmentResponseBodyAttachmentList) SetFileName(v string) *QueryAttachmentResponseBodyAttachmentList {
+	s.FileName = &v
+	return s
+}
+
+func (s *QueryAttachmentResponseBodyAttachmentList) SetFileSize(v string) *QueryAttachmentResponseBodyAttachmentList {
+	s.FileSize = &v
+	return s
+}
+
+func (s *QueryAttachmentResponseBodyAttachmentList) SetFileType(v string) *QueryAttachmentResponseBodyAttachmentList {
+	s.FileType = &v
+	return s
+}
+
+func (s *QueryAttachmentResponseBodyAttachmentList) SetLocation(v string) *QueryAttachmentResponseBodyAttachmentList {
+	s.Location = &v
+	return s
+}
+
+type QueryAttachmentResponse struct {
+	Headers    map[string]*string           `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                       `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryAttachmentResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryAttachmentResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAttachmentResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAttachmentResponse) SetHeaders(v map[string]*string) *QueryAttachmentResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryAttachmentResponse) SetStatusCode(v int32) *QueryAttachmentResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryAttachmentResponse) SetBody(v *QueryAttachmentResponseBody) *QueryAttachmentResponse {
 	s.Body = v
 	return s
 }
@@ -7356,6 +8298,226 @@ func (s *QueryPaymentBenefitResponse) SetStatusCode(v int32) *QueryPaymentBenefi
 }
 
 func (s *QueryPaymentBenefitResponse) SetBody(v *QueryPaymentBenefitResponseBody) *QueryPaymentBenefitResponse {
+	s.Body = v
+	return s
+}
+
+type QueryPaymentBenefitClientIdHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryPaymentBenefitClientIdHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPaymentBenefitClientIdHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryPaymentBenefitClientIdHeaders) SetCommonHeaders(v map[string]*string) *QueryPaymentBenefitClientIdHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdHeaders) SetXAcsDingtalkAccessToken(v string) *QueryPaymentBenefitClientIdHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryPaymentBenefitClientIdRequest struct {
+	// This parameter is required.
+	QueryPaymentBenefitRequest *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest `json:"queryPaymentBenefitRequest,omitempty" xml:"queryPaymentBenefitRequest,omitempty" type:"Struct"`
+}
+
+func (s QueryPaymentBenefitClientIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPaymentBenefitClientIdRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryPaymentBenefitClientIdRequest) SetQueryPaymentBenefitRequest(v *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) *QueryPaymentBenefitClientIdRequest {
+	s.QueryPaymentBenefitRequest = v
+	return s
+}
+
+type QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest struct {
+	// This parameter is required.
+	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
+	// This parameter is required.
+	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
+	// This parameter is required.
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) SetClientId(v string) *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest {
+	s.ClientId = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) SetCorpId(v string) *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) SetUserId(v string) *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest {
+	s.UserId = &v
+	return s
+}
+
+type QueryPaymentBenefitClientIdShrinkRequest struct {
+	// This parameter is required.
+	QueryPaymentBenefitRequestShrink *string `json:"queryPaymentBenefitRequest,omitempty" xml:"queryPaymentBenefitRequest,omitempty"`
+}
+
+func (s QueryPaymentBenefitClientIdShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPaymentBenefitClientIdShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryPaymentBenefitClientIdShrinkRequest) SetQueryPaymentBenefitRequestShrink(v string) *QueryPaymentBenefitClientIdShrinkRequest {
+	s.QueryPaymentBenefitRequestShrink = &v
+	return s
+}
+
+type QueryPaymentBenefitClientIdResponseBody struct {
+	Arguments *string                                        `json:"arguments,omitempty" xml:"arguments,omitempty"`
+	ErrorCode *string                                        `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	ErrorMsg  *string                                        `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	Result    *QueryPaymentBenefitClientIdResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success   *bool                                          `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s QueryPaymentBenefitClientIdResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPaymentBenefitClientIdResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBody) SetArguments(v string) *QueryPaymentBenefitClientIdResponseBody {
+	s.Arguments = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBody) SetErrorCode(v string) *QueryPaymentBenefitClientIdResponseBody {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBody) SetErrorMsg(v string) *QueryPaymentBenefitClientIdResponseBody {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBody) SetResult(v *QueryPaymentBenefitClientIdResponseBodyResult) *QueryPaymentBenefitClientIdResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBody) SetSuccess(v bool) *QueryPaymentBenefitClientIdResponseBody {
+	s.Success = &v
+	return s
+}
+
+type QueryPaymentBenefitClientIdResponseBodyResult struct {
+	CompanyEnableCount     *int64 `json:"companyEnableCount,omitempty" xml:"companyEnableCount,omitempty"`
+	CompanyPayEnableCount  *int64 `json:"companyPayEnableCount,omitempty" xml:"companyPayEnableCount,omitempty"`
+	CompanyPayUsedCount    *int64 `json:"companyPayUsedCount,omitempty" xml:"companyPayUsedCount,omitempty"`
+	CompanyUsedCount       *int64 `json:"companyUsedCount,omitempty" xml:"companyUsedCount,omitempty"`
+	PersonEnableCount      *int64 `json:"personEnableCount,omitempty" xml:"personEnableCount,omitempty"`
+	PersonUsedCount        *int64 `json:"personUsedCount,omitempty" xml:"personUsedCount,omitempty"`
+	PersonalPayEnableCount *int64 `json:"personalPayEnableCount,omitempty" xml:"personalPayEnableCount,omitempty"`
+	PersonalPayUsedCount   *int64 `json:"personalPayUsedCount,omitempty" xml:"personalPayUsedCount,omitempty"`
+}
+
+func (s QueryPaymentBenefitClientIdResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPaymentBenefitClientIdResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBodyResult) SetCompanyEnableCount(v int64) *QueryPaymentBenefitClientIdResponseBodyResult {
+	s.CompanyEnableCount = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBodyResult) SetCompanyPayEnableCount(v int64) *QueryPaymentBenefitClientIdResponseBodyResult {
+	s.CompanyPayEnableCount = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBodyResult) SetCompanyPayUsedCount(v int64) *QueryPaymentBenefitClientIdResponseBodyResult {
+	s.CompanyPayUsedCount = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBodyResult) SetCompanyUsedCount(v int64) *QueryPaymentBenefitClientIdResponseBodyResult {
+	s.CompanyUsedCount = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBodyResult) SetPersonEnableCount(v int64) *QueryPaymentBenefitClientIdResponseBodyResult {
+	s.PersonEnableCount = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBodyResult) SetPersonUsedCount(v int64) *QueryPaymentBenefitClientIdResponseBodyResult {
+	s.PersonUsedCount = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBodyResult) SetPersonalPayEnableCount(v int64) *QueryPaymentBenefitClientIdResponseBodyResult {
+	s.PersonalPayEnableCount = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponseBodyResult) SetPersonalPayUsedCount(v int64) *QueryPaymentBenefitClientIdResponseBodyResult {
+	s.PersonalPayUsedCount = &v
+	return s
+}
+
+type QueryPaymentBenefitClientIdResponse struct {
+	Headers    map[string]*string                       `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                   `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryPaymentBenefitClientIdResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryPaymentBenefitClientIdResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPaymentBenefitClientIdResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryPaymentBenefitClientIdResponse) SetHeaders(v map[string]*string) *QueryPaymentBenefitClientIdResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponse) SetStatusCode(v int32) *QueryPaymentBenefitClientIdResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryPaymentBenefitClientIdResponse) SetBody(v *QueryPaymentBenefitClientIdResponseBody) *QueryPaymentBenefitClientIdResponse {
 	s.Body = v
 	return s
 }
@@ -9557,6 +10719,210 @@ func (s *QueryReceiptForInvoiceResponse) SetBody(v *QueryReceiptForInvoiceRespon
 	return s
 }
 
+type QueryReceiptsByPageHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryReceiptsByPageHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryReceiptsByPageHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryReceiptsByPageHeaders) SetCommonHeaders(v map[string]*string) *QueryReceiptsByPageHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryReceiptsByPageHeaders) SetXAcsDingtalkAccessToken(v string) *QueryReceiptsByPageHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryReceiptsByPageRequest struct {
+	EndTime         *int64    `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	ModelIds        []*string `json:"modelIds,omitempty" xml:"modelIds,omitempty" type:"Repeated"`
+	PageIndex       *int64    `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
+	PageSize        *int64    `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+	StartTime       *int64    `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TimeFilterField *string   `json:"timeFilterField,omitempty" xml:"timeFilterField,omitempty"`
+}
+
+func (s QueryReceiptsByPageRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryReceiptsByPageRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryReceiptsByPageRequest) SetEndTime(v int64) *QueryReceiptsByPageRequest {
+	s.EndTime = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageRequest) SetModelIds(v []*string) *QueryReceiptsByPageRequest {
+	s.ModelIds = v
+	return s
+}
+
+func (s *QueryReceiptsByPageRequest) SetPageIndex(v int64) *QueryReceiptsByPageRequest {
+	s.PageIndex = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageRequest) SetPageSize(v int64) *QueryReceiptsByPageRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageRequest) SetStartTime(v int64) *QueryReceiptsByPageRequest {
+	s.StartTime = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageRequest) SetTimeFilterField(v string) *QueryReceiptsByPageRequest {
+	s.TimeFilterField = &v
+	return s
+}
+
+type QueryReceiptsByPageShrinkRequest struct {
+	EndTime         *int64  `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	ModelIdsShrink  *string `json:"modelIds,omitempty" xml:"modelIds,omitempty"`
+	PageIndex       *int64  `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
+	PageSize        *int64  `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+	StartTime       *int64  `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TimeFilterField *string `json:"timeFilterField,omitempty" xml:"timeFilterField,omitempty"`
+}
+
+func (s QueryReceiptsByPageShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryReceiptsByPageShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryReceiptsByPageShrinkRequest) SetEndTime(v int64) *QueryReceiptsByPageShrinkRequest {
+	s.EndTime = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageShrinkRequest) SetModelIdsShrink(v string) *QueryReceiptsByPageShrinkRequest {
+	s.ModelIdsShrink = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageShrinkRequest) SetPageIndex(v int64) *QueryReceiptsByPageShrinkRequest {
+	s.PageIndex = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageShrinkRequest) SetPageSize(v int64) *QueryReceiptsByPageShrinkRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageShrinkRequest) SetStartTime(v int64) *QueryReceiptsByPageShrinkRequest {
+	s.StartTime = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageShrinkRequest) SetTimeFilterField(v string) *QueryReceiptsByPageShrinkRequest {
+	s.TimeFilterField = &v
+	return s
+}
+
+type QueryReceiptsByPageResponseBody struct {
+	HasMore *string                                `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
+	List    []*QueryReceiptsByPageResponseBodyList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
+}
+
+func (s QueryReceiptsByPageResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryReceiptsByPageResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryReceiptsByPageResponseBody) SetHasMore(v string) *QueryReceiptsByPageResponseBody {
+	s.HasMore = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageResponseBody) SetList(v []*QueryReceiptsByPageResponseBodyList) *QueryReceiptsByPageResponseBody {
+	s.List = v
+	return s
+}
+
+type QueryReceiptsByPageResponseBodyList struct {
+	AppId   *string `json:"appId,omitempty" xml:"appId,omitempty"`
+	Data    *string `json:"data,omitempty" xml:"data,omitempty"`
+	ModelId *string `json:"modelId,omitempty" xml:"modelId,omitempty"`
+	Source  *string `json:"source,omitempty" xml:"source,omitempty"`
+}
+
+func (s QueryReceiptsByPageResponseBodyList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryReceiptsByPageResponseBodyList) GoString() string {
+	return s.String()
+}
+
+func (s *QueryReceiptsByPageResponseBodyList) SetAppId(v string) *QueryReceiptsByPageResponseBodyList {
+	s.AppId = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageResponseBodyList) SetData(v string) *QueryReceiptsByPageResponseBodyList {
+	s.Data = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageResponseBodyList) SetModelId(v string) *QueryReceiptsByPageResponseBodyList {
+	s.ModelId = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageResponseBodyList) SetSource(v string) *QueryReceiptsByPageResponseBodyList {
+	s.Source = &v
+	return s
+}
+
+type QueryReceiptsByPageResponse struct {
+	Headers    map[string]*string               `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                           `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryReceiptsByPageResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryReceiptsByPageResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryReceiptsByPageResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryReceiptsByPageResponse) SetHeaders(v map[string]*string) *QueryReceiptsByPageResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryReceiptsByPageResponse) SetStatusCode(v int32) *QueryReceiptsByPageResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryReceiptsByPageResponse) SetBody(v *QueryReceiptsByPageResponseBody) *QueryReceiptsByPageResponse {
+	s.Body = v
+	return s
+}
+
 type QuerySupplierByPageHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -10408,6 +11774,104 @@ func (s *UpdateAuxiliaryStatusResponse) SetStatusCode(v int32) *UpdateAuxiliaryS
 }
 
 func (s *UpdateAuxiliaryStatusResponse) SetBody(v *UpdateAuxiliaryStatusResponseBody) *UpdateAuxiliaryStatusResponse {
+	s.Body = v
+	return s
+}
+
+type UpdateCurrencyRateHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s UpdateCurrencyRateHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateCurrencyRateHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateCurrencyRateHeaders) SetCommonHeaders(v map[string]*string) *UpdateCurrencyRateHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *UpdateCurrencyRateHeaders) SetXAcsDingtalkAccessToken(v string) *UpdateCurrencyRateHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type UpdateCurrencyRateRequest struct {
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	Rate *string `json:"rate,omitempty" xml:"rate,omitempty"`
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s UpdateCurrencyRateRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateCurrencyRateRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateCurrencyRateRequest) SetCode(v string) *UpdateCurrencyRateRequest {
+	s.Code = &v
+	return s
+}
+
+func (s *UpdateCurrencyRateRequest) SetRate(v string) *UpdateCurrencyRateRequest {
+	s.Rate = &v
+	return s
+}
+
+func (s *UpdateCurrencyRateRequest) SetType(v string) *UpdateCurrencyRateRequest {
+	s.Type = &v
+	return s
+}
+
+type UpdateCurrencyRateResponseBody struct {
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s UpdateCurrencyRateResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateCurrencyRateResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateCurrencyRateResponseBody) SetSuccess(v bool) *UpdateCurrencyRateResponseBody {
+	s.Success = &v
+	return s
+}
+
+type UpdateCurrencyRateResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpdateCurrencyRateResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpdateCurrencyRateResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateCurrencyRateResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateCurrencyRateResponse) SetHeaders(v map[string]*string) *UpdateCurrencyRateResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpdateCurrencyRateResponse) SetStatusCode(v int32) *UpdateCurrencyRateResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpdateCurrencyRateResponse) SetBody(v *UpdateCurrencyRateResponseBody) *UpdateCurrencyRateResponse {
 	s.Body = v
 	return s
 }
@@ -11779,6 +13243,87 @@ func (client *Client) BatchQueryPaymentRecallFile(request *BatchQueryPaymentReca
 
 // Summary:
 //
+// 批量支付单据状态查询
+//
+// @param request - BatchQueryPaymentStatusForLinkRequest
+//
+// @param headers - BatchQueryPaymentStatusForLinkHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchQueryPaymentStatusForLinkResponse
+func (client *Client) BatchQueryPaymentStatusForLinkWithOptions(request *BatchQueryPaymentStatusForLinkRequest, headers *BatchQueryPaymentStatusForLinkHeaders, runtime *util.RuntimeOptions) (_result *BatchQueryPaymentStatusForLinkResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.CorpId)) {
+		query["corpId"] = request.CorpId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.InstanceId)) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		query["userId"] = request.UserId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchQueryPaymentStatusForLink"),
+		Version:     tea.String("bizfinance_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/bizfinance/batchQueryPaymentStatus"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchQueryPaymentStatusForLinkResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量支付单据状态查询
+//
+// @param request - BatchQueryPaymentStatusForLinkRequest
+//
+// @return BatchQueryPaymentStatusForLinkResponse
+func (client *Client) BatchQueryPaymentStatusForLink(request *BatchQueryPaymentStatusForLinkRequest) (_result *BatchQueryPaymentStatusForLinkResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchQueryPaymentStatusForLinkHeaders{}
+	_result = &BatchQueryPaymentStatusForLinkResponse{}
+	_body, _err := client.BatchQueryPaymentStatusForLinkWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 批量同步银行回单
 //
 // @param request - BatchSyncBankReceiptRequest
@@ -12101,6 +13646,111 @@ func (client *Client) ConfirmPaymentOrder(request *ConfirmPaymentOrderRequest) (
 	headers := &ConfirmPaymentOrderHeaders{}
 	_result = &ConfirmPaymentOrderResponse{}
 	_body, _err := client.ConfirmPaymentOrderWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量创单对外开放接口
+//
+// @param request - CreateBatchPaymentWaitPayOrderRequest
+//
+// @param headers - CreateBatchPaymentWaitPayOrderHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateBatchPaymentWaitPayOrderResponse
+func (client *Client) CreateBatchPaymentWaitPayOrderWithOptions(request *CreateBatchPaymentWaitPayOrderRequest, headers *CreateBatchPaymentWaitPayOrderHeaders, runtime *util.RuntimeOptions) (_result *CreateBatchPaymentWaitPayOrderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.OrgId)) {
+		body["orgId"] = request.OrgId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.OutBizNo)) {
+		body["outBizNo"] = request.OutBizNo
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PayerAccountDTO)) {
+		body["payerAccountDTO"] = request.PayerAccountDTO
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PaymentDetailList)) {
+		body["paymentDetailList"] = request.PaymentDetailList
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PaymentOrderTitle)) {
+		body["paymentOrderTitle"] = request.PaymentOrderTitle
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PaymentUserId)) {
+		body["paymentUserId"] = request.PaymentUserId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Remark)) {
+		body["remark"] = request.Remark
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Usage)) {
+		body["usage"] = request.Usage
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		body["userId"] = request.UserId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateBatchPaymentWaitPayOrder"),
+		Version:     tea.String("bizfinance_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/bizfinance/createBatchPaymentOrder"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateBatchPaymentWaitPayOrderResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量创单对外开放接口
+//
+// @param request - CreateBatchPaymentWaitPayOrderRequest
+//
+// @return CreateBatchPaymentWaitPayOrderResponse
+func (client *Client) CreateBatchPaymentWaitPayOrder(request *CreateBatchPaymentWaitPayOrderRequest) (_result *CreateBatchPaymentWaitPayOrderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &CreateBatchPaymentWaitPayOrderHeaders{}
+	_result = &CreateBatchPaymentWaitPayOrderResponse{}
+	_body, _err := client.CreateBatchPaymentWaitPayOrderWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13922,6 +15572,87 @@ func (client *Client) QueryAlipayUserId(request *QueryAlipayUserIdRequest) (_res
 
 // Summary:
 //
+// 查询审批单上的附件和发票
+//
+// @param request - QueryAttachmentRequest
+//
+// @param headers - QueryAttachmentHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryAttachmentResponse
+func (client *Client) QueryAttachmentWithOptions(request *QueryAttachmentRequest, headers *QueryAttachmentHeaders, runtime *util.RuntimeOptions) (_result *QueryAttachmentResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.AttachmentType)) {
+		query["attachmentType"] = request.AttachmentType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.BusinessId)) {
+		query["businessId"] = request.BusinessId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		query["userId"] = request.UserId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryAttachment"),
+		Version:     tea.String("bizfinance_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/bizfinance/receipts/attachment"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryAttachmentResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询审批单上的附件和发票
+//
+// @param request - QueryAttachmentRequest
+//
+// @return QueryAttachmentResponse
+func (client *Client) QueryAttachment(request *QueryAttachmentRequest) (_result *QueryAttachmentResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryAttachmentHeaders{}
+	_result = &QueryAttachmentResponse{}
+	_body, _err := client.QueryAttachmentWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 查询银行列表
 //
 // @param headers - QueryBankHeaders
@@ -14960,6 +16691,85 @@ func (client *Client) QueryPaymentBenefit(request *QueryPaymentBenefitRequest) (
 
 // Summary:
 //
+// 支付笔数/主体权益查询
+//
+// @param tmpReq - QueryPaymentBenefitClientIdRequest
+//
+// @param headers - QueryPaymentBenefitClientIdHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryPaymentBenefitClientIdResponse
+func (client *Client) QueryPaymentBenefitClientIdWithOptions(tmpReq *QueryPaymentBenefitClientIdRequest, headers *QueryPaymentBenefitClientIdHeaders, runtime *util.RuntimeOptions) (_result *QueryPaymentBenefitClientIdResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
+	if _err != nil {
+		return _result, _err
+	}
+	request := &QueryPaymentBenefitClientIdShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.QueryPaymentBenefitRequest)) {
+		request.QueryPaymentBenefitRequestShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.QueryPaymentBenefitRequest, tea.String("queryPaymentBenefitRequest"), tea.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.QueryPaymentBenefitRequestShrink)) {
+		query["queryPaymentBenefitRequest"] = request.QueryPaymentBenefitRequestShrink
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryPaymentBenefitClientId"),
+		Version:     tea.String("bizfinance_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/bizfinance/query/benefit"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryPaymentBenefitClientIdResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 支付笔数/主体权益查询
+//
+// @param request - QueryPaymentBenefitClientIdRequest
+//
+// @return QueryPaymentBenefitClientIdResponse
+func (client *Client) QueryPaymentBenefitClientId(request *QueryPaymentBenefitClientIdRequest) (_result *QueryPaymentBenefitClientIdResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryPaymentBenefitClientIdHeaders{}
+	_result = &QueryPaymentBenefitClientIdResponse{}
+	_body, _err := client.QueryPaymentBenefitClientIdWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 查询智能财务支付订单信息
 //
 // @param tmpReq - QueryPaymentOrderDetailRequest
@@ -15655,6 +17465,105 @@ func (client *Client) QueryReceiptForInvoice(request *QueryReceiptForInvoiceRequ
 
 // Summary:
 //
+// 分页获取智能财务单据详情列表
+//
+// @param tmpReq - QueryReceiptsByPageRequest
+//
+// @param headers - QueryReceiptsByPageHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryReceiptsByPageResponse
+func (client *Client) QueryReceiptsByPageWithOptions(tmpReq *QueryReceiptsByPageRequest, headers *QueryReceiptsByPageHeaders, runtime *util.RuntimeOptions) (_result *QueryReceiptsByPageResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
+	if _err != nil {
+		return _result, _err
+	}
+	request := &QueryReceiptsByPageShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.ModelIds)) {
+		request.ModelIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ModelIds, tea.String("modelIds"), tea.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.EndTime)) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ModelIdsShrink)) {
+		query["modelIds"] = request.ModelIdsShrink
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PageIndex)) {
+		query["pageIndex"] = request.PageIndex
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PageSize)) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StartTime)) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TimeFilterField)) {
+		query["timeFilterField"] = request.TimeFilterField
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryReceiptsByPage"),
+		Version:     tea.String("bizfinance_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/bizfinance/receipts"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryReceiptsByPageResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页获取智能财务单据详情列表
+//
+// @param request - QueryReceiptsByPageRequest
+//
+// @return QueryReceiptsByPageResponse
+func (client *Client) QueryReceiptsByPage(request *QueryReceiptsByPageRequest) (_result *QueryReceiptsByPageResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryReceiptsByPageHeaders{}
+	_result = &QueryReceiptsByPageResponse{}
+	_body, _err := client.QueryReceiptsByPageWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 分页批量获取智能财务应用内维护的供应商信息
 //
 // @param request - QuerySupplierByPageRequest
@@ -16126,6 +18035,87 @@ func (client *Client) UpdateAuxiliaryStatus(request *UpdateAuxiliaryStatusReques
 	headers := &UpdateAuxiliaryStatusHeaders{}
 	_result = &UpdateAuxiliaryStatusResponse{}
 	_body, _err := client.UpdateAuxiliaryStatusWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新币种税率
+//
+// @param request - UpdateCurrencyRateRequest
+//
+// @param headers - UpdateCurrencyRateHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateCurrencyRateResponse
+func (client *Client) UpdateCurrencyRateWithOptions(request *UpdateCurrencyRateRequest, headers *UpdateCurrencyRateHeaders, runtime *util.RuntimeOptions) (_result *UpdateCurrencyRateResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Code)) {
+		query["code"] = request.Code
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Rate)) {
+		query["rate"] = request.Rate
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Type)) {
+		query["type"] = request.Type
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpdateCurrencyRate"),
+		Version:     tea.String("bizfinance_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/bizfinance/currency/updateRate"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpdateCurrencyRateResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新币种税率
+//
+// @param request - UpdateCurrencyRateRequest
+//
+// @return UpdateCurrencyRateResponse
+func (client *Client) UpdateCurrencyRate(request *UpdateCurrencyRateRequest) (_result *UpdateCurrencyRateResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &UpdateCurrencyRateHeaders{}
+	_result = &UpdateCurrencyRateResponse{}
+	_body, _err := client.UpdateCurrencyRateWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
