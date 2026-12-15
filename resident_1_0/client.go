@@ -1291,6 +1291,17 @@ func (s *GetIndustryTypeHeaders) SetXAcsDingtalkAccessToken(v string) *GetIndust
 	return s
 }
 
+type GetIndustryTypeRequest struct {
+}
+
+func (s GetIndustryTypeRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetIndustryTypeRequest) GoString() string {
+	return s.String()
+}
+
 type GetIndustryTypeResponseBody struct {
 	// This parameter is required.
 	//
@@ -4621,6 +4632,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -5465,12 +5477,18 @@ func (client *Client) GetConversationId(request *GetConversationIdRequest) (_res
 //
 // 获取组织的行业类型
 //
+// @param request - GetIndustryTypeRequest
+//
 // @param headers - GetIndustryTypeHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetIndustryTypeResponse
-func (client *Client) GetIndustryTypeWithOptions(headers *GetIndustryTypeHeaders, runtime *util.RuntimeOptions) (_result *GetIndustryTypeResponse, _err error) {
+func (client *Client) GetIndustryTypeWithOptions(request *GetIndustryTypeRequest, headers *GetIndustryTypeHeaders, runtime *util.RuntimeOptions) (_result *GetIndustryTypeResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5507,12 +5525,14 @@ func (client *Client) GetIndustryTypeWithOptions(headers *GetIndustryTypeHeaders
 //
 // 获取组织的行业类型
 //
+// @param request - GetIndustryTypeRequest
+//
 // @return GetIndustryTypeResponse
-func (client *Client) GetIndustryType() (_result *GetIndustryTypeResponse, _err error) {
+func (client *Client) GetIndustryType(request *GetIndustryTypeRequest) (_result *GetIndustryTypeResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetIndustryTypeHeaders{}
 	_result = &GetIndustryTypeResponse{}
-	_body, _err := client.GetIndustryTypeWithOptions(headers, runtime)
+	_body, _err := client.GetIndustryTypeWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

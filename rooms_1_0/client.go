@@ -1454,6 +1454,17 @@ func (s *QueryDeviceCustomTemplateHeaders) SetXAcsDingtalkAccessToken(v string) 
 	return s
 }
 
+type QueryDeviceCustomTemplateRequest struct {
+}
+
+func (s QueryDeviceCustomTemplateRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDeviceCustomTemplateRequest) GoString() string {
+	return s.String()
+}
+
 type QueryDeviceCustomTemplateResponseBody struct {
 	Result *QueryDeviceCustomTemplateResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
 }
@@ -1735,6 +1746,17 @@ func (s *QueryDeviceCustomTemplateListHeaders) SetCommonHeaders(v map[string]*st
 func (s *QueryDeviceCustomTemplateListHeaders) SetXAcsDingtalkAccessToken(v string) *QueryDeviceCustomTemplateListHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryDeviceCustomTemplateListRequest struct {
+}
+
+func (s QueryDeviceCustomTemplateListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDeviceCustomTemplateListRequest) GoString() string {
+	return s.String()
 }
 
 type QueryDeviceCustomTemplateListResponseBody struct {
@@ -5192,6 +5214,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -6104,12 +6127,18 @@ func (client *Client) DeleteMeetingRoomGroup(groupId *string, request *DeleteMee
 //
 // 查询自定义屏幕模板
 //
+// @param request - QueryDeviceCustomTemplateRequest
+//
 // @param headers - QueryDeviceCustomTemplateHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryDeviceCustomTemplateResponse
-func (client *Client) QueryDeviceCustomTemplateWithOptions(templateId *string, headers *QueryDeviceCustomTemplateHeaders, runtime *util.RuntimeOptions) (_result *QueryDeviceCustomTemplateResponse, _err error) {
+func (client *Client) QueryDeviceCustomTemplateWithOptions(templateId *string, request *QueryDeviceCustomTemplateRequest, headers *QueryDeviceCustomTemplateHeaders, runtime *util.RuntimeOptions) (_result *QueryDeviceCustomTemplateResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -6146,12 +6175,14 @@ func (client *Client) QueryDeviceCustomTemplateWithOptions(templateId *string, h
 //
 // 查询自定义屏幕模板
 //
+// @param request - QueryDeviceCustomTemplateRequest
+//
 // @return QueryDeviceCustomTemplateResponse
-func (client *Client) QueryDeviceCustomTemplate(templateId *string) (_result *QueryDeviceCustomTemplateResponse, _err error) {
+func (client *Client) QueryDeviceCustomTemplate(templateId *string, request *QueryDeviceCustomTemplateRequest) (_result *QueryDeviceCustomTemplateResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryDeviceCustomTemplateHeaders{}
 	_result = &QueryDeviceCustomTemplateResponse{}
-	_body, _err := client.QueryDeviceCustomTemplateWithOptions(templateId, headers, runtime)
+	_body, _err := client.QueryDeviceCustomTemplateWithOptions(templateId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6163,12 +6194,18 @@ func (client *Client) QueryDeviceCustomTemplate(templateId *string) (_result *Qu
 //
 // 查询自定义屏幕模板列表
 //
+// @param request - QueryDeviceCustomTemplateListRequest
+//
 // @param headers - QueryDeviceCustomTemplateListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryDeviceCustomTemplateListResponse
-func (client *Client) QueryDeviceCustomTemplateListWithOptions(headers *QueryDeviceCustomTemplateListHeaders, runtime *util.RuntimeOptions) (_result *QueryDeviceCustomTemplateListResponse, _err error) {
+func (client *Client) QueryDeviceCustomTemplateListWithOptions(request *QueryDeviceCustomTemplateListRequest, headers *QueryDeviceCustomTemplateListHeaders, runtime *util.RuntimeOptions) (_result *QueryDeviceCustomTemplateListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -6205,12 +6242,14 @@ func (client *Client) QueryDeviceCustomTemplateListWithOptions(headers *QueryDev
 //
 // 查询自定义屏幕模板列表
 //
+// @param request - QueryDeviceCustomTemplateListRequest
+//
 // @return QueryDeviceCustomTemplateListResponse
-func (client *Client) QueryDeviceCustomTemplateList() (_result *QueryDeviceCustomTemplateListResponse, _err error) {
+func (client *Client) QueryDeviceCustomTemplateList(request *QueryDeviceCustomTemplateListRequest) (_result *QueryDeviceCustomTemplateListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryDeviceCustomTemplateListHeaders{}
 	_result = &QueryDeviceCustomTemplateListResponse{}
-	_body, _err := client.QueryDeviceCustomTemplateListWithOptions(headers, runtime)
+	_body, _err := client.QueryDeviceCustomTemplateListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

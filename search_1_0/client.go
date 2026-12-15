@@ -318,6 +318,17 @@ func (s *DeleteSearchItemHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteSe
 	return s
 }
 
+type DeleteSearchItemRequest struct {
+}
+
+func (s DeleteSearchItemRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSearchItemRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteSearchItemResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -364,6 +375,17 @@ func (s *DeleteSearchTabHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteSea
 	return s
 }
 
+type DeleteSearchTabRequest struct {
+}
+
+func (s DeleteSearchTabRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSearchTabRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteSearchTabResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -408,6 +430,17 @@ func (s *GetSearchItemHeaders) SetCommonHeaders(v map[string]*string) *GetSearch
 func (s *GetSearchItemHeaders) SetXAcsDingtalkAccessToken(v string) *GetSearchItemHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetSearchItemRequest struct {
+}
+
+func (s GetSearchItemRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSearchItemRequest) GoString() string {
+	return s.String()
 }
 
 type GetSearchItemResponseBody struct {
@@ -850,6 +883,17 @@ func (s *GetSearchTabHeaders) SetXAcsDingtalkAccessToken(v string) *GetSearchTab
 	return s
 }
 
+type GetSearchTabRequest struct {
+}
+
+func (s GetSearchTabRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSearchTabRequest) GoString() string {
+	return s.String()
+}
+
 type GetSearchTabResponseBody struct {
 	DarkIcon *string `json:"darkIcon,omitempty" xml:"darkIcon,omitempty"`
 	// This parameter is required.
@@ -1127,6 +1171,17 @@ func (s *ListSearchTabsByOrgIdHeaders) SetXAcsDingtalkAccessToken(v string) *Lis
 	return s
 }
 
+type ListSearchTabsByOrgIdRequest struct {
+}
+
+func (s ListSearchTabsByOrgIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSearchTabsByOrgIdRequest) GoString() string {
+	return s.String()
+}
+
 type ListSearchTabsByOrgIdResponseBody struct {
 	// This parameter is required.
 	SearchTabResult []*ListSearchTabsByOrgIdResponseBodySearchTabResult `json:"searchTabResult,omitempty" xml:"searchTabResult,omitempty" type:"Repeated"`
@@ -1394,6 +1449,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1578,12 +1634,18 @@ func (client *Client) CreateSearchTab(request *CreateSearchTabRequest) (_result 
 //
 // 从指定的数据源中删除一条数据项
 //
+// @param request - DeleteSearchItemRequest
+//
 // @param headers - DeleteSearchItemHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteSearchItemResponse
-func (client *Client) DeleteSearchItemWithOptions(tabId *string, itemId *string, headers *DeleteSearchItemHeaders, runtime *util.RuntimeOptions) (_result *DeleteSearchItemResponse, _err error) {
+func (client *Client) DeleteSearchItemWithOptions(tabId *string, itemId *string, request *DeleteSearchItemRequest, headers *DeleteSearchItemHeaders, runtime *util.RuntimeOptions) (_result *DeleteSearchItemResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1620,12 +1682,14 @@ func (client *Client) DeleteSearchItemWithOptions(tabId *string, itemId *string,
 //
 // 从指定的数据源中删除一条数据项
 //
+// @param request - DeleteSearchItemRequest
+//
 // @return DeleteSearchItemResponse
-func (client *Client) DeleteSearchItem(tabId *string, itemId *string) (_result *DeleteSearchItemResponse, _err error) {
+func (client *Client) DeleteSearchItem(tabId *string, itemId *string, request *DeleteSearchItemRequest) (_result *DeleteSearchItemResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteSearchItemHeaders{}
 	_result = &DeleteSearchItemResponse{}
-	_body, _err := client.DeleteSearchItemWithOptions(tabId, itemId, headers, runtime)
+	_body, _err := client.DeleteSearchItemWithOptions(tabId, itemId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1637,12 +1701,18 @@ func (client *Client) DeleteSearchItem(tabId *string, itemId *string) (_result *
 //
 // 删除搜索数据源
 //
+// @param request - DeleteSearchTabRequest
+//
 // @param headers - DeleteSearchTabHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteSearchTabResponse
-func (client *Client) DeleteSearchTabWithOptions(tabId *string, headers *DeleteSearchTabHeaders, runtime *util.RuntimeOptions) (_result *DeleteSearchTabResponse, _err error) {
+func (client *Client) DeleteSearchTabWithOptions(tabId *string, request *DeleteSearchTabRequest, headers *DeleteSearchTabHeaders, runtime *util.RuntimeOptions) (_result *DeleteSearchTabResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1679,12 +1749,14 @@ func (client *Client) DeleteSearchTabWithOptions(tabId *string, headers *DeleteS
 //
 // 删除搜索数据源
 //
+// @param request - DeleteSearchTabRequest
+//
 // @return DeleteSearchTabResponse
-func (client *Client) DeleteSearchTab(tabId *string) (_result *DeleteSearchTabResponse, _err error) {
+func (client *Client) DeleteSearchTab(tabId *string, request *DeleteSearchTabRequest) (_result *DeleteSearchTabResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteSearchTabHeaders{}
 	_result = &DeleteSearchTabResponse{}
-	_body, _err := client.DeleteSearchTabWithOptions(tabId, headers, runtime)
+	_body, _err := client.DeleteSearchTabWithOptions(tabId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1696,12 +1768,18 @@ func (client *Client) DeleteSearchTab(tabId *string) (_result *DeleteSearchTabRe
 //
 // 获取指定数据源中的一条数据项
 //
+// @param request - GetSearchItemRequest
+//
 // @param headers - GetSearchItemHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSearchItemResponse
-func (client *Client) GetSearchItemWithOptions(tabId *string, itemId *string, headers *GetSearchItemHeaders, runtime *util.RuntimeOptions) (_result *GetSearchItemResponse, _err error) {
+func (client *Client) GetSearchItemWithOptions(tabId *string, itemId *string, request *GetSearchItemRequest, headers *GetSearchItemHeaders, runtime *util.RuntimeOptions) (_result *GetSearchItemResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1738,12 +1816,14 @@ func (client *Client) GetSearchItemWithOptions(tabId *string, itemId *string, he
 //
 // 获取指定数据源中的一条数据项
 //
+// @param request - GetSearchItemRequest
+//
 // @return GetSearchItemResponse
-func (client *Client) GetSearchItem(tabId *string, itemId *string) (_result *GetSearchItemResponse, _err error) {
+func (client *Client) GetSearchItem(tabId *string, itemId *string, request *GetSearchItemRequest) (_result *GetSearchItemResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSearchItemHeaders{}
 	_result = &GetSearchItemResponse{}
-	_body, _err := client.GetSearchItemWithOptions(tabId, itemId, headers, runtime)
+	_body, _err := client.GetSearchItemWithOptions(tabId, itemId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1836,12 +1916,18 @@ func (client *Client) GetSearchItemsByKeyWord(tabId *string, request *GetSearchI
 //
 // 获取搜索数据源
 //
+// @param request - GetSearchTabRequest
+//
 // @param headers - GetSearchTabHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSearchTabResponse
-func (client *Client) GetSearchTabWithOptions(tabId *string, headers *GetSearchTabHeaders, runtime *util.RuntimeOptions) (_result *GetSearchTabResponse, _err error) {
+func (client *Client) GetSearchTabWithOptions(tabId *string, request *GetSearchTabRequest, headers *GetSearchTabHeaders, runtime *util.RuntimeOptions) (_result *GetSearchTabResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1878,12 +1964,14 @@ func (client *Client) GetSearchTabWithOptions(tabId *string, headers *GetSearchT
 //
 // 获取搜索数据源
 //
+// @param request - GetSearchTabRequest
+//
 // @return GetSearchTabResponse
-func (client *Client) GetSearchTab(tabId *string) (_result *GetSearchTabResponse, _err error) {
+func (client *Client) GetSearchTab(tabId *string, request *GetSearchTabRequest) (_result *GetSearchTabResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSearchTabHeaders{}
 	_result = &GetSearchTabResponse{}
-	_body, _err := client.GetSearchTabWithOptions(tabId, headers, runtime)
+	_body, _err := client.GetSearchTabWithOptions(tabId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1996,12 +2084,18 @@ func (client *Client) InsertSearchItem(tabId *string, request *InsertSearchItemR
 //
 // 列出企业所有的搜索数据源
 //
+// @param request - ListSearchTabsByOrgIdRequest
+//
 // @param headers - ListSearchTabsByOrgIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListSearchTabsByOrgIdResponse
-func (client *Client) ListSearchTabsByOrgIdWithOptions(headers *ListSearchTabsByOrgIdHeaders, runtime *util.RuntimeOptions) (_result *ListSearchTabsByOrgIdResponse, _err error) {
+func (client *Client) ListSearchTabsByOrgIdWithOptions(request *ListSearchTabsByOrgIdRequest, headers *ListSearchTabsByOrgIdHeaders, runtime *util.RuntimeOptions) (_result *ListSearchTabsByOrgIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -2038,12 +2132,14 @@ func (client *Client) ListSearchTabsByOrgIdWithOptions(headers *ListSearchTabsBy
 //
 // 列出企业所有的搜索数据源
 //
+// @param request - ListSearchTabsByOrgIdRequest
+//
 // @return ListSearchTabsByOrgIdResponse
-func (client *Client) ListSearchTabsByOrgId() (_result *ListSearchTabsByOrgIdResponse, _err error) {
+func (client *Client) ListSearchTabsByOrgId(request *ListSearchTabsByOrgIdRequest) (_result *ListSearchTabsByOrgIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListSearchTabsByOrgIdHeaders{}
 	_result = &ListSearchTabsByOrgIdResponse{}
-	_body, _err := client.ListSearchTabsByOrgIdWithOptions(headers, runtime)
+	_body, _err := client.ListSearchTabsByOrgIdWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

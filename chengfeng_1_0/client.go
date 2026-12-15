@@ -1143,6 +1143,17 @@ func (s *GetAllJobLevelHeaders) SetXAcsDingtalkAccessToken(v string) *GetAllJobL
 	return s
 }
 
+type GetAllJobLevelRequest struct {
+}
+
+func (s GetAllJobLevelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAllJobLevelRequest) GoString() string {
+	return s.String()
+}
+
 type GetAllJobLevelResponseBody struct {
 	Content []*CfJobLevelResp `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 	// example:
@@ -1221,6 +1232,17 @@ func (s *GetAllJobPositionHeaders) SetXAcsDingtalkAccessToken(v string) *GetAllJ
 	return s
 }
 
+type GetAllJobPositionRequest struct {
+}
+
+func (s GetAllJobPositionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAllJobPositionRequest) GoString() string {
+	return s.String()
+}
+
 type GetAllJobPositionResponseBody struct {
 	Content []*CfJobPositionResp `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 	// example:
@@ -1297,6 +1319,17 @@ func (s *GetAllJobPostHeaders) SetCommonHeaders(v map[string]*string) *GetAllJob
 func (s *GetAllJobPostHeaders) SetXAcsDingtalkAccessToken(v string) *GetAllJobPostHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetAllJobPostRequest struct {
+}
+
+func (s GetAllJobPostRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAllJobPostRequest) GoString() string {
+	return s.String()
 }
 
 type GetAllJobPostResponseBody struct {
@@ -1714,6 +1747,17 @@ func (s *GetEmploymentRecordByWorkNoHeaders) SetCommonHeaders(v map[string]*stri
 func (s *GetEmploymentRecordByWorkNoHeaders) SetXAcsDingtalkAccessToken(v string) *GetEmploymentRecordByWorkNoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetEmploymentRecordByWorkNoRequest struct {
+}
+
+func (s GetEmploymentRecordByWorkNoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetEmploymentRecordByWorkNoRequest) GoString() string {
+	return s.String()
 }
 
 type GetEmploymentRecordByWorkNoResponseBody struct {
@@ -2854,6 +2898,17 @@ func (s *ListAnalyzePeriodsHeaders) SetXAcsDingtalkAccessToken(v string) *ListAn
 	return s
 }
 
+type ListAnalyzePeriodsRequest struct {
+}
+
+func (s ListAnalyzePeriodsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAnalyzePeriodsRequest) GoString() string {
+	return s.String()
+}
+
 type ListAnalyzePeriodsResponseBody struct {
 	Content   []*OpenPeriodDTO `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 	RequestId *string          `json:"requestId,omitempty" xml:"requestId,omitempty"`
@@ -3708,6 +3763,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -3726,12 +3782,18 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 //
 // 获取组织下的全部职级
 //
+// @param request - GetAllJobLevelRequest
+//
 // @param headers - GetAllJobLevelHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAllJobLevelResponse
-func (client *Client) GetAllJobLevelWithOptions(headers *GetAllJobLevelHeaders, runtime *util.RuntimeOptions) (_result *GetAllJobLevelResponse, _err error) {
+func (client *Client) GetAllJobLevelWithOptions(request *GetAllJobLevelRequest, headers *GetAllJobLevelHeaders, runtime *util.RuntimeOptions) (_result *GetAllJobLevelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3768,12 +3830,14 @@ func (client *Client) GetAllJobLevelWithOptions(headers *GetAllJobLevelHeaders, 
 //
 // 获取组织下的全部职级
 //
+// @param request - GetAllJobLevelRequest
+//
 // @return GetAllJobLevelResponse
-func (client *Client) GetAllJobLevel() (_result *GetAllJobLevelResponse, _err error) {
+func (client *Client) GetAllJobLevel(request *GetAllJobLevelRequest) (_result *GetAllJobLevelResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetAllJobLevelHeaders{}
 	_result = &GetAllJobLevelResponse{}
-	_body, _err := client.GetAllJobLevelWithOptions(headers, runtime)
+	_body, _err := client.GetAllJobLevelWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3785,12 +3849,18 @@ func (client *Client) GetAllJobLevel() (_result *GetAllJobLevelResponse, _err er
 //
 // 获取公司全部职位
 //
+// @param request - GetAllJobPositionRequest
+//
 // @param headers - GetAllJobPositionHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAllJobPositionResponse
-func (client *Client) GetAllJobPositionWithOptions(headers *GetAllJobPositionHeaders, runtime *util.RuntimeOptions) (_result *GetAllJobPositionResponse, _err error) {
+func (client *Client) GetAllJobPositionWithOptions(request *GetAllJobPositionRequest, headers *GetAllJobPositionHeaders, runtime *util.RuntimeOptions) (_result *GetAllJobPositionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3827,12 +3897,14 @@ func (client *Client) GetAllJobPositionWithOptions(headers *GetAllJobPositionHea
 //
 // 获取公司全部职位
 //
+// @param request - GetAllJobPositionRequest
+//
 // @return GetAllJobPositionResponse
-func (client *Client) GetAllJobPosition() (_result *GetAllJobPositionResponse, _err error) {
+func (client *Client) GetAllJobPosition(request *GetAllJobPositionRequest) (_result *GetAllJobPositionResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetAllJobPositionHeaders{}
 	_result = &GetAllJobPositionResponse{}
-	_body, _err := client.GetAllJobPositionWithOptions(headers, runtime)
+	_body, _err := client.GetAllJobPositionWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3844,12 +3916,18 @@ func (client *Client) GetAllJobPosition() (_result *GetAllJobPositionResponse, _
 //
 // 获取组织下的所有职务
 //
+// @param request - GetAllJobPostRequest
+//
 // @param headers - GetAllJobPostHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAllJobPostResponse
-func (client *Client) GetAllJobPostWithOptions(headers *GetAllJobPostHeaders, runtime *util.RuntimeOptions) (_result *GetAllJobPostResponse, _err error) {
+func (client *Client) GetAllJobPostWithOptions(request *GetAllJobPostRequest, headers *GetAllJobPostHeaders, runtime *util.RuntimeOptions) (_result *GetAllJobPostResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3886,12 +3964,14 @@ func (client *Client) GetAllJobPostWithOptions(headers *GetAllJobPostHeaders, ru
 //
 // 获取组织下的所有职务
 //
+// @param request - GetAllJobPostRequest
+//
 // @return GetAllJobPostResponse
-func (client *Client) GetAllJobPost() (_result *GetAllJobPostResponse, _err error) {
+func (client *Client) GetAllJobPost(request *GetAllJobPostRequest) (_result *GetAllJobPostResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetAllJobPostHeaders{}
 	_result = &GetAllJobPostResponse{}
-	_body, _err := client.GetAllJobPostWithOptions(headers, runtime)
+	_body, _err := client.GetAllJobPostWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4128,12 +4208,18 @@ func (client *Client) GetEmployeeInfoByWorkNo(request *GetEmployeeInfoByWorkNoRe
 //
 // 根据人员工号查询人员任职记录
 //
+// @param request - GetEmploymentRecordByWorkNoRequest
+//
 // @param headers - GetEmploymentRecordByWorkNoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetEmploymentRecordByWorkNoResponse
-func (client *Client) GetEmploymentRecordByWorkNoWithOptions(workNumbers *string, headers *GetEmploymentRecordByWorkNoHeaders, runtime *util.RuntimeOptions) (_result *GetEmploymentRecordByWorkNoResponse, _err error) {
+func (client *Client) GetEmploymentRecordByWorkNoWithOptions(workNumbers *string, request *GetEmploymentRecordByWorkNoRequest, headers *GetEmploymentRecordByWorkNoHeaders, runtime *util.RuntimeOptions) (_result *GetEmploymentRecordByWorkNoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -4170,12 +4256,14 @@ func (client *Client) GetEmploymentRecordByWorkNoWithOptions(workNumbers *string
 //
 // 根据人员工号查询人员任职记录
 //
+// @param request - GetEmploymentRecordByWorkNoRequest
+//
 // @return GetEmploymentRecordByWorkNoResponse
-func (client *Client) GetEmploymentRecordByWorkNo(workNumbers *string) (_result *GetEmploymentRecordByWorkNoResponse, _err error) {
+func (client *Client) GetEmploymentRecordByWorkNo(workNumbers *string, request *GetEmploymentRecordByWorkNoRequest) (_result *GetEmploymentRecordByWorkNoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetEmploymentRecordByWorkNoHeaders{}
 	_result = &GetEmploymentRecordByWorkNoResponse{}
-	_body, _err := client.GetEmploymentRecordByWorkNoWithOptions(workNumbers, headers, runtime)
+	_body, _err := client.GetEmploymentRecordByWorkNoWithOptions(workNumbers, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4645,12 +4733,18 @@ func (client *Client) GetUser(request *GetUserRequest) (_result *GetUserResponse
 //
 // 运营数据分析下的周期列表
 //
+// @param request - ListAnalyzePeriodsRequest
+//
 // @param headers - ListAnalyzePeriodsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAnalyzePeriodsResponse
-func (client *Client) ListAnalyzePeriodsWithOptions(headers *ListAnalyzePeriodsHeaders, runtime *util.RuntimeOptions) (_result *ListAnalyzePeriodsResponse, _err error) {
+func (client *Client) ListAnalyzePeriodsWithOptions(request *ListAnalyzePeriodsRequest, headers *ListAnalyzePeriodsHeaders, runtime *util.RuntimeOptions) (_result *ListAnalyzePeriodsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -4687,12 +4781,14 @@ func (client *Client) ListAnalyzePeriodsWithOptions(headers *ListAnalyzePeriodsH
 //
 // 运营数据分析下的周期列表
 //
+// @param request - ListAnalyzePeriodsRequest
+//
 // @return ListAnalyzePeriodsResponse
-func (client *Client) ListAnalyzePeriods() (_result *ListAnalyzePeriodsResponse, _err error) {
+func (client *Client) ListAnalyzePeriods(request *ListAnalyzePeriodsRequest) (_result *ListAnalyzePeriodsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListAnalyzePeriodsHeaders{}
 	_result = &ListAnalyzePeriodsResponse{}
-	_body, _err := client.ListAnalyzePeriodsWithOptions(headers, runtime)
+	_body, _err := client.ListAnalyzePeriodsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

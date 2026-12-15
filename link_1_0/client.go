@@ -1095,6 +1095,17 @@ func (s *ListAccountHeaders) SetXAcsDingtalkAccessToken(v string) *ListAccountHe
 	return s
 }
 
+type ListAccountRequest struct {
+}
+
+func (s ListAccountRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAccountRequest) GoString() string {
+	return s.String()
+}
+
 type ListAccountResponseBody struct {
 	Result []*ListAccountResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 }
@@ -1185,6 +1196,17 @@ func (s *ListAccountInfoHeaders) SetCommonHeaders(v map[string]*string) *ListAcc
 func (s *ListAccountInfoHeaders) SetXAcsDingtalkAccessToken(v string) *ListAccountInfoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListAccountInfoRequest struct {
+}
+
+func (s ListAccountInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAccountInfoRequest) GoString() string {
+	return s.String()
 }
 
 type ListAccountInfoResponseBody struct {
@@ -2754,6 +2776,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -3331,12 +3354,18 @@ func (client *Client) GetUserFollowStatus(request *GetUserFollowStatusRequest) (
 //
 // 获取企业下服务窗帐号列表
 //
+// @param request - ListAccountRequest
+//
 // @param headers - ListAccountHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAccountResponse
-func (client *Client) ListAccountWithOptions(headers *ListAccountHeaders, runtime *util.RuntimeOptions) (_result *ListAccountResponse, _err error) {
+func (client *Client) ListAccountWithOptions(request *ListAccountRequest, headers *ListAccountHeaders, runtime *util.RuntimeOptions) (_result *ListAccountResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3373,12 +3402,14 @@ func (client *Client) ListAccountWithOptions(headers *ListAccountHeaders, runtim
 //
 // 获取企业下服务窗帐号列表
 //
+// @param request - ListAccountRequest
+//
 // @return ListAccountResponse
-func (client *Client) ListAccount() (_result *ListAccountResponse, _err error) {
+func (client *Client) ListAccount(request *ListAccountRequest) (_result *ListAccountResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListAccountHeaders{}
 	_result = &ListAccountResponse{}
-	_body, _err := client.ListAccountWithOptions(headers, runtime)
+	_body, _err := client.ListAccountWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3390,12 +3421,18 @@ func (client *Client) ListAccount() (_result *ListAccountResponse, _err error) {
 //
 // 第三方企业应用查询服务窗帐号列表
 //
+// @param request - ListAccountInfoRequest
+//
 // @param headers - ListAccountInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAccountInfoResponse
-func (client *Client) ListAccountInfoWithOptions(headers *ListAccountInfoHeaders, runtime *util.RuntimeOptions) (_result *ListAccountInfoResponse, _err error) {
+func (client *Client) ListAccountInfoWithOptions(request *ListAccountInfoRequest, headers *ListAccountInfoHeaders, runtime *util.RuntimeOptions) (_result *ListAccountInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3432,12 +3469,14 @@ func (client *Client) ListAccountInfoWithOptions(headers *ListAccountInfoHeaders
 //
 // 第三方企业应用查询服务窗帐号列表
 //
+// @param request - ListAccountInfoRequest
+//
 // @return ListAccountInfoResponse
-func (client *Client) ListAccountInfo() (_result *ListAccountInfoResponse, _err error) {
+func (client *Client) ListAccountInfo(request *ListAccountInfoRequest) (_result *ListAccountInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListAccountInfoHeaders{}
 	_result = &ListAccountInfoResponse{}
-	_body, _err := client.ListAccountInfoWithOptions(headers, runtime)
+	_body, _err := client.ListAccountInfoWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

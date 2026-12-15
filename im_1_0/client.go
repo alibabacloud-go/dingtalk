@@ -798,6 +798,17 @@ func (s *AutoOpenDingTalkConnectHeaders) SetXAcsDingtalkAccessToken(v string) *A
 	return s
 }
 
+type AutoOpenDingTalkConnectRequest struct {
+}
+
+func (s AutoOpenDingTalkConnectRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AutoOpenDingTalkConnectRequest) GoString() string {
+	return s.String()
+}
+
 type AutoOpenDingTalkConnectResponseBody struct {
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 }
@@ -1458,6 +1469,17 @@ func (s *ChatIdToOpenConversationIdHeaders) SetXAcsDingtalkAccessToken(v string)
 	return s
 }
 
+type ChatIdToOpenConversationIdRequest struct {
+}
+
+func (s ChatIdToOpenConversationIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ChatIdToOpenConversationIdRequest) GoString() string {
+	return s.String()
+}
+
 type ChatIdToOpenConversationIdResponseBody struct {
 	// This parameter is required.
 	//
@@ -1973,6 +1995,17 @@ func (s *CountOrgMessageOpenSceneGroupsHeaders) SetXAcsDingtalkAccessToken(v str
 	return s
 }
 
+type CountOrgMessageOpenSceneGroupsRequest struct {
+}
+
+func (s CountOrgMessageOpenSceneGroupsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CountOrgMessageOpenSceneGroupsRequest) GoString() string {
+	return s.String()
+}
+
 type CountOrgMessageOpenSceneGroupsResponseBody struct {
 	Count   *int32 `json:"count,omitempty" xml:"count,omitempty"`
 	Success *bool  `json:"success,omitempty" xml:"success,omitempty"`
@@ -2046,6 +2079,17 @@ func (s *CountSceneGroupsByTemplateIdHeaders) SetCommonHeaders(v map[string]*str
 func (s *CountSceneGroupsByTemplateIdHeaders) SetXAcsDingtalkAccessToken(v string) *CountSceneGroupsByTemplateIdHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type CountSceneGroupsByTemplateIdRequest struct {
+}
+
+func (s CountSceneGroupsByTemplateIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CountSceneGroupsByTemplateIdRequest) GoString() string {
+	return s.String()
 }
 
 type CountSceneGroupsByTemplateIdResponseBody struct {
@@ -6130,6 +6174,17 @@ func (s *GetSceneGroupTemplateMessageOpenStatusHeaders) SetXAcsDingtalkAccessTok
 	return s
 }
 
+type GetSceneGroupTemplateMessageOpenStatusRequest struct {
+}
+
+func (s GetSceneGroupTemplateMessageOpenStatusRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSceneGroupTemplateMessageOpenStatusRequest) GoString() string {
+	return s.String()
+}
+
 type GetSceneGroupTemplateMessageOpenStatusResponseBody struct {
 	Status  *int32 `json:"status,omitempty" xml:"status,omitempty"`
 	Success *bool  `json:"success,omitempty" xml:"success,omitempty"`
@@ -8749,6 +8804,17 @@ func (s *ListOrgTextEmotionHeaders) SetCommonHeaders(v map[string]*string) *List
 func (s *ListOrgTextEmotionHeaders) SetXAcsDingtalkAccessToken(v string) *ListOrgTextEmotionHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListOrgTextEmotionRequest struct {
+}
+
+func (s ListOrgTextEmotionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgTextEmotionRequest) GoString() string {
+	return s.String()
 }
 
 type ListOrgTextEmotionResponseBody struct {
@@ -20688,6 +20754,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -21155,12 +21222,18 @@ func (client *Client) AddUnfurlingRegister(request *AddUnfurlingRegisterRequest)
 //
 // 自动开通钉钉客联微应用
 //
+// @param request - AutoOpenDingTalkConnectRequest
+//
 // @param headers - AutoOpenDingTalkConnectHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AutoOpenDingTalkConnectResponse
-func (client *Client) AutoOpenDingTalkConnectWithOptions(headers *AutoOpenDingTalkConnectHeaders, runtime *util.RuntimeOptions) (_result *AutoOpenDingTalkConnectResponse, _err error) {
+func (client *Client) AutoOpenDingTalkConnectWithOptions(request *AutoOpenDingTalkConnectRequest, headers *AutoOpenDingTalkConnectHeaders, runtime *util.RuntimeOptions) (_result *AutoOpenDingTalkConnectResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -21197,12 +21270,14 @@ func (client *Client) AutoOpenDingTalkConnectWithOptions(headers *AutoOpenDingTa
 //
 // 自动开通钉钉客联微应用
 //
+// @param request - AutoOpenDingTalkConnectRequest
+//
 // @return AutoOpenDingTalkConnectResponse
-func (client *Client) AutoOpenDingTalkConnect() (_result *AutoOpenDingTalkConnectResponse, _err error) {
+func (client *Client) AutoOpenDingTalkConnect(request *AutoOpenDingTalkConnectRequest) (_result *AutoOpenDingTalkConnectResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &AutoOpenDingTalkConnectHeaders{}
 	_result = &AutoOpenDingTalkConnectResponse{}
-	_body, _err := client.AutoOpenDingTalkConnectWithOptions(headers, runtime)
+	_body, _err := client.AutoOpenDingTalkConnectWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21538,12 +21613,18 @@ func (client *Client) ChangeGroupOwner(request *ChangeGroupOwnerRequest) (_resul
 //
 // 会话开放的ChatId转OpenConversationId
 //
+// @param request - ChatIdToOpenConversationIdRequest
+//
 // @param headers - ChatIdToOpenConversationIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ChatIdToOpenConversationIdResponse
-func (client *Client) ChatIdToOpenConversationIdWithOptions(chatId *string, headers *ChatIdToOpenConversationIdHeaders, runtime *util.RuntimeOptions) (_result *ChatIdToOpenConversationIdResponse, _err error) {
+func (client *Client) ChatIdToOpenConversationIdWithOptions(chatId *string, request *ChatIdToOpenConversationIdRequest, headers *ChatIdToOpenConversationIdHeaders, runtime *util.RuntimeOptions) (_result *ChatIdToOpenConversationIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -21580,12 +21661,14 @@ func (client *Client) ChatIdToOpenConversationIdWithOptions(chatId *string, head
 //
 // 会话开放的ChatId转OpenConversationId
 //
+// @param request - ChatIdToOpenConversationIdRequest
+//
 // @return ChatIdToOpenConversationIdResponse
-func (client *Client) ChatIdToOpenConversationId(chatId *string) (_result *ChatIdToOpenConversationIdResponse, _err error) {
+func (client *Client) ChatIdToOpenConversationId(chatId *string, request *ChatIdToOpenConversationIdRequest) (_result *ChatIdToOpenConversationIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ChatIdToOpenConversationIdHeaders{}
 	_result = &ChatIdToOpenConversationIdResponse{}
-	_body, _err := client.ChatIdToOpenConversationIdWithOptions(chatId, headers, runtime)
+	_body, _err := client.ChatIdToOpenConversationIdWithOptions(chatId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21909,12 +21992,18 @@ func (client *Client) CountOpenMsgSceneGroups(request *CountOpenMsgSceneGroupsRe
 //
 // 获取企业下消息开放场景群数量
 //
+// @param request - CountOrgMessageOpenSceneGroupsRequest
+//
 // @param headers - CountOrgMessageOpenSceneGroupsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CountOrgMessageOpenSceneGroupsResponse
-func (client *Client) CountOrgMessageOpenSceneGroupsWithOptions(headers *CountOrgMessageOpenSceneGroupsHeaders, runtime *util.RuntimeOptions) (_result *CountOrgMessageOpenSceneGroupsResponse, _err error) {
+func (client *Client) CountOrgMessageOpenSceneGroupsWithOptions(request *CountOrgMessageOpenSceneGroupsRequest, headers *CountOrgMessageOpenSceneGroupsHeaders, runtime *util.RuntimeOptions) (_result *CountOrgMessageOpenSceneGroupsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -21951,12 +22040,14 @@ func (client *Client) CountOrgMessageOpenSceneGroupsWithOptions(headers *CountOr
 //
 // 获取企业下消息开放场景群数量
 //
+// @param request - CountOrgMessageOpenSceneGroupsRequest
+//
 // @return CountOrgMessageOpenSceneGroupsResponse
-func (client *Client) CountOrgMessageOpenSceneGroups() (_result *CountOrgMessageOpenSceneGroupsResponse, _err error) {
+func (client *Client) CountOrgMessageOpenSceneGroups(request *CountOrgMessageOpenSceneGroupsRequest) (_result *CountOrgMessageOpenSceneGroupsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CountOrgMessageOpenSceneGroupsHeaders{}
 	_result = &CountOrgMessageOpenSceneGroupsResponse{}
-	_body, _err := client.CountOrgMessageOpenSceneGroupsWithOptions(headers, runtime)
+	_body, _err := client.CountOrgMessageOpenSceneGroupsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21968,12 +22059,18 @@ func (client *Client) CountOrgMessageOpenSceneGroups() (_result *CountOrgMessage
 //
 // 查询群模板关联的群数量
 //
+// @param request - CountSceneGroupsByTemplateIdRequest
+//
 // @param headers - CountSceneGroupsByTemplateIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CountSceneGroupsByTemplateIdResponse
-func (client *Client) CountSceneGroupsByTemplateIdWithOptions(templateId *string, headers *CountSceneGroupsByTemplateIdHeaders, runtime *util.RuntimeOptions) (_result *CountSceneGroupsByTemplateIdResponse, _err error) {
+func (client *Client) CountSceneGroupsByTemplateIdWithOptions(templateId *string, request *CountSceneGroupsByTemplateIdRequest, headers *CountSceneGroupsByTemplateIdHeaders, runtime *util.RuntimeOptions) (_result *CountSceneGroupsByTemplateIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -22010,12 +22107,14 @@ func (client *Client) CountSceneGroupsByTemplateIdWithOptions(templateId *string
 //
 // 查询群模板关联的群数量
 //
+// @param request - CountSceneGroupsByTemplateIdRequest
+//
 // @return CountSceneGroupsByTemplateIdResponse
-func (client *Client) CountSceneGroupsByTemplateId(templateId *string) (_result *CountSceneGroupsByTemplateIdResponse, _err error) {
+func (client *Client) CountSceneGroupsByTemplateId(templateId *string, request *CountSceneGroupsByTemplateIdRequest) (_result *CountSceneGroupsByTemplateIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CountSceneGroupsByTemplateIdHeaders{}
 	_result = &CountSceneGroupsByTemplateIdResponse{}
-	_body, _err := client.CountSceneGroupsByTemplateIdWithOptions(templateId, headers, runtime)
+	_body, _err := client.CountSceneGroupsByTemplateIdWithOptions(templateId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24265,12 +24364,18 @@ func (client *Client) GetSceneGroupMembers(request *GetSceneGroupMembersRequest)
 //
 // 查询场景群模板消息存档能力开启状态
 //
+// @param request - GetSceneGroupTemplateMessageOpenStatusRequest
+//
 // @param headers - GetSceneGroupTemplateMessageOpenStatusHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSceneGroupTemplateMessageOpenStatusResponse
-func (client *Client) GetSceneGroupTemplateMessageOpenStatusWithOptions(templateId *string, headers *GetSceneGroupTemplateMessageOpenStatusHeaders, runtime *util.RuntimeOptions) (_result *GetSceneGroupTemplateMessageOpenStatusResponse, _err error) {
+func (client *Client) GetSceneGroupTemplateMessageOpenStatusWithOptions(templateId *string, request *GetSceneGroupTemplateMessageOpenStatusRequest, headers *GetSceneGroupTemplateMessageOpenStatusHeaders, runtime *util.RuntimeOptions) (_result *GetSceneGroupTemplateMessageOpenStatusResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -24307,12 +24412,14 @@ func (client *Client) GetSceneGroupTemplateMessageOpenStatusWithOptions(template
 //
 // 查询场景群模板消息存档能力开启状态
 //
+// @param request - GetSceneGroupTemplateMessageOpenStatusRequest
+//
 // @return GetSceneGroupTemplateMessageOpenStatusResponse
-func (client *Client) GetSceneGroupTemplateMessageOpenStatus(templateId *string) (_result *GetSceneGroupTemplateMessageOpenStatusResponse, _err error) {
+func (client *Client) GetSceneGroupTemplateMessageOpenStatus(templateId *string, request *GetSceneGroupTemplateMessageOpenStatusRequest) (_result *GetSceneGroupTemplateMessageOpenStatusResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSceneGroupTemplateMessageOpenStatusHeaders{}
 	_result = &GetSceneGroupTemplateMessageOpenStatusResponse{}
-	_body, _err := client.GetSceneGroupTemplateMessageOpenStatusWithOptions(templateId, headers, runtime)
+	_body, _err := client.GetSceneGroupTemplateMessageOpenStatusWithOptions(templateId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25699,12 +25806,18 @@ func (client *Client) ListGroupTemplatesByOrgId(request *ListGroupTemplatesByOrg
 //
 // 拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情
 //
+// @param request - ListOrgTextEmotionRequest
+//
 // @param headers - ListOrgTextEmotionHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListOrgTextEmotionResponse
-func (client *Client) ListOrgTextEmotionWithOptions(headers *ListOrgTextEmotionHeaders, runtime *util.RuntimeOptions) (_result *ListOrgTextEmotionResponse, _err error) {
+func (client *Client) ListOrgTextEmotionWithOptions(request *ListOrgTextEmotionRequest, headers *ListOrgTextEmotionHeaders, runtime *util.RuntimeOptions) (_result *ListOrgTextEmotionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -25741,12 +25854,14 @@ func (client *Client) ListOrgTextEmotionWithOptions(headers *ListOrgTextEmotionH
 //
 // 拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情
 //
+// @param request - ListOrgTextEmotionRequest
+//
 // @return ListOrgTextEmotionResponse
-func (client *Client) ListOrgTextEmotion() (_result *ListOrgTextEmotionResponse, _err error) {
+func (client *Client) ListOrgTextEmotion(request *ListOrgTextEmotionRequest) (_result *ListOrgTextEmotionResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListOrgTextEmotionHeaders{}
 	_result = &ListOrgTextEmotionResponse{}
-	_body, _err := client.ListOrgTextEmotionWithOptions(headers, runtime)
+	_body, _err := client.ListOrgTextEmotionWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

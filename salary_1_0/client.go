@@ -178,6 +178,17 @@ func (s *GetSalaryGroupHeaders) SetXAcsDingtalkAccessToken(v string) *GetSalaryG
 	return s
 }
 
+type GetSalaryGroupRequest struct {
+}
+
+func (s GetSalaryGroupRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSalaryGroupRequest) GoString() string {
+	return s.String()
+}
+
 type GetSalaryGroupResponseBody struct {
 	Result []*GetSalaryGroupResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 }
@@ -400,6 +411,17 @@ func (s *GetSalaryItemGroupHeaders) SetCommonHeaders(v map[string]*string) *GetS
 func (s *GetSalaryItemGroupHeaders) SetXAcsDingtalkAccessToken(v string) *GetSalaryItemGroupHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetSalaryItemGroupRequest struct {
+}
+
+func (s GetSalaryItemGroupRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSalaryItemGroupRequest) GoString() string {
+	return s.String()
 }
 
 type GetSalaryItemGroupResponseBody struct {
@@ -1119,6 +1141,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1214,12 +1237,18 @@ func (client *Client) GetSalaryCalculation(request *GetSalaryCalculationRequest)
 //
 // 小微薪酬获取薪资组
 //
+// @param request - GetSalaryGroupRequest
+//
 // @param headers - GetSalaryGroupHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSalaryGroupResponse
-func (client *Client) GetSalaryGroupWithOptions(headers *GetSalaryGroupHeaders, runtime *util.RuntimeOptions) (_result *GetSalaryGroupResponse, _err error) {
+func (client *Client) GetSalaryGroupWithOptions(request *GetSalaryGroupRequest, headers *GetSalaryGroupHeaders, runtime *util.RuntimeOptions) (_result *GetSalaryGroupResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1256,12 +1285,14 @@ func (client *Client) GetSalaryGroupWithOptions(headers *GetSalaryGroupHeaders, 
 //
 // 小微薪酬获取薪资组
 //
+// @param request - GetSalaryGroupRequest
+//
 // @return GetSalaryGroupResponse
-func (client *Client) GetSalaryGroup() (_result *GetSalaryGroupResponse, _err error) {
+func (client *Client) GetSalaryGroup(request *GetSalaryGroupRequest) (_result *GetSalaryGroupResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSalaryGroupHeaders{}
 	_result = &GetSalaryGroupResponse{}
-	_body, _err := client.GetSalaryGroupWithOptions(headers, runtime)
+	_body, _err := client.GetSalaryGroupWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1346,12 +1377,18 @@ func (client *Client) GetSalaryItem(request *GetSalaryItemRequest) (_result *Get
 //
 // 小微薪酬获取薪资项目大类
 //
+// @param request - GetSalaryItemGroupRequest
+//
 // @param headers - GetSalaryItemGroupHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSalaryItemGroupResponse
-func (client *Client) GetSalaryItemGroupWithOptions(headers *GetSalaryItemGroupHeaders, runtime *util.RuntimeOptions) (_result *GetSalaryItemGroupResponse, _err error) {
+func (client *Client) GetSalaryItemGroupWithOptions(request *GetSalaryItemGroupRequest, headers *GetSalaryItemGroupHeaders, runtime *util.RuntimeOptions) (_result *GetSalaryItemGroupResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1388,12 +1425,14 @@ func (client *Client) GetSalaryItemGroupWithOptions(headers *GetSalaryItemGroupH
 //
 // 小微薪酬获取薪资项目大类
 //
+// @param request - GetSalaryItemGroupRequest
+//
 // @return GetSalaryItemGroupResponse
-func (client *Client) GetSalaryItemGroup() (_result *GetSalaryItemGroupResponse, _err error) {
+func (client *Client) GetSalaryItemGroup(request *GetSalaryItemGroupRequest) (_result *GetSalaryItemGroupResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSalaryItemGroupHeaders{}
 	_result = &GetSalaryItemGroupResponse{}
-	_body, _err := client.GetSalaryItemGroupWithOptions(headers, runtime)
+	_body, _err := client.GetSalaryItemGroupWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

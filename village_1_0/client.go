@@ -881,6 +881,17 @@ func (s *GetVillageOrgInfoHeaders) SetXAcsDingtalkAccessToken(v string) *GetVill
 	return s
 }
 
+type GetVillageOrgInfoRequest struct {
+}
+
+func (s GetVillageOrgInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetVillageOrgInfoRequest) GoString() string {
+	return s.String()
+}
+
 type GetVillageOrgInfoResponseBody struct {
 	// This parameter is required.
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
@@ -2678,6 +2689,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -3077,12 +3089,18 @@ func (client *Client) GetUserByUnionId(request *GetUserByUnionIdRequest) (_resul
 //
 // 获取对外开放的企业信息
 //
+// @param request - GetVillageOrgInfoRequest
+//
 // @param headers - GetVillageOrgInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetVillageOrgInfoResponse
-func (client *Client) GetVillageOrgInfoWithOptions(subCorpId *string, headers *GetVillageOrgInfoHeaders, runtime *util.RuntimeOptions) (_result *GetVillageOrgInfoResponse, _err error) {
+func (client *Client) GetVillageOrgInfoWithOptions(subCorpId *string, request *GetVillageOrgInfoRequest, headers *GetVillageOrgInfoHeaders, runtime *util.RuntimeOptions) (_result *GetVillageOrgInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3119,12 +3137,14 @@ func (client *Client) GetVillageOrgInfoWithOptions(subCorpId *string, headers *G
 //
 // 获取对外开放的企业信息
 //
+// @param request - GetVillageOrgInfoRequest
+//
 // @return GetVillageOrgInfoResponse
-func (client *Client) GetVillageOrgInfo(subCorpId *string) (_result *GetVillageOrgInfoResponse, _err error) {
+func (client *Client) GetVillageOrgInfo(subCorpId *string, request *GetVillageOrgInfoRequest) (_result *GetVillageOrgInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetVillageOrgInfoHeaders{}
 	_result = &GetVillageOrgInfoResponse{}
-	_body, _err := client.GetVillageOrgInfoWithOptions(subCorpId, headers, runtime)
+	_body, _err := client.GetVillageOrgInfoWithOptions(subCorpId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

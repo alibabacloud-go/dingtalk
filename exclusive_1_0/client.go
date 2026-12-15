@@ -2194,6 +2194,17 @@ func (s *DeleteAcrossCloudStroageConfigsHeaders) SetXAcsDingtalkAccessToken(v st
 	return s
 }
 
+type DeleteAcrossCloudStroageConfigsRequest struct {
+}
+
+func (s DeleteAcrossCloudStroageConfigsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteAcrossCloudStroageConfigsRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteAcrossCloudStroageConfigsResponseBody struct {
 	// This parameter is required.
 	//
@@ -2266,6 +2277,17 @@ func (s *DeleteCommentHeaders) SetCommonHeaders(v map[string]*string) *DeleteCom
 func (s *DeleteCommentHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteCommentHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DeleteCommentRequest struct {
+}
+
+func (s DeleteCommentRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteCommentRequest) GoString() string {
+	return s.String()
 }
 
 type DeleteCommentResponse struct {
@@ -4412,6 +4434,17 @@ func (s *GetActiveUserSummaryHeaders) SetXAcsDingtalkAccessToken(v string) *GetA
 	return s
 }
 
+type GetActiveUserSummaryRequest struct {
+}
+
+func (s GetActiveUserSummaryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetActiveUserSummaryRequest) GoString() string {
+	return s.String()
+}
+
 type GetActiveUserSummaryResponseBody struct {
 	// example:
 	//
@@ -4587,6 +4620,17 @@ func (s *GetAllLabelableDeptsHeaders) SetCommonHeaders(v map[string]*string) *Ge
 func (s *GetAllLabelableDeptsHeaders) SetXAcsDingtalkAccessToken(v string) *GetAllLabelableDeptsHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetAllLabelableDeptsRequest struct {
+}
+
+func (s GetAllLabelableDeptsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAllLabelableDeptsRequest) GoString() string {
+	return s.String()
 }
 
 type GetAllLabelableDeptsResponseBody struct {
@@ -5307,6 +5351,17 @@ func (s *GetCalenderSummaryHeaders) SetXAcsDingtalkAccessToken(v string) *GetCal
 	return s
 }
 
+type GetCalenderSummaryRequest struct {
+}
+
+func (s GetCalenderSummaryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCalenderSummaryRequest) GoString() string {
+	return s.String()
+}
+
 type GetCalenderSummaryResponseBody struct {
 	// example:
 	//
@@ -5982,6 +6037,17 @@ func (s *GetConferenceDetailHeaders) SetXAcsDingtalkAccessToken(v string) *GetCo
 	return s
 }
 
+type GetConferenceDetailRequest struct {
+}
+
+func (s GetConferenceDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetConferenceDetailRequest) GoString() string {
+	return s.String()
+}
+
 type GetConferenceDetailResponseBody struct {
 	AttendeeNum        *int64                                       `json:"attendeeNum,omitempty" xml:"attendeeNum,omitempty"`
 	AttendeePercentage *string                                      `json:"attendeePercentage,omitempty" xml:"attendeePercentage,omitempty"`
@@ -6142,6 +6208,17 @@ func (s *GetConversationCategoryHeaders) SetCommonHeaders(v map[string]*string) 
 func (s *GetConversationCategoryHeaders) SetXAcsDingtalkAccessToken(v string) *GetConversationCategoryHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetConversationCategoryRequest struct {
+}
+
+func (s GetConversationCategoryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetConversationCategoryRequest) GoString() string {
+	return s.String()
 }
 
 type GetConversationCategoryResponseBody struct {
@@ -6636,6 +6713,17 @@ func (s *GetDingReportSummaryHeaders) SetXAcsDingtalkAccessToken(v string) *GetD
 	return s
 }
 
+type GetDingReportSummaryRequest struct {
+}
+
+func (s GetDingReportSummaryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetDingReportSummaryRequest) GoString() string {
+	return s.String()
+}
+
 type GetDingReportSummaryResponseBody struct {
 	// This parameter is required.
 	//
@@ -6875,6 +6963,17 @@ func (s *GetDocCreatedSummaryHeaders) SetCommonHeaders(v map[string]*string) *Ge
 func (s *GetDocCreatedSummaryHeaders) SetXAcsDingtalkAccessToken(v string) *GetDocCreatedSummaryHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetDocCreatedSummaryRequest struct {
+}
+
+func (s GetDocCreatedSummaryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetDocCreatedSummaryRequest) GoString() string {
+	return s.String()
 }
 
 type GetDocCreatedSummaryResponseBody struct {
@@ -7270,6 +7369,17 @@ func (s *GetGeneralFormCreatedSummaryHeaders) SetCommonHeaders(v map[string]*str
 func (s *GetGeneralFormCreatedSummaryHeaders) SetXAcsDingtalkAccessToken(v string) *GetGeneralFormCreatedSummaryHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetGeneralFormCreatedSummaryRequest struct {
+}
+
+func (s GetGeneralFormCreatedSummaryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetGeneralFormCreatedSummaryRequest) GoString() string {
+	return s.String()
 }
 
 type GetGeneralFormCreatedSummaryResponseBody struct {
@@ -9641,6 +9751,17 @@ func (s *GetPartnerTypeByParentIdHeaders) SetCommonHeaders(v map[string]*string)
 func (s *GetPartnerTypeByParentIdHeaders) SetXAcsDingtalkAccessToken(v string) *GetPartnerTypeByParentIdHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetPartnerTypeByParentIdRequest struct {
+}
+
+func (s GetPartnerTypeByParentIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetPartnerTypeByParentIdRequest) GoString() string {
+	return s.String()
 }
 
 type GetPartnerTypeByParentIdResponseBody struct {
@@ -15242,6 +15363,17 @@ func (s *ListPartnerRolesHeaders) SetXAcsDingtalkAccessToken(v string) *ListPart
 	return s
 }
 
+type ListPartnerRolesRequest struct {
+}
+
+func (s ListPartnerRolesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListPartnerRolesRequest) GoString() string {
+	return s.String()
+}
+
 type ListPartnerRolesResponseBody struct {
 	// This parameter is required.
 	List []*ListPartnerRolesResponseBodyList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
@@ -17323,6 +17455,17 @@ func (s *QueryExclusiveBenefitsHeaders) SetXAcsDingtalkAccessToken(v string) *Qu
 	return s
 }
 
+type QueryExclusiveBenefitsRequest struct {
+}
+
+func (s QueryExclusiveBenefitsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryExclusiveBenefitsRequest) GoString() string {
+	return s.String()
+}
+
 type QueryExclusiveBenefitsResponseBody struct {
 	BenefitsList []*string `json:"benefitsList,omitempty" xml:"benefitsList,omitempty" type:"Repeated"`
 }
@@ -17670,6 +17813,17 @@ func (s *QueryPartnerInfoHeaders) SetXAcsDingtalkAccessToken(v string) *QueryPar
 	return s
 }
 
+type QueryPartnerInfoRequest struct {
+}
+
+func (s QueryPartnerInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPartnerInfoRequest) GoString() string {
+	return s.String()
+}
+
 type QueryPartnerInfoResponseBody struct {
 	PartnerDeptList  []*QueryPartnerInfoResponseBodyPartnerDeptList  `json:"partnerDeptList,omitempty" xml:"partnerDeptList,omitempty" type:"Repeated"`
 	PartnerLabelList []*QueryPartnerInfoResponseBodyPartnerLabelList `json:"partnerLabelList,omitempty" xml:"partnerLabelList,omitempty" type:"Repeated"`
@@ -17839,6 +17993,17 @@ func (s *QueryTemplateInfoHeaders) SetCommonHeaders(v map[string]*string) *Query
 func (s *QueryTemplateInfoHeaders) SetXAcsDingtalkAccessToken(v string) *QueryTemplateInfoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryTemplateInfoRequest struct {
+}
+
+func (s QueryTemplateInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateInfoRequest) GoString() string {
+	return s.String()
 }
 
 type QueryTemplateInfoResponseBody struct {
@@ -24620,13 +24785,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -25979,12 +26144,18 @@ func (client *Client) DataSync(request *DataSyncRequest) (_result *DataSyncRespo
 //
 // 删除跨云存储配置
 //
+// @param request - DeleteAcrossCloudStroageConfigsRequest
+//
 // @param headers - DeleteAcrossCloudStroageConfigsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteAcrossCloudStroageConfigsResponse
-func (client *Client) DeleteAcrossCloudStroageConfigsWithOptions(targetCorpId *string, headers *DeleteAcrossCloudStroageConfigsHeaders, runtime *util.RuntimeOptions) (_result *DeleteAcrossCloudStroageConfigsResponse, _err error) {
+func (client *Client) DeleteAcrossCloudStroageConfigsWithOptions(targetCorpId *string, request *DeleteAcrossCloudStroageConfigsRequest, headers *DeleteAcrossCloudStroageConfigsHeaders, runtime *util.RuntimeOptions) (_result *DeleteAcrossCloudStroageConfigsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -26021,12 +26192,14 @@ func (client *Client) DeleteAcrossCloudStroageConfigsWithOptions(targetCorpId *s
 //
 // 删除跨云存储配置
 //
+// @param request - DeleteAcrossCloudStroageConfigsRequest
+//
 // @return DeleteAcrossCloudStroageConfigsResponse
-func (client *Client) DeleteAcrossCloudStroageConfigs(targetCorpId *string) (_result *DeleteAcrossCloudStroageConfigsResponse, _err error) {
+func (client *Client) DeleteAcrossCloudStroageConfigs(targetCorpId *string, request *DeleteAcrossCloudStroageConfigsRequest) (_result *DeleteAcrossCloudStroageConfigsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteAcrossCloudStroageConfigsHeaders{}
 	_result = &DeleteAcrossCloudStroageConfigsResponse{}
-	_body, _err := client.DeleteAcrossCloudStroageConfigsWithOptions(targetCorpId, headers, runtime)
+	_body, _err := client.DeleteAcrossCloudStroageConfigsWithOptions(targetCorpId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26038,12 +26211,18 @@ func (client *Client) DeleteAcrossCloudStroageConfigs(targetCorpId *string) (_re
 //
 // 删除评论
 //
+// @param request - DeleteCommentRequest
+//
 // @param headers - DeleteCommentHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteCommentResponse
-func (client *Client) DeleteCommentWithOptions(publisherId *string, commentId *string, headers *DeleteCommentHeaders, runtime *util.RuntimeOptions) (_result *DeleteCommentResponse, _err error) {
+func (client *Client) DeleteCommentWithOptions(publisherId *string, commentId *string, request *DeleteCommentRequest, headers *DeleteCommentHeaders, runtime *util.RuntimeOptions) (_result *DeleteCommentResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -26080,12 +26259,14 @@ func (client *Client) DeleteCommentWithOptions(publisherId *string, commentId *s
 //
 // 删除评论
 //
+// @param request - DeleteCommentRequest
+//
 // @return DeleteCommentResponse
-func (client *Client) DeleteComment(publisherId *string, commentId *string) (_result *DeleteCommentResponse, _err error) {
+func (client *Client) DeleteComment(publisherId *string, commentId *string, request *DeleteCommentRequest) (_result *DeleteCommentResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteCommentHeaders{}
 	_result = &DeleteCommentResponse{}
-	_body, _err := client.DeleteCommentWithOptions(publisherId, commentId, headers, runtime)
+	_body, _err := client.DeleteCommentWithOptions(publisherId, commentId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27501,12 +27682,18 @@ func (client *Client) GetAccountTransferList(request *GetAccountTransferListRequ
 //
 // 获得组织维度的用户dau
 //
+// @param request - GetActiveUserSummaryRequest
+//
 // @param headers - GetActiveUserSummaryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetActiveUserSummaryResponse
-func (client *Client) GetActiveUserSummaryWithOptions(dataId *string, headers *GetActiveUserSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetActiveUserSummaryResponse, _err error) {
+func (client *Client) GetActiveUserSummaryWithOptions(dataId *string, request *GetActiveUserSummaryRequest, headers *GetActiveUserSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetActiveUserSummaryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -27543,12 +27730,14 @@ func (client *Client) GetActiveUserSummaryWithOptions(dataId *string, headers *G
 //
 // 获得组织维度的用户dau
 //
+// @param request - GetActiveUserSummaryRequest
+//
 // @return GetActiveUserSummaryResponse
-func (client *Client) GetActiveUserSummary(dataId *string) (_result *GetActiveUserSummaryResponse, _err error) {
+func (client *Client) GetActiveUserSummary(dataId *string, request *GetActiveUserSummaryRequest) (_result *GetActiveUserSummaryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetActiveUserSummaryHeaders{}
 	_result = &GetActiveUserSummaryResponse{}
-	_body, _err := client.GetActiveUserSummaryWithOptions(dataId, headers, runtime)
+	_body, _err := client.GetActiveUserSummaryWithOptions(dataId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27637,12 +27826,18 @@ func (client *Client) GetAgentIdByRelatedAppId(request *GetAgentIdByRelatedAppId
 //
 // 伙伴钉可打标签部门查询
 //
+// @param request - GetAllLabelableDeptsRequest
+//
 // @param headers - GetAllLabelableDeptsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAllLabelableDeptsResponse
-func (client *Client) GetAllLabelableDeptsWithOptions(headers *GetAllLabelableDeptsHeaders, runtime *util.RuntimeOptions) (_result *GetAllLabelableDeptsResponse, _err error) {
+func (client *Client) GetAllLabelableDeptsWithOptions(request *GetAllLabelableDeptsRequest, headers *GetAllLabelableDeptsHeaders, runtime *util.RuntimeOptions) (_result *GetAllLabelableDeptsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -27679,12 +27874,14 @@ func (client *Client) GetAllLabelableDeptsWithOptions(headers *GetAllLabelableDe
 //
 // 伙伴钉可打标签部门查询
 //
+// @param request - GetAllLabelableDeptsRequest
+//
 // @return GetAllLabelableDeptsResponse
-func (client *Client) GetAllLabelableDepts() (_result *GetAllLabelableDeptsResponse, _err error) {
+func (client *Client) GetAllLabelableDepts(request *GetAllLabelableDeptsRequest) (_result *GetAllLabelableDeptsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetAllLabelableDeptsHeaders{}
 	_result = &GetAllLabelableDeptsResponse{}
-	_body, _err := client.GetAllLabelableDeptsWithOptions(headers, runtime)
+	_body, _err := client.GetAllLabelableDeptsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27773,12 +27970,18 @@ func (client *Client) GetAppDispatchInfo(request *GetAppDispatchInfoRequest) (_r
 //
 // 获得组织维度日程相关信息
 //
+// @param request - GetCalenderSummaryRequest
+//
 // @param headers - GetCalenderSummaryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetCalenderSummaryResponse
-func (client *Client) GetCalenderSummaryWithOptions(dataId *string, headers *GetCalenderSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetCalenderSummaryResponse, _err error) {
+func (client *Client) GetCalenderSummaryWithOptions(dataId *string, request *GetCalenderSummaryRequest, headers *GetCalenderSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetCalenderSummaryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -27815,12 +28018,14 @@ func (client *Client) GetCalenderSummaryWithOptions(dataId *string, headers *Get
 //
 // 获得组织维度日程相关信息
 //
+// @param request - GetCalenderSummaryRequest
+//
 // @return GetCalenderSummaryResponse
-func (client *Client) GetCalenderSummary(dataId *string) (_result *GetCalenderSummaryResponse, _err error) {
+func (client *Client) GetCalenderSummary(dataId *string, request *GetCalenderSummaryRequest) (_result *GetCalenderSummaryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetCalenderSummaryHeaders{}
 	_result = &GetCalenderSummaryResponse{}
-	_body, _err := client.GetCalenderSummaryWithOptions(dataId, headers, runtime)
+	_body, _err := client.GetCalenderSummaryWithOptions(dataId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28140,12 +28345,18 @@ func (client *Client) GetConfBaseInfoByLogicalId(request *GetConfBaseInfoByLogic
 //
 // 获取视频会议明细
 //
+// @param request - GetConferenceDetailRequest
+//
 // @param headers - GetConferenceDetailHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetConferenceDetailResponse
-func (client *Client) GetConferenceDetailWithOptions(conferenceId *string, headers *GetConferenceDetailHeaders, runtime *util.RuntimeOptions) (_result *GetConferenceDetailResponse, _err error) {
+func (client *Client) GetConferenceDetailWithOptions(conferenceId *string, request *GetConferenceDetailRequest, headers *GetConferenceDetailHeaders, runtime *util.RuntimeOptions) (_result *GetConferenceDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -28182,12 +28393,14 @@ func (client *Client) GetConferenceDetailWithOptions(conferenceId *string, heade
 //
 // 获取视频会议明细
 //
+// @param request - GetConferenceDetailRequest
+//
 // @return GetConferenceDetailResponse
-func (client *Client) GetConferenceDetail(conferenceId *string) (_result *GetConferenceDetailResponse, _err error) {
+func (client *Client) GetConferenceDetail(conferenceId *string, request *GetConferenceDetailRequest) (_result *GetConferenceDetailResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetConferenceDetailHeaders{}
 	_result = &GetConferenceDetailResponse{}
-	_body, _err := client.GetConferenceDetailWithOptions(conferenceId, headers, runtime)
+	_body, _err := client.GetConferenceDetailWithOptions(conferenceId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28199,12 +28412,18 @@ func (client *Client) GetConferenceDetail(conferenceId *string) (_result *GetCon
 //
 // 获取会话分组数据
 //
+// @param request - GetConversationCategoryRequest
+//
 // @param headers - GetConversationCategoryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetConversationCategoryResponse
-func (client *Client) GetConversationCategoryWithOptions(headers *GetConversationCategoryHeaders, runtime *util.RuntimeOptions) (_result *GetConversationCategoryResponse, _err error) {
+func (client *Client) GetConversationCategoryWithOptions(request *GetConversationCategoryRequest, headers *GetConversationCategoryHeaders, runtime *util.RuntimeOptions) (_result *GetConversationCategoryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -28241,12 +28460,14 @@ func (client *Client) GetConversationCategoryWithOptions(headers *GetConversatio
 //
 // 获取会话分组数据
 //
+// @param request - GetConversationCategoryRequest
+//
 // @return GetConversationCategoryResponse
-func (client *Client) GetConversationCategory() (_result *GetConversationCategoryResponse, _err error) {
+func (client *Client) GetConversationCategory(request *GetConversationCategoryRequest) (_result *GetConversationCategoryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetConversationCategoryHeaders{}
 	_result = &GetConversationCategoryResponse{}
-	_body, _err := client.GetConversationCategoryWithOptions(headers, runtime)
+	_body, _err := client.GetConversationCategoryWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28408,12 +28629,18 @@ func (client *Client) GetDingReportDeptSummary(dataId *string, request *GetDingR
 //
 // 获取组织维度发布日志信息
 //
+// @param request - GetDingReportSummaryRequest
+//
 // @param headers - GetDingReportSummaryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetDingReportSummaryResponse
-func (client *Client) GetDingReportSummaryWithOptions(dataId *string, headers *GetDingReportSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetDingReportSummaryResponse, _err error) {
+func (client *Client) GetDingReportSummaryWithOptions(dataId *string, request *GetDingReportSummaryRequest, headers *GetDingReportSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetDingReportSummaryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -28450,12 +28677,14 @@ func (client *Client) GetDingReportSummaryWithOptions(dataId *string, headers *G
 //
 // 获取组织维度发布日志信息
 //
+// @param request - GetDingReportSummaryRequest
+//
 // @return GetDingReportSummaryResponse
-func (client *Client) GetDingReportSummary(dataId *string) (_result *GetDingReportSummaryResponse, _err error) {
+func (client *Client) GetDingReportSummary(dataId *string, request *GetDingReportSummaryRequest) (_result *GetDingReportSummaryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetDingReportSummaryHeaders{}
 	_result = &GetDingReportSummaryResponse{}
-	_body, _err := client.GetDingReportSummaryWithOptions(dataId, headers, runtime)
+	_body, _err := client.GetDingReportSummaryWithOptions(dataId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28544,12 +28773,18 @@ func (client *Client) GetDocCreatedDeptSummary(dataId *string, request *GetDocCr
 //
 // 获取组织维度用户创建文档数和创建文档人数
 //
+// @param request - GetDocCreatedSummaryRequest
+//
 // @param headers - GetDocCreatedSummaryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetDocCreatedSummaryResponse
-func (client *Client) GetDocCreatedSummaryWithOptions(dataId *string, headers *GetDocCreatedSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetDocCreatedSummaryResponse, _err error) {
+func (client *Client) GetDocCreatedSummaryWithOptions(dataId *string, request *GetDocCreatedSummaryRequest, headers *GetDocCreatedSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetDocCreatedSummaryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -28586,12 +28821,14 @@ func (client *Client) GetDocCreatedSummaryWithOptions(dataId *string, headers *G
 //
 // 获取组织维度用户创建文档数和创建文档人数
 //
+// @param request - GetDocCreatedSummaryRequest
+//
 // @return GetDocCreatedSummaryResponse
-func (client *Client) GetDocCreatedSummary(dataId *string) (_result *GetDocCreatedSummaryResponse, _err error) {
+func (client *Client) GetDocCreatedSummary(dataId *string, request *GetDocCreatedSummaryRequest) (_result *GetDocCreatedSummaryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetDocCreatedSummaryHeaders{}
 	_result = &GetDocCreatedSummaryResponse{}
-	_body, _err := client.GetDocCreatedSummaryWithOptions(dataId, headers, runtime)
+	_body, _err := client.GetDocCreatedSummaryWithOptions(dataId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28753,12 +28990,18 @@ func (client *Client) GetGeneralFormCreatedDeptSummary(dataId *string, request *
 //
 // 获取组织维度发布智能填表数量和使用智能填表人数
 //
+// @param request - GetGeneralFormCreatedSummaryRequest
+//
 // @param headers - GetGeneralFormCreatedSummaryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetGeneralFormCreatedSummaryResponse
-func (client *Client) GetGeneralFormCreatedSummaryWithOptions(dataId *string, headers *GetGeneralFormCreatedSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetGeneralFormCreatedSummaryResponse, _err error) {
+func (client *Client) GetGeneralFormCreatedSummaryWithOptions(dataId *string, request *GetGeneralFormCreatedSummaryRequest, headers *GetGeneralFormCreatedSummaryHeaders, runtime *util.RuntimeOptions) (_result *GetGeneralFormCreatedSummaryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -28795,12 +29038,14 @@ func (client *Client) GetGeneralFormCreatedSummaryWithOptions(dataId *string, he
 //
 // 获取组织维度发布智能填表数量和使用智能填表人数
 //
+// @param request - GetGeneralFormCreatedSummaryRequest
+//
 // @return GetGeneralFormCreatedSummaryResponse
-func (client *Client) GetGeneralFormCreatedSummary(dataId *string) (_result *GetGeneralFormCreatedSummaryResponse, _err error) {
+func (client *Client) GetGeneralFormCreatedSummary(dataId *string, request *GetGeneralFormCreatedSummaryRequest) (_result *GetGeneralFormCreatedSummaryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetGeneralFormCreatedSummaryHeaders{}
 	_result = &GetGeneralFormCreatedSummaryResponse{}
-	_body, _err := client.GetGeneralFormCreatedSummaryWithOptions(dataId, headers, runtime)
+	_body, _err := client.GetGeneralFormCreatedSummaryWithOptions(dataId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29727,12 +29972,18 @@ func (client *Client) GetOutsideAuditGroupMessageByPage(request *GetOutsideAudit
 //
 // 伙伴钉根据父标签查询子标签
 //
+// @param request - GetPartnerTypeByParentIdRequest
+//
 // @param headers - GetPartnerTypeByParentIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetPartnerTypeByParentIdResponse
-func (client *Client) GetPartnerTypeByParentIdWithOptions(parentId *string, headers *GetPartnerTypeByParentIdHeaders, runtime *util.RuntimeOptions) (_result *GetPartnerTypeByParentIdResponse, _err error) {
+func (client *Client) GetPartnerTypeByParentIdWithOptions(parentId *string, request *GetPartnerTypeByParentIdRequest, headers *GetPartnerTypeByParentIdHeaders, runtime *util.RuntimeOptions) (_result *GetPartnerTypeByParentIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -29769,12 +30020,14 @@ func (client *Client) GetPartnerTypeByParentIdWithOptions(parentId *string, head
 //
 // 伙伴钉根据父标签查询子标签
 //
+// @param request - GetPartnerTypeByParentIdRequest
+//
 // @return GetPartnerTypeByParentIdResponse
-func (client *Client) GetPartnerTypeByParentId(parentId *string) (_result *GetPartnerTypeByParentIdResponse, _err error) {
+func (client *Client) GetPartnerTypeByParentId(parentId *string, request *GetPartnerTypeByParentIdRequest) (_result *GetPartnerTypeByParentIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetPartnerTypeByParentIdHeaders{}
 	_result = &GetPartnerTypeByParentIdResponse{}
-	_body, _err := client.GetPartnerTypeByParentIdWithOptions(parentId, headers, runtime)
+	_body, _err := client.GetPartnerTypeByParentIdWithOptions(parentId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32067,12 +32320,18 @@ func (client *Client) ListMiniAppHistoryVersion(request *ListMiniAppHistoryVersi
 //
 // 查询伙伴角色
 //
+// @param request - ListPartnerRolesRequest
+//
 // @param headers - ListPartnerRolesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListPartnerRolesResponse
-func (client *Client) ListPartnerRolesWithOptions(parentId *string, headers *ListPartnerRolesHeaders, runtime *util.RuntimeOptions) (_result *ListPartnerRolesResponse, _err error) {
+func (client *Client) ListPartnerRolesWithOptions(parentId *string, request *ListPartnerRolesRequest, headers *ListPartnerRolesHeaders, runtime *util.RuntimeOptions) (_result *ListPartnerRolesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -32109,12 +32368,14 @@ func (client *Client) ListPartnerRolesWithOptions(parentId *string, headers *Lis
 //
 // 查询伙伴角色
 //
+// @param request - ListPartnerRolesRequest
+//
 // @return ListPartnerRolesResponse
-func (client *Client) ListPartnerRoles(parentId *string) (_result *ListPartnerRolesResponse, _err error) {
+func (client *Client) ListPartnerRoles(parentId *string, request *ListPartnerRolesRequest) (_result *ListPartnerRolesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListPartnerRolesHeaders{}
 	_result = &ListPartnerRolesResponse{}
-	_body, _err := client.ListPartnerRolesWithOptions(parentId, headers, runtime)
+	_body, _err := client.ListPartnerRolesWithOptions(parentId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33177,12 +33438,18 @@ func (client *Client) QueryConversationPage(request *QueryConversationPageReques
 //
 // 查询专属版权益
 //
+// @param request - QueryExclusiveBenefitsRequest
+//
 // @param headers - QueryExclusiveBenefitsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryExclusiveBenefitsResponse
-func (client *Client) QueryExclusiveBenefitsWithOptions(headers *QueryExclusiveBenefitsHeaders, runtime *util.RuntimeOptions) (_result *QueryExclusiveBenefitsResponse, _err error) {
+func (client *Client) QueryExclusiveBenefitsWithOptions(request *QueryExclusiveBenefitsRequest, headers *QueryExclusiveBenefitsHeaders, runtime *util.RuntimeOptions) (_result *QueryExclusiveBenefitsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -33219,12 +33486,14 @@ func (client *Client) QueryExclusiveBenefitsWithOptions(headers *QueryExclusiveB
 //
 // 查询专属版权益
 //
+// @param request - QueryExclusiveBenefitsRequest
+//
 // @return QueryExclusiveBenefitsResponse
-func (client *Client) QueryExclusiveBenefits() (_result *QueryExclusiveBenefitsResponse, _err error) {
+func (client *Client) QueryExclusiveBenefits(request *QueryExclusiveBenefitsRequest) (_result *QueryExclusiveBenefitsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryExclusiveBenefitsHeaders{}
 	_result = &QueryExclusiveBenefitsResponse{}
-	_body, _err := client.QueryExclusiveBenefitsWithOptions(headers, runtime)
+	_body, _err := client.QueryExclusiveBenefitsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33337,12 +33606,18 @@ func (client *Client) QueryMsgSendRecords(request *QueryMsgSendRecordsRequest) (
 //
 // 伙伴钉根据uid查询人员的标签信息
 //
+// @param request - QueryPartnerInfoRequest
+//
 // @param headers - QueryPartnerInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryPartnerInfoResponse
-func (client *Client) QueryPartnerInfoWithOptions(userId *string, headers *QueryPartnerInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryPartnerInfoResponse, _err error) {
+func (client *Client) QueryPartnerInfoWithOptions(userId *string, request *QueryPartnerInfoRequest, headers *QueryPartnerInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryPartnerInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -33379,12 +33654,14 @@ func (client *Client) QueryPartnerInfoWithOptions(userId *string, headers *Query
 //
 // 伙伴钉根据uid查询人员的标签信息
 //
+// @param request - QueryPartnerInfoRequest
+//
 // @return QueryPartnerInfoResponse
-func (client *Client) QueryPartnerInfo(userId *string) (_result *QueryPartnerInfoResponse, _err error) {
+func (client *Client) QueryPartnerInfo(userId *string, request *QueryPartnerInfoRequest) (_result *QueryPartnerInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryPartnerInfoHeaders{}
 	_result = &QueryPartnerInfoResponse{}
-	_body, _err := client.QueryPartnerInfoWithOptions(userId, headers, runtime)
+	_body, _err := client.QueryPartnerInfoWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33396,12 +33673,18 @@ func (client *Client) QueryPartnerInfo(userId *string) (_result *QueryPartnerInf
 //
 // 根据templateId查询模版信息
 //
+// @param request - QueryTemplateInfoRequest
+//
 // @param headers - QueryTemplateInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryTemplateInfoResponse
-func (client *Client) QueryTemplateInfoWithOptions(templateId *string, headers *QueryTemplateInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryTemplateInfoResponse, _err error) {
+func (client *Client) QueryTemplateInfoWithOptions(templateId *string, request *QueryTemplateInfoRequest, headers *QueryTemplateInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryTemplateInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -33438,12 +33721,14 @@ func (client *Client) QueryTemplateInfoWithOptions(templateId *string, headers *
 //
 // 根据templateId查询模版信息
 //
+// @param request - QueryTemplateInfoRequest
+//
 // @return QueryTemplateInfoResponse
-func (client *Client) QueryTemplateInfo(templateId *string) (_result *QueryTemplateInfoResponse, _err error) {
+func (client *Client) QueryTemplateInfo(templateId *string, request *QueryTemplateInfoRequest) (_result *QueryTemplateInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryTemplateInfoHeaders{}
 	_result = &QueryTemplateInfoResponse{}
-	_body, _err := client.QueryTemplateInfoWithOptions(templateId, headers, runtime)
+	_body, _err := client.QueryTemplateInfoWithOptions(templateId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

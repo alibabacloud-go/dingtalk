@@ -18362,6 +18362,17 @@ func (s *GetChildrenHeaders) SetXAcsDingtalkAccessToken(v string) *GetChildrenHe
 	return s
 }
 
+type GetChildrenRequest struct {
+}
+
+func (s GetChildrenRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetChildrenRequest) GoString() string {
+	return s.String()
+}
+
 type GetChildrenResponseBody struct {
 	Result []*GetChildrenResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 	// This parameter is required.
@@ -19645,6 +19656,17 @@ func (s *GetDefaultChildHeaders) SetXAcsDingtalkAccessToken(v string) *GetDefaul
 	return s
 }
 
+type GetDefaultChildRequest struct {
+}
+
+func (s GetDefaultChildRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetDefaultChildRequest) GoString() string {
+	return s.String()
+}
+
 type GetDefaultChildResponseBody struct {
 	Avatar       *string                                    `json:"avatar,omitempty" xml:"avatar,omitempty"`
 	BindStudents []*GetDefaultChildResponseBodyBindStudents `json:"bindStudents,omitempty" xml:"bindStudents,omitempty" type:"Repeated"`
@@ -20271,6 +20293,17 @@ func (s *GetOpenCourseDetailHeaders) SetCommonHeaders(v map[string]*string) *Get
 func (s *GetOpenCourseDetailHeaders) SetXAcsDingtalkAccessToken(v string) *GetOpenCourseDetailHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetOpenCourseDetailRequest struct {
+}
+
+func (s GetOpenCourseDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetOpenCourseDetailRequest) GoString() string {
+	return s.String()
 }
 
 type GetOpenCourseDetailResponseBody struct {
@@ -21297,6 +21330,17 @@ func (s *GetShareRoleMembersHeaders) SetXAcsDingtalkAccessToken(v string) *GetSh
 	return s
 }
 
+type GetShareRoleMembersRequest struct {
+}
+
+func (s GetShareRoleMembersRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetShareRoleMembersRequest) GoString() string {
+	return s.String()
+}
+
 type GetShareRoleMembersResponseBody struct {
 	// This parameter is required.
 	Result []*GetShareRoleMembersResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
@@ -21394,6 +21438,17 @@ func (s *GetShareRolesHeaders) SetCommonHeaders(v map[string]*string) *GetShareR
 func (s *GetShareRolesHeaders) SetXAcsDingtalkAccessToken(v string) *GetShareRolesHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetShareRolesRequest struct {
+}
+
+func (s GetShareRolesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetShareRolesRequest) GoString() string {
+	return s.String()
 }
 
 type GetShareRolesResponseBody struct {
@@ -26899,6 +26954,17 @@ func (s *QueryHeaders) SetXAcsDingtalkAccessToken(v string) *QueryHeaders {
 	return s
 }
 
+type QueryRequest struct {
+}
+
+func (s QueryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRequest) GoString() string {
+	return s.String()
+}
+
 type QueryResponseBody struct {
 	Result  []*QueryResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 	Success *bool                      `json:"success,omitempty" xml:"success,omitempty"`
@@ -31529,6 +31595,17 @@ func (s *QueryOrgTypeHeaders) SetCommonHeaders(v map[string]*string) *QueryOrgTy
 func (s *QueryOrgTypeHeaders) SetXAcsDingtalkAccessToken(v string) *QueryOrgTypeHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryOrgTypeRequest struct {
+}
+
+func (s QueryOrgTypeRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryOrgTypeRequest) GoString() string {
+	return s.String()
 }
 
 type QueryOrgTypeResponseBody struct {
@@ -42805,6 +42882,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -52389,12 +52467,18 @@ func (client *Client) GetBindChildInfo(request *GetBindChildInfoRequest) (_resul
 //
 // 查询用户的孩子列表
 //
+// @param request - GetChildrenRequest
+//
 // @param headers - GetChildrenHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetChildrenResponse
-func (client *Client) GetChildrenWithOptions(headers *GetChildrenHeaders, runtime *util.RuntimeOptions) (_result *GetChildrenResponse, _err error) {
+func (client *Client) GetChildrenWithOptions(request *GetChildrenRequest, headers *GetChildrenHeaders, runtime *util.RuntimeOptions) (_result *GetChildrenResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -52431,12 +52515,14 @@ func (client *Client) GetChildrenWithOptions(headers *GetChildrenHeaders, runtim
 //
 // 查询用户的孩子列表
 //
+// @param request - GetChildrenRequest
+//
 // @return GetChildrenResponse
-func (client *Client) GetChildren() (_result *GetChildrenResponse, _err error) {
+func (client *Client) GetChildren(request *GetChildrenRequest) (_result *GetChildrenResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetChildrenHeaders{}
 	_result = &GetChildrenResponse{}
-	_body, _err := client.GetChildrenWithOptions(headers, runtime)
+	_body, _err := client.GetChildrenWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -52829,12 +52915,18 @@ func (client *Client) GetCorrectStyle(request *GetCorrectStyleRequest) (_result 
 //
 // 获取默认孩子信息
 //
+// @param request - GetDefaultChildRequest
+//
 // @param headers - GetDefaultChildHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetDefaultChildResponse
-func (client *Client) GetDefaultChildWithOptions(headers *GetDefaultChildHeaders, runtime *util.RuntimeOptions) (_result *GetDefaultChildResponse, _err error) {
+func (client *Client) GetDefaultChildWithOptions(request *GetDefaultChildRequest, headers *GetDefaultChildHeaders, runtime *util.RuntimeOptions) (_result *GetDefaultChildResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -52871,12 +52963,14 @@ func (client *Client) GetDefaultChildWithOptions(headers *GetDefaultChildHeaders
 //
 // 获取默认孩子信息
 //
+// @param request - GetDefaultChildRequest
+//
 // @return GetDefaultChildResponse
-func (client *Client) GetDefaultChild() (_result *GetDefaultChildResponse, _err error) {
+func (client *Client) GetDefaultChild(request *GetDefaultChildRequest) (_result *GetDefaultChildResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetDefaultChildHeaders{}
 	_result = &GetDefaultChildResponse{}
-	_body, _err := client.GetDefaultChildWithOptions(headers, runtime)
+	_body, _err := client.GetDefaultChildWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -53188,12 +53282,18 @@ func (client *Client) GetImageTempDownloadUrl(request *GetImageTempDownloadUrlRe
 //
 // 获取公开课的课程详情
 //
+// @param request - GetOpenCourseDetailRequest
+//
 // @param headers - GetOpenCourseDetailHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetOpenCourseDetailResponse
-func (client *Client) GetOpenCourseDetailWithOptions(courseId *string, headers *GetOpenCourseDetailHeaders, runtime *util.RuntimeOptions) (_result *GetOpenCourseDetailResponse, _err error) {
+func (client *Client) GetOpenCourseDetailWithOptions(courseId *string, request *GetOpenCourseDetailRequest, headers *GetOpenCourseDetailHeaders, runtime *util.RuntimeOptions) (_result *GetOpenCourseDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -53230,12 +53330,14 @@ func (client *Client) GetOpenCourseDetailWithOptions(courseId *string, headers *
 //
 // 获取公开课的课程详情
 //
+// @param request - GetOpenCourseDetailRequest
+//
 // @return GetOpenCourseDetailResponse
-func (client *Client) GetOpenCourseDetail(courseId *string) (_result *GetOpenCourseDetailResponse, _err error) {
+func (client *Client) GetOpenCourseDetail(courseId *string, request *GetOpenCourseDetailRequest) (_result *GetOpenCourseDetailResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetOpenCourseDetailHeaders{}
 	_result = &GetOpenCourseDetailResponse{}
-	_body, _err := client.GetOpenCourseDetailWithOptions(courseId, headers, runtime)
+	_body, _err := client.GetOpenCourseDetailWithOptions(courseId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -53549,12 +53651,18 @@ func (client *Client) GetRemoteClassCourse(courseCode *string, request *GetRemot
 //
 // 获取共享角色成员
 //
+// @param request - GetShareRoleMembersRequest
+//
 // @param headers - GetShareRoleMembersHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetShareRoleMembersResponse
-func (client *Client) GetShareRoleMembersWithOptions(shareRoleCode *string, headers *GetShareRoleMembersHeaders, runtime *util.RuntimeOptions) (_result *GetShareRoleMembersResponse, _err error) {
+func (client *Client) GetShareRoleMembersWithOptions(shareRoleCode *string, request *GetShareRoleMembersRequest, headers *GetShareRoleMembersHeaders, runtime *util.RuntimeOptions) (_result *GetShareRoleMembersResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -53591,12 +53699,14 @@ func (client *Client) GetShareRoleMembersWithOptions(shareRoleCode *string, head
 //
 // 获取共享角色成员
 //
+// @param request - GetShareRoleMembersRequest
+//
 // @return GetShareRoleMembersResponse
-func (client *Client) GetShareRoleMembers(shareRoleCode *string) (_result *GetShareRoleMembersResponse, _err error) {
+func (client *Client) GetShareRoleMembers(shareRoleCode *string, request *GetShareRoleMembersRequest) (_result *GetShareRoleMembersResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetShareRoleMembersHeaders{}
 	_result = &GetShareRoleMembersResponse{}
-	_body, _err := client.GetShareRoleMembersWithOptions(shareRoleCode, headers, runtime)
+	_body, _err := client.GetShareRoleMembersWithOptions(shareRoleCode, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -53608,12 +53718,18 @@ func (client *Client) GetShareRoleMembers(shareRoleCode *string) (_result *GetSh
 //
 // 获取教育局的共享角色列表
 //
+// @param request - GetShareRolesRequest
+//
 // @param headers - GetShareRolesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetShareRolesResponse
-func (client *Client) GetShareRolesWithOptions(headers *GetShareRolesHeaders, runtime *util.RuntimeOptions) (_result *GetShareRolesResponse, _err error) {
+func (client *Client) GetShareRolesWithOptions(request *GetShareRolesRequest, headers *GetShareRolesHeaders, runtime *util.RuntimeOptions) (_result *GetShareRolesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -53650,12 +53766,14 @@ func (client *Client) GetShareRolesWithOptions(headers *GetShareRolesHeaders, ru
 //
 // 获取教育局的共享角色列表
 //
+// @param request - GetShareRolesRequest
+//
 // @return GetShareRolesResponse
-func (client *Client) GetShareRoles() (_result *GetShareRolesResponse, _err error) {
+func (client *Client) GetShareRoles(request *GetShareRolesRequest) (_result *GetShareRolesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetShareRolesHeaders{}
 	_result = &GetShareRolesResponse{}
-	_body, _err := client.GetShareRolesWithOptions(headers, runtime)
+	_body, _err := client.GetShareRolesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -56176,12 +56294,18 @@ func (client *Client) PushClassGroupCard(request *PushClassGroupCardRequest) (_r
 //
 // 错题本-查询错题本
 //
+// @param request - QueryRequest
+//
 // @param headers - QueryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryResponse
-func (client *Client) QueryWithOptions(headers *QueryHeaders, runtime *util.RuntimeOptions) (_result *QueryResponse, _err error) {
+func (client *Client) QueryWithOptions(request *QueryRequest, headers *QueryHeaders, runtime *util.RuntimeOptions) (_result *QueryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -56218,12 +56342,14 @@ func (client *Client) QueryWithOptions(headers *QueryHeaders, runtime *util.Runt
 //
 // 错题本-查询错题本
 //
+// @param request - QueryRequest
+//
 // @return QueryResponse
-func (client *Client) Query() (_result *QueryResponse, _err error) {
+func (client *Client) Query(request *QueryRequest) (_result *QueryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryHeaders{}
 	_result = &QueryResponse{}
-	_body, _err := client.QueryWithOptions(headers, runtime)
+	_body, _err := client.QueryWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -57622,12 +57748,18 @@ func (client *Client) QueryOrgSecretKey(request *QueryOrgSecretKeyRequest) (_res
 //
 // 查询教育组织类型
 //
+// @param request - QueryOrgTypeRequest
+//
 // @param headers - QueryOrgTypeHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryOrgTypeResponse
-func (client *Client) QueryOrgTypeWithOptions(headers *QueryOrgTypeHeaders, runtime *util.RuntimeOptions) (_result *QueryOrgTypeResponse, _err error) {
+func (client *Client) QueryOrgTypeWithOptions(request *QueryOrgTypeRequest, headers *QueryOrgTypeHeaders, runtime *util.RuntimeOptions) (_result *QueryOrgTypeResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -57664,12 +57796,14 @@ func (client *Client) QueryOrgTypeWithOptions(headers *QueryOrgTypeHeaders, runt
 //
 // 查询教育组织类型
 //
+// @param request - QueryOrgTypeRequest
+//
 // @return QueryOrgTypeResponse
-func (client *Client) QueryOrgType() (_result *QueryOrgTypeResponse, _err error) {
+func (client *Client) QueryOrgType(request *QueryOrgTypeRequest) (_result *QueryOrgTypeResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryOrgTypeHeaders{}
 	_result = &QueryOrgTypeResponse{}
-	_body, _err := client.QueryOrgTypeWithOptions(headers, runtime)
+	_body, _err := client.QueryOrgTypeWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

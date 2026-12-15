@@ -4633,6 +4633,17 @@ func (s *QueryConferenceInfoHeaders) SetXAcsDingtalkAccessToken(v string) *Query
 	return s
 }
 
+type QueryConferenceInfoRequest struct {
+}
+
+func (s QueryConferenceInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryConferenceInfoRequest) GoString() string {
+	return s.String()
+}
+
 type QueryConferenceInfoResponseBody struct {
 	ConfInfo *QueryConferenceInfoResponseBodyConfInfo `json:"confInfo,omitempty" xml:"confInfo,omitempty" type:"Struct"`
 }
@@ -8933,6 +8944,17 @@ func (s *UpdateVideoConferenceExtInfoHeaders) SetXAcsDingtalkAccessToken(v strin
 	return s
 }
 
+type UpdateVideoConferenceExtInfoRequest struct {
+}
+
+func (s UpdateVideoConferenceExtInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateVideoConferenceExtInfoRequest) GoString() string {
+	return s.String()
+}
+
 type UpdateVideoConferenceExtInfoResponseBody struct {
 	Case *string `json:"case,omitempty" xml:"case,omitempty"`
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
@@ -9122,6 +9144,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -11155,12 +11178,18 @@ func (client *Client) QueryCloudRecordVideoPlayInfo(conferenceId *string, reques
 //
 // 查询视频会议信息
 //
+// @param request - QueryConferenceInfoRequest
+//
 // @param headers - QueryConferenceInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryConferenceInfoResponse
-func (client *Client) QueryConferenceInfoWithOptions(conferenceId *string, headers *QueryConferenceInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryConferenceInfoResponse, _err error) {
+func (client *Client) QueryConferenceInfoWithOptions(conferenceId *string, request *QueryConferenceInfoRequest, headers *QueryConferenceInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryConferenceInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -11197,12 +11226,14 @@ func (client *Client) QueryConferenceInfoWithOptions(conferenceId *string, heade
 //
 // 查询视频会议信息
 //
+// @param request - QueryConferenceInfoRequest
+//
 // @return QueryConferenceInfoResponse
-func (client *Client) QueryConferenceInfo(conferenceId *string) (_result *QueryConferenceInfoResponse, _err error) {
+func (client *Client) QueryConferenceInfo(conferenceId *string, request *QueryConferenceInfoRequest) (_result *QueryConferenceInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryConferenceInfoHeaders{}
 	_result = &QueryConferenceInfoResponse{}
-	_body, _err := client.QueryConferenceInfoWithOptions(conferenceId, headers, runtime)
+	_body, _err := client.QueryConferenceInfoWithOptions(conferenceId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13078,12 +13109,18 @@ func (client *Client) UpdateScheduleConference(request *UpdateScheduleConference
 //
 // 更新会议额外信息
 //
+// @param request - UpdateVideoConferenceExtInfoRequest
+//
 // @param headers - UpdateVideoConferenceExtInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UpdateVideoConferenceExtInfoResponse
-func (client *Client) UpdateVideoConferenceExtInfoWithOptions(conferenceId *string, headers *UpdateVideoConferenceExtInfoHeaders, runtime *util.RuntimeOptions) (_result *UpdateVideoConferenceExtInfoResponse, _err error) {
+func (client *Client) UpdateVideoConferenceExtInfoWithOptions(conferenceId *string, request *UpdateVideoConferenceExtInfoRequest, headers *UpdateVideoConferenceExtInfoHeaders, runtime *util.RuntimeOptions) (_result *UpdateVideoConferenceExtInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13120,12 +13157,14 @@ func (client *Client) UpdateVideoConferenceExtInfoWithOptions(conferenceId *stri
 //
 // 更新会议额外信息
 //
+// @param request - UpdateVideoConferenceExtInfoRequest
+//
 // @return UpdateVideoConferenceExtInfoResponse
-func (client *Client) UpdateVideoConferenceExtInfo(conferenceId *string) (_result *UpdateVideoConferenceExtInfoResponse, _err error) {
+func (client *Client) UpdateVideoConferenceExtInfo(conferenceId *string, request *UpdateVideoConferenceExtInfoRequest) (_result *UpdateVideoConferenceExtInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &UpdateVideoConferenceExtInfoHeaders{}
 	_result = &UpdateVideoConferenceExtInfoResponse{}
-	_body, _err := client.UpdateVideoConferenceExtInfoWithOptions(conferenceId, headers, runtime)
+	_body, _err := client.UpdateVideoConferenceExtInfoWithOptions(conferenceId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

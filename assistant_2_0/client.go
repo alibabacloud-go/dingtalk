@@ -162,6 +162,17 @@ func (s *CreateAssistantRunHeaders) SetXAcsDingtalkAccessToken(v string) *Create
 	return s
 }
 
+type CreateAssistantRunRequest struct {
+}
+
+func (s CreateAssistantRunRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAssistantRunRequest) GoString() string {
+	return s.String()
+}
+
 type CreateAssistantRunResponseBody struct {
 	AssistantId  *string `json:"assistantId,omitempty" xml:"assistantId,omitempty"`
 	CancelledAt  *int64  `json:"cancelledAt,omitempty" xml:"cancelledAt,omitempty"`
@@ -297,6 +308,17 @@ func (s *CreateAssistantThreadHeaders) SetXAcsDingtalkAccessToken(v string) *Cre
 	return s
 }
 
+type CreateAssistantThreadRequest struct {
+}
+
+func (s CreateAssistantThreadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateAssistantThreadRequest) GoString() string {
+	return s.String()
+}
+
 type CreateAssistantThreadResponseBody struct {
 	CreatedAt *int64  `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
 	Id        *string `json:"id,omitempty" xml:"id,omitempty"`
@@ -378,6 +400,17 @@ func (s *DeleteAssistantMessageHeaders) SetXAcsDingtalkAccessToken(v string) *De
 	return s
 }
 
+type DeleteAssistantMessageRequest struct {
+}
+
+func (s DeleteAssistantMessageRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteAssistantMessageRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteAssistantMessageResponseBody struct {
 	Deleted *bool   `json:"deleted,omitempty" xml:"deleted,omitempty"`
 	Id      *string `json:"id,omitempty" xml:"id,omitempty"`
@@ -457,6 +490,17 @@ func (s *DeleteAssistantThreadHeaders) SetCommonHeaders(v map[string]*string) *D
 func (s *DeleteAssistantThreadHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteAssistantThreadHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DeleteAssistantThreadRequest struct {
+}
+
+func (s DeleteAssistantThreadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteAssistantThreadRequest) GoString() string {
+	return s.String()
 }
 
 type DeleteAssistantThreadResponseBody struct {
@@ -896,6 +940,17 @@ func (s *RetrieveAssistantMessageHeaders) SetXAcsDingtalkAccessToken(v string) *
 	return s
 }
 
+type RetrieveAssistantMessageRequest struct {
+}
+
+func (s RetrieveAssistantMessageRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RetrieveAssistantMessageRequest) GoString() string {
+	return s.String()
+}
+
 type RetrieveAssistantMessageResponseBody struct {
 	AssisantId *string       `json:"assisantId,omitempty" xml:"assisantId,omitempty"`
 	Content    []interface{} `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
@@ -1007,6 +1062,17 @@ func (s *RetrieveAssistantThreadHeaders) SetXAcsDingtalkAccessToken(v string) *R
 	return s
 }
 
+type RetrieveAssistantThreadRequest struct {
+}
+
+func (s RetrieveAssistantThreadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RetrieveAssistantThreadRequest) GoString() string {
+	return s.String()
+}
+
 type RetrieveAssistantThreadResponseBody struct {
 	CreatedAt *int64  `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
 	Id        *string `json:"id,omitempty" xml:"id,omitempty"`
@@ -1080,6 +1146,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1175,12 +1242,18 @@ func (client *Client) CreateAssistantMessage(threadId *string, request *CreateAs
 //
 // 创建AI助理的运行任务
 //
+// @param request - CreateAssistantRunRequest
+//
 // @param headers - CreateAssistantRunHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateAssistantRunResponse
-func (client *Client) CreateAssistantRunWithOptions(threadId *string, headers *CreateAssistantRunHeaders, runtime *util.RuntimeOptions) (_result *CreateAssistantRunResponse, _err error) {
+func (client *Client) CreateAssistantRunWithOptions(threadId *string, request *CreateAssistantRunRequest, headers *CreateAssistantRunHeaders, runtime *util.RuntimeOptions) (_result *CreateAssistantRunResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1217,12 +1290,14 @@ func (client *Client) CreateAssistantRunWithOptions(threadId *string, headers *C
 //
 // 创建AI助理的运行任务
 //
+// @param request - CreateAssistantRunRequest
+//
 // @return CreateAssistantRunResponse
-func (client *Client) CreateAssistantRun(threadId *string) (_result *CreateAssistantRunResponse, _err error) {
+func (client *Client) CreateAssistantRun(threadId *string, request *CreateAssistantRunRequest) (_result *CreateAssistantRunResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CreateAssistantRunHeaders{}
 	_result = &CreateAssistantRunResponse{}
-	_body, _err := client.CreateAssistantRunWithOptions(threadId, headers, runtime)
+	_body, _err := client.CreateAssistantRunWithOptions(threadId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1234,12 +1309,18 @@ func (client *Client) CreateAssistantRun(threadId *string) (_result *CreateAssis
 //
 // 创建AI助理线程实例
 //
+// @param request - CreateAssistantThreadRequest
+//
 // @param headers - CreateAssistantThreadHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateAssistantThreadResponse
-func (client *Client) CreateAssistantThreadWithOptions(headers *CreateAssistantThreadHeaders, runtime *util.RuntimeOptions) (_result *CreateAssistantThreadResponse, _err error) {
+func (client *Client) CreateAssistantThreadWithOptions(request *CreateAssistantThreadRequest, headers *CreateAssistantThreadHeaders, runtime *util.RuntimeOptions) (_result *CreateAssistantThreadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1276,12 +1357,14 @@ func (client *Client) CreateAssistantThreadWithOptions(headers *CreateAssistantT
 //
 // 创建AI助理线程实例
 //
+// @param request - CreateAssistantThreadRequest
+//
 // @return CreateAssistantThreadResponse
-func (client *Client) CreateAssistantThread() (_result *CreateAssistantThreadResponse, _err error) {
+func (client *Client) CreateAssistantThread(request *CreateAssistantThreadRequest) (_result *CreateAssistantThreadResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CreateAssistantThreadHeaders{}
 	_result = &CreateAssistantThreadResponse{}
-	_body, _err := client.CreateAssistantThreadWithOptions(headers, runtime)
+	_body, _err := client.CreateAssistantThreadWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1293,12 +1376,18 @@ func (client *Client) CreateAssistantThread() (_result *CreateAssistantThreadRes
 //
 // 删除AI助理的消息体
 //
+// @param request - DeleteAssistantMessageRequest
+//
 // @param headers - DeleteAssistantMessageHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteAssistantMessageResponse
-func (client *Client) DeleteAssistantMessageWithOptions(threadId *string, messageId *string, headers *DeleteAssistantMessageHeaders, runtime *util.RuntimeOptions) (_result *DeleteAssistantMessageResponse, _err error) {
+func (client *Client) DeleteAssistantMessageWithOptions(threadId *string, messageId *string, request *DeleteAssistantMessageRequest, headers *DeleteAssistantMessageHeaders, runtime *util.RuntimeOptions) (_result *DeleteAssistantMessageResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1335,12 +1424,14 @@ func (client *Client) DeleteAssistantMessageWithOptions(threadId *string, messag
 //
 // 删除AI助理的消息体
 //
+// @param request - DeleteAssistantMessageRequest
+//
 // @return DeleteAssistantMessageResponse
-func (client *Client) DeleteAssistantMessage(threadId *string, messageId *string) (_result *DeleteAssistantMessageResponse, _err error) {
+func (client *Client) DeleteAssistantMessage(threadId *string, messageId *string, request *DeleteAssistantMessageRequest) (_result *DeleteAssistantMessageResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteAssistantMessageHeaders{}
 	_result = &DeleteAssistantMessageResponse{}
-	_body, _err := client.DeleteAssistantMessageWithOptions(threadId, messageId, headers, runtime)
+	_body, _err := client.DeleteAssistantMessageWithOptions(threadId, messageId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1352,12 +1443,18 @@ func (client *Client) DeleteAssistantMessage(threadId *string, messageId *string
 //
 // 删除AI助理线程实例
 //
+// @param request - DeleteAssistantThreadRequest
+//
 // @param headers - DeleteAssistantThreadHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteAssistantThreadResponse
-func (client *Client) DeleteAssistantThreadWithOptions(threadId *string, headers *DeleteAssistantThreadHeaders, runtime *util.RuntimeOptions) (_result *DeleteAssistantThreadResponse, _err error) {
+func (client *Client) DeleteAssistantThreadWithOptions(threadId *string, request *DeleteAssistantThreadRequest, headers *DeleteAssistantThreadHeaders, runtime *util.RuntimeOptions) (_result *DeleteAssistantThreadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1394,12 +1491,14 @@ func (client *Client) DeleteAssistantThreadWithOptions(threadId *string, headers
 //
 // 删除AI助理线程实例
 //
+// @param request - DeleteAssistantThreadRequest
+//
 // @return DeleteAssistantThreadResponse
-func (client *Client) DeleteAssistantThread(threadId *string) (_result *DeleteAssistantThreadResponse, _err error) {
+func (client *Client) DeleteAssistantThread(threadId *string, request *DeleteAssistantThreadRequest) (_result *DeleteAssistantThreadResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteAssistantThreadHeaders{}
 	_result = &DeleteAssistantThreadResponse{}
-	_body, _err := client.DeleteAssistantThreadWithOptions(threadId, headers, runtime)
+	_body, _err := client.DeleteAssistantThreadWithOptions(threadId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1585,12 +1684,18 @@ func (client *Client) PageListAICreditsUsage(request *PageListAICreditsUsageRequ
 //
 // 获取AI助理的消息体
 //
+// @param request - RetrieveAssistantMessageRequest
+//
 // @param headers - RetrieveAssistantMessageHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return RetrieveAssistantMessageResponse
-func (client *Client) RetrieveAssistantMessageWithOptions(threadId *string, messageId *string, headers *RetrieveAssistantMessageHeaders, runtime *util.RuntimeOptions) (_result *RetrieveAssistantMessageResponse, _err error) {
+func (client *Client) RetrieveAssistantMessageWithOptions(threadId *string, messageId *string, request *RetrieveAssistantMessageRequest, headers *RetrieveAssistantMessageHeaders, runtime *util.RuntimeOptions) (_result *RetrieveAssistantMessageResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1627,12 +1732,14 @@ func (client *Client) RetrieveAssistantMessageWithOptions(threadId *string, mess
 //
 // 获取AI助理的消息体
 //
+// @param request - RetrieveAssistantMessageRequest
+//
 // @return RetrieveAssistantMessageResponse
-func (client *Client) RetrieveAssistantMessage(threadId *string, messageId *string) (_result *RetrieveAssistantMessageResponse, _err error) {
+func (client *Client) RetrieveAssistantMessage(threadId *string, messageId *string, request *RetrieveAssistantMessageRequest) (_result *RetrieveAssistantMessageResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &RetrieveAssistantMessageHeaders{}
 	_result = &RetrieveAssistantMessageResponse{}
-	_body, _err := client.RetrieveAssistantMessageWithOptions(threadId, messageId, headers, runtime)
+	_body, _err := client.RetrieveAssistantMessageWithOptions(threadId, messageId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1644,12 +1751,18 @@ func (client *Client) RetrieveAssistantMessage(threadId *string, messageId *stri
 //
 // 检索AI助理线程实例
 //
+// @param request - RetrieveAssistantThreadRequest
+//
 // @param headers - RetrieveAssistantThreadHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return RetrieveAssistantThreadResponse
-func (client *Client) RetrieveAssistantThreadWithOptions(threadId *string, headers *RetrieveAssistantThreadHeaders, runtime *util.RuntimeOptions) (_result *RetrieveAssistantThreadResponse, _err error) {
+func (client *Client) RetrieveAssistantThreadWithOptions(threadId *string, request *RetrieveAssistantThreadRequest, headers *RetrieveAssistantThreadHeaders, runtime *util.RuntimeOptions) (_result *RetrieveAssistantThreadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1686,12 +1799,14 @@ func (client *Client) RetrieveAssistantThreadWithOptions(threadId *string, heade
 //
 // 检索AI助理线程实例
 //
+// @param request - RetrieveAssistantThreadRequest
+//
 // @return RetrieveAssistantThreadResponse
-func (client *Client) RetrieveAssistantThread(threadId *string) (_result *RetrieveAssistantThreadResponse, _err error) {
+func (client *Client) RetrieveAssistantThread(threadId *string, request *RetrieveAssistantThreadRequest) (_result *RetrieveAssistantThreadResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &RetrieveAssistantThreadHeaders{}
 	_result = &RetrieveAssistantThreadResponse{}
-	_body, _err := client.RetrieveAssistantThreadWithOptions(threadId, headers, runtime)
+	_body, _err := client.RetrieveAssistantThreadWithOptions(threadId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

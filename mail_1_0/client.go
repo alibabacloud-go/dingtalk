@@ -808,6 +808,17 @@ func (s *DeleteMailFolderHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteMa
 	return s
 }
 
+type DeleteMailFolderRequest struct {
+}
+
+func (s DeleteMailFolderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteMailFolderRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteMailFolderResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
@@ -1666,6 +1677,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1923,12 +1935,18 @@ func (client *Client) CreateUser(request *CreateUserRequest) (_result *CreateUse
 //
 // 删除文件夹
 //
+// @param request - DeleteMailFolderRequest
+//
 // @param headers - DeleteMailFolderHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteMailFolderResponse
-func (client *Client) DeleteMailFolderWithOptions(email *string, id *string, headers *DeleteMailFolderHeaders, runtime *util.RuntimeOptions) (_result *DeleteMailFolderResponse, _err error) {
+func (client *Client) DeleteMailFolderWithOptions(email *string, id *string, request *DeleteMailFolderRequest, headers *DeleteMailFolderHeaders, runtime *util.RuntimeOptions) (_result *DeleteMailFolderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1965,12 +1983,14 @@ func (client *Client) DeleteMailFolderWithOptions(email *string, id *string, hea
 //
 // 删除文件夹
 //
+// @param request - DeleteMailFolderRequest
+//
 // @return DeleteMailFolderResponse
-func (client *Client) DeleteMailFolder(email *string, id *string) (_result *DeleteMailFolderResponse, _err error) {
+func (client *Client) DeleteMailFolder(email *string, id *string, request *DeleteMailFolderRequest) (_result *DeleteMailFolderResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteMailFolderHeaders{}
 	_result = &DeleteMailFolderResponse{}
-	_body, _err := client.DeleteMailFolderWithOptions(email, id, headers, runtime)
+	_body, _err := client.DeleteMailFolderWithOptions(email, id, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

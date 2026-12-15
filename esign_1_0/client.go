@@ -159,6 +159,17 @@ func (s *CancelCorpAuthHeaders) SetXAcsDingtalkAccessToken(v string) *CancelCorp
 	return s
 }
 
+type CancelCorpAuthRequest struct {
+}
+
+func (s CancelCorpAuthRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CancelCorpAuthRequest) GoString() string {
+	return s.String()
+}
+
 type CancelCorpAuthResponseBody struct {
 	Code    *int32                          `json:"code,omitempty" xml:"code,omitempty"`
 	Data    *CancelCorpAuthResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
@@ -407,6 +418,17 @@ func (s *ContractMarginHeaders) SetXAcsDingtalkAccessToken(v string) *ContractMa
 	return s
 }
 
+type ContractMarginRequest struct {
+}
+
+func (s ContractMarginRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ContractMarginRequest) GoString() string {
+	return s.String()
+}
+
 type ContractMarginResponseBody struct {
 	Code    *int32                          `json:"code,omitempty" xml:"code,omitempty"`
 	Data    *ContractMarginResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
@@ -505,6 +527,17 @@ func (s *CorpConsoleHeaders) SetXAcsDingtalkAccessToken(v string) *CorpConsoleHe
 	return s
 }
 
+type CorpConsoleRequest struct {
+}
+
+func (s CorpConsoleRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CorpConsoleRequest) GoString() string {
+	return s.String()
+}
+
 type CorpConsoleResponseBody struct {
 	Code    *int32                       `json:"code,omitempty" xml:"code,omitempty"`
 	Data    *CorpConsoleResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
@@ -601,6 +634,17 @@ func (s *CorpInfoHeaders) SetCommonHeaders(v map[string]*string) *CorpInfoHeader
 func (s *CorpInfoHeaders) SetXAcsDingtalkAccessToken(v string) *CorpInfoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type CorpInfoRequest struct {
+}
+
+func (s CorpInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CorpInfoRequest) GoString() string {
+	return s.String()
 }
 
 type CorpInfoResponseBody struct {
@@ -933,6 +977,17 @@ func (s *GetCropStatusHeaders) SetXAcsDingtalkAccessToken(v string) *GetCropStat
 	return s
 }
 
+type GetCropStatusRequest struct {
+}
+
+func (s GetCropStatusRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCropStatusRequest) GoString() string {
+	return s.String()
+}
+
 type GetCropStatusResponseBody struct {
 	Code    *int32                         `json:"code,omitempty" xml:"code,omitempty"`
 	Data    *GetCropStatusResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
@@ -1035,6 +1090,17 @@ func (s *GetFileHeaders) SetCommonHeaders(v map[string]*string) *GetFileHeaders 
 func (s *GetFileHeaders) SetXAcsDingtalkAccessToken(v string) *GetFileHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetFileRequest struct {
+}
+
+func (s GetFileRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetFileRequest) GoString() string {
+	return s.String()
 }
 
 type GetFileResponseBody struct {
@@ -2063,6 +2129,17 @@ func (s *GetUserInfoHeaders) SetXAcsDingtalkAccessToken(v string) *GetUserInfoHe
 	return s
 }
 
+type GetUserInfoRequest struct {
+}
+
+func (s GetUserInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUserInfoRequest) GoString() string {
+	return s.String()
+}
+
 type GetUserInfoResponseBody struct {
 	Code    *int32                       `json:"code,omitempty" xml:"code,omitempty"`
 	Data    *GetUserInfoResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
@@ -2756,6 +2833,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -2847,12 +2925,18 @@ func (client *Client) AuthUrl(request *AuthUrlRequest) (_result *AuthUrlResponse
 //
 // 取消企业的授权
 //
+// @param request - CancelCorpAuthRequest
+//
 // @param headers - CancelCorpAuthHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CancelCorpAuthResponse
-func (client *Client) CancelCorpAuthWithOptions(headers *CancelCorpAuthHeaders, runtime *util.RuntimeOptions) (_result *CancelCorpAuthResponse, _err error) {
+func (client *Client) CancelCorpAuthWithOptions(request *CancelCorpAuthRequest, headers *CancelCorpAuthHeaders, runtime *util.RuntimeOptions) (_result *CancelCorpAuthResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -2889,12 +2973,14 @@ func (client *Client) CancelCorpAuthWithOptions(headers *CancelCorpAuthHeaders, 
 //
 // 取消企业的授权
 //
+// @param request - CancelCorpAuthRequest
+//
 // @return CancelCorpAuthResponse
-func (client *Client) CancelCorpAuth() (_result *CancelCorpAuthResponse, _err error) {
+func (client *Client) CancelCorpAuth(request *CancelCorpAuthRequest) (_result *CancelCorpAuthResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CancelCorpAuthHeaders{}
 	_result = &CancelCorpAuthResponse{}
-	_body, _err := client.CancelCorpAuthWithOptions(headers, runtime)
+	_body, _err := client.CancelCorpAuthWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2999,12 +3085,18 @@ func (client *Client) ChannelOrder(request *ChannelOrderRequest) (_result *Chann
 //
 // 查询套餐余量
 //
+// @param request - ContractMarginRequest
+//
 // @param headers - ContractMarginHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ContractMarginResponse
-func (client *Client) ContractMarginWithOptions(headers *ContractMarginHeaders, runtime *util.RuntimeOptions) (_result *ContractMarginResponse, _err error) {
+func (client *Client) ContractMarginWithOptions(request *ContractMarginRequest, headers *ContractMarginHeaders, runtime *util.RuntimeOptions) (_result *ContractMarginResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3041,12 +3133,14 @@ func (client *Client) ContractMarginWithOptions(headers *ContractMarginHeaders, 
 //
 // 查询套餐余量
 //
+// @param request - ContractMarginRequest
+//
 // @return ContractMarginResponse
-func (client *Client) ContractMargin() (_result *ContractMarginResponse, _err error) {
+func (client *Client) ContractMargin(request *ContractMarginRequest) (_result *ContractMarginResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ContractMarginHeaders{}
 	_result = &ContractMarginResponse{}
-	_body, _err := client.ContractMarginWithOptions(headers, runtime)
+	_body, _err := client.ContractMarginWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3058,12 +3152,18 @@ func (client *Client) ContractMargin() (_result *ContractMarginResponse, _err er
 //
 // 查询个人信息
 //
+// @param request - CorpConsoleRequest
+//
 // @param headers - CorpConsoleHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CorpConsoleResponse
-func (client *Client) CorpConsoleWithOptions(headers *CorpConsoleHeaders, runtime *util.RuntimeOptions) (_result *CorpConsoleResponse, _err error) {
+func (client *Client) CorpConsoleWithOptions(request *CorpConsoleRequest, headers *CorpConsoleHeaders, runtime *util.RuntimeOptions) (_result *CorpConsoleResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3100,12 +3200,14 @@ func (client *Client) CorpConsoleWithOptions(headers *CorpConsoleHeaders, runtim
 //
 // 查询个人信息
 //
+// @param request - CorpConsoleRequest
+//
 // @return CorpConsoleResponse
-func (client *Client) CorpConsole() (_result *CorpConsoleResponse, _err error) {
+func (client *Client) CorpConsole(request *CorpConsoleRequest) (_result *CorpConsoleResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CorpConsoleHeaders{}
 	_result = &CorpConsoleResponse{}
-	_body, _err := client.CorpConsoleWithOptions(headers, runtime)
+	_body, _err := client.CorpConsoleWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3117,12 +3219,18 @@ func (client *Client) CorpConsole() (_result *CorpConsoleResponse, _err error) {
 //
 // 查询企业信息
 //
+// @param request - CorpInfoRequest
+//
 // @param headers - CorpInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CorpInfoResponse
-func (client *Client) CorpInfoWithOptions(headers *CorpInfoHeaders, runtime *util.RuntimeOptions) (_result *CorpInfoResponse, _err error) {
+func (client *Client) CorpInfoWithOptions(request *CorpInfoRequest, headers *CorpInfoHeaders, runtime *util.RuntimeOptions) (_result *CorpInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3159,12 +3267,14 @@ func (client *Client) CorpInfoWithOptions(headers *CorpInfoHeaders, runtime *uti
 //
 // 查询企业信息
 //
+// @param request - CorpInfoRequest
+//
 // @return CorpInfoResponse
-func (client *Client) CorpInfo() (_result *CorpInfoResponse, _err error) {
+func (client *Client) CorpInfo(request *CorpInfoRequest) (_result *CorpInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CorpInfoHeaders{}
 	_result = &CorpInfoResponse{}
-	_body, _err := client.CorpInfoWithOptions(headers, runtime)
+	_body, _err := client.CorpInfoWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3322,12 +3432,18 @@ func (client *Client) GetCorpRealnameUrl(request *GetCorpRealnameUrlRequest) (_r
 //
 // 获取企业e签宝微应用状态
 //
+// @param request - GetCropStatusRequest
+//
 // @param headers - GetCropStatusHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetCropStatusResponse
-func (client *Client) GetCropStatusWithOptions(headers *GetCropStatusHeaders, runtime *util.RuntimeOptions) (_result *GetCropStatusResponse, _err error) {
+func (client *Client) GetCropStatusWithOptions(request *GetCropStatusRequest, headers *GetCropStatusHeaders, runtime *util.RuntimeOptions) (_result *GetCropStatusResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3364,12 +3480,14 @@ func (client *Client) GetCropStatusWithOptions(headers *GetCropStatusHeaders, ru
 //
 // 获取企业e签宝微应用状态
 //
+// @param request - GetCropStatusRequest
+//
 // @return GetCropStatusResponse
-func (client *Client) GetCropStatus() (_result *GetCropStatusResponse, _err error) {
+func (client *Client) GetCropStatus(request *GetCropStatusRequest) (_result *GetCropStatusResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetCropStatusHeaders{}
 	_result = &GetCropStatusResponse{}
-	_body, _err := client.GetCropStatusWithOptions(headers, runtime)
+	_body, _err := client.GetCropStatusWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3381,12 +3499,18 @@ func (client *Client) GetCropStatus() (_result *GetCropStatusResponse, _err erro
 //
 // 查询文件详情/下载文件
 //
+// @param request - GetFileRequest
+//
 // @param headers - GetFileHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetFileResponse
-func (client *Client) GetFileWithOptions(fileId *string, headers *GetFileHeaders, runtime *util.RuntimeOptions) (_result *GetFileResponse, _err error) {
+func (client *Client) GetFileWithOptions(fileId *string, request *GetFileRequest, headers *GetFileHeaders, runtime *util.RuntimeOptions) (_result *GetFileResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3423,12 +3547,14 @@ func (client *Client) GetFileWithOptions(fileId *string, headers *GetFileHeaders
 //
 // 查询文件详情/下载文件
 //
+// @param request - GetFileRequest
+//
 // @return GetFileResponse
-func (client *Client) GetFile(fileId *string) (_result *GetFileResponse, _err error) {
+func (client *Client) GetFile(fileId *string, request *GetFileRequest) (_result *GetFileResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetFileHeaders{}
 	_result = &GetFileResponse{}
-	_body, _err := client.GetFileWithOptions(fileId, headers, runtime)
+	_body, _err := client.GetFileWithOptions(fileId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3845,12 +3971,18 @@ func (client *Client) GetUploadUrl(request *GetUploadUrlRequest) (_result *GetUp
 //
 // 查询个人信息
 //
+// @param request - GetUserInfoRequest
+//
 // @param headers - GetUserInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetUserInfoResponse
-func (client *Client) GetUserInfoWithOptions(userId *string, headers *GetUserInfoHeaders, runtime *util.RuntimeOptions) (_result *GetUserInfoResponse, _err error) {
+func (client *Client) GetUserInfoWithOptions(userId *string, request *GetUserInfoRequest, headers *GetUserInfoHeaders, runtime *util.RuntimeOptions) (_result *GetUserInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -3887,12 +4019,14 @@ func (client *Client) GetUserInfoWithOptions(userId *string, headers *GetUserInf
 //
 // 查询个人信息
 //
+// @param request - GetUserInfoRequest
+//
 // @return GetUserInfoResponse
-func (client *Client) GetUserInfo(userId *string) (_result *GetUserInfoResponse, _err error) {
+func (client *Client) GetUserInfo(userId *string, request *GetUserInfoRequest) (_result *GetUserInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetUserInfoHeaders{}
 	_result = &GetUserInfoResponse{}
-	_body, _err := client.GetUserInfoWithOptions(userId, headers, runtime)
+	_body, _err := client.GetUserInfoWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

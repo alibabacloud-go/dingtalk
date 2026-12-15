@@ -3609,6 +3609,17 @@ func (s *CampusListCampusGroupHeaders) SetXAcsDingtalkAccessToken(v string) *Cam
 	return s
 }
 
+type CampusListCampusGroupRequest struct {
+}
+
+func (s CampusListCampusGroupRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CampusListCampusGroupRequest) GoString() string {
+	return s.String()
+}
+
 type CampusListCampusGroupResponseBody struct {
 	Result []*CampusListCampusGroupResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 }
@@ -3714,6 +3725,17 @@ func (s *CampusListRenterHeaders) SetCommonHeaders(v map[string]*string) *Campus
 func (s *CampusListRenterHeaders) SetXAcsDingtalkAccessToken(v string) *CampusListRenterHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type CampusListRenterRequest struct {
+}
+
+func (s CampusListRenterRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CampusListRenterRequest) GoString() string {
+	return s.String()
 }
 
 type CampusListRenterResponseBody struct {
@@ -12748,6 +12770,17 @@ func (s *CustomizeContactListHeaders) SetXAcsDingtalkAccessToken(v string) *Cust
 	return s
 }
 
+type CustomizeContactListRequest struct {
+}
+
+func (s CustomizeContactListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CustomizeContactListRequest) GoString() string {
+	return s.String()
+}
+
 type CustomizeContactListResponseBody struct {
 	Content []*CustomizeContactListResponseBodyContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 }
@@ -13408,6 +13441,17 @@ func (s *DigitalStoreContactInfoHeaders) SetCommonHeaders(v map[string]*string) 
 func (s *DigitalStoreContactInfoHeaders) SetXAcsDingtalkAccessToken(v string) *DigitalStoreContactInfoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DigitalStoreContactInfoRequest struct {
+}
+
+func (s DigitalStoreContactInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DigitalStoreContactInfoRequest) GoString() string {
+	return s.String()
 }
 
 type DigitalStoreContactInfoResponseBody struct {
@@ -14094,6 +14138,17 @@ func (s *DigitalStoreGroupsHeaders) SetXAcsDingtalkAccessToken(v string) *Digita
 	return s
 }
 
+type DigitalStoreGroupsRequest struct {
+}
+
+func (s DigitalStoreGroupsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DigitalStoreGroupsRequest) GoString() string {
+	return s.String()
+}
+
 type DigitalStoreGroupsResponseBody struct {
 	// This parameter is required.
 	Content []*DigitalStoreGroupsResponseBodyContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
@@ -14433,6 +14488,17 @@ func (s *DigitalStoreRightsInfoHeaders) SetXAcsDingtalkAccessToken(v string) *Di
 	return s
 }
 
+type DigitalStoreRightsInfoRequest struct {
+}
+
+func (s DigitalStoreRightsInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DigitalStoreRightsInfoRequest) GoString() string {
+	return s.String()
+}
+
 type DigitalStoreRightsInfoResponseBody struct {
 	// example:
 	//
@@ -14543,6 +14609,17 @@ func (s *DigitalStoreRolesHeaders) SetCommonHeaders(v map[string]*string) *Digit
 func (s *DigitalStoreRolesHeaders) SetXAcsDingtalkAccessToken(v string) *DigitalStoreRolesHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DigitalStoreRolesRequest struct {
+}
+
+func (s DigitalStoreRolesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DigitalStoreRolesRequest) GoString() string {
+	return s.String()
 }
 
 type DigitalStoreRolesResponseBody struct {
@@ -24178,6 +24255,17 @@ func (s *QueryDepartmentInfoHeaders) SetXAcsDingtalkAccessToken(v string) *Query
 	return s
 }
 
+type QueryDepartmentInfoRequest struct {
+}
+
+func (s QueryDepartmentInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDepartmentInfoRequest) GoString() string {
+	return s.String()
+}
+
 type QueryDepartmentInfoResponseBody struct {
 	Content *QueryDepartmentInfoResponseBodyContent `json:"content,omitempty" xml:"content,omitempty" type:"Struct"`
 }
@@ -24801,6 +24889,17 @@ func (s *QueryGroupInfoHeaders) SetCommonHeaders(v map[string]*string) *QueryGro
 func (s *QueryGroupInfoHeaders) SetXAcsDingtalkAccessToken(v string) *QueryGroupInfoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryGroupInfoRequest struct {
+}
+
+func (s QueryGroupInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryGroupInfoRequest) GoString() string {
+	return s.String()
 }
 
 type QueryGroupInfoResponseBody struct {
@@ -25578,6 +25677,17 @@ func (s *QueryHospitalRolesHeaders) SetXAcsDingtalkAccessToken(v string) *QueryH
 	return s
 }
 
+type QueryHospitalRolesRequest struct {
+}
+
+func (s QueryHospitalRolesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryHospitalRolesRequest) GoString() string {
+	return s.String()
+}
+
 type QueryHospitalRolesResponseBody struct {
 	Content []*QueryHospitalRolesResponseBodyContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 }
@@ -25738,6 +25848,17 @@ func (s *QueryJobCodeDictionaryHeaders) SetXAcsDingtalkAccessToken(v string) *Qu
 	return s
 }
 
+type QueryJobCodeDictionaryRequest struct {
+}
+
+func (s QueryJobCodeDictionaryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryJobCodeDictionaryRequest) GoString() string {
+	return s.String()
+}
+
 type QueryJobCodeDictionaryResponseBody struct {
 	// This parameter is required.
 	Content []*QueryJobCodeDictionaryResponseBodyContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
@@ -25863,6 +25984,17 @@ func (s *QueryJobStatusCodeDictionaryHeaders) SetXAcsDingtalkAccessToken(v strin
 	return s
 }
 
+type QueryJobStatusCodeDictionaryRequest struct {
+}
+
+func (s QueryJobStatusCodeDictionaryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryJobStatusCodeDictionaryRequest) GoString() string {
+	return s.String()
+}
+
 type QueryJobStatusCodeDictionaryResponseBody struct {
 	// This parameter is required.
 	Content []*QueryJobStatusCodeDictionaryResponseBodyContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
@@ -25975,6 +26107,17 @@ func (s *QueryMedicalEventsHeaders) SetCommonHeaders(v map[string]*string) *Quer
 func (s *QueryMedicalEventsHeaders) SetXAcsDingtalkAccessToken(v string) *QueryMedicalEventsHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryMedicalEventsRequest struct {
+}
+
+func (s QueryMedicalEventsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryMedicalEventsRequest) GoString() string {
+	return s.String()
 }
 
 type QueryMedicalEventsResponseBody struct {
@@ -26532,6 +26675,17 @@ func (s *QueryUserExtInfoHeaders) SetCommonHeaders(v map[string]*string) *QueryU
 func (s *QueryUserExtInfoHeaders) SetXAcsDingtalkAccessToken(v string) *QueryUserExtInfoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryUserExtInfoRequest struct {
+}
+
+func (s QueryUserExtInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryUserExtInfoRequest) GoString() string {
+	return s.String()
 }
 
 type QueryUserExtInfoResponseBody struct {
@@ -27375,6 +27529,17 @@ func (s *QueryUserProbCodeDictionaryHeaders) SetXAcsDingtalkAccessToken(v string
 	return s
 }
 
+type QueryUserProbCodeDictionaryRequest struct {
+}
+
+func (s QueryUserProbCodeDictionaryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryUserProbCodeDictionaryRequest) GoString() string {
+	return s.String()
+}
+
 type QueryUserProbCodeDictionaryResponseBody struct {
 	Content []*QueryUserProbCodeDictionaryResponseBodyContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 }
@@ -27486,6 +27651,17 @@ func (s *QueryUserRolesHeaders) SetCommonHeaders(v map[string]*string) *QueryUse
 func (s *QueryUserRolesHeaders) SetXAcsDingtalkAccessToken(v string) *QueryUserRolesHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryUserRolesRequest struct {
+}
+
+func (s QueryUserRolesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryUserRolesRequest) GoString() string {
+	return s.String()
 }
 
 type QueryUserRolesResponseBody struct {
@@ -31479,6 +31655,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -33375,12 +33552,18 @@ func (client *Client) CampusListCampus(request *CampusListCampusRequest) (_resul
 //
 // 查询园区项目组列表
 //
+// @param request - CampusListCampusGroupRequest
+//
 // @param headers - CampusListCampusGroupHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CampusListCampusGroupResponse
-func (client *Client) CampusListCampusGroupWithOptions(headers *CampusListCampusGroupHeaders, runtime *util.RuntimeOptions) (_result *CampusListCampusGroupResponse, _err error) {
+func (client *Client) CampusListCampusGroupWithOptions(request *CampusListCampusGroupRequest, headers *CampusListCampusGroupHeaders, runtime *util.RuntimeOptions) (_result *CampusListCampusGroupResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -33417,12 +33600,14 @@ func (client *Client) CampusListCampusGroupWithOptions(headers *CampusListCampus
 //
 // 查询园区项目组列表
 //
+// @param request - CampusListCampusGroupRequest
+//
 // @return CampusListCampusGroupResponse
-func (client *Client) CampusListCampusGroup() (_result *CampusListCampusGroupResponse, _err error) {
+func (client *Client) CampusListCampusGroup(request *CampusListCampusGroupRequest) (_result *CampusListCampusGroupResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CampusListCampusGroupHeaders{}
 	_result = &CampusListCampusGroupResponse{}
-	_body, _err := client.CampusListCampusGroupWithOptions(headers, runtime)
+	_body, _err := client.CampusListCampusGroupWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33434,12 +33619,18 @@ func (client *Client) CampusListCampusGroup() (_result *CampusListCampusGroupRes
 //
 // 获取租客列表
 //
+// @param request - CampusListRenterRequest
+//
 // @param headers - CampusListRenterHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CampusListRenterResponse
-func (client *Client) CampusListRenterWithOptions(headers *CampusListRenterHeaders, runtime *util.RuntimeOptions) (_result *CampusListRenterResponse, _err error) {
+func (client *Client) CampusListRenterWithOptions(request *CampusListRenterRequest, headers *CampusListRenterHeaders, runtime *util.RuntimeOptions) (_result *CampusListRenterResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -33476,12 +33667,14 @@ func (client *Client) CampusListRenterWithOptions(headers *CampusListRenterHeade
 //
 // 获取租客列表
 //
+// @param request - CampusListRenterRequest
+//
 // @return CampusListRenterResponse
-func (client *Client) CampusListRenter() (_result *CampusListRenterResponse, _err error) {
+func (client *Client) CampusListRenter(request *CampusListRenterRequest) (_result *CampusListRenterResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CampusListRenterHeaders{}
 	_result = &CampusListRenterResponse{}
-	_body, _err := client.CampusListRenterWithOptions(headers, runtime)
+	_body, _err := client.CampusListRenterWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -38555,12 +38748,18 @@ func (client *Client) CustomizeContactEmpList(request *CustomizeContactEmpListRe
 //
 // 获取自定义通讯录列表
 //
+// @param request - CustomizeContactListRequest
+//
 // @param headers - CustomizeContactListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CustomizeContactListResponse
-func (client *Client) CustomizeContactListWithOptions(headers *CustomizeContactListHeaders, runtime *util.RuntimeOptions) (_result *CustomizeContactListResponse, _err error) {
+func (client *Client) CustomizeContactListWithOptions(request *CustomizeContactListRequest, headers *CustomizeContactListHeaders, runtime *util.RuntimeOptions) (_result *CustomizeContactListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -38597,12 +38796,14 @@ func (client *Client) CustomizeContactListWithOptions(headers *CustomizeContactL
 //
 // 获取自定义通讯录列表
 //
+// @param request - CustomizeContactListRequest
+//
 // @return CustomizeContactListResponse
-func (client *Client) CustomizeContactList() (_result *CustomizeContactListResponse, _err error) {
+func (client *Client) CustomizeContactList(request *CustomizeContactListRequest) (_result *CustomizeContactListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CustomizeContactListHeaders{}
 	_result = &CustomizeContactListResponse{}
-	_body, _err := client.CustomizeContactListWithOptions(headers, runtime)
+	_body, _err := client.CustomizeContactListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -38871,12 +39072,18 @@ func (client *Client) DigitalStoreCardRecord(request *DigitalStoreCardRecordRequ
 //
 // 查询组织中门店通通讯录基础信息
 //
+// @param request - DigitalStoreContactInfoRequest
+//
 // @param headers - DigitalStoreContactInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DigitalStoreContactInfoResponse
-func (client *Client) DigitalStoreContactInfoWithOptions(headers *DigitalStoreContactInfoHeaders, runtime *util.RuntimeOptions) (_result *DigitalStoreContactInfoResponse, _err error) {
+func (client *Client) DigitalStoreContactInfoWithOptions(request *DigitalStoreContactInfoRequest, headers *DigitalStoreContactInfoHeaders, runtime *util.RuntimeOptions) (_result *DigitalStoreContactInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -38913,12 +39120,14 @@ func (client *Client) DigitalStoreContactInfoWithOptions(headers *DigitalStoreCo
 //
 // 查询组织中门店通通讯录基础信息
 //
+// @param request - DigitalStoreContactInfoRequest
+//
 // @return DigitalStoreContactInfoResponse
-func (client *Client) DigitalStoreContactInfo() (_result *DigitalStoreContactInfoResponse, _err error) {
+func (client *Client) DigitalStoreContactInfo(request *DigitalStoreContactInfoRequest) (_result *DigitalStoreContactInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DigitalStoreContactInfoHeaders{}
 	_result = &DigitalStoreContactInfoResponse{}
-	_body, _err := client.DigitalStoreContactInfoWithOptions(headers, runtime)
+	_body, _err := client.DigitalStoreContactInfoWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -39250,12 +39459,18 @@ func (client *Client) DigitalStoreGroupInfo(request *DigitalStoreGroupInfoReques
 //
 // 查询门店通中的分组列表
 //
+// @param request - DigitalStoreGroupsRequest
+//
 // @param headers - DigitalStoreGroupsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DigitalStoreGroupsResponse
-func (client *Client) DigitalStoreGroupsWithOptions(headers *DigitalStoreGroupsHeaders, runtime *util.RuntimeOptions) (_result *DigitalStoreGroupsResponse, _err error) {
+func (client *Client) DigitalStoreGroupsWithOptions(request *DigitalStoreGroupsRequest, headers *DigitalStoreGroupsHeaders, runtime *util.RuntimeOptions) (_result *DigitalStoreGroupsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -39292,12 +39507,14 @@ func (client *Client) DigitalStoreGroupsWithOptions(headers *DigitalStoreGroupsH
 //
 // 查询门店通中的分组列表
 //
+// @param request - DigitalStoreGroupsRequest
+//
 // @return DigitalStoreGroupsResponse
-func (client *Client) DigitalStoreGroups() (_result *DigitalStoreGroupsResponse, _err error) {
+func (client *Client) DigitalStoreGroups(request *DigitalStoreGroupsRequest) (_result *DigitalStoreGroupsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DigitalStoreGroupsHeaders{}
 	_result = &DigitalStoreGroupsResponse{}
-	_body, _err := client.DigitalStoreGroupsWithOptions(headers, runtime)
+	_body, _err := client.DigitalStoreGroupsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -39459,12 +39676,18 @@ func (client *Client) DigitalStoreQueryConversation(request *DigitalStoreQueryCo
 //
 // 门店通权益信息查询
 //
+// @param request - DigitalStoreRightsInfoRequest
+//
 // @param headers - DigitalStoreRightsInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DigitalStoreRightsInfoResponse
-func (client *Client) DigitalStoreRightsInfoWithOptions(headers *DigitalStoreRightsInfoHeaders, runtime *util.RuntimeOptions) (_result *DigitalStoreRightsInfoResponse, _err error) {
+func (client *Client) DigitalStoreRightsInfoWithOptions(request *DigitalStoreRightsInfoRequest, headers *DigitalStoreRightsInfoHeaders, runtime *util.RuntimeOptions) (_result *DigitalStoreRightsInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -39501,12 +39724,14 @@ func (client *Client) DigitalStoreRightsInfoWithOptions(headers *DigitalStoreRig
 //
 // 门店通权益信息查询
 //
+// @param request - DigitalStoreRightsInfoRequest
+//
 // @return DigitalStoreRightsInfoResponse
-func (client *Client) DigitalStoreRightsInfo() (_result *DigitalStoreRightsInfoResponse, _err error) {
+func (client *Client) DigitalStoreRightsInfo(request *DigitalStoreRightsInfoRequest) (_result *DigitalStoreRightsInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DigitalStoreRightsInfoHeaders{}
 	_result = &DigitalStoreRightsInfoResponse{}
-	_body, _err := client.DigitalStoreRightsInfoWithOptions(headers, runtime)
+	_body, _err := client.DigitalStoreRightsInfoWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -39518,12 +39743,18 @@ func (client *Client) DigitalStoreRightsInfo() (_result *DigitalStoreRightsInfoR
 //
 // 查询门店通中的角色列表
 //
+// @param request - DigitalStoreRolesRequest
+//
 // @param headers - DigitalStoreRolesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DigitalStoreRolesResponse
-func (client *Client) DigitalStoreRolesWithOptions(headers *DigitalStoreRolesHeaders, runtime *util.RuntimeOptions) (_result *DigitalStoreRolesResponse, _err error) {
+func (client *Client) DigitalStoreRolesWithOptions(request *DigitalStoreRolesRequest, headers *DigitalStoreRolesHeaders, runtime *util.RuntimeOptions) (_result *DigitalStoreRolesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -39560,12 +39791,14 @@ func (client *Client) DigitalStoreRolesWithOptions(headers *DigitalStoreRolesHea
 //
 // 查询门店通中的角色列表
 //
+// @param request - DigitalStoreRolesRequest
+//
 // @return DigitalStoreRolesResponse
-func (client *Client) DigitalStoreRoles() (_result *DigitalStoreRolesResponse, _err error) {
+func (client *Client) DigitalStoreRoles(request *DigitalStoreRolesRequest) (_result *DigitalStoreRolesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DigitalStoreRolesHeaders{}
 	_result = &DigitalStoreRolesResponse{}
-	_body, _err := client.DigitalStoreRolesWithOptions(headers, runtime)
+	_body, _err := client.DigitalStoreRolesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -43618,12 +43851,18 @@ func (client *Client) QueryDepartmentExtendInfo(request *QueryDepartmentExtendIn
 //
 // 查询部门详情
 //
+// @param request - QueryDepartmentInfoRequest
+//
 // @param headers - QueryDepartmentInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryDepartmentInfoResponse
-func (client *Client) QueryDepartmentInfoWithOptions(deptId *string, headers *QueryDepartmentInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryDepartmentInfoResponse, _err error) {
+func (client *Client) QueryDepartmentInfoWithOptions(deptId *string, request *QueryDepartmentInfoRequest, headers *QueryDepartmentInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryDepartmentInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -43660,12 +43899,14 @@ func (client *Client) QueryDepartmentInfoWithOptions(deptId *string, headers *Qu
 //
 // 查询部门详情
 //
+// @param request - QueryDepartmentInfoRequest
+//
 // @return QueryDepartmentInfoResponse
-func (client *Client) QueryDepartmentInfo(deptId *string) (_result *QueryDepartmentInfoResponse, _err error) {
+func (client *Client) QueryDepartmentInfo(deptId *string, request *QueryDepartmentInfoRequest) (_result *QueryDepartmentInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryDepartmentInfoHeaders{}
 	_result = &QueryDepartmentInfoResponse{}
-	_body, _err := client.QueryDepartmentInfoWithOptions(deptId, headers, runtime)
+	_body, _err := client.QueryDepartmentInfoWithOptions(deptId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -43750,12 +43991,18 @@ func (client *Client) QueryDoctorDetailsByJobNumber(jobNumber *string, request *
 //
 // 获取医疗组详情
 //
+// @param request - QueryGroupInfoRequest
+//
 // @param headers - QueryGroupInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryGroupInfoResponse
-func (client *Client) QueryGroupInfoWithOptions(groupId *string, headers *QueryGroupInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryGroupInfoResponse, _err error) {
+func (client *Client) QueryGroupInfoWithOptions(groupId *string, request *QueryGroupInfoRequest, headers *QueryGroupInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryGroupInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -43792,12 +44039,14 @@ func (client *Client) QueryGroupInfoWithOptions(groupId *string, headers *QueryG
 //
 // 获取医疗组详情
 //
+// @param request - QueryGroupInfoRequest
+//
 // @return QueryGroupInfoResponse
-func (client *Client) QueryGroupInfo(groupId *string) (_result *QueryGroupInfoResponse, _err error) {
+func (client *Client) QueryGroupInfo(groupId *string, request *QueryGroupInfoRequest) (_result *QueryGroupInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryGroupInfoHeaders{}
 	_result = &QueryGroupInfoResponse{}
-	_body, _err := client.QueryGroupInfoWithOptions(groupId, headers, runtime)
+	_body, _err := client.QueryGroupInfoWithOptions(groupId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -43963,12 +44212,18 @@ func (client *Client) QueryHospitalRoleUserInfo(request *QueryHospitalRoleUserIn
 //
 // 查询医院的角色
 //
+// @param request - QueryHospitalRolesRequest
+//
 // @param headers - QueryHospitalRolesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryHospitalRolesResponse
-func (client *Client) QueryHospitalRolesWithOptions(headers *QueryHospitalRolesHeaders, runtime *util.RuntimeOptions) (_result *QueryHospitalRolesResponse, _err error) {
+func (client *Client) QueryHospitalRolesWithOptions(request *QueryHospitalRolesRequest, headers *QueryHospitalRolesHeaders, runtime *util.RuntimeOptions) (_result *QueryHospitalRolesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -44005,12 +44260,14 @@ func (client *Client) QueryHospitalRolesWithOptions(headers *QueryHospitalRolesH
 //
 // 查询医院的角色
 //
+// @param request - QueryHospitalRolesRequest
+//
 // @return QueryHospitalRolesResponse
-func (client *Client) QueryHospitalRoles() (_result *QueryHospitalRolesResponse, _err error) {
+func (client *Client) QueryHospitalRoles(request *QueryHospitalRolesRequest) (_result *QueryHospitalRolesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryHospitalRolesHeaders{}
 	_result = &QueryHospitalRolesResponse{}
-	_body, _err := client.QueryHospitalRolesWithOptions(headers, runtime)
+	_body, _err := client.QueryHospitalRolesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44022,12 +44279,18 @@ func (client *Client) QueryHospitalRoles() (_result *QueryHospitalRolesResponse,
 //
 // 查询职称字典表
 //
+// @param request - QueryJobCodeDictionaryRequest
+//
 // @param headers - QueryJobCodeDictionaryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryJobCodeDictionaryResponse
-func (client *Client) QueryJobCodeDictionaryWithOptions(headers *QueryJobCodeDictionaryHeaders, runtime *util.RuntimeOptions) (_result *QueryJobCodeDictionaryResponse, _err error) {
+func (client *Client) QueryJobCodeDictionaryWithOptions(request *QueryJobCodeDictionaryRequest, headers *QueryJobCodeDictionaryHeaders, runtime *util.RuntimeOptions) (_result *QueryJobCodeDictionaryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -44064,12 +44327,14 @@ func (client *Client) QueryJobCodeDictionaryWithOptions(headers *QueryJobCodeDic
 //
 // 查询职称字典表
 //
+// @param request - QueryJobCodeDictionaryRequest
+//
 // @return QueryJobCodeDictionaryResponse
-func (client *Client) QueryJobCodeDictionary() (_result *QueryJobCodeDictionaryResponse, _err error) {
+func (client *Client) QueryJobCodeDictionary(request *QueryJobCodeDictionaryRequest) (_result *QueryJobCodeDictionaryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryJobCodeDictionaryHeaders{}
 	_result = &QueryJobCodeDictionaryResponse{}
-	_body, _err := client.QueryJobCodeDictionaryWithOptions(headers, runtime)
+	_body, _err := client.QueryJobCodeDictionaryWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44081,12 +44346,18 @@ func (client *Client) QueryJobCodeDictionary() (_result *QueryJobCodeDictionaryR
 //
 // 查询工作状态字典表
 //
+// @param request - QueryJobStatusCodeDictionaryRequest
+//
 // @param headers - QueryJobStatusCodeDictionaryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryJobStatusCodeDictionaryResponse
-func (client *Client) QueryJobStatusCodeDictionaryWithOptions(headers *QueryJobStatusCodeDictionaryHeaders, runtime *util.RuntimeOptions) (_result *QueryJobStatusCodeDictionaryResponse, _err error) {
+func (client *Client) QueryJobStatusCodeDictionaryWithOptions(request *QueryJobStatusCodeDictionaryRequest, headers *QueryJobStatusCodeDictionaryHeaders, runtime *util.RuntimeOptions) (_result *QueryJobStatusCodeDictionaryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -44123,12 +44394,14 @@ func (client *Client) QueryJobStatusCodeDictionaryWithOptions(headers *QueryJobS
 //
 // 查询工作状态字典表
 //
+// @param request - QueryJobStatusCodeDictionaryRequest
+//
 // @return QueryJobStatusCodeDictionaryResponse
-func (client *Client) QueryJobStatusCodeDictionary() (_result *QueryJobStatusCodeDictionaryResponse, _err error) {
+func (client *Client) QueryJobStatusCodeDictionary(request *QueryJobStatusCodeDictionaryRequest) (_result *QueryJobStatusCodeDictionaryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryJobStatusCodeDictionaryHeaders{}
 	_result = &QueryJobStatusCodeDictionaryResponse{}
-	_body, _err := client.QueryJobStatusCodeDictionaryWithOptions(headers, runtime)
+	_body, _err := client.QueryJobStatusCodeDictionaryWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44140,12 +44413,18 @@ func (client *Client) QueryJobStatusCodeDictionary() (_result *QueryJobStatusCod
 //
 // 查询医疗行业事件
 //
+// @param request - QueryMedicalEventsRequest
+//
 // @param headers - QueryMedicalEventsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryMedicalEventsResponse
-func (client *Client) QueryMedicalEventsWithOptions(headers *QueryMedicalEventsHeaders, runtime *util.RuntimeOptions) (_result *QueryMedicalEventsResponse, _err error) {
+func (client *Client) QueryMedicalEventsWithOptions(request *QueryMedicalEventsRequest, headers *QueryMedicalEventsHeaders, runtime *util.RuntimeOptions) (_result *QueryMedicalEventsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -44182,12 +44461,14 @@ func (client *Client) QueryMedicalEventsWithOptions(headers *QueryMedicalEventsH
 //
 // 查询医疗行业事件
 //
+// @param request - QueryMedicalEventsRequest
+//
 // @return QueryMedicalEventsResponse
-func (client *Client) QueryMedicalEvents() (_result *QueryMedicalEventsResponse, _err error) {
+func (client *Client) QueryMedicalEvents(request *QueryMedicalEventsRequest) (_result *QueryMedicalEventsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryMedicalEventsHeaders{}
 	_result = &QueryMedicalEventsResponse{}
-	_body, _err := client.QueryMedicalEventsWithOptions(headers, runtime)
+	_body, _err := client.QueryMedicalEventsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44373,12 +44654,18 @@ func (client *Client) QueryUserCredentials(request *QueryUserCredentialsRequest)
 //
 // 查询人员的扩展信息
 //
+// @param request - QueryUserExtInfoRequest
+//
 // @param headers - QueryUserExtInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryUserExtInfoResponse
-func (client *Client) QueryUserExtInfoWithOptions(userId *string, headers *QueryUserExtInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryUserExtInfoResponse, _err error) {
+func (client *Client) QueryUserExtInfoWithOptions(userId *string, request *QueryUserExtInfoRequest, headers *QueryUserExtInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryUserExtInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -44415,12 +44702,14 @@ func (client *Client) QueryUserExtInfoWithOptions(userId *string, headers *Query
 //
 // 查询人员的扩展信息
 //
+// @param request - QueryUserExtInfoRequest
+//
 // @return QueryUserExtInfoResponse
-func (client *Client) QueryUserExtInfo(userId *string) (_result *QueryUserExtInfoResponse, _err error) {
+func (client *Client) QueryUserExtInfo(userId *string, request *QueryUserExtInfoRequest) (_result *QueryUserExtInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryUserExtInfoHeaders{}
 	_result = &QueryUserExtInfoResponse{}
-	_body, _err := client.QueryUserExtInfoWithOptions(userId, headers, runtime)
+	_body, _err := client.QueryUserExtInfoWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44582,12 +44871,18 @@ func (client *Client) QueryUserInfo(userId *string, request *QueryUserInfoReques
 //
 // 查询人员属性字典表
 //
+// @param request - QueryUserProbCodeDictionaryRequest
+//
 // @param headers - QueryUserProbCodeDictionaryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryUserProbCodeDictionaryResponse
-func (client *Client) QueryUserProbCodeDictionaryWithOptions(headers *QueryUserProbCodeDictionaryHeaders, runtime *util.RuntimeOptions) (_result *QueryUserProbCodeDictionaryResponse, _err error) {
+func (client *Client) QueryUserProbCodeDictionaryWithOptions(request *QueryUserProbCodeDictionaryRequest, headers *QueryUserProbCodeDictionaryHeaders, runtime *util.RuntimeOptions) (_result *QueryUserProbCodeDictionaryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -44624,12 +44919,14 @@ func (client *Client) QueryUserProbCodeDictionaryWithOptions(headers *QueryUserP
 //
 // 查询人员属性字典表
 //
+// @param request - QueryUserProbCodeDictionaryRequest
+//
 // @return QueryUserProbCodeDictionaryResponse
-func (client *Client) QueryUserProbCodeDictionary() (_result *QueryUserProbCodeDictionaryResponse, _err error) {
+func (client *Client) QueryUserProbCodeDictionary(request *QueryUserProbCodeDictionaryRequest) (_result *QueryUserProbCodeDictionaryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryUserProbCodeDictionaryHeaders{}
 	_result = &QueryUserProbCodeDictionaryResponse{}
-	_body, _err := client.QueryUserProbCodeDictionaryWithOptions(headers, runtime)
+	_body, _err := client.QueryUserProbCodeDictionaryWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44641,12 +44938,18 @@ func (client *Client) QueryUserProbCodeDictionary() (_result *QueryUserProbCodeD
 //
 // 查询人员权限
 //
+// @param request - QueryUserRolesRequest
+//
 // @param headers - QueryUserRolesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryUserRolesResponse
-func (client *Client) QueryUserRolesWithOptions(userId *string, headers *QueryUserRolesHeaders, runtime *util.RuntimeOptions) (_result *QueryUserRolesResponse, _err error) {
+func (client *Client) QueryUserRolesWithOptions(userId *string, request *QueryUserRolesRequest, headers *QueryUserRolesHeaders, runtime *util.RuntimeOptions) (_result *QueryUserRolesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -44683,12 +44986,14 @@ func (client *Client) QueryUserRolesWithOptions(userId *string, headers *QueryUs
 //
 // 查询人员权限
 //
+// @param request - QueryUserRolesRequest
+//
 // @return QueryUserRolesResponse
-func (client *Client) QueryUserRoles(userId *string) (_result *QueryUserRolesResponse, _err error) {
+func (client *Client) QueryUserRoles(userId *string, request *QueryUserRolesRequest) (_result *QueryUserRolesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryUserRolesHeaders{}
 	_result = &QueryUserRolesResponse{}
-	_body, _err := client.QueryUserRolesWithOptions(userId, headers, runtime)
+	_body, _err := client.QueryUserRolesWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

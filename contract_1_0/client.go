@@ -5155,6 +5155,536 @@ func (s *CreateTemplateProcessTaskResponse) SetBody(v *CreateTemplateProcessTask
 	return s
 }
 
+type CreateTemplateSignFlowHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s CreateTemplateSignFlowHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowHeaders) SetCommonHeaders(v map[string]*string) *CreateTemplateSignFlowHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowHeaders) SetXAcsDingtalkAccessToken(v string) *CreateTemplateSignFlowHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type CreateTemplateSignFlowRequest struct {
+	// 组织内唯一的业务流程幂等键。
+	//
+	// This parameter is required.
+	BizFlowId *string `json:"bizFlowId,omitempty" xml:"bizFlowId,omitempty"`
+	// 企业ID（非必填，未传时从系统参数 orgId 转换获取）
+	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
+	// 按 fillerId 分配动态填写方；固定填写方和发起人本人不允许通过该参数替换身份。
+	FillerAssignments []*CreateTemplateSignFlowRequestFillerAssignments `json:"fillerAssignments,omitempty" xml:"fillerAssignments,omitempty" type:"Repeated"`
+	// 普通控件预填。某填写方有任意预填时必须显式覆盖该方全部必填控件，其任务记为 SKIPPED；不支持表格组。
+	PrefillData []*CreateTemplateSignFlowRequestPrefillData `json:"prefillData,omitempty" xml:"prefillData,omitempty" type:"Repeated"`
+	// 请求ID（非必填，用于链路追踪。未传时由服务端自动生成）
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// 名称规则为 SPECIFIED_AT_USE 时必须传入名称。
+	SignFlowConfig *CreateTemplateSignFlowRequestSignFlowConfig `json:"signFlowConfig,omitempty" xml:"signFlowConfig,omitempty" type:"Struct"`
+	// 实际发起人。
+	//
+	// This parameter is required.
+	SignFlowInitiator *CreateTemplateSignFlowRequestSignFlowInitiator `json:"signFlowInitiator,omitempty" xml:"signFlowInitiator,omitempty" type:"Struct"`
+	// 按 signerId 分配动态签署方；固定签署方身份继承模板。
+	SignerAssignments []*CreateTemplateSignFlowRequestSignerAssignments `json:"signerAssignments,omitempty" xml:"signerAssignments,omitempty" type:"Repeated"`
+	// 模板 ID。
+	//
+	// This parameter is required.
+	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
+	// 操作人userId（非必填，用于日志追踪）
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+	// 调用方读取到的当前发布版本 ID。
+	//
+	// This parameter is required.
+	VersionId *string `json:"versionId,omitempty" xml:"versionId,omitempty"`
+}
+
+func (s CreateTemplateSignFlowRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequest) SetBizFlowId(v string) *CreateTemplateSignFlowRequest {
+	s.BizFlowId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetCorpId(v string) *CreateTemplateSignFlowRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetFillerAssignments(v []*CreateTemplateSignFlowRequestFillerAssignments) *CreateTemplateSignFlowRequest {
+	s.FillerAssignments = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetPrefillData(v []*CreateTemplateSignFlowRequestPrefillData) *CreateTemplateSignFlowRequest {
+	s.PrefillData = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetRequestId(v string) *CreateTemplateSignFlowRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetSignFlowConfig(v *CreateTemplateSignFlowRequestSignFlowConfig) *CreateTemplateSignFlowRequest {
+	s.SignFlowConfig = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetSignFlowInitiator(v *CreateTemplateSignFlowRequestSignFlowInitiator) *CreateTemplateSignFlowRequest {
+	s.SignFlowInitiator = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetSignerAssignments(v []*CreateTemplateSignFlowRequestSignerAssignments) *CreateTemplateSignFlowRequest {
+	s.SignerAssignments = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetTemplateId(v string) *CreateTemplateSignFlowRequest {
+	s.TemplateId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetUserId(v string) *CreateTemplateSignFlowRequest {
+	s.UserId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequest) SetVersionId(v string) *CreateTemplateSignFlowRequest {
+	s.VersionId = &v
+	return s
+}
+
+type CreateTemplateSignFlowRequestFillerAssignments struct {
+	// 调用方填写任务业务 ID。
+	BizFillTaskId *string `json:"bizFillTaskId,omitempty" xml:"bizFillTaskId,omitempty"`
+	// 模板填写方 ID。
+	FillerId *string `json:"fillerId,omitempty" xml:"fillerId,omitempty"`
+	// 动态填写方未跳过时必填；预填覆盖该方全部必填控件并跳过时可省略，但仍需 fillerId。
+	FillerInfo *CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo `json:"fillerInfo,omitempty" xml:"fillerInfo,omitempty" type:"Struct"`
+}
+
+func (s CreateTemplateSignFlowRequestFillerAssignments) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequestFillerAssignments) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequestFillerAssignments) SetBizFillTaskId(v string) *CreateTemplateSignFlowRequestFillerAssignments {
+	s.BizFillTaskId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestFillerAssignments) SetFillerId(v string) *CreateTemplateSignFlowRequestFillerAssignments {
+	s.FillerId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestFillerAssignments) SetFillerInfo(v *CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo) *CreateTemplateSignFlowRequestFillerAssignments {
+	s.FillerInfo = v
+	return s
+}
+
+type CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo struct {
+	// 个人手机号（条件必填）
+	PsnMobile *string `json:"psnMobile,omitempty" xml:"psnMobile,omitempty"`
+	// 个人姓名（条件必填）
+	PsnName *string `json:"psnName,omitempty" xml:"psnName,omitempty"`
+	// 经办人/个人的 OA 员工 UserID（条件必填，与 psnMobile + psnName 二选一）
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo) SetPsnMobile(v string) *CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo {
+	s.PsnMobile = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo) SetPsnName(v string) *CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo {
+	s.PsnName = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo) SetUserId(v string) *CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo {
+	s.UserId = &v
+	return s
+}
+
+type CreateTemplateSignFlowRequestPrefillData struct {
+	// 普通控件预填值。
+	Components []*CreateTemplateSignFlowRequestPrefillDataComponents `json:"components,omitempty" xml:"components,omitempty" type:"Repeated"`
+	// 当前发布版本引用的文件模板 ID。
+	FileTemplateId *string `json:"fileTemplateId,omitempty" xml:"fileTemplateId,omitempty"`
+}
+
+func (s CreateTemplateSignFlowRequestPrefillData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequestPrefillData) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequestPrefillData) SetComponents(v []*CreateTemplateSignFlowRequestPrefillDataComponents) *CreateTemplateSignFlowRequestPrefillData {
+	s.Components = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestPrefillData) SetFileTemplateId(v string) *CreateTemplateSignFlowRequestPrefillData {
+	s.FileTemplateId = &v
+	return s
+}
+
+type CreateTemplateSignFlowRequestPrefillDataComponents struct {
+	// 当前发布版本的控件 ID。
+	ComponentId *string `json:"componentId,omitempty" xml:"componentId,omitempty"`
+	// 本注册 schema 统一使用字符串：TEXT/IMAGE 传字符串，NUMBER 传十进制字符串（如 123.45），DATE 传 yyyy-MM-dd；禁止 null、对象和数组。后端 Object 字段同时支持 NUMBER 的 JSON 数字，若需在网关保留该形式，应先确认注册平台的联合类型配置。
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s CreateTemplateSignFlowRequestPrefillDataComponents) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequestPrefillDataComponents) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequestPrefillDataComponents) SetComponentId(v string) *CreateTemplateSignFlowRequestPrefillDataComponents {
+	s.ComponentId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestPrefillDataComponents) SetValue(v string) *CreateTemplateSignFlowRequestPrefillDataComponents {
+	s.Value = &v
+	return s
+}
+
+type CreateTemplateSignFlowRequestSignFlowConfig struct {
+	// 兼容字段，本接口忽略；填写任务全部完成或跳过后异步启动签署。
+	AutoStart *bool `json:"autoStart,omitempty" xml:"autoStart,omitempty"`
+	// 兼容字段，本接口忽略；签署顺序继承模板配置。
+	IsOrderedSign *bool `json:"isOrderedSign,omitempty" xml:"isOrderedSign,omitempty"`
+	// 仅当模板名称规则为 SPECIFIED_AT_USE 时必填，最多 512 字符；PRESET_PATTERN 时忽略该字段。
+	SignFlowName *string `json:"signFlowName,omitempty" xml:"signFlowName,omitempty"`
+}
+
+func (s CreateTemplateSignFlowRequestSignFlowConfig) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequestSignFlowConfig) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequestSignFlowConfig) SetAutoStart(v bool) *CreateTemplateSignFlowRequestSignFlowConfig {
+	s.AutoStart = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignFlowConfig) SetIsOrderedSign(v bool) *CreateTemplateSignFlowRequestSignFlowConfig {
+	s.IsOrderedSign = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignFlowConfig) SetSignFlowName(v string) *CreateTemplateSignFlowRequestSignFlowConfig {
+	s.SignFlowName = &v
+	return s
+}
+
+type CreateTemplateSignFlowRequestSignFlowInitiator struct {
+	// 可选；传入时必须与模板所属主体 ID 一致。
+	CompanyId *string `json:"companyId,omitempty" xml:"companyId,omitempty"`
+	// 可选；传入时必须与模板所属主体名称一致。
+	OrgName *string `json:"orgName,omitempty" xml:"orgName,omitempty"`
+	// 经办人/个人发起方的 OA 员工 UserID（必填）
+	//
+	// This parameter is required.
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s CreateTemplateSignFlowRequestSignFlowInitiator) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequestSignFlowInitiator) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequestSignFlowInitiator) SetCompanyId(v string) *CreateTemplateSignFlowRequestSignFlowInitiator {
+	s.CompanyId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignFlowInitiator) SetOrgName(v string) *CreateTemplateSignFlowRequestSignFlowInitiator {
+	s.OrgName = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignFlowInitiator) SetUserId(v string) *CreateTemplateSignFlowRequestSignFlowInitiator {
+	s.UserId = &v
+	return s
+}
+
+type CreateTemplateSignFlowRequestSignerAssignments struct {
+	// 调用方签署任务业务 ID。
+	BizTaskId *string `json:"bizTaskId,omitempty" xml:"bizTaskId,omitempty"`
+	// 动态企业签署方必填 orgName；可选 companyId 必须与 orgName 匹配。
+	OrgInfo *CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo `json:"orgInfo,omitempty" xml:"orgInfo,omitempty" type:"Struct"`
+	// 模板签署方 ID。
+	SignerId *string `json:"signerId,omitempty" xml:"signerId,omitempty"`
+	// 动态签署方必填；OA userId 与 psnMobile + psnName 二选一。
+	SignerInfo *CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo `json:"signerInfo,omitempty" xml:"signerInfo,omitempty" type:"Struct"`
+}
+
+func (s CreateTemplateSignFlowRequestSignerAssignments) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequestSignerAssignments) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequestSignerAssignments) SetBizTaskId(v string) *CreateTemplateSignFlowRequestSignerAssignments {
+	s.BizTaskId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignerAssignments) SetOrgInfo(v *CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo) *CreateTemplateSignFlowRequestSignerAssignments {
+	s.OrgInfo = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignerAssignments) SetSignerId(v string) *CreateTemplateSignFlowRequestSignerAssignments {
+	s.SignerId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignerAssignments) SetSignerInfo(v *CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo) *CreateTemplateSignFlowRequestSignerAssignments {
+	s.SignerInfo = v
+	return s
+}
+
+type CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo struct {
+	// 企业ID（详情返回，创建时非必填）
+	CompanyId *string `json:"companyId,omitempty" xml:"companyId,omitempty"`
+	// 企业名称（条件必填）
+	OrgName *string `json:"orgName,omitempty" xml:"orgName,omitempty"`
+}
+
+func (s CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo) SetCompanyId(v string) *CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo {
+	s.CompanyId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo) SetOrgName(v string) *CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo {
+	s.OrgName = &v
+	return s
+}
+
+type CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo struct {
+	// 个人手机号（条件必填）
+	PsnMobile *string `json:"psnMobile,omitempty" xml:"psnMobile,omitempty"`
+	// 个人姓名（条件必填）
+	PsnName *string `json:"psnName,omitempty" xml:"psnName,omitempty"`
+	// 经办人/个人的 OA 员工 UserID（条件必填，与 psnMobile + psnName 二选一）
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo) SetPsnMobile(v string) *CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo {
+	s.PsnMobile = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo) SetPsnName(v string) *CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo {
+	s.PsnName = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo) SetUserId(v string) *CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo {
+	s.UserId = &v
+	return s
+}
+
+type CreateTemplateSignFlowResponseBody struct {
+	Result  *CreateTemplateSignFlowResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success *bool                                     `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s CreateTemplateSignFlowResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowResponseBody) SetResult(v *CreateTemplateSignFlowResponseBodyResult) *CreateTemplateSignFlowResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponseBody) SetSuccess(v bool) *CreateTemplateSignFlowResponseBody {
+	s.Success = &v
+	return s
+}
+
+type CreateTemplateSignFlowResponseBodyResult struct {
+	Data      *CreateTemplateSignFlowResponseBodyResultData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	RequestId *string                                       `json:"requestId,omitempty" xml:"requestId,omitempty"`
+}
+
+func (s CreateTemplateSignFlowResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowResponseBodyResult) SetData(v *CreateTemplateSignFlowResponseBodyResultData) *CreateTemplateSignFlowResponseBodyResult {
+	s.Data = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponseBodyResult) SetRequestId(v string) *CreateTemplateSignFlowResponseBodyResult {
+	s.RequestId = &v
+	return s
+}
+
+type CreateTemplateSignFlowResponseBodyResultData struct {
+	// 调用方业务流程 ID。
+	BizFlowId *string `json:"bizFlowId,omitempty" xml:"bizFlowId,omitempty"`
+	// 模板所属主体 ID。
+	CompanyId *string `json:"companyId,omitempty" xml:"companyId,omitempty"`
+	// 流程创建时间，毫秒。
+	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// 签署流程 ID。
+	SignFlowId *string `json:"signFlowId,omitempty" xml:"signFlowId,omitempty"`
+	// 首次创建固定返回 filling；相同 bizFlowId 重试时返回已有流程的当前状态。
+	SignFlowStatus *string `json:"signFlowStatus,omitempty" xml:"signFlowStatus,omitempty"`
+	// 模板 ID。
+	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
+	// 实际使用版本 ID。
+	VersionId *string `json:"versionId,omitempty" xml:"versionId,omitempty"`
+}
+
+func (s CreateTemplateSignFlowResponseBodyResultData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowResponseBodyResultData) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowResponseBodyResultData) SetBizFlowId(v string) *CreateTemplateSignFlowResponseBodyResultData {
+	s.BizFlowId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponseBodyResultData) SetCompanyId(v string) *CreateTemplateSignFlowResponseBodyResultData {
+	s.CompanyId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponseBodyResultData) SetCreateTime(v int64) *CreateTemplateSignFlowResponseBodyResultData {
+	s.CreateTime = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponseBodyResultData) SetSignFlowId(v string) *CreateTemplateSignFlowResponseBodyResultData {
+	s.SignFlowId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponseBodyResultData) SetSignFlowStatus(v string) *CreateTemplateSignFlowResponseBodyResultData {
+	s.SignFlowStatus = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponseBodyResultData) SetTemplateId(v string) *CreateTemplateSignFlowResponseBodyResultData {
+	s.TemplateId = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponseBodyResultData) SetVersionId(v string) *CreateTemplateSignFlowResponseBodyResultData {
+	s.VersionId = &v
+	return s
+}
+
+type CreateTemplateSignFlowResponse struct {
+	Headers    map[string]*string                  `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                              `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateTemplateSignFlowResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateTemplateSignFlowResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateTemplateSignFlowResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateTemplateSignFlowResponse) SetHeaders(v map[string]*string) *CreateTemplateSignFlowResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponse) SetStatusCode(v int32) *CreateTemplateSignFlowResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateTemplateSignFlowResponse) SetBody(v *CreateTemplateSignFlowResponseBody) *CreateTemplateSignFlowResponse {
+	s.Body = v
+	return s
+}
+
 type DeleteChecklistRuleHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -5176,6 +5706,17 @@ func (s *DeleteChecklistRuleHeaders) SetCommonHeaders(v map[string]*string) *Del
 func (s *DeleteChecklistRuleHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteChecklistRuleHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DeleteChecklistRuleRequest struct {
+}
+
+func (s DeleteChecklistRuleRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteChecklistRuleRequest) GoString() string {
+	return s.String()
 }
 
 type DeleteChecklistRuleResponseBody struct {
@@ -5245,6 +5786,17 @@ func (s *DeleteReviewChecklistHeaders) SetCommonHeaders(v map[string]*string) *D
 func (s *DeleteReviewChecklistHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteReviewChecklistHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DeleteReviewChecklistRequest struct {
+}
+
+func (s DeleteReviewChecklistRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteReviewChecklistRequest) GoString() string {
+	return s.String()
 }
 
 type DeleteReviewChecklistResponseBody struct {
@@ -8448,6 +9000,17 @@ func (s *GetReviewChecklistHeaders) SetXAcsDingtalkAccessToken(v string) *GetRev
 	return s
 }
 
+type GetReviewChecklistRequest struct {
+}
+
+func (s GetReviewChecklistRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetReviewChecklistRequest) GoString() string {
+	return s.String()
+}
+
 type GetReviewChecklistResponseBody struct {
 	Data *GetReviewChecklistResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 }
@@ -8673,6 +9236,17 @@ func (s *ListReviewChecklistsHeaders) SetCommonHeaders(v map[string]*string) *Li
 func (s *ListReviewChecklistsHeaders) SetXAcsDingtalkAccessToken(v string) *ListReviewChecklistsHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListReviewChecklistsRequest struct {
+}
+
+func (s ListReviewChecklistsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListReviewChecklistsRequest) GoString() string {
+	return s.String()
 }
 
 type ListReviewChecklistsResponseBody struct {
@@ -11842,9 +12416,12 @@ func (s *QuerySignFlowDetailResponseBodyResult) SetRequestId(v string) *QuerySig
 }
 
 type QuerySignFlowDetailResponseBodyResultData struct {
-	BizFlowId         *string                                                     `json:"bizFlowId,omitempty" xml:"bizFlowId,omitempty"`
-	CreateTime        *int64                                                      `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	FinishTime        *int64                                                      `json:"finishTime,omitempty" xml:"finishTime,omitempty"`
+	BizFlowId  *string                                               `json:"bizFlowId,omitempty" xml:"bizFlowId,omitempty"`
+	CreateTime *int64                                                `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	FillTasks  []*QuerySignFlowDetailResponseBodyResultDataFillTasks `json:"fillTasks,omitempty" xml:"fillTasks,omitempty" type:"Repeated"`
+	FinishTime *int64                                                `json:"finishTime,omitempty" xml:"finishTime,omitempty"`
+	// 流程类型：TEMPLATE / NORMAL。
+	FlowType          *string                                                     `json:"flowType,omitempty" xml:"flowType,omitempty"`
 	InitiateUrl       *string                                                     `json:"initiateUrl,omitempty" xml:"initiateUrl,omitempty"`
 	SignDocs          []*QuerySignFlowDetailResponseBodyResultDataSignDocs        `json:"signDocs,omitempty" xml:"signDocs,omitempty" type:"Repeated"`
 	SignFlowConfig    *QuerySignFlowDetailResponseBodyResultDataSignFlowConfig    `json:"signFlowConfig,omitempty" xml:"signFlowConfig,omitempty" type:"Struct"`
@@ -11854,6 +12431,7 @@ type QuerySignFlowDetailResponseBodyResultData struct {
 	SignTasks         []*QuerySignFlowDetailResponseBodyResultDataSignTasks       `json:"signTasks,omitempty" xml:"signTasks,omitempty" type:"Repeated"`
 	Signers           []*QuerySignFlowDetailResponseBodyResultDataSigners         `json:"signers,omitempty" xml:"signers,omitempty" type:"Repeated"`
 	StartTime         *int64                                                      `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TemplateInfo      *QuerySignFlowDetailResponseBodyResultDataTemplateInfo      `json:"templateInfo,omitempty" xml:"templateInfo,omitempty" type:"Struct"`
 }
 
 func (s QuerySignFlowDetailResponseBodyResultData) String() string {
@@ -11874,8 +12452,18 @@ func (s *QuerySignFlowDetailResponseBodyResultData) SetCreateTime(v int64) *Quer
 	return s
 }
 
+func (s *QuerySignFlowDetailResponseBodyResultData) SetFillTasks(v []*QuerySignFlowDetailResponseBodyResultDataFillTasks) *QuerySignFlowDetailResponseBodyResultData {
+	s.FillTasks = v
+	return s
+}
+
 func (s *QuerySignFlowDetailResponseBodyResultData) SetFinishTime(v int64) *QuerySignFlowDetailResponseBodyResultData {
 	s.FinishTime = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultData) SetFlowType(v string) *QuerySignFlowDetailResponseBodyResultData {
+	s.FlowType = &v
 	return s
 }
 
@@ -11921,6 +12509,138 @@ func (s *QuerySignFlowDetailResponseBodyResultData) SetSigners(v []*QuerySignFlo
 
 func (s *QuerySignFlowDetailResponseBodyResultData) SetStartTime(v int64) *QuerySignFlowDetailResponseBodyResultData {
 	s.StartTime = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultData) SetTemplateInfo(v *QuerySignFlowDetailResponseBodyResultDataTemplateInfo) *QuerySignFlowDetailResponseBodyResultData {
+	s.TemplateInfo = v
+	return s
+}
+
+type QuerySignFlowDetailResponseBodyResultDataFillTasks struct {
+	// 激活时间，毫秒；跳过或未激活时为空。
+	ActivateTime *int64 `json:"activateTime,omitempty" xml:"activateTime,omitempty"`
+	// 调用方填写任务业务 ID。
+	BizFillTaskId *string `json:"bizFillTaskId,omitempty" xml:"bizFillTaskId,omitempty"`
+	// 创建时间，毫秒。
+	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// 填写顺序。
+	FillOrder *int32 `json:"fillOrder,omitempty" xml:"fillOrder,omitempty"`
+	// 填写任务 ID。
+	FillTaskId *string `json:"fillTaskId,omitempty" xml:"fillTaskId,omitempty"`
+	// 模板填写方 ID。
+	FillerId *string `json:"fillerId,omitempty" xml:"fillerId,omitempty"`
+	// 填写人信息，手机号脱敏。
+	FillerInfo *QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo `json:"fillerInfo,omitempty" xml:"fillerInfo,omitempty" type:"Struct"`
+	// 填写方名称快照。
+	FillerName *string `json:"fillerName,omitempty" xml:"fillerName,omitempty"`
+	// 完成或跳过时间，毫秒。
+	FinishTime *int64 `json:"finishTime,omitempty" xml:"finishTime,omitempty"`
+	// 发起时预填控件数。
+	PrefilledComponentCount *int32 `json:"prefilledComponentCount,omitempty" xml:"prefilledComponentCount,omitempty"`
+	// WAITING / RUNNING / FINISHED / SKIPPED / CANCELED。
+	TaskStatus *string `json:"taskStatus,omitempty" xml:"taskStatus,omitempty"`
+	// 负责控件总数。
+	TotalComponentCount *int32 `json:"totalComponentCount,omitempty" xml:"totalComponentCount,omitempty"`
+}
+
+func (s QuerySignFlowDetailResponseBodyResultDataFillTasks) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySignFlowDetailResponseBodyResultDataFillTasks) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetActivateTime(v int64) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.ActivateTime = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetBizFillTaskId(v string) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.BizFillTaskId = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetCreateTime(v int64) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.CreateTime = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetFillOrder(v int32) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.FillOrder = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetFillTaskId(v string) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.FillTaskId = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetFillerId(v string) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.FillerId = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetFillerInfo(v *QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.FillerInfo = v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetFillerName(v string) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.FillerName = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetFinishTime(v int64) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.FinishTime = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetPrefilledComponentCount(v int32) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.PrefilledComponentCount = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetTaskStatus(v string) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.TaskStatus = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasks) SetTotalComponentCount(v int32) *QuerySignFlowDetailResponseBodyResultDataFillTasks {
+	s.TotalComponentCount = &v
+	return s
+}
+
+type QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo struct {
+	// 脱敏手机号，可为空。
+	PsnMobile *string `json:"psnMobile,omitempty" xml:"psnMobile,omitempty"`
+	// 填写人姓名，可为空。
+	PsnName *string `json:"psnName,omitempty" xml:"psnName,omitempty"`
+	// OA 员工 userId，可为空。
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo) SetPsnMobile(v string) *QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo {
+	s.PsnMobile = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo) SetPsnName(v string) *QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo {
+	s.PsnName = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo) SetUserId(v string) *QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo {
+	s.UserId = &v
 	return s
 }
 
@@ -12393,6 +13113,52 @@ func (s *QuerySignFlowDetailResponseBodyResultDataSignersSignerInfo) SetPsnName(
 
 func (s *QuerySignFlowDetailResponseBodyResultDataSignersSignerInfo) SetUserId(v string) *QuerySignFlowDetailResponseBodyResultDataSignersSignerInfo {
 	s.UserId = &v
+	return s
+}
+
+type QuerySignFlowDetailResponseBodyResultDataTemplateInfo struct {
+	// 模板所属主体 ID。
+	CompanyId *string `json:"companyId,omitempty" xml:"companyId,omitempty"`
+	// 发起时主体名称快照。
+	CompanyName *string `json:"companyName,omitempty" xml:"companyName,omitempty"`
+	// 模板 ID。
+	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
+	// 发起时模板名称快照。
+	TemplateName *string `json:"templateName,omitempty" xml:"templateName,omitempty"`
+	// 本次锁定版本 ID。
+	VersionId *string `json:"versionId,omitempty" xml:"versionId,omitempty"`
+}
+
+func (s QuerySignFlowDetailResponseBodyResultDataTemplateInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySignFlowDetailResponseBodyResultDataTemplateInfo) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataTemplateInfo) SetCompanyId(v string) *QuerySignFlowDetailResponseBodyResultDataTemplateInfo {
+	s.CompanyId = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataTemplateInfo) SetCompanyName(v string) *QuerySignFlowDetailResponseBodyResultDataTemplateInfo {
+	s.CompanyName = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataTemplateInfo) SetTemplateId(v string) *QuerySignFlowDetailResponseBodyResultDataTemplateInfo {
+	s.TemplateId = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataTemplateInfo) SetTemplateName(v string) *QuerySignFlowDetailResponseBodyResultDataTemplateInfo {
+	s.TemplateName = &v
+	return s
+}
+
+func (s *QuerySignFlowDetailResponseBodyResultDataTemplateInfo) SetVersionId(v string) *QuerySignFlowDetailResponseBodyResultDataTemplateInfo {
+	s.VersionId = &v
 	return s
 }
 
@@ -13370,6 +14136,784 @@ func (s *QuerySubjectPublicRiskResponse) SetStatusCode(v int32) *QuerySubjectPub
 }
 
 func (s *QuerySubjectPublicRiskResponse) SetBody(v *QuerySubjectPublicRiskResponseBody) *QuerySubjectPublicRiskResponse {
+	s.Body = v
+	return s
+}
+
+type QueryTemplateDetailHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryTemplateDetailHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailHeaders) SetCommonHeaders(v map[string]*string) *QueryTemplateDetailHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryTemplateDetailHeaders) SetXAcsDingtalkAccessToken(v string) *QueryTemplateDetailHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryTemplateDetailRequest struct {
+	// 企业ID（非必填，未传时从系统参数 orgId 转换获取）
+	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
+	// 请求ID（非必填，用于链路追踪。未传时由服务端自动生成）
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// 模板 ID。
+	//
+	// This parameter is required.
+	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
+	// 操作人userId（非必填，用于日志追踪）
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s QueryTemplateDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailRequest) SetCorpId(v string) *QueryTemplateDetailRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailRequest) SetRequestId(v string) *QueryTemplateDetailRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailRequest) SetTemplateId(v string) *QueryTemplateDetailRequest {
+	s.TemplateId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailRequest) SetUserId(v string) *QueryTemplateDetailRequest {
+	s.UserId = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBody struct {
+	Result  *QueryTemplateDetailResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success *bool                                  `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBody) SetResult(v *QueryTemplateDetailResponseBodyResult) *QueryTemplateDetailResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBody) SetSuccess(v bool) *QueryTemplateDetailResponseBody {
+	s.Success = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBodyResult struct {
+	Data      *QueryTemplateDetailResponseBodyResultData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	RequestId *string                                    `json:"requestId,omitempty" xml:"requestId,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBodyResult) SetData(v *QueryTemplateDetailResponseBodyResultData) *QueryTemplateDetailResponseBodyResult {
+	s.Data = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResult) SetRequestId(v string) *QueryTemplateDetailResponseBodyResult {
+	s.RequestId = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBodyResultData struct {
+	// 模板所属主体 ID。
+	CompanyId *string `json:"companyId,omitempty" xml:"companyId,omitempty"`
+	// 模板所属主体名称。
+	CompanyName *string `json:"companyName,omitempty" xml:"companyName,omitempty"`
+	// 合同名称规则。
+	ContractNameRule *QueryTemplateDetailResponseBodyResultDataContractNameRule `json:"contractNameRule,omitempty" xml:"contractNameRule,omitempty" type:"Struct"`
+	// 专属外部数据源类型，无时为空。
+	ExternalDataSourceType *string `json:"externalDataSourceType,omitempty" xml:"externalDataSourceType,omitempty"`
+	// 实际文件来源类型。
+	FileSourceType *string `json:"fileSourceType,omitempty" xml:"fileSourceType,omitempty"`
+	// 文件和普通控件。
+	Files []*QueryTemplateDetailResponseBodyResultDataFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
+	// 填写方定义。
+	Fillers []*QueryTemplateDetailResponseBodyResultDataFillers `json:"fillers,omitempty" xml:"fillers,omitempty" type:"Repeated"`
+	// 当前发布版本发布时间，毫秒。
+	PublishedTime *int64 `json:"publishedTime,omitempty" xml:"publishedTime,omitempty"`
+	// 签署方定义。
+	Signers []*QueryTemplateDetailResponseBodyResultDataSigners `json:"signers,omitempty" xml:"signers,omitempty" type:"Repeated"`
+	// 模板 ID。
+	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
+	// 模板名称。
+	TemplateName *string `json:"templateName,omitempty" xml:"templateName,omitempty"`
+	// 模板实际状态。
+	TemplateStatus *string `json:"templateStatus,omitempty" xml:"templateStatus,omitempty"`
+	// 当前发布版本 ID，无发布版本时为空。
+	VersionId *string `json:"versionId,omitempty" xml:"versionId,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBodyResultData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBodyResultData) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetCompanyId(v string) *QueryTemplateDetailResponseBodyResultData {
+	s.CompanyId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetCompanyName(v string) *QueryTemplateDetailResponseBodyResultData {
+	s.CompanyName = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetContractNameRule(v *QueryTemplateDetailResponseBodyResultDataContractNameRule) *QueryTemplateDetailResponseBodyResultData {
+	s.ContractNameRule = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetExternalDataSourceType(v string) *QueryTemplateDetailResponseBodyResultData {
+	s.ExternalDataSourceType = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetFileSourceType(v string) *QueryTemplateDetailResponseBodyResultData {
+	s.FileSourceType = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetFiles(v []*QueryTemplateDetailResponseBodyResultDataFiles) *QueryTemplateDetailResponseBodyResultData {
+	s.Files = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetFillers(v []*QueryTemplateDetailResponseBodyResultDataFillers) *QueryTemplateDetailResponseBodyResultData {
+	s.Fillers = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetPublishedTime(v int64) *QueryTemplateDetailResponseBodyResultData {
+	s.PublishedTime = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetSigners(v []*QueryTemplateDetailResponseBodyResultDataSigners) *QueryTemplateDetailResponseBodyResultData {
+	s.Signers = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetTemplateId(v string) *QueryTemplateDetailResponseBodyResultData {
+	s.TemplateId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetTemplateName(v string) *QueryTemplateDetailResponseBodyResultData {
+	s.TemplateName = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetTemplateStatus(v string) *QueryTemplateDetailResponseBodyResultData {
+	s.TemplateStatus = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultData) SetVersionId(v string) *QueryTemplateDetailResponseBodyResultData {
+	s.VersionId = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBodyResultDataContractNameRule struct {
+	// 可选规则说明；当前实现不返回内部表达式，该字段通常为空。
+	Pattern *string `json:"pattern,omitempty" xml:"pattern,omitempty"`
+	// SPECIFIED_AT_USE / PRESET_PATTERN。
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataContractNameRule) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataContractNameRule) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataContractNameRule) SetPattern(v string) *QueryTemplateDetailResponseBodyResultDataContractNameRule {
+	s.Pattern = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataContractNameRule) SetType(v string) *QueryTemplateDetailResponseBodyResultDataContractNameRule {
+	s.Type = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBodyResultDataFiles struct {
+	// 可通过接口预填的普通控件。
+	Components []*QueryTemplateDetailResponseBodyResultDataFilesComponents `json:"components,omitempty" xml:"components,omitempty" type:"Repeated"`
+	// 不含扩展名的文件名称。
+	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	// 文件模板 ID。
+	FileTemplateId *string `json:"fileTemplateId,omitempty" xml:"fileTemplateId,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataFiles) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataFiles) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFiles) SetComponents(v []*QueryTemplateDetailResponseBodyResultDataFilesComponents) *QueryTemplateDetailResponseBodyResultDataFiles {
+	s.Components = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFiles) SetFileName(v string) *QueryTemplateDetailResponseBodyResultDataFiles {
+	s.FileName = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFiles) SetFileTemplateId(v string) *QueryTemplateDetailResponseBodyResultDataFiles {
+	s.FileTemplateId = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBodyResultDataFilesComponents struct {
+	// 模板控件 ID。
+	ComponentId *string `json:"componentId,omitempty" xml:"componentId,omitempty"`
+	// 控件名称。
+	ComponentName *string `json:"componentName,omitempty" xml:"componentName,omitempty"`
+	// 模板实际控件类型。
+	ComponentType *string `json:"componentType,omitempty" xml:"componentType,omitempty"`
+	// 模板默认值。
+	DefaultValue *string `json:"defaultValue,omitempty" xml:"defaultValue,omitempty"`
+	// 负责该控件的填写方。
+	FillerId *string `json:"fillerId,omitempty" xml:"fillerId,omitempty"`
+	// 是否必填。
+	Required *bool `json:"required,omitempty" xml:"required,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataFilesComponents) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataFilesComponents) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFilesComponents) SetComponentId(v string) *QueryTemplateDetailResponseBodyResultDataFilesComponents {
+	s.ComponentId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFilesComponents) SetComponentName(v string) *QueryTemplateDetailResponseBodyResultDataFilesComponents {
+	s.ComponentName = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFilesComponents) SetComponentType(v string) *QueryTemplateDetailResponseBodyResultDataFilesComponents {
+	s.ComponentType = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFilesComponents) SetDefaultValue(v string) *QueryTemplateDetailResponseBodyResultDataFilesComponents {
+	s.DefaultValue = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFilesComponents) SetFillerId(v string) *QueryTemplateDetailResponseBodyResultDataFilesComponents {
+	s.FillerId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFilesComponents) SetRequired(v bool) *QueryTemplateDetailResponseBodyResultDataFilesComponents {
+	s.Required = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBodyResultDataFillers struct {
+	// 负责的普通控件总数。
+	ComponentCount *int32 `json:"componentCount,omitempty" xml:"componentCount,omitempty"`
+	// 填写顺序。
+	FillOrder *int32 `json:"fillOrder,omitempty" xml:"fillOrder,omitempty"`
+	// 填写方 ID。
+	FillerId *string `json:"fillerId,omitempty" xml:"fillerId,omitempty"`
+	// 填写方类型；历史固定类型统一返回 FIXED_FILLER。
+	FillerType *string `json:"fillerType,omitempty" xml:"fillerType,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataFillers) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataFillers) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFillers) SetComponentCount(v int32) *QueryTemplateDetailResponseBodyResultDataFillers {
+	s.ComponentCount = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFillers) SetFillOrder(v int32) *QueryTemplateDetailResponseBodyResultDataFillers {
+	s.FillOrder = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFillers) SetFillerId(v string) *QueryTemplateDetailResponseBodyResultDataFillers {
+	s.FillerId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataFillers) SetFillerType(v string) *QueryTemplateDetailResponseBodyResultDataFillers {
+	s.FillerType = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBodyResultDataSigners struct {
+	// 模板允许的企业印章类型。
+	AvailableOrgSealTypes []*string `json:"availableOrgSealTypes,omitempty" xml:"availableOrgSealTypes,omitempty" type:"Repeated"`
+	// 模板允许的个人签名类型。
+	AvailablePsnSealTypes []*string `json:"availablePsnSealTypes,omitempty" xml:"availablePsnSealTypes,omitempty" type:"Repeated"`
+	// 固定企业信息。
+	OrgInfo *QueryTemplateDetailResponseBodyResultDataSignersOrgInfo `json:"orgInfo,omitempty" xml:"orgInfo,omitempty" type:"Struct"`
+	// 签署顺序。
+	SignOrder *int32 `json:"signOrder,omitempty" xml:"signOrder,omitempty"`
+	// FIXED_SIGNER / SPECIFIED_AT_USE。
+	SignerConfigType *string `json:"signerConfigType,omitempty" xml:"signerConfigType,omitempty"`
+	// 签署方 ID。
+	SignerId *string `json:"signerId,omitempty" xml:"signerId,omitempty"`
+	// 固定个人或经办人信息，手机号脱敏。
+	SignerInfo *QueryTemplateDetailResponseBodyResultDataSignersSignerInfo `json:"signerInfo,omitempty" xml:"signerInfo,omitempty" type:"Struct"`
+	// PERSONAL / ORGANIZATION。
+	SignerType *string `json:"signerType,omitempty" xml:"signerType,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataSigners) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataSigners) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSigners) SetAvailableOrgSealTypes(v []*string) *QueryTemplateDetailResponseBodyResultDataSigners {
+	s.AvailableOrgSealTypes = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSigners) SetAvailablePsnSealTypes(v []*string) *QueryTemplateDetailResponseBodyResultDataSigners {
+	s.AvailablePsnSealTypes = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSigners) SetOrgInfo(v *QueryTemplateDetailResponseBodyResultDataSignersOrgInfo) *QueryTemplateDetailResponseBodyResultDataSigners {
+	s.OrgInfo = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSigners) SetSignOrder(v int32) *QueryTemplateDetailResponseBodyResultDataSigners {
+	s.SignOrder = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSigners) SetSignerConfigType(v string) *QueryTemplateDetailResponseBodyResultDataSigners {
+	s.SignerConfigType = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSigners) SetSignerId(v string) *QueryTemplateDetailResponseBodyResultDataSigners {
+	s.SignerId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSigners) SetSignerInfo(v *QueryTemplateDetailResponseBodyResultDataSignersSignerInfo) *QueryTemplateDetailResponseBodyResultDataSigners {
+	s.SignerInfo = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSigners) SetSignerType(v string) *QueryTemplateDetailResponseBodyResultDataSigners {
+	s.SignerType = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBodyResultDataSignersOrgInfo struct {
+	// 固定企业签署方主体 ID，可为空。
+	CompanyId *string `json:"companyId,omitempty" xml:"companyId,omitempty"`
+	// 固定企业签署方名称。
+	OrgName *string `json:"orgName,omitempty" xml:"orgName,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataSignersOrgInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataSignersOrgInfo) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSignersOrgInfo) SetCompanyId(v string) *QueryTemplateDetailResponseBodyResultDataSignersOrgInfo {
+	s.CompanyId = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSignersOrgInfo) SetOrgName(v string) *QueryTemplateDetailResponseBodyResultDataSignersOrgInfo {
+	s.OrgName = &v
+	return s
+}
+
+type QueryTemplateDetailResponseBodyResultDataSignersSignerInfo struct {
+	// 固定签署人或经办人的脱敏手机号。
+	PsnMobile *string `json:"psnMobile,omitempty" xml:"psnMobile,omitempty"`
+	// 固定签署人或经办人的姓名。
+	PsnName *string `json:"psnName,omitempty" xml:"psnName,omitempty"`
+	// OA 员工 userId，未提供时为空。
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataSignersSignerInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponseBodyResultDataSignersSignerInfo) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSignersSignerInfo) SetPsnMobile(v string) *QueryTemplateDetailResponseBodyResultDataSignersSignerInfo {
+	s.PsnMobile = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSignersSignerInfo) SetPsnName(v string) *QueryTemplateDetailResponseBodyResultDataSignersSignerInfo {
+	s.PsnName = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponseBodyResultDataSignersSignerInfo) SetUserId(v string) *QueryTemplateDetailResponseBodyResultDataSignersSignerInfo {
+	s.UserId = &v
+	return s
+}
+
+type QueryTemplateDetailResponse struct {
+	Headers    map[string]*string               `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                           `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryTemplateDetailResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryTemplateDetailResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateDetailResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplateDetailResponse) SetHeaders(v map[string]*string) *QueryTemplateDetailResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryTemplateDetailResponse) SetStatusCode(v int32) *QueryTemplateDetailResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryTemplateDetailResponse) SetBody(v *QueryTemplateDetailResponseBody) *QueryTemplateDetailResponse {
+	s.Body = v
+	return s
+}
+
+type QueryTemplatesHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryTemplatesHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplatesHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplatesHeaders) SetCommonHeaders(v map[string]*string) *QueryTemplatesHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryTemplatesHeaders) SetXAcsDingtalkAccessToken(v string) *QueryTemplatesHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryTemplatesRequest struct {
+	// 按模板主体 ID 筛选。
+	CompanyId *string `json:"companyId,omitempty" xml:"companyId,omitempty"`
+	// 按模板主体名称精确筛选。
+	CompanyName *string `json:"companyName,omitempty" xml:"companyName,omitempty"`
+	// 企业ID（非必填，未传时从系统参数 orgId 转换获取）
+	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
+	// 页码，默认 1。
+	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
+	// 每页数量，默认 20，范围 1 至 100。
+	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+	// 请求ID（非必填，用于链路追踪。未传时由服务端自动生成）
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// 可选，按该 OA 员工 userId 对应人员的模板可见范围筛选；不传时不按人员筛选。
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s QueryTemplatesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplatesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplatesRequest) SetCompanyId(v string) *QueryTemplatesRequest {
+	s.CompanyId = &v
+	return s
+}
+
+func (s *QueryTemplatesRequest) SetCompanyName(v string) *QueryTemplatesRequest {
+	s.CompanyName = &v
+	return s
+}
+
+func (s *QueryTemplatesRequest) SetCorpId(v string) *QueryTemplatesRequest {
+	s.CorpId = &v
+	return s
+}
+
+func (s *QueryTemplatesRequest) SetPageNumber(v int32) *QueryTemplatesRequest {
+	s.PageNumber = &v
+	return s
+}
+
+func (s *QueryTemplatesRequest) SetPageSize(v int32) *QueryTemplatesRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *QueryTemplatesRequest) SetRequestId(v string) *QueryTemplatesRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *QueryTemplatesRequest) SetUserId(v string) *QueryTemplatesRequest {
+	s.UserId = &v
+	return s
+}
+
+type QueryTemplatesResponseBody struct {
+	Result  *QueryTemplatesResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success *bool                             `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s QueryTemplatesResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplatesResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplatesResponseBody) SetResult(v *QueryTemplatesResponseBodyResult) *QueryTemplatesResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *QueryTemplatesResponseBody) SetSuccess(v bool) *QueryTemplatesResponseBody {
+	s.Success = &v
+	return s
+}
+
+type QueryTemplatesResponseBodyResult struct {
+	Data      *QueryTemplatesResponseBodyResultData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	RequestId *string                               `json:"requestId,omitempty" xml:"requestId,omitempty"`
+}
+
+func (s QueryTemplatesResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplatesResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplatesResponseBodyResult) SetData(v *QueryTemplatesResponseBodyResultData) *QueryTemplatesResponseBodyResult {
+	s.Data = v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResult) SetRequestId(v string) *QueryTemplatesResponseBodyResult {
+	s.RequestId = &v
+	return s
+}
+
+type QueryTemplatesResponseBodyResultData struct {
+	// 模板列表。
+	List []*QueryTemplatesResponseBodyResultDataList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
+	// 当前页码。
+	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
+	// 每页数量。
+	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+	// 满足查询条件的总数。
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty"`
+}
+
+func (s QueryTemplatesResponseBodyResultData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplatesResponseBodyResultData) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplatesResponseBodyResultData) SetList(v []*QueryTemplatesResponseBodyResultDataList) *QueryTemplatesResponseBodyResultData {
+	s.List = v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultData) SetPageNumber(v int32) *QueryTemplatesResponseBodyResultData {
+	s.PageNumber = &v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultData) SetPageSize(v int32) *QueryTemplatesResponseBodyResultData {
+	s.PageSize = &v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultData) SetTotal(v int64) *QueryTemplatesResponseBodyResultData {
+	s.Total = &v
+	return s
+}
+
+type QueryTemplatesResponseBodyResultDataList struct {
+	// 模板所属主体 ID。
+	CompanyId *string `json:"companyId,omitempty" xml:"companyId,omitempty"`
+	// 模板所属主体名称。
+	CompanyName *string `json:"companyName,omitempty" xml:"companyName,omitempty"`
+	// 专属外部数据源类型，无时为空。
+	ExternalDataSourceType *string `json:"externalDataSourceType,omitempty" xml:"externalDataSourceType,omitempty"`
+	// 实际文件来源类型。
+	FileSourceType *string `json:"fileSourceType,omitempty" xml:"fileSourceType,omitempty"`
+	// 模板 ID。
+	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
+	// 模板名称。
+	TemplateName *string `json:"templateName,omitempty" xml:"templateName,omitempty"`
+	// 模板实际状态。
+	TemplateStatus *string `json:"templateStatus,omitempty" xml:"templateStatus,omitempty"`
+	// 当前发布版本 ID，无发布版本时为空。
+	VersionId *string `json:"versionId,omitempty" xml:"versionId,omitempty"`
+}
+
+func (s QueryTemplatesResponseBodyResultDataList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplatesResponseBodyResultDataList) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplatesResponseBodyResultDataList) SetCompanyId(v string) *QueryTemplatesResponseBodyResultDataList {
+	s.CompanyId = &v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultDataList) SetCompanyName(v string) *QueryTemplatesResponseBodyResultDataList {
+	s.CompanyName = &v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultDataList) SetExternalDataSourceType(v string) *QueryTemplatesResponseBodyResultDataList {
+	s.ExternalDataSourceType = &v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultDataList) SetFileSourceType(v string) *QueryTemplatesResponseBodyResultDataList {
+	s.FileSourceType = &v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultDataList) SetTemplateId(v string) *QueryTemplatesResponseBodyResultDataList {
+	s.TemplateId = &v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultDataList) SetTemplateName(v string) *QueryTemplatesResponseBodyResultDataList {
+	s.TemplateName = &v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultDataList) SetTemplateStatus(v string) *QueryTemplatesResponseBodyResultDataList {
+	s.TemplateStatus = &v
+	return s
+}
+
+func (s *QueryTemplatesResponseBodyResultDataList) SetVersionId(v string) *QueryTemplatesResponseBodyResultDataList {
+	s.VersionId = &v
+	return s
+}
+
+type QueryTemplatesResponse struct {
+	Headers    map[string]*string          `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                      `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryTemplatesResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryTemplatesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplatesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTemplatesResponse) SetHeaders(v map[string]*string) *QueryTemplatesResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryTemplatesResponse) SetStatusCode(v int32) *QueryTemplatesResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryTemplatesResponse) SetBody(v *QueryTemplatesResponseBody) *QueryTemplatesResponse {
 	s.Body = v
 	return s
 }
@@ -14927,13 +16471,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -16818,14 +18362,133 @@ func (client *Client) CreateTemplateProcessTask(request *CreateTemplateProcessTa
 
 // Summary:
 //
+// 通过模板发起电子签署流程
+//
+// @param request - CreateTemplateSignFlowRequest
+//
+// @param headers - CreateTemplateSignFlowHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateTemplateSignFlowResponse
+func (client *Client) CreateTemplateSignFlowWithOptions(request *CreateTemplateSignFlowRequest, headers *CreateTemplateSignFlowHeaders, runtime *util.RuntimeOptions) (_result *CreateTemplateSignFlowResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.BizFlowId)) {
+		body["bizFlowId"] = request.BizFlowId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.CorpId)) {
+		body["corpId"] = request.CorpId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FillerAssignments)) {
+		body["fillerAssignments"] = request.FillerAssignments
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PrefillData)) {
+		body["prefillData"] = request.PrefillData
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RequestId)) {
+		body["requestId"] = request.RequestId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SignFlowConfig)) {
+		body["signFlowConfig"] = request.SignFlowConfig
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SignFlowInitiator)) {
+		body["signFlowInitiator"] = request.SignFlowInitiator
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SignerAssignments)) {
+		body["signerAssignments"] = request.SignerAssignments
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TemplateId)) {
+		body["templateId"] = request.TemplateId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		body["userId"] = request.UserId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.VersionId)) {
+		body["versionId"] = request.VersionId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateTemplateSignFlow"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/dingEsign/templateSignFlow"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateTemplateSignFlowResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 通过模板发起电子签署流程
+//
+// @param request - CreateTemplateSignFlowRequest
+//
+// @return CreateTemplateSignFlowResponse
+func (client *Client) CreateTemplateSignFlow(request *CreateTemplateSignFlowRequest) (_result *CreateTemplateSignFlowResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &CreateTemplateSignFlowHeaders{}
+	_result = &CreateTemplateSignFlowResponse{}
+	_body, _err := client.CreateTemplateSignFlowWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 删除审查清单里的自定义规则
+//
+// @param request - DeleteChecklistRuleRequest
 //
 // @param headers - DeleteChecklistRuleHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteChecklistRuleResponse
-func (client *Client) DeleteChecklistRuleWithOptions(ruleId *string, checklistId *string, headers *DeleteChecklistRuleHeaders, runtime *util.RuntimeOptions) (_result *DeleteChecklistRuleResponse, _err error) {
+func (client *Client) DeleteChecklistRuleWithOptions(ruleId *string, checklistId *string, request *DeleteChecklistRuleRequest, headers *DeleteChecklistRuleHeaders, runtime *util.RuntimeOptions) (_result *DeleteChecklistRuleResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -16862,12 +18525,14 @@ func (client *Client) DeleteChecklistRuleWithOptions(ruleId *string, checklistId
 //
 // 删除审查清单里的自定义规则
 //
+// @param request - DeleteChecklistRuleRequest
+//
 // @return DeleteChecklistRuleResponse
-func (client *Client) DeleteChecklistRule(ruleId *string, checklistId *string) (_result *DeleteChecklistRuleResponse, _err error) {
+func (client *Client) DeleteChecklistRule(ruleId *string, checklistId *string, request *DeleteChecklistRuleRequest) (_result *DeleteChecklistRuleResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteChecklistRuleHeaders{}
 	_result = &DeleteChecklistRuleResponse{}
-	_body, _err := client.DeleteChecklistRuleWithOptions(ruleId, checklistId, headers, runtime)
+	_body, _err := client.DeleteChecklistRuleWithOptions(ruleId, checklistId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16879,12 +18544,18 @@ func (client *Client) DeleteChecklistRule(ruleId *string, checklistId *string) (
 //
 // 删除自定义审查清单
 //
+// @param request - DeleteReviewChecklistRequest
+//
 // @param headers - DeleteReviewChecklistHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteReviewChecklistResponse
-func (client *Client) DeleteReviewChecklistWithOptions(checklistId *string, headers *DeleteReviewChecklistHeaders, runtime *util.RuntimeOptions) (_result *DeleteReviewChecklistResponse, _err error) {
+func (client *Client) DeleteReviewChecklistWithOptions(checklistId *string, request *DeleteReviewChecklistRequest, headers *DeleteReviewChecklistHeaders, runtime *util.RuntimeOptions) (_result *DeleteReviewChecklistResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -16921,12 +18592,14 @@ func (client *Client) DeleteReviewChecklistWithOptions(checklistId *string, head
 //
 // 删除自定义审查清单
 //
+// @param request - DeleteReviewChecklistRequest
+//
 // @return DeleteReviewChecklistResponse
-func (client *Client) DeleteReviewChecklist(checklistId *string) (_result *DeleteReviewChecklistResponse, _err error) {
+func (client *Client) DeleteReviewChecklist(checklistId *string, request *DeleteReviewChecklistRequest) (_result *DeleteReviewChecklistResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteReviewChecklistHeaders{}
 	_result = &DeleteReviewChecklistResponse{}
-	_body, _err := client.DeleteReviewChecklistWithOptions(checklistId, headers, runtime)
+	_body, _err := client.DeleteReviewChecklistWithOptions(checklistId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18054,12 +19727,18 @@ func (client *Client) GetFileDownloadUrl(request *GetFileDownloadUrlRequest) (_r
 //
 // 获取自定义审查清单
 //
+// @param request - GetReviewChecklistRequest
+//
 // @param headers - GetReviewChecklistHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetReviewChecklistResponse
-func (client *Client) GetReviewChecklistWithOptions(checklistId *string, headers *GetReviewChecklistHeaders, runtime *util.RuntimeOptions) (_result *GetReviewChecklistResponse, _err error) {
+func (client *Client) GetReviewChecklistWithOptions(checklistId *string, request *GetReviewChecklistRequest, headers *GetReviewChecklistHeaders, runtime *util.RuntimeOptions) (_result *GetReviewChecklistResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -18096,12 +19775,14 @@ func (client *Client) GetReviewChecklistWithOptions(checklistId *string, headers
 //
 // 获取自定义审查清单
 //
+// @param request - GetReviewChecklistRequest
+//
 // @return GetReviewChecklistResponse
-func (client *Client) GetReviewChecklist(checklistId *string) (_result *GetReviewChecklistResponse, _err error) {
+func (client *Client) GetReviewChecklist(checklistId *string, request *GetReviewChecklistRequest) (_result *GetReviewChecklistResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetReviewChecklistHeaders{}
 	_result = &GetReviewChecklistResponse{}
-	_body, _err := client.GetReviewChecklistWithOptions(checklistId, headers, runtime)
+	_body, _err := client.GetReviewChecklistWithOptions(checklistId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18113,12 +19794,18 @@ func (client *Client) GetReviewChecklist(checklistId *string) (_result *GetRevie
 //
 // 列出企业审查清单
 //
+// @param request - ListReviewChecklistsRequest
+//
 // @param headers - ListReviewChecklistsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListReviewChecklistsResponse
-func (client *Client) ListReviewChecklistsWithOptions(headers *ListReviewChecklistsHeaders, runtime *util.RuntimeOptions) (_result *ListReviewChecklistsResponse, _err error) {
+func (client *Client) ListReviewChecklistsWithOptions(request *ListReviewChecklistsRequest, headers *ListReviewChecklistsHeaders, runtime *util.RuntimeOptions) (_result *ListReviewChecklistsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -18155,12 +19842,14 @@ func (client *Client) ListReviewChecklistsWithOptions(headers *ListReviewCheckli
 //
 // 列出企业审查清单
 //
+// @param request - ListReviewChecklistsRequest
+//
 // @return ListReviewChecklistsResponse
-func (client *Client) ListReviewChecklists() (_result *ListReviewChecklistsResponse, _err error) {
+func (client *Client) ListReviewChecklists(request *ListReviewChecklistsRequest) (_result *ListReviewChecklistsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListReviewChecklistsHeaders{}
 	_result = &ListReviewChecklistsResponse{}
-	_body, _err := client.ListReviewChecklistsWithOptions(headers, runtime)
+	_body, _err := client.ListReviewChecklistsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19383,6 +21072,188 @@ func (client *Client) QuerySubjectPublicRisk(request *QuerySubjectPublicRiskRequ
 	headers := make(map[string]*string)
 	_result = &QuerySubjectPublicRiskResponse{}
 	_body, _err := client.QuerySubjectPublicRiskWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询电子签模板详情
+//
+// @param request - QueryTemplateDetailRequest
+//
+// @param headers - QueryTemplateDetailHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryTemplateDetailResponse
+func (client *Client) QueryTemplateDetailWithOptions(request *QueryTemplateDetailRequest, headers *QueryTemplateDetailHeaders, runtime *util.RuntimeOptions) (_result *QueryTemplateDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.CorpId)) {
+		body["corpId"] = request.CorpId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RequestId)) {
+		body["requestId"] = request.RequestId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TemplateId)) {
+		body["templateId"] = request.TemplateId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		body["userId"] = request.UserId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryTemplateDetail"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/dingEsign/templates/detail"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryTemplateDetailResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询电子签模板详情
+//
+// @param request - QueryTemplateDetailRequest
+//
+// @return QueryTemplateDetailResponse
+func (client *Client) QueryTemplateDetail(request *QueryTemplateDetailRequest) (_result *QueryTemplateDetailResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryTemplateDetailHeaders{}
+	_result = &QueryTemplateDetailResponse{}
+	_body, _err := client.QueryTemplateDetailWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询电子签模板列表
+//
+// @param request - QueryTemplatesRequest
+//
+// @param headers - QueryTemplatesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryTemplatesResponse
+func (client *Client) QueryTemplatesWithOptions(request *QueryTemplatesRequest, headers *QueryTemplatesHeaders, runtime *util.RuntimeOptions) (_result *QueryTemplatesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.CompanyId)) {
+		body["companyId"] = request.CompanyId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.CompanyName)) {
+		body["companyName"] = request.CompanyName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.CorpId)) {
+		body["corpId"] = request.CorpId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PageNumber)) {
+		body["pageNumber"] = request.PageNumber
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PageSize)) {
+		body["pageSize"] = request.PageSize
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RequestId)) {
+		body["requestId"] = request.RequestId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		body["userId"] = request.UserId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryTemplates"),
+		Version:     tea.String("contract_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contract/dingEsign/templates/query"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryTemplatesResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询电子签模板列表
+//
+// @param request - QueryTemplatesRequest
+//
+// @return QueryTemplatesResponse
+func (client *Client) QueryTemplates(request *QueryTemplatesRequest) (_result *QueryTemplatesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryTemplatesHeaders{}
+	_result = &QueryTemplatesResponse{}
+	_body, _err := client.QueryTemplatesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

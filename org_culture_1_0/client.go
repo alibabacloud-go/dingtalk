@@ -2127,6 +2127,17 @@ func (s *QueryPointActionAutoAssignRuleHeaders) SetXAcsDingtalkAccessToken(v str
 	return s
 }
 
+type QueryPointActionAutoAssignRuleRequest struct {
+}
+
+func (s QueryPointActionAutoAssignRuleRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPointActionAutoAssignRuleRequest) GoString() string {
+	return s.String()
+}
+
 type QueryPointActionAutoAssignRuleResponseBody struct {
 	Result  *QueryPointActionAutoAssignRuleResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
 	Success *bool                                             `json:"success,omitempty" xml:"success,omitempty"`
@@ -2283,6 +2294,17 @@ func (s *QueryPointAutoIssueSettingHeaders) SetCommonHeaders(v map[string]*strin
 func (s *QueryPointAutoIssueSettingHeaders) SetXAcsDingtalkAccessToken(v string) *QueryPointAutoIssueSettingHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryPointAutoIssueSettingRequest struct {
+}
+
+func (s QueryPointAutoIssueSettingRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPointAutoIssueSettingRequest) GoString() string {
+	return s.String()
 }
 
 type QueryPointAutoIssueSettingResponseBody struct {
@@ -2606,6 +2628,17 @@ func (s *QueryUserPointsHeaders) SetCommonHeaders(v map[string]*string) *QueryUs
 func (s *QueryUserPointsHeaders) SetXAcsDingtalkAccessToken(v string) *QueryUserPointsHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryUserPointsRequest struct {
+}
+
+func (s QueryUserPointsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryUserPointsRequest) GoString() string {
+	return s.String()
 }
 
 type QueryUserPointsResponseBody struct {
@@ -3246,6 +3279,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -4122,12 +4156,18 @@ func (client *Client) QueryOrgPointDetails(request *QueryOrgPointDetailsRequest)
 //
 // 查询积分自动发放行为规则
 //
+// @param request - QueryPointActionAutoAssignRuleRequest
+//
 // @param headers - QueryPointActionAutoAssignRuleHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryPointActionAutoAssignRuleResponse
-func (client *Client) QueryPointActionAutoAssignRuleWithOptions(headers *QueryPointActionAutoAssignRuleHeaders, runtime *util.RuntimeOptions) (_result *QueryPointActionAutoAssignRuleResponse, _err error) {
+func (client *Client) QueryPointActionAutoAssignRuleWithOptions(request *QueryPointActionAutoAssignRuleRequest, headers *QueryPointActionAutoAssignRuleHeaders, runtime *util.RuntimeOptions) (_result *QueryPointActionAutoAssignRuleResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -4164,12 +4204,14 @@ func (client *Client) QueryPointActionAutoAssignRuleWithOptions(headers *QueryPo
 //
 // 查询积分自动发放行为规则
 //
+// @param request - QueryPointActionAutoAssignRuleRequest
+//
 // @return QueryPointActionAutoAssignRuleResponse
-func (client *Client) QueryPointActionAutoAssignRule() (_result *QueryPointActionAutoAssignRuleResponse, _err error) {
+func (client *Client) QueryPointActionAutoAssignRule(request *QueryPointActionAutoAssignRuleRequest) (_result *QueryPointActionAutoAssignRuleResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryPointActionAutoAssignRuleHeaders{}
 	_result = &QueryPointActionAutoAssignRuleResponse{}
-	_body, _err := client.QueryPointActionAutoAssignRuleWithOptions(headers, runtime)
+	_body, _err := client.QueryPointActionAutoAssignRuleWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4181,12 +4223,18 @@ func (client *Client) QueryPointActionAutoAssignRule() (_result *QueryPointActio
 //
 // 每月自动发放额度查询
 //
+// @param request - QueryPointAutoIssueSettingRequest
+//
 // @param headers - QueryPointAutoIssueSettingHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryPointAutoIssueSettingResponse
-func (client *Client) QueryPointAutoIssueSettingWithOptions(headers *QueryPointAutoIssueSettingHeaders, runtime *util.RuntimeOptions) (_result *QueryPointAutoIssueSettingResponse, _err error) {
+func (client *Client) QueryPointAutoIssueSettingWithOptions(request *QueryPointAutoIssueSettingRequest, headers *QueryPointAutoIssueSettingHeaders, runtime *util.RuntimeOptions) (_result *QueryPointAutoIssueSettingResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -4223,12 +4271,14 @@ func (client *Client) QueryPointAutoIssueSettingWithOptions(headers *QueryPointA
 //
 // 每月自动发放额度查询
 //
+// @param request - QueryPointAutoIssueSettingRequest
+//
 // @return QueryPointAutoIssueSettingResponse
-func (client *Client) QueryPointAutoIssueSetting() (_result *QueryPointAutoIssueSettingResponse, _err error) {
+func (client *Client) QueryPointAutoIssueSetting(request *QueryPointAutoIssueSettingRequest) (_result *QueryPointAutoIssueSettingResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryPointAutoIssueSettingHeaders{}
 	_result = &QueryPointAutoIssueSettingResponse{}
-	_body, _err := client.QueryPointAutoIssueSettingWithOptions(headers, runtime)
+	_body, _err := client.QueryPointAutoIssueSettingWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4317,12 +4367,18 @@ func (client *Client) QueryUserHonors(userId *string, request *QueryUserHonorsRe
 //
 // 查询员工已获得的积分
 //
+// @param request - QueryUserPointsRequest
+//
 // @param headers - QueryUserPointsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryUserPointsResponse
-func (client *Client) QueryUserPointsWithOptions(userId *string, headers *QueryUserPointsHeaders, runtime *util.RuntimeOptions) (_result *QueryUserPointsResponse, _err error) {
+func (client *Client) QueryUserPointsWithOptions(userId *string, request *QueryUserPointsRequest, headers *QueryUserPointsHeaders, runtime *util.RuntimeOptions) (_result *QueryUserPointsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -4359,12 +4415,14 @@ func (client *Client) QueryUserPointsWithOptions(userId *string, headers *QueryU
 //
 // 查询员工已获得的积分
 //
+// @param request - QueryUserPointsRequest
+//
 // @return QueryUserPointsResponse
-func (client *Client) QueryUserPoints(userId *string) (_result *QueryUserPointsResponse, _err error) {
+func (client *Client) QueryUserPoints(userId *string, request *QueryUserPointsRequest) (_result *QueryUserPointsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryUserPointsHeaders{}
 	_result = &QueryUserPointsResponse{}
-	_body, _err := client.QueryUserPointsWithOptions(userId, headers, runtime)
+	_body, _err := client.QueryUserPointsWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

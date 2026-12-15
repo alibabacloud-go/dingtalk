@@ -7,5 +7,5 @@ require (
 	github.com/alibabacloud-go/gateway-dingtalk v1.0.2
 	github.com/alibabacloud-go/openapi-util v0.1.2
 	github.com/alibabacloud-go/tea v1.2.2
-	github.com/alibabacloud-go/tea-utils/v2 v2.0.8
+	github.com/alibabacloud-go/tea-utils/v2 v2.0.10
 )

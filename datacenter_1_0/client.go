@@ -3544,6 +3544,17 @@ func (s *PostCorpAuthInfoHeaders) SetXAcsDingtalkAccessToken(v string) *PostCorp
 	return s
 }
 
+type PostCorpAuthInfoRequest struct {
+}
+
+func (s PostCorpAuthInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PostCorpAuthInfoRequest) GoString() string {
+	return s.String()
+}
+
 type PostCorpAuthInfoResponseBody struct {
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
@@ -5485,6 +5496,17 @@ func (s *QueryDpaasDataPackageHeaders) SetCommonHeaders(v map[string]*string) *Q
 func (s *QueryDpaasDataPackageHeaders) SetXAcsDingtalkAccessToken(v string) *QueryDpaasDataPackageHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryDpaasDataPackageRequest struct {
+}
+
+func (s QueryDpaasDataPackageRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDpaasDataPackageRequest) GoString() string {
+	return s.String()
 }
 
 type QueryDpaasDataPackageResponseBody struct {
@@ -14711,6 +14733,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -17242,12 +17265,18 @@ func (client *Client) OperateChartConfig(request *OperateChartConfigRequest) (_r
 //
 // 企业授权信息
 //
+// @param request - PostCorpAuthInfoRequest
+//
 // @param headers - PostCorpAuthInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return PostCorpAuthInfoResponse
-func (client *Client) PostCorpAuthInfoWithOptions(headers *PostCorpAuthInfoHeaders, runtime *util.RuntimeOptions) (_result *PostCorpAuthInfoResponse, _err error) {
+func (client *Client) PostCorpAuthInfoWithOptions(request *PostCorpAuthInfoRequest, headers *PostCorpAuthInfoHeaders, runtime *util.RuntimeOptions) (_result *PostCorpAuthInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -17284,12 +17313,14 @@ func (client *Client) PostCorpAuthInfoWithOptions(headers *PostCorpAuthInfoHeade
 //
 // 企业授权信息
 //
+// @param request - PostCorpAuthInfoRequest
+//
 // @return PostCorpAuthInfoResponse
-func (client *Client) PostCorpAuthInfo() (_result *PostCorpAuthInfoResponse, _err error) {
+func (client *Client) PostCorpAuthInfo(request *PostCorpAuthInfoRequest) (_result *PostCorpAuthInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &PostCorpAuthInfoHeaders{}
 	_result = &PostCorpAuthInfoResponse{}
-	_body, _err := client.PostCorpAuthInfoWithOptions(headers, runtime)
+	_body, _err := client.PostCorpAuthInfoWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18347,12 +18378,18 @@ func (client *Client) QueryDocumentStatisticalData(request *QueryDocumentStatist
 //
 // 查询数据资产平台增购包购买信息
 //
+// @param request - QueryDpaasDataPackageRequest
+//
 // @param headers - QueryDpaasDataPackageHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryDpaasDataPackageResponse
-func (client *Client) QueryDpaasDataPackageWithOptions(headers *QueryDpaasDataPackageHeaders, runtime *util.RuntimeOptions) (_result *QueryDpaasDataPackageResponse, _err error) {
+func (client *Client) QueryDpaasDataPackageWithOptions(request *QueryDpaasDataPackageRequest, headers *QueryDpaasDataPackageHeaders, runtime *util.RuntimeOptions) (_result *QueryDpaasDataPackageResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -18389,12 +18426,14 @@ func (client *Client) QueryDpaasDataPackageWithOptions(headers *QueryDpaasDataPa
 //
 // 查询数据资产平台增购包购买信息
 //
+// @param request - QueryDpaasDataPackageRequest
+//
 // @return QueryDpaasDataPackageResponse
-func (client *Client) QueryDpaasDataPackage() (_result *QueryDpaasDataPackageResponse, _err error) {
+func (client *Client) QueryDpaasDataPackage(request *QueryDpaasDataPackageRequest) (_result *QueryDpaasDataPackageResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryDpaasDataPackageHeaders{}
 	_result = &QueryDpaasDataPackageResponse{}
-	_body, _err := client.QueryDpaasDataPackageWithOptions(headers, runtime)
+	_body, _err := client.QueryDpaasDataPackageWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

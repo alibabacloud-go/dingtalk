@@ -32,6 +32,17 @@ func (s *GetTranscribeBriefHeaders) SetXAcsDingtalkAccessToken(v string) *GetTra
 	return s
 }
 
+type GetTranscribeBriefRequest struct {
+}
+
+func (s GetTranscribeBriefRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetTranscribeBriefRequest) GoString() string {
+	return s.String()
+}
+
 type GetTranscribeBriefResponseBody struct {
 	Data       *GetTranscribeBriefResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	StatusCode *int32                              `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -448,6 +459,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -466,12 +478,18 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 //
 // 获取闪记任务的概要信息
 //
+// @param request - GetTranscribeBriefRequest
+//
 // @param headers - GetTranscribeBriefHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTranscribeBriefResponse
-func (client *Client) GetTranscribeBriefWithOptions(taskUuid *string, headers *GetTranscribeBriefHeaders, runtime *util.RuntimeOptions) (_result *GetTranscribeBriefResponse, _err error) {
+func (client *Client) GetTranscribeBriefWithOptions(taskUuid *string, request *GetTranscribeBriefRequest, headers *GetTranscribeBriefHeaders, runtime *util.RuntimeOptions) (_result *GetTranscribeBriefResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -508,12 +526,14 @@ func (client *Client) GetTranscribeBriefWithOptions(taskUuid *string, headers *G
 //
 // 获取闪记任务的概要信息
 //
+// @param request - GetTranscribeBriefRequest
+//
 // @return GetTranscribeBriefResponse
-func (client *Client) GetTranscribeBrief(taskUuid *string) (_result *GetTranscribeBriefResponse, _err error) {
+func (client *Client) GetTranscribeBrief(taskUuid *string, request *GetTranscribeBriefRequest) (_result *GetTranscribeBriefResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetTranscribeBriefHeaders{}
 	_result = &GetTranscribeBriefResponse{}
-	_body, _err := client.GetTranscribeBriefWithOptions(taskUuid, headers, runtime)
+	_body, _err := client.GetTranscribeBriefWithOptions(taskUuid, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

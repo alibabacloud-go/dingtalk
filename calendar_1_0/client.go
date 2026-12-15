@@ -339,6 +339,17 @@ func (s *CheckInHeaders) SetXAcsDingtalkAccessToken(v string) *CheckInHeaders {
 	return s
 }
 
+type CheckInRequest struct {
+}
+
+func (s CheckInRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CheckInRequest) GoString() string {
+	return s.String()
+}
+
 type CheckInResponseBody struct {
 	CheckInTime *int64 `json:"checkInTime,omitempty" xml:"checkInTime,omitempty"`
 }
@@ -2838,6 +2849,17 @@ func (s *DeleteAclHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteAclHeader
 	return s
 }
 
+type DeleteAclRequest struct {
+}
+
+func (s DeleteAclRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteAclRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteAclResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -2951,6 +2973,17 @@ func (s *DeleteSubscribedCalendarHeaders) SetCommonHeaders(v map[string]*string)
 func (s *DeleteSubscribedCalendarHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteSubscribedCalendarHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DeleteSubscribedCalendarRequest struct {
+}
+
+func (s DeleteSubscribedCalendarRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSubscribedCalendarRequest) GoString() string {
+	return s.String()
 }
 
 type DeleteSubscribedCalendarResponseBody struct {
@@ -4524,6 +4557,17 @@ func (s *GetSignInLinkHeaders) SetXAcsDingtalkAccessToken(v string) *GetSignInLi
 	return s
 }
 
+type GetSignInLinkRequest struct {
+}
+
+func (s GetSignInLinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSignInLinkRequest) GoString() string {
+	return s.String()
+}
+
 type GetSignInLinkResponseBody struct {
 	SignInLink *string `json:"signInLink,omitempty" xml:"signInLink,omitempty"`
 }
@@ -4730,6 +4774,17 @@ func (s *GetSignOutLinkHeaders) SetCommonHeaders(v map[string]*string) *GetSignO
 func (s *GetSignOutLinkHeaders) SetXAcsDingtalkAccessToken(v string) *GetSignOutLinkHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetSignOutLinkRequest struct {
+}
+
+func (s GetSignOutLinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSignOutLinkRequest) GoString() string {
+	return s.String()
 }
 
 type GetSignOutLinkResponseBody struct {
@@ -4940,6 +4995,17 @@ func (s *GetSubscribedCalendarHeaders) SetXAcsDingtalkAccessToken(v string) *Get
 	return s
 }
 
+type GetSubscribedCalendarRequest struct {
+}
+
+func (s GetSubscribedCalendarRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSubscribedCalendarRequest) GoString() string {
+	return s.String()
+}
+
 type GetSubscribedCalendarResponseBody struct {
 	Author         *string                                          `json:"author,omitempty" xml:"author,omitempty"`
 	CalendarId     *string                                          `json:"calendarId,omitempty" xml:"calendarId,omitempty"`
@@ -5066,6 +5132,17 @@ func (s *ListAclsHeaders) SetCommonHeaders(v map[string]*string) *ListAclsHeader
 func (s *ListAclsHeaders) SetXAcsDingtalkAccessToken(v string) *ListAclsHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListAclsRequest struct {
+}
+
+func (s ListAclsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAclsRequest) GoString() string {
+	return s.String()
 }
 
 type ListAclsResponseBody struct {
@@ -5467,6 +5544,17 @@ func (s *ListCalendarsHeaders) SetXAcsDingtalkAccessToken(v string) *ListCalenda
 	return s
 }
 
+type ListCalendarsRequest struct {
+}
+
+func (s ListCalendarsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListCalendarsRequest) GoString() string {
+	return s.String()
+}
+
 type ListCalendarsResponseBody struct {
 	Response *ListCalendarsResponseBodyResponse `json:"response,omitempty" xml:"response,omitempty" type:"Struct"`
 }
@@ -5616,6 +5704,17 @@ func (s *ListCategoriesHeaders) SetXClientToken(v string) *ListCategoriesHeaders
 func (s *ListCategoriesHeaders) SetXAcsDingtalkAccessToken(v string) *ListCategoriesHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListCategoriesRequest struct {
+}
+
+func (s ListCategoriesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListCategoriesRequest) GoString() string {
+	return s.String()
 }
 
 type ListCategoriesResponseBody struct {
@@ -9118,6 +9217,17 @@ func (s *ListOrgPluginsHeaders) SetXAcsDingtalkAccessToken(v string) *ListOrgPlu
 	return s
 }
 
+type ListOrgPluginsRequest struct {
+}
+
+func (s ListOrgPluginsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgPluginsRequest) GoString() string {
+	return s.String()
+}
+
 type ListOrgPluginsResponseBody struct {
 	Plugins []*ListOrgPluginsResponseBodyPlugins `json:"plugins,omitempty" xml:"plugins,omitempty" type:"Repeated"`
 }
@@ -9356,13 +9466,11 @@ func (s *PatchEventHeaders) SetXAcsDingtalkAccessToken(v string) *PatchEventHead
 }
 
 type PatchEventRequest struct {
-	Attendees      []*PatchEventRequestAttendees     `json:"attendees,omitempty" xml:"attendees,omitempty" type:"Repeated"`
-	CardInstances  []*PatchEventRequestCardInstances `json:"cardInstances,omitempty" xml:"cardInstances,omitempty" type:"Repeated"`
-	Categories     []*PatchEventRequestCategories    `json:"categories,omitempty" xml:"categories,omitempty" type:"Repeated"`
-	Description    *string                           `json:"description,omitempty" xml:"description,omitempty"`
-	End            *PatchEventRequestEnd             `json:"end,omitempty" xml:"end,omitempty" type:"Struct"`
-	Extra          map[string]*string                `json:"extra,omitempty" xml:"extra,omitempty"`
-	FreeBusyStatus *string                           `json:"freeBusyStatus,omitempty" xml:"freeBusyStatus,omitempty"`
+	Attendees      []*PatchEventRequestAttendees `json:"attendees,omitempty" xml:"attendees,omitempty" type:"Repeated"`
+	Description    *string                       `json:"description,omitempty" xml:"description,omitempty"`
+	End            *PatchEventRequestEnd         `json:"end,omitempty" xml:"end,omitempty" type:"Struct"`
+	Extra          map[string]*string            `json:"extra,omitempty" xml:"extra,omitempty"`
+	FreeBusyStatus *string                       `json:"freeBusyStatus,omitempty" xml:"freeBusyStatus,omitempty"`
 	// This parameter is required.
 	Id                  *string                               `json:"id,omitempty" xml:"id,omitempty"`
 	IsAllDay            *bool                                 `json:"isAllDay,omitempty" xml:"isAllDay,omitempty"`
@@ -9386,16 +9494,6 @@ func (s PatchEventRequest) GoString() string {
 
 func (s *PatchEventRequest) SetAttendees(v []*PatchEventRequestAttendees) *PatchEventRequest {
 	s.Attendees = v
-	return s
-}
-
-func (s *PatchEventRequest) SetCardInstances(v []*PatchEventRequestCardInstances) *PatchEventRequest {
-	s.CardInstances = v
-	return s
-}
-
-func (s *PatchEventRequest) SetCategories(v []*PatchEventRequestCategories) *PatchEventRequest {
-	s.Categories = v
 	return s
 }
 
@@ -9495,52 +9593,6 @@ func (s *PatchEventRequestAttendees) SetId(v string) *PatchEventRequestAttendees
 
 func (s *PatchEventRequestAttendees) SetIsOptional(v bool) *PatchEventRequestAttendees {
 	s.IsOptional = &v
-	return s
-}
-
-type PatchEventRequestCardInstances struct {
-	OutTrackId *string `json:"outTrackId,omitempty" xml:"outTrackId,omitempty"`
-	Scenario   *string `json:"scenario,omitempty" xml:"scenario,omitempty"`
-}
-
-func (s PatchEventRequestCardInstances) String() string {
-	return tea.Prettify(s)
-}
-
-func (s PatchEventRequestCardInstances) GoString() string {
-	return s.String()
-}
-
-func (s *PatchEventRequestCardInstances) SetOutTrackId(v string) *PatchEventRequestCardInstances {
-	s.OutTrackId = &v
-	return s
-}
-
-func (s *PatchEventRequestCardInstances) SetScenario(v string) *PatchEventRequestCardInstances {
-	s.Scenario = &v
-	return s
-}
-
-type PatchEventRequestCategories struct {
-	CategoryId  *string `json:"categoryId,omitempty" xml:"categoryId,omitempty"`
-	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-}
-
-func (s PatchEventRequestCategories) String() string {
-	return tea.Prettify(s)
-}
-
-func (s PatchEventRequestCategories) GoString() string {
-	return s.String()
-}
-
-func (s *PatchEventRequestCategories) SetCategoryId(v string) *PatchEventRequestCategories {
-	s.CategoryId = &v
-	return s
-}
-
-func (s *PatchEventRequestCategories) SetDisplayName(v string) *PatchEventRequestCategories {
-	s.DisplayName = &v
 	return s
 }
 
@@ -9802,14 +9854,13 @@ func (s *PatchEventRequestUiConfigs) SetUiStatus(v string) *PatchEventRequestUiC
 }
 
 type PatchEventResponseBody struct {
-	Attendees     []*PatchEventResponseBodyAttendees     `json:"attendees,omitempty" xml:"attendees,omitempty" type:"Repeated"`
-	CardInstances []*PatchEventResponseBodyCardInstances `json:"cardInstances,omitempty" xml:"cardInstances,omitempty" type:"Repeated"`
-	Categories    []*PatchEventResponseBodyCategories    `json:"categories,omitempty" xml:"categories,omitempty" type:"Repeated"`
+	Attendees []*PatchEventResponseBodyAttendees `json:"attendees,omitempty" xml:"attendees,omitempty" type:"Repeated"`
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	CreateTime          *string                                    `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	Description         *string                                    `json:"description,omitempty" xml:"description,omitempty"`
 	End                 *PatchEventResponseBodyEnd                 `json:"end,omitempty" xml:"end,omitempty" type:"Struct"`
 	ExtendedProperties  *PatchEventResponseBodyExtendedProperties  `json:"extendedProperties,omitempty" xml:"extendedProperties,omitempty" type:"Struct"`
+	FreeBusyStatus      *string                                    `json:"freeBusyStatus,omitempty" xml:"freeBusyStatus,omitempty"`
 	Id                  *string                                    `json:"id,omitempty" xml:"id,omitempty"`
 	IsAllDay            *bool                                      `json:"isAllDay,omitempty" xml:"isAllDay,omitempty"`
 	Location            *PatchEventResponseBodyLocation            `json:"location,omitempty" xml:"location,omitempty" type:"Struct"`
@@ -9839,16 +9890,6 @@ func (s *PatchEventResponseBody) SetAttendees(v []*PatchEventResponseBodyAttende
 	return s
 }
 
-func (s *PatchEventResponseBody) SetCardInstances(v []*PatchEventResponseBodyCardInstances) *PatchEventResponseBody {
-	s.CardInstances = v
-	return s
-}
-
-func (s *PatchEventResponseBody) SetCategories(v []*PatchEventResponseBodyCategories) *PatchEventResponseBody {
-	s.Categories = v
-	return s
-}
-
 func (s *PatchEventResponseBody) SetCreateTime(v string) *PatchEventResponseBody {
 	s.CreateTime = &v
 	return s
@@ -9866,6 +9907,11 @@ func (s *PatchEventResponseBody) SetEnd(v *PatchEventResponseBodyEnd) *PatchEven
 
 func (s *PatchEventResponseBody) SetExtendedProperties(v *PatchEventResponseBodyExtendedProperties) *PatchEventResponseBody {
 	s.ExtendedProperties = v
+	return s
+}
+
+func (s *PatchEventResponseBody) SetFreeBusyStatus(v string) *PatchEventResponseBody {
+	s.FreeBusyStatus = &v
 	return s
 }
 
@@ -9970,52 +10016,6 @@ func (s *PatchEventResponseBodyAttendees) SetSelf(v bool) *PatchEventResponseBod
 	return s
 }
 
-type PatchEventResponseBodyCardInstances struct {
-	OutTrackId *string `json:"outTrackId,omitempty" xml:"outTrackId,omitempty"`
-	Scenario   *string `json:"scenario,omitempty" xml:"scenario,omitempty"`
-}
-
-func (s PatchEventResponseBodyCardInstances) String() string {
-	return tea.Prettify(s)
-}
-
-func (s PatchEventResponseBodyCardInstances) GoString() string {
-	return s.String()
-}
-
-func (s *PatchEventResponseBodyCardInstances) SetOutTrackId(v string) *PatchEventResponseBodyCardInstances {
-	s.OutTrackId = &v
-	return s
-}
-
-func (s *PatchEventResponseBodyCardInstances) SetScenario(v string) *PatchEventResponseBodyCardInstances {
-	s.Scenario = &v
-	return s
-}
-
-type PatchEventResponseBodyCategories struct {
-	CategoryId  *string `json:"categoryId,omitempty" xml:"categoryId,omitempty"`
-	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-}
-
-func (s PatchEventResponseBodyCategories) String() string {
-	return tea.Prettify(s)
-}
-
-func (s PatchEventResponseBodyCategories) GoString() string {
-	return s.String()
-}
-
-func (s *PatchEventResponseBodyCategories) SetCategoryId(v string) *PatchEventResponseBodyCategories {
-	s.CategoryId = &v
-	return s
-}
-
-func (s *PatchEventResponseBodyCategories) SetDisplayName(v string) *PatchEventResponseBodyCategories {
-	s.DisplayName = &v
-	return s
-}
-
 type PatchEventResponseBodyEnd struct {
 	Date     *string `json:"date,omitempty" xml:"date,omitempty"`
 	DateTime *string `json:"dateTime,omitempty" xml:"dateTime,omitempty"`
@@ -10109,9 +10109,10 @@ func (s *PatchEventResponseBodyLocation) SetMeetingRooms(v []*string) *PatchEven
 }
 
 type PatchEventResponseBodyOnlineMeetingInfo struct {
-	ConferenceId *string `json:"conferenceId,omitempty" xml:"conferenceId,omitempty"`
-	Type         *string `json:"type,omitempty" xml:"type,omitempty"`
-	Url          *string `json:"url,omitempty" xml:"url,omitempty"`
+	ConferenceId *string                `json:"conferenceId,omitempty" xml:"conferenceId,omitempty"`
+	ExtraInfo    map[string]interface{} `json:"extraInfo,omitempty" xml:"extraInfo,omitempty"`
+	Type         *string                `json:"type,omitempty" xml:"type,omitempty"`
+	Url          *string                `json:"url,omitempty" xml:"url,omitempty"`
 }
 
 func (s PatchEventResponseBodyOnlineMeetingInfo) String() string {
@@ -10124,6 +10125,11 @@ func (s PatchEventResponseBodyOnlineMeetingInfo) GoString() string {
 
 func (s *PatchEventResponseBodyOnlineMeetingInfo) SetConferenceId(v string) *PatchEventResponseBodyOnlineMeetingInfo {
 	s.ConferenceId = &v
+	return s
+}
+
+func (s *PatchEventResponseBodyOnlineMeetingInfo) SetExtraInfo(v map[string]interface{}) *PatchEventResponseBodyOnlineMeetingInfo {
+	s.ExtraInfo = v
 	return s
 }
 
@@ -10683,6 +10689,17 @@ func (s *SignInHeaders) SetXAcsDingtalkAccessToken(v string) *SignInHeaders {
 	return s
 }
 
+type SignInRequest struct {
+}
+
+func (s SignInRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SignInRequest) GoString() string {
+	return s.String()
+}
+
 type SignInResponseBody struct {
 	CheckInTime *int64 `json:"checkInTime,omitempty" xml:"checkInTime,omitempty"`
 }
@@ -10752,6 +10769,17 @@ func (s *SignOutHeaders) SetXAcsDingtalkAccessToken(v string) *SignOutHeaders {
 	return s
 }
 
+type SignOutRequest struct {
+}
+
+func (s SignOutRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SignOutRequest) GoString() string {
+	return s.String()
+}
+
 type SignOutResponseBody struct {
 	CheckOutTime *int64 `json:"checkOutTime,omitempty" xml:"checkOutTime,omitempty"`
 }
@@ -10819,6 +10847,17 @@ func (s *SubscribeCalendarHeaders) SetCommonHeaders(v map[string]*string) *Subsc
 func (s *SubscribeCalendarHeaders) SetXAcsDingtalkAccessToken(v string) *SubscribeCalendarHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type SubscribeCalendarRequest struct {
+}
+
+func (s SubscribeCalendarRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SubscribeCalendarRequest) GoString() string {
+	return s.String()
 }
 
 type SubscribeCalendarResponse struct {
@@ -10970,6 +11009,17 @@ func (s *UnsubscribeCalendarHeaders) SetCommonHeaders(v map[string]*string) *Uns
 func (s *UnsubscribeCalendarHeaders) SetXAcsDingtalkAccessToken(v string) *UnsubscribeCalendarHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type UnsubscribeCalendarRequest struct {
+}
+
+func (s UnsubscribeCalendarRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UnsubscribeCalendarRequest) GoString() string {
+	return s.String()
 }
 
 type UnsubscribeCalendarResponseBody struct {
@@ -11258,6 +11308,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -11515,12 +11566,18 @@ func (client *Client) CancelEvent(userId *string, calendarId *string, eventId *s
 //
 // 签到
 //
+// @param request - CheckInRequest
+//
 // @param headers - CheckInHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CheckInResponse
-func (client *Client) CheckInWithOptions(userId *string, calendarId *string, eventId *string, headers *CheckInHeaders, runtime *util.RuntimeOptions) (_result *CheckInResponse, _err error) {
+func (client *Client) CheckInWithOptions(userId *string, calendarId *string, eventId *string, request *CheckInRequest, headers *CheckInHeaders, runtime *util.RuntimeOptions) (_result *CheckInResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -11557,12 +11614,14 @@ func (client *Client) CheckInWithOptions(userId *string, calendarId *string, eve
 //
 // 签到
 //
+// @param request - CheckInRequest
+//
 // @return CheckInResponse
-func (client *Client) CheckIn(userId *string, calendarId *string, eventId *string) (_result *CheckInResponse, _err error) {
+func (client *Client) CheckIn(userId *string, calendarId *string, eventId *string, request *CheckInRequest) (_result *CheckInResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CheckInHeaders{}
 	_result = &CheckInResponse{}
-	_body, _err := client.CheckInWithOptions(userId, calendarId, eventId, headers, runtime)
+	_body, _err := client.CheckInWithOptions(userId, calendarId, eventId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12079,12 +12138,18 @@ func (client *Client) CreateSubscribedCalendar(userId *string, request *CreateSu
 //
 // 删除访问控制
 //
+// @param request - DeleteAclRequest
+//
 // @param headers - DeleteAclHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteAclResponse
-func (client *Client) DeleteAclWithOptions(userId *string, calendarId *string, aclId *string, headers *DeleteAclHeaders, runtime *util.RuntimeOptions) (_result *DeleteAclResponse, _err error) {
+func (client *Client) DeleteAclWithOptions(userId *string, calendarId *string, aclId *string, request *DeleteAclRequest, headers *DeleteAclHeaders, runtime *util.RuntimeOptions) (_result *DeleteAclResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -12121,12 +12186,14 @@ func (client *Client) DeleteAclWithOptions(userId *string, calendarId *string, a
 //
 // 删除访问控制
 //
+// @param request - DeleteAclRequest
+//
 // @return DeleteAclResponse
-func (client *Client) DeleteAcl(userId *string, calendarId *string, aclId *string) (_result *DeleteAclResponse, _err error) {
+func (client *Client) DeleteAcl(userId *string, calendarId *string, aclId *string, request *DeleteAclRequest) (_result *DeleteAclResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteAclHeaders{}
 	_result = &DeleteAclResponse{}
-	_body, _err := client.DeleteAclWithOptions(userId, calendarId, aclId, headers, runtime)
+	_body, _err := client.DeleteAclWithOptions(userId, calendarId, aclId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12215,12 +12282,18 @@ func (client *Client) DeleteEvent(userId *string, calendarId *string, eventId *s
 //
 // 删除指定订阅日历
 //
+// @param request - DeleteSubscribedCalendarRequest
+//
 // @param headers - DeleteSubscribedCalendarHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteSubscribedCalendarResponse
-func (client *Client) DeleteSubscribedCalendarWithOptions(userId *string, calendarId *string, headers *DeleteSubscribedCalendarHeaders, runtime *util.RuntimeOptions) (_result *DeleteSubscribedCalendarResponse, _err error) {
+func (client *Client) DeleteSubscribedCalendarWithOptions(userId *string, calendarId *string, request *DeleteSubscribedCalendarRequest, headers *DeleteSubscribedCalendarHeaders, runtime *util.RuntimeOptions) (_result *DeleteSubscribedCalendarResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -12257,12 +12330,14 @@ func (client *Client) DeleteSubscribedCalendarWithOptions(userId *string, calend
 //
 // 删除指定订阅日历
 //
+// @param request - DeleteSubscribedCalendarRequest
+//
 // @return DeleteSubscribedCalendarResponse
-func (client *Client) DeleteSubscribedCalendar(userId *string, calendarId *string) (_result *DeleteSubscribedCalendarResponse, _err error) {
+func (client *Client) DeleteSubscribedCalendar(userId *string, calendarId *string, request *DeleteSubscribedCalendarRequest) (_result *DeleteSubscribedCalendarResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteSubscribedCalendarHeaders{}
 	_result = &DeleteSubscribedCalendarResponse{}
-	_body, _err := client.DeleteSubscribedCalendarWithOptions(userId, calendarId, headers, runtime)
+	_body, _err := client.DeleteSubscribedCalendarWithOptions(userId, calendarId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12671,12 +12746,18 @@ func (client *Client) GetScheduleByMe(request *GetScheduleByMeRequest) (_result 
 //
 // 获取签到链接
 //
+// @param request - GetSignInLinkRequest
+//
 // @param headers - GetSignInLinkHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSignInLinkResponse
-func (client *Client) GetSignInLinkWithOptions(calendarId *string, userId *string, eventId *string, headers *GetSignInLinkHeaders, runtime *util.RuntimeOptions) (_result *GetSignInLinkResponse, _err error) {
+func (client *Client) GetSignInLinkWithOptions(calendarId *string, userId *string, eventId *string, request *GetSignInLinkRequest, headers *GetSignInLinkHeaders, runtime *util.RuntimeOptions) (_result *GetSignInLinkResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -12713,12 +12794,14 @@ func (client *Client) GetSignInLinkWithOptions(calendarId *string, userId *strin
 //
 // 获取签到链接
 //
+// @param request - GetSignInLinkRequest
+//
 // @return GetSignInLinkResponse
-func (client *Client) GetSignInLink(calendarId *string, userId *string, eventId *string) (_result *GetSignInLinkResponse, _err error) {
+func (client *Client) GetSignInLink(calendarId *string, userId *string, eventId *string, request *GetSignInLinkRequest) (_result *GetSignInLinkResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSignInLinkHeaders{}
 	_result = &GetSignInLinkResponse{}
-	_body, _err := client.GetSignInLinkWithOptions(calendarId, userId, eventId, headers, runtime)
+	_body, _err := client.GetSignInLinkWithOptions(calendarId, userId, eventId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12811,12 +12894,18 @@ func (client *Client) GetSignInList(userId *string, calendarId *string, eventId 
 //
 // 获取签退链接
 //
+// @param request - GetSignOutLinkRequest
+//
 // @param headers - GetSignOutLinkHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSignOutLinkResponse
-func (client *Client) GetSignOutLinkWithOptions(calendarId *string, userId *string, eventId *string, headers *GetSignOutLinkHeaders, runtime *util.RuntimeOptions) (_result *GetSignOutLinkResponse, _err error) {
+func (client *Client) GetSignOutLinkWithOptions(calendarId *string, userId *string, eventId *string, request *GetSignOutLinkRequest, headers *GetSignOutLinkHeaders, runtime *util.RuntimeOptions) (_result *GetSignOutLinkResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -12853,12 +12942,14 @@ func (client *Client) GetSignOutLinkWithOptions(calendarId *string, userId *stri
 //
 // 获取签退链接
 //
+// @param request - GetSignOutLinkRequest
+//
 // @return GetSignOutLinkResponse
-func (client *Client) GetSignOutLink(calendarId *string, userId *string, eventId *string) (_result *GetSignOutLinkResponse, _err error) {
+func (client *Client) GetSignOutLink(calendarId *string, userId *string, eventId *string, request *GetSignOutLinkRequest) (_result *GetSignOutLinkResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSignOutLinkHeaders{}
 	_result = &GetSignOutLinkResponse{}
-	_body, _err := client.GetSignOutLinkWithOptions(calendarId, userId, eventId, headers, runtime)
+	_body, _err := client.GetSignOutLinkWithOptions(calendarId, userId, eventId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12951,12 +13042,18 @@ func (client *Client) GetSignOutList(userId *string, calendarId *string, eventId
 //
 // 获取指定订阅日历详情
 //
+// @param request - GetSubscribedCalendarRequest
+//
 // @param headers - GetSubscribedCalendarHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSubscribedCalendarResponse
-func (client *Client) GetSubscribedCalendarWithOptions(userId *string, calendarId *string, headers *GetSubscribedCalendarHeaders, runtime *util.RuntimeOptions) (_result *GetSubscribedCalendarResponse, _err error) {
+func (client *Client) GetSubscribedCalendarWithOptions(userId *string, calendarId *string, request *GetSubscribedCalendarRequest, headers *GetSubscribedCalendarHeaders, runtime *util.RuntimeOptions) (_result *GetSubscribedCalendarResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -12993,12 +13090,14 @@ func (client *Client) GetSubscribedCalendarWithOptions(userId *string, calendarI
 //
 // 获取指定订阅日历详情
 //
+// @param request - GetSubscribedCalendarRequest
+//
 // @return GetSubscribedCalendarResponse
-func (client *Client) GetSubscribedCalendar(userId *string, calendarId *string) (_result *GetSubscribedCalendarResponse, _err error) {
+func (client *Client) GetSubscribedCalendar(userId *string, calendarId *string, request *GetSubscribedCalendarRequest) (_result *GetSubscribedCalendarResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSubscribedCalendarHeaders{}
 	_result = &GetSubscribedCalendarResponse{}
-	_body, _err := client.GetSubscribedCalendarWithOptions(userId, calendarId, headers, runtime)
+	_body, _err := client.GetSubscribedCalendarWithOptions(userId, calendarId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13010,12 +13109,18 @@ func (client *Client) GetSubscribedCalendar(userId *string, calendarId *string) 
 //
 // 获取访问控制列表
 //
+// @param request - ListAclsRequest
+//
 // @param headers - ListAclsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAclsResponse
-func (client *Client) ListAclsWithOptions(userId *string, calendarId *string, headers *ListAclsHeaders, runtime *util.RuntimeOptions) (_result *ListAclsResponse, _err error) {
+func (client *Client) ListAclsWithOptions(userId *string, calendarId *string, request *ListAclsRequest, headers *ListAclsHeaders, runtime *util.RuntimeOptions) (_result *ListAclsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13052,12 +13157,14 @@ func (client *Client) ListAclsWithOptions(userId *string, calendarId *string, he
 //
 // 获取访问控制列表
 //
+// @param request - ListAclsRequest
+//
 // @return ListAclsResponse
-func (client *Client) ListAcls(userId *string, calendarId *string) (_result *ListAclsResponse, _err error) {
+func (client *Client) ListAcls(userId *string, calendarId *string, request *ListAclsRequest) (_result *ListAclsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListAclsHeaders{}
 	_result = &ListAclsResponse{}
-	_body, _err := client.ListAclsWithOptions(userId, calendarId, headers, runtime)
+	_body, _err := client.ListAclsWithOptions(userId, calendarId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13239,12 +13346,18 @@ func (client *Client) ListAttendees(userId *string, calendarId *string, eventId 
 //
 // 日历本查询
 //
+// @param request - ListCalendarsRequest
+//
 // @param headers - ListCalendarsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListCalendarsResponse
-func (client *Client) ListCalendarsWithOptions(userId *string, headers *ListCalendarsHeaders, runtime *util.RuntimeOptions) (_result *ListCalendarsResponse, _err error) {
+func (client *Client) ListCalendarsWithOptions(userId *string, request *ListCalendarsRequest, headers *ListCalendarsHeaders, runtime *util.RuntimeOptions) (_result *ListCalendarsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13281,12 +13394,14 @@ func (client *Client) ListCalendarsWithOptions(userId *string, headers *ListCale
 //
 // 日历本查询
 //
+// @param request - ListCalendarsRequest
+//
 // @return ListCalendarsResponse
-func (client *Client) ListCalendars(userId *string) (_result *ListCalendarsResponse, _err error) {
+func (client *Client) ListCalendars(userId *string, request *ListCalendarsRequest) (_result *ListCalendarsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListCalendarsHeaders{}
 	_result = &ListCalendarsResponse{}
-	_body, _err := client.ListCalendarsWithOptions(userId, headers, runtime)
+	_body, _err := client.ListCalendarsWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13298,12 +13413,18 @@ func (client *Client) ListCalendars(userId *string) (_result *ListCalendarsRespo
 //
 // 获取会议类型列表
 //
+// @param request - ListCategoriesRequest
+//
 // @param headers - ListCategoriesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListCategoriesResponse
-func (client *Client) ListCategoriesWithOptions(userId *string, headers *ListCategoriesHeaders, runtime *util.RuntimeOptions) (_result *ListCategoriesResponse, _err error) {
+func (client *Client) ListCategoriesWithOptions(userId *string, request *ListCategoriesRequest, headers *ListCategoriesHeaders, runtime *util.RuntimeOptions) (_result *ListCategoriesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13344,12 +13465,14 @@ func (client *Client) ListCategoriesWithOptions(userId *string, headers *ListCat
 //
 // 获取会议类型列表
 //
+// @param request - ListCategoriesRequest
+//
 // @return ListCategoriesResponse
-func (client *Client) ListCategories(userId *string) (_result *ListCategoriesResponse, _err error) {
+func (client *Client) ListCategories(userId *string, request *ListCategoriesRequest) (_result *ListCategoriesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListCategoriesHeaders{}
 	_result = &ListCategoriesResponse{}
-	_body, _err := client.ListCategoriesWithOptions(userId, headers, runtime)
+	_body, _err := client.ListCategoriesWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13818,12 +13941,18 @@ func (client *Client) ListInstances(userId *string, calendarId *string, eventId 
 //
 // 拉取企业内插件列表
 //
+// @param request - ListOrgPluginsRequest
+//
 // @param headers - ListOrgPluginsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListOrgPluginsResponse
-func (client *Client) ListOrgPluginsWithOptions(headers *ListOrgPluginsHeaders, runtime *util.RuntimeOptions) (_result *ListOrgPluginsResponse, _err error) {
+func (client *Client) ListOrgPluginsWithOptions(request *ListOrgPluginsRequest, headers *ListOrgPluginsHeaders, runtime *util.RuntimeOptions) (_result *ListOrgPluginsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13884,12 +14013,14 @@ func (client *Client) ListOrgPluginsWithOptions(headers *ListOrgPluginsHeaders, 
 //
 // 拉取企业内插件列表
 //
+// @param request - ListOrgPluginsRequest
+//
 // @return ListOrgPluginsResponse
-func (client *Client) ListOrgPlugins() (_result *ListOrgPluginsResponse, _err error) {
+func (client *Client) ListOrgPlugins(request *ListOrgPluginsRequest) (_result *ListOrgPluginsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListOrgPluginsHeaders{}
 	_result = &ListOrgPluginsResponse{}
-	_body, _err := client.ListOrgPluginsWithOptions(headers, runtime)
+	_body, _err := client.ListOrgPluginsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13997,14 +14128,6 @@ func (client *Client) PatchEventWithOptions(userId *string, calendarId *string, 
 	body := map[string]interface{}{}
 	if !tea.BoolValue(util.IsUnset(request.Attendees)) {
 		body["attendees"] = request.Attendees
-	}
-
-	if !tea.BoolValue(util.IsUnset(request.CardInstances)) {
-		body["cardInstances"] = request.CardInstances
-	}
-
-	if !tea.BoolValue(util.IsUnset(request.Categories)) {
-		body["categories"] = request.Categories
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.Description)) {
@@ -14354,12 +14477,18 @@ func (client *Client) RespondEvent(userId *string, calendarId *string, eventId *
 //
 // 签到
 //
+// @param request - SignInRequest
+//
 // @param headers - SignInHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SignInResponse
-func (client *Client) SignInWithOptions(userId *string, calendarId *string, eventId *string, headers *SignInHeaders, runtime *util.RuntimeOptions) (_result *SignInResponse, _err error) {
+func (client *Client) SignInWithOptions(userId *string, calendarId *string, eventId *string, request *SignInRequest, headers *SignInHeaders, runtime *util.RuntimeOptions) (_result *SignInResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -14396,12 +14525,14 @@ func (client *Client) SignInWithOptions(userId *string, calendarId *string, even
 //
 // 签到
 //
+// @param request - SignInRequest
+//
 // @return SignInResponse
-func (client *Client) SignIn(userId *string, calendarId *string, eventId *string) (_result *SignInResponse, _err error) {
+func (client *Client) SignIn(userId *string, calendarId *string, eventId *string, request *SignInRequest) (_result *SignInResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &SignInHeaders{}
 	_result = &SignInResponse{}
-	_body, _err := client.SignInWithOptions(userId, calendarId, eventId, headers, runtime)
+	_body, _err := client.SignInWithOptions(userId, calendarId, eventId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14413,12 +14544,18 @@ func (client *Client) SignIn(userId *string, calendarId *string, eventId *string
 //
 // 签退
 //
+// @param request - SignOutRequest
+//
 // @param headers - SignOutHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SignOutResponse
-func (client *Client) SignOutWithOptions(userId *string, calendarId *string, eventId *string, headers *SignOutHeaders, runtime *util.RuntimeOptions) (_result *SignOutResponse, _err error) {
+func (client *Client) SignOutWithOptions(userId *string, calendarId *string, eventId *string, request *SignOutRequest, headers *SignOutHeaders, runtime *util.RuntimeOptions) (_result *SignOutResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -14455,12 +14592,14 @@ func (client *Client) SignOutWithOptions(userId *string, calendarId *string, eve
 //
 // 签退
 //
+// @param request - SignOutRequest
+//
 // @return SignOutResponse
-func (client *Client) SignOut(userId *string, calendarId *string, eventId *string) (_result *SignOutResponse, _err error) {
+func (client *Client) SignOut(userId *string, calendarId *string, eventId *string, request *SignOutRequest) (_result *SignOutResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &SignOutHeaders{}
 	_result = &SignOutResponse{}
-	_body, _err := client.SignOutWithOptions(userId, calendarId, eventId, headers, runtime)
+	_body, _err := client.SignOutWithOptions(userId, calendarId, eventId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14472,12 +14611,18 @@ func (client *Client) SignOut(userId *string, calendarId *string, eventId *strin
 //
 // 订阅公共日历
 //
+// @param request - SubscribeCalendarRequest
+//
 // @param headers - SubscribeCalendarHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SubscribeCalendarResponse
-func (client *Client) SubscribeCalendarWithOptions(userId *string, calendarId *string, headers *SubscribeCalendarHeaders, runtime *util.RuntimeOptions) (_result *SubscribeCalendarResponse, _err error) {
+func (client *Client) SubscribeCalendarWithOptions(userId *string, calendarId *string, request *SubscribeCalendarRequest, headers *SubscribeCalendarHeaders, runtime *util.RuntimeOptions) (_result *SubscribeCalendarResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -14514,12 +14659,14 @@ func (client *Client) SubscribeCalendarWithOptions(userId *string, calendarId *s
 //
 // 订阅公共日历
 //
+// @param request - SubscribeCalendarRequest
+//
 // @return SubscribeCalendarResponse
-func (client *Client) SubscribeCalendar(userId *string, calendarId *string) (_result *SubscribeCalendarResponse, _err error) {
+func (client *Client) SubscribeCalendar(userId *string, calendarId *string, request *SubscribeCalendarRequest) (_result *SubscribeCalendarResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &SubscribeCalendarHeaders{}
 	_result = &SubscribeCalendarResponse{}
-	_body, _err := client.SubscribeCalendarWithOptions(userId, calendarId, headers, runtime)
+	_body, _err := client.SubscribeCalendarWithOptions(userId, calendarId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14616,12 +14763,18 @@ func (client *Client) TransferEvent(calendarId *string, userId *string, eventId 
 //
 // 取消订阅公共日历
 //
+// @param request - UnsubscribeCalendarRequest
+//
 // @param headers - UnsubscribeCalendarHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UnsubscribeCalendarResponse
-func (client *Client) UnsubscribeCalendarWithOptions(userId *string, calendarId *string, headers *UnsubscribeCalendarHeaders, runtime *util.RuntimeOptions) (_result *UnsubscribeCalendarResponse, _err error) {
+func (client *Client) UnsubscribeCalendarWithOptions(userId *string, calendarId *string, request *UnsubscribeCalendarRequest, headers *UnsubscribeCalendarHeaders, runtime *util.RuntimeOptions) (_result *UnsubscribeCalendarResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -14658,12 +14811,14 @@ func (client *Client) UnsubscribeCalendarWithOptions(userId *string, calendarId 
 //
 // 取消订阅公共日历
 //
+// @param request - UnsubscribeCalendarRequest
+//
 // @return UnsubscribeCalendarResponse
-func (client *Client) UnsubscribeCalendar(userId *string, calendarId *string) (_result *UnsubscribeCalendarResponse, _err error) {
+func (client *Client) UnsubscribeCalendar(userId *string, calendarId *string, request *UnsubscribeCalendarRequest) (_result *UnsubscribeCalendarResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &UnsubscribeCalendarHeaders{}
 	_result = &UnsubscribeCalendarResponse{}
-	_body, _err := client.UnsubscribeCalendarWithOptions(userId, calendarId, headers, runtime)
+	_body, _err := client.UnsubscribeCalendarWithOptions(userId, calendarId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

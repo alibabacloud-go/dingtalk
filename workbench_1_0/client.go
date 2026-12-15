@@ -168,6 +168,17 @@ func (s *GetDingPortalDetailHeaders) SetXAcsDingtalkAccessToken(v string) *GetDi
 	return s
 }
 
+type GetDingPortalDetailRequest struct {
+}
+
+func (s GetDingPortalDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetDingPortalDetailRequest) GoString() string {
+	return s.String()
+}
+
 type GetDingPortalDetailResponseBody struct {
 	// example:
 	//
@@ -767,6 +778,17 @@ func (s *QueryComponentScopesHeaders) SetXAcsDingtalkAccessToken(v string) *Quer
 	return s
 }
 
+type QueryComponentScopesRequest struct {
+}
+
+func (s QueryComponentScopesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryComponentScopesRequest) GoString() string {
+	return s.String()
+}
+
 type QueryComponentScopesResponseBody struct {
 	DeptVisibleScopes []*int64  `json:"deptVisibleScopes,omitempty" xml:"deptVisibleScopes,omitempty" type:"Repeated"`
 	UserVisibleScopes []*string `json:"userVisibleScopes,omitempty" xml:"userVisibleScopes,omitempty" type:"Repeated"`
@@ -840,6 +862,17 @@ func (s *QueryShortcutScopesHeaders) SetCommonHeaders(v map[string]*string) *Que
 func (s *QueryShortcutScopesHeaders) SetXAcsDingtalkAccessToken(v string) *QueryShortcutScopesHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryShortcutScopesRequest struct {
+}
+
+func (s QueryShortcutScopesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryShortcutScopesRequest) GoString() string {
+	return s.String()
 }
 
 type QueryShortcutScopesResponseBody struct {
@@ -1107,6 +1140,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1206,12 +1240,18 @@ func (client *Client) AddRecentUserAppList(request *AddRecentUserAppListRequest)
 //
 // 查询自定义工作台
 //
+// @param request - GetDingPortalDetailRequest
+//
 // @param headers - GetDingPortalDetailHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetDingPortalDetailResponse
-func (client *Client) GetDingPortalDetailWithOptions(appUuid *string, headers *GetDingPortalDetailHeaders, runtime *util.RuntimeOptions) (_result *GetDingPortalDetailResponse, _err error) {
+func (client *Client) GetDingPortalDetailWithOptions(appUuid *string, request *GetDingPortalDetailRequest, headers *GetDingPortalDetailHeaders, runtime *util.RuntimeOptions) (_result *GetDingPortalDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1248,12 +1288,14 @@ func (client *Client) GetDingPortalDetailWithOptions(appUuid *string, headers *G
 //
 // 查询自定义工作台
 //
+// @param request - GetDingPortalDetailRequest
+//
 // @return GetDingPortalDetailResponse
-func (client *Client) GetDingPortalDetail(appUuid *string) (_result *GetDingPortalDetailResponse, _err error) {
+func (client *Client) GetDingPortalDetail(appUuid *string, request *GetDingPortalDetailRequest) (_result *GetDingPortalDetailResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetDingPortalDetailHeaders{}
 	_result = &GetDingPortalDetailResponse{}
-	_body, _err := client.GetDingPortalDetailWithOptions(appUuid, headers, runtime)
+	_body, _err := client.GetDingPortalDetailWithOptions(appUuid, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1585,12 +1627,18 @@ func (client *Client) ModifyWorkbenchBadge(request *ModifyWorkbenchBadgeRequest)
 //
 // 工作台组件授权范围查询
 //
+// @param request - QueryComponentScopesRequest
+//
 // @param headers - QueryComponentScopesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryComponentScopesResponse
-func (client *Client) QueryComponentScopesWithOptions(componentId *string, headers *QueryComponentScopesHeaders, runtime *util.RuntimeOptions) (_result *QueryComponentScopesResponse, _err error) {
+func (client *Client) QueryComponentScopesWithOptions(componentId *string, request *QueryComponentScopesRequest, headers *QueryComponentScopesHeaders, runtime *util.RuntimeOptions) (_result *QueryComponentScopesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1627,12 +1675,14 @@ func (client *Client) QueryComponentScopesWithOptions(componentId *string, heade
 //
 // 工作台组件授权范围查询
 //
+// @param request - QueryComponentScopesRequest
+//
 // @return QueryComponentScopesResponse
-func (client *Client) QueryComponentScopes(componentId *string) (_result *QueryComponentScopesResponse, _err error) {
+func (client *Client) QueryComponentScopes(componentId *string, request *QueryComponentScopesRequest) (_result *QueryComponentScopesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryComponentScopesHeaders{}
 	_result = &QueryComponentScopesResponse{}
-	_body, _err := client.QueryComponentScopesWithOptions(componentId, headers, runtime)
+	_body, _err := client.QueryComponentScopesWithOptions(componentId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1644,12 +1694,18 @@ func (client *Client) QueryComponentScopes(componentId *string) (_result *QueryC
 //
 // 查询快捷方式可见范围
 //
+// @param request - QueryShortcutScopesRequest
+//
 // @param headers - QueryShortcutScopesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryShortcutScopesResponse
-func (client *Client) QueryShortcutScopesWithOptions(shortcutKey *string, headers *QueryShortcutScopesHeaders, runtime *util.RuntimeOptions) (_result *QueryShortcutScopesResponse, _err error) {
+func (client *Client) QueryShortcutScopesWithOptions(shortcutKey *string, request *QueryShortcutScopesRequest, headers *QueryShortcutScopesHeaders, runtime *util.RuntimeOptions) (_result *QueryShortcutScopesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1686,12 +1742,14 @@ func (client *Client) QueryShortcutScopesWithOptions(shortcutKey *string, header
 //
 // 查询快捷方式可见范围
 //
+// @param request - QueryShortcutScopesRequest
+//
 // @return QueryShortcutScopesResponse
-func (client *Client) QueryShortcutScopes(shortcutKey *string) (_result *QueryShortcutScopesResponse, _err error) {
+func (client *Client) QueryShortcutScopes(shortcutKey *string, request *QueryShortcutScopesRequest) (_result *QueryShortcutScopesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryShortcutScopesHeaders{}
 	_result = &QueryShortcutScopesResponse{}
-	_body, _err := client.QueryShortcutScopesWithOptions(shortcutKey, headers, runtime)
+	_body, _err := client.QueryShortcutScopesWithOptions(shortcutKey, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

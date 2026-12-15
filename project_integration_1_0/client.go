@@ -31,6 +31,17 @@ func (s *AddAttendeeToEventGroupHeaders) SetXAcsDingtalkAccessToken(v string) *A
 	return s
 }
 
+type AddAttendeeToEventGroupRequest struct {
+}
+
+func (s AddAttendeeToEventGroupRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AddAttendeeToEventGroupRequest) GoString() string {
+	return s.String()
+}
+
 type AddAttendeeToEventGroupResponse struct {
 	Headers    map[string]*string     `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -81,6 +92,17 @@ func (s *CreateEventGroupHeaders) SetCommonHeaders(v map[string]*string) *Create
 func (s *CreateEventGroupHeaders) SetXAcsDingtalkAccessToken(v string) *CreateEventGroupHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type CreateEventGroupRequest struct {
+}
+
+func (s CreateEventGroupRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateEventGroupRequest) GoString() string {
+	return s.String()
 }
 
 type CreateEventGroupResponse struct {
@@ -135,6 +157,17 @@ func (s *SendInteractiveCardHeaders) SetXAcsDingtalkAccessToken(v string) *SendI
 	return s
 }
 
+type SendInteractiveCardRequest struct {
+}
+
+func (s SendInteractiveCardRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SendInteractiveCardRequest) GoString() string {
+	return s.String()
+}
+
 type SendInteractiveCardResponse struct {
 	Headers    map[string]*string     `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -185,6 +218,17 @@ func (s *SendSingleInteractiveCardHeaders) SetCommonHeaders(v map[string]*string
 func (s *SendSingleInteractiveCardHeaders) SetXAcsDingtalkAccessToken(v string) *SendSingleInteractiveCardHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type SendSingleInteractiveCardRequest struct {
+}
+
+func (s SendSingleInteractiveCardRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SendSingleInteractiveCardRequest) GoString() string {
+	return s.String()
 }
 
 type SendSingleInteractiveCardResponse struct {
@@ -239,6 +283,17 @@ func (s *UpdateInteractiveCardHeaders) SetXAcsDingtalkAccessToken(v string) *Upd
 	return s
 }
 
+type UpdateInteractiveCardRequest struct {
+}
+
+func (s UpdateInteractiveCardRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateInteractiveCardRequest) GoString() string {
+	return s.String()
+}
+
 type UpdateInteractiveCardResponse struct {
 	Headers    map[string]*string     `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -283,6 +338,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -301,12 +357,18 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 //
 // 在项目事件会话中加人
 //
+// @param request - AddAttendeeToEventGroupRequest
+//
 // @param headers - AddAttendeeToEventGroupHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AddAttendeeToEventGroupResponse
-func (client *Client) AddAttendeeToEventGroupWithOptions(userId *string, groupId *string, headers *AddAttendeeToEventGroupHeaders, runtime *util.RuntimeOptions) (_result *AddAttendeeToEventGroupResponse, _err error) {
+func (client *Client) AddAttendeeToEventGroupWithOptions(userId *string, groupId *string, request *AddAttendeeToEventGroupRequest, headers *AddAttendeeToEventGroupHeaders, runtime *util.RuntimeOptions) (_result *AddAttendeeToEventGroupResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -343,12 +405,14 @@ func (client *Client) AddAttendeeToEventGroupWithOptions(userId *string, groupId
 //
 // 在项目事件会话中加人
 //
+// @param request - AddAttendeeToEventGroupRequest
+//
 // @return AddAttendeeToEventGroupResponse
-func (client *Client) AddAttendeeToEventGroup(userId *string, groupId *string) (_result *AddAttendeeToEventGroupResponse, _err error) {
+func (client *Client) AddAttendeeToEventGroup(userId *string, groupId *string, request *AddAttendeeToEventGroupRequest) (_result *AddAttendeeToEventGroupResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &AddAttendeeToEventGroupHeaders{}
 	_result = &AddAttendeeToEventGroupResponse{}
-	_body, _err := client.AddAttendeeToEventGroupWithOptions(userId, groupId, headers, runtime)
+	_body, _err := client.AddAttendeeToEventGroupWithOptions(userId, groupId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -360,12 +424,18 @@ func (client *Client) AddAttendeeToEventGroup(userId *string, groupId *string) (
 //
 // 创建项目事件会话
 //
+// @param request - CreateEventGroupRequest
+//
 // @param headers - CreateEventGroupHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateEventGroupResponse
-func (client *Client) CreateEventGroupWithOptions(userId *string, headers *CreateEventGroupHeaders, runtime *util.RuntimeOptions) (_result *CreateEventGroupResponse, _err error) {
+func (client *Client) CreateEventGroupWithOptions(userId *string, request *CreateEventGroupRequest, headers *CreateEventGroupHeaders, runtime *util.RuntimeOptions) (_result *CreateEventGroupResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -402,12 +472,14 @@ func (client *Client) CreateEventGroupWithOptions(userId *string, headers *Creat
 //
 // 创建项目事件会话
 //
+// @param request - CreateEventGroupRequest
+//
 // @return CreateEventGroupResponse
-func (client *Client) CreateEventGroup(userId *string) (_result *CreateEventGroupResponse, _err error) {
+func (client *Client) CreateEventGroup(userId *string, request *CreateEventGroupRequest) (_result *CreateEventGroupResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CreateEventGroupHeaders{}
 	_result = &CreateEventGroupResponse{}
-	_body, _err := client.CreateEventGroupWithOptions(userId, headers, runtime)
+	_body, _err := client.CreateEventGroupWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -419,12 +491,18 @@ func (client *Client) CreateEventGroup(userId *string) (_result *CreateEventGrou
 //
 // 在群会话发送项目卡片消息
 //
+// @param request - SendInteractiveCardRequest
+//
 // @param headers - SendInteractiveCardHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SendInteractiveCardResponse
-func (client *Client) SendInteractiveCardWithOptions(userId *string, headers *SendInteractiveCardHeaders, runtime *util.RuntimeOptions) (_result *SendInteractiveCardResponse, _err error) {
+func (client *Client) SendInteractiveCardWithOptions(userId *string, request *SendInteractiveCardRequest, headers *SendInteractiveCardHeaders, runtime *util.RuntimeOptions) (_result *SendInteractiveCardResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -461,12 +539,14 @@ func (client *Client) SendInteractiveCardWithOptions(userId *string, headers *Se
 //
 // 在群会话发送项目卡片消息
 //
+// @param request - SendInteractiveCardRequest
+//
 // @return SendInteractiveCardResponse
-func (client *Client) SendInteractiveCard(userId *string) (_result *SendInteractiveCardResponse, _err error) {
+func (client *Client) SendInteractiveCard(userId *string, request *SendInteractiveCardRequest) (_result *SendInteractiveCardResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &SendInteractiveCardHeaders{}
 	_result = &SendInteractiveCardResponse{}
-	_body, _err := client.SendInteractiveCardWithOptions(userId, headers, runtime)
+	_body, _err := client.SendInteractiveCardWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -478,12 +558,18 @@ func (client *Client) SendInteractiveCard(userId *string) (_result *SendInteract
 //
 // 单聊会话发送项目卡片消息
 //
+// @param request - SendSingleInteractiveCardRequest
+//
 // @param headers - SendSingleInteractiveCardHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SendSingleInteractiveCardResponse
-func (client *Client) SendSingleInteractiveCardWithOptions(userId *string, headers *SendSingleInteractiveCardHeaders, runtime *util.RuntimeOptions) (_result *SendSingleInteractiveCardResponse, _err error) {
+func (client *Client) SendSingleInteractiveCardWithOptions(userId *string, request *SendSingleInteractiveCardRequest, headers *SendSingleInteractiveCardHeaders, runtime *util.RuntimeOptions) (_result *SendSingleInteractiveCardResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -520,12 +606,14 @@ func (client *Client) SendSingleInteractiveCardWithOptions(userId *string, heade
 //
 // 单聊会话发送项目卡片消息
 //
+// @param request - SendSingleInteractiveCardRequest
+//
 // @return SendSingleInteractiveCardResponse
-func (client *Client) SendSingleInteractiveCard(userId *string) (_result *SendSingleInteractiveCardResponse, _err error) {
+func (client *Client) SendSingleInteractiveCard(userId *string, request *SendSingleInteractiveCardRequest) (_result *SendSingleInteractiveCardResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &SendSingleInteractiveCardHeaders{}
 	_result = &SendSingleInteractiveCardResponse{}
-	_body, _err := client.SendSingleInteractiveCardWithOptions(userId, headers, runtime)
+	_body, _err := client.SendSingleInteractiveCardWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -537,12 +625,18 @@ func (client *Client) SendSingleInteractiveCard(userId *string) (_result *SendSi
 //
 // 更新项目卡片消息
 //
+// @param request - UpdateInteractiveCardRequest
+//
 // @param headers - UpdateInteractiveCardHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UpdateInteractiveCardResponse
-func (client *Client) UpdateInteractiveCardWithOptions(userId *string, headers *UpdateInteractiveCardHeaders, runtime *util.RuntimeOptions) (_result *UpdateInteractiveCardResponse, _err error) {
+func (client *Client) UpdateInteractiveCardWithOptions(userId *string, request *UpdateInteractiveCardRequest, headers *UpdateInteractiveCardHeaders, runtime *util.RuntimeOptions) (_result *UpdateInteractiveCardResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -579,12 +673,14 @@ func (client *Client) UpdateInteractiveCardWithOptions(userId *string, headers *
 //
 // 更新项目卡片消息
 //
+// @param request - UpdateInteractiveCardRequest
+//
 // @return UpdateInteractiveCardResponse
-func (client *Client) UpdateInteractiveCard(userId *string) (_result *UpdateInteractiveCardResponse, _err error) {
+func (client *Client) UpdateInteractiveCard(userId *string, request *UpdateInteractiveCardRequest) (_result *UpdateInteractiveCardResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &UpdateInteractiveCardHeaders{}
 	_result = &UpdateInteractiveCardResponse{}
-	_body, _err := client.UpdateInteractiveCardWithOptions(userId, headers, runtime)
+	_body, _err := client.UpdateInteractiveCardWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

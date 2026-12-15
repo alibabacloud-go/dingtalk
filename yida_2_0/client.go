@@ -981,6 +981,206 @@ func (s *DeleteMatrixDataByRowIdsResponse) SetBody(v *DeleteMatrixDataByRowIdsRe
 	return s
 }
 
+type FileUploadCallbackHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s FileUploadCallbackHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s FileUploadCallbackHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *FileUploadCallbackHeaders) SetCommonHeaders(v map[string]*string) *FileUploadCallbackHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *FileUploadCallbackHeaders) SetXAcsDingtalkAccessToken(v string) *FileUploadCallbackHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type FileUploadCallbackRequest struct {
+	BusinessType *string `json:"businessType,omitempty" xml:"businessType,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// example.txt
+	FileName   *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	FileSize   *int64  `json:"fileSize,omitempty" xml:"fileSize,omitempty"`
+	FileSource *string `json:"fileSource,omitempty" xml:"fileSource,omitempty"`
+	FormUuid   *string `json:"formUuid,omitempty" xml:"formUuid,omitempty"`
+	Language   *string `json:"language,omitempty" xml:"language,omitempty"`
+	// This parameter is required.
+	ObjectName *string `json:"objectName,omitempty" xml:"objectName,omitempty"`
+	ProcInstId *string `json:"procInstId,omitempty" xml:"procInstId,omitempty"`
+	// This parameter is required.
+	SystemToken *string `json:"systemToken,omitempty" xml:"systemToken,omitempty"`
+	// This parameter is required.
+	UploadToken *string `json:"uploadToken,omitempty" xml:"uploadToken,omitempty"`
+	// This parameter is required.
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s FileUploadCallbackRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s FileUploadCallbackRequest) GoString() string {
+	return s.String()
+}
+
+func (s *FileUploadCallbackRequest) SetBusinessType(v string) *FileUploadCallbackRequest {
+	s.BusinessType = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetFileName(v string) *FileUploadCallbackRequest {
+	s.FileName = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetFileSize(v int64) *FileUploadCallbackRequest {
+	s.FileSize = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetFileSource(v string) *FileUploadCallbackRequest {
+	s.FileSource = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetFormUuid(v string) *FileUploadCallbackRequest {
+	s.FormUuid = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetLanguage(v string) *FileUploadCallbackRequest {
+	s.Language = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetObjectName(v string) *FileUploadCallbackRequest {
+	s.ObjectName = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetProcInstId(v string) *FileUploadCallbackRequest {
+	s.ProcInstId = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetSystemToken(v string) *FileUploadCallbackRequest {
+	s.SystemToken = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetUploadToken(v string) *FileUploadCallbackRequest {
+	s.UploadToken = &v
+	return s
+}
+
+func (s *FileUploadCallbackRequest) SetUserId(v string) *FileUploadCallbackRequest {
+	s.UserId = &v
+	return s
+}
+
+type FileUploadCallbackResponseBody struct {
+	// This parameter is required.
+	Result *FileUploadCallbackResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s FileUploadCallbackResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s FileUploadCallbackResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *FileUploadCallbackResponseBody) SetResult(v *FileUploadCallbackResponseBodyResult) *FileUploadCallbackResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *FileUploadCallbackResponseBody) SetSuccess(v bool) *FileUploadCallbackResponseBody {
+	s.Success = &v
+	return s
+}
+
+type FileUploadCallbackResponseBodyResult struct {
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 1234567890123
+	FileUploadId *int64 `json:"fileUploadId,omitempty" xml:"fileUploadId,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// attachments/example.txt
+	ObjectName *string `json:"objectName,omitempty" xml:"objectName,omitempty"`
+}
+
+func (s FileUploadCallbackResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s FileUploadCallbackResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *FileUploadCallbackResponseBodyResult) SetFileUploadId(v int64) *FileUploadCallbackResponseBodyResult {
+	s.FileUploadId = &v
+	return s
+}
+
+func (s *FileUploadCallbackResponseBodyResult) SetObjectName(v string) *FileUploadCallbackResponseBodyResult {
+	s.ObjectName = &v
+	return s
+}
+
+type FileUploadCallbackResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *FileUploadCallbackResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s FileUploadCallbackResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s FileUploadCallbackResponse) GoString() string {
+	return s.String()
+}
+
+func (s *FileUploadCallbackResponse) SetHeaders(v map[string]*string) *FileUploadCallbackResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *FileUploadCallbackResponse) SetStatusCode(v int32) *FileUploadCallbackResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *FileUploadCallbackResponse) SetBody(v *FileUploadCallbackResponseBody) *FileUploadCallbackResponse {
+	s.Body = v
+	return s
+}
+
 type GetAgentTasksHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -3381,6 +3581,282 @@ func (s *GetRoleDetailByIdResponse) SetStatusCode(v int32) *GetRoleDetailByIdRes
 }
 
 func (s *GetRoleDetailByIdResponse) SetBody(v *GetRoleDetailByIdResponseBody) *GetRoleDetailByIdResponse {
+	s.Body = v
+	return s
+}
+
+type GetUploadCredentialHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetUploadCredentialHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUploadCredentialHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetUploadCredentialHeaders) SetCommonHeaders(v map[string]*string) *GetUploadCredentialHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetUploadCredentialHeaders) SetXAcsDingtalkAccessToken(v string) *GetUploadCredentialHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetUploadCredentialRequest struct {
+	// example:
+	//
+	// application/pdf
+	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 合同附件.pdf
+	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 1048576
+	FileSize *int64 `json:"fileSize,omitempty" xml:"fileSize,omitempty"`
+	// example:
+	//
+	// FORM-5A6B7C8D9E0F1G2H3I4J
+	FormUuid   *string `json:"formUuid,omitempty" xml:"formUuid,omitempty"`
+	ProcInstId *string `json:"procInstId,omitempty" xml:"procInstId,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 9VB66B81XXXXXXXXXXXXXXXXXXXXXXXX
+	SystemToken *string `json:"systemToken,omitempty" xml:"systemToken,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// zhangsan123
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s GetUploadCredentialRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUploadCredentialRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetUploadCredentialRequest) SetContentType(v string) *GetUploadCredentialRequest {
+	s.ContentType = &v
+	return s
+}
+
+func (s *GetUploadCredentialRequest) SetFileName(v string) *GetUploadCredentialRequest {
+	s.FileName = &v
+	return s
+}
+
+func (s *GetUploadCredentialRequest) SetFileSize(v int64) *GetUploadCredentialRequest {
+	s.FileSize = &v
+	return s
+}
+
+func (s *GetUploadCredentialRequest) SetFormUuid(v string) *GetUploadCredentialRequest {
+	s.FormUuid = &v
+	return s
+}
+
+func (s *GetUploadCredentialRequest) SetProcInstId(v string) *GetUploadCredentialRequest {
+	s.ProcInstId = &v
+	return s
+}
+
+func (s *GetUploadCredentialRequest) SetSystemToken(v string) *GetUploadCredentialRequest {
+	s.SystemToken = &v
+	return s
+}
+
+func (s *GetUploadCredentialRequest) SetUserId(v string) *GetUploadCredentialRequest {
+	s.UserId = &v
+	return s
+}
+
+type GetUploadCredentialResponseBody struct {
+	Result  *GetUploadCredentialResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success *bool                                  `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s GetUploadCredentialResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUploadCredentialResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetUploadCredentialResponseBody) SetResult(v *GetUploadCredentialResponseBodyResult) *GetUploadCredentialResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBody) SetSuccess(v bool) *GetUploadCredentialResponseBody {
+	s.Success = &v
+	return s
+}
+
+type GetUploadCredentialResponseBodyResult struct {
+	// example:
+	//
+	// LTAI5tXXXXXXXXXXXXXX
+	Accessid *string `json:"accessid,omitempty" xml:"accessid,omitempty"`
+	// example:
+	//
+	// APP_HXXXXXXXXXXXXX
+	AppType *string `json:"appType,omitempty" xml:"appType,omitempty"`
+	// example:
+	//
+	// 1763870000
+	Expire *string `json:"expire,omitempty" xml:"expire,omitempty"`
+	// example:
+	//
+	// 合同附件.pdf
+	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	// example:
+	//
+	// n
+	HeaderEnabled *string                `json:"headerEnabled,omitempty" xml:"headerEnabled,omitempty"`
+	Headers       map[string]interface{} `json:"headers,omitempty" xml:"headers,omitempty"`
+	// example:
+	//
+	// https://dingding-yida-demo.oss-cn-zhangjiakou.aliyuncs.com
+	Host *string `json:"host,omitempty" xml:"host,omitempty"`
+	// example:
+	//
+	// APP_HXXXXXXXXXXXXX_3f2a9c1e7b4d4e8f9a0b1c2d3e4f5a6b.pdf
+	ObjectName *string `json:"objectName,omitempty" xml:"objectName,omitempty"`
+	// example:
+	//
+	// ALIYUN
+	OssType *string `json:"ossType,omitempty" xml:"ossType,omitempty"`
+	// example:
+	//
+	// eyJleHBpcmF0aW9uIjoiMjAyNi0xMS0yM1QxMjozMDowMC4wMDBaIi...
+	Policy         *string `json:"policy,omitempty" xml:"policy,omitempty"`
+	PrivateNetwork *bool   `json:"privateNetwork,omitempty" xml:"privateNetwork,omitempty"`
+	// example:
+	//
+	// Xk9vQ2xXXXXXXXXXXXXXXXXXXXX=
+	Signature *string `json:"signature,omitempty" xml:"signature,omitempty"`
+	// example:
+	//
+	// eyJhcHBUeXBlIjoiQVBQX1BCS1QwTUZCRUJURE84VDdTTFZQIi4uLn0.c2lnbmF0dXJl
+	UploadToken *string `json:"uploadToken,omitempty" xml:"uploadToken,omitempty"`
+}
+
+func (s GetUploadCredentialResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUploadCredentialResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetAccessid(v string) *GetUploadCredentialResponseBodyResult {
+	s.Accessid = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetAppType(v string) *GetUploadCredentialResponseBodyResult {
+	s.AppType = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetExpire(v string) *GetUploadCredentialResponseBodyResult {
+	s.Expire = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetFileName(v string) *GetUploadCredentialResponseBodyResult {
+	s.FileName = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetHeaderEnabled(v string) *GetUploadCredentialResponseBodyResult {
+	s.HeaderEnabled = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetHeaders(v map[string]interface{}) *GetUploadCredentialResponseBodyResult {
+	s.Headers = v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetHost(v string) *GetUploadCredentialResponseBodyResult {
+	s.Host = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetObjectName(v string) *GetUploadCredentialResponseBodyResult {
+	s.ObjectName = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetOssType(v string) *GetUploadCredentialResponseBodyResult {
+	s.OssType = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetPolicy(v string) *GetUploadCredentialResponseBodyResult {
+	s.Policy = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetPrivateNetwork(v bool) *GetUploadCredentialResponseBodyResult {
+	s.PrivateNetwork = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetSignature(v string) *GetUploadCredentialResponseBodyResult {
+	s.Signature = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponseBodyResult) SetUploadToken(v string) *GetUploadCredentialResponseBodyResult {
+	s.UploadToken = &v
+	return s
+}
+
+type GetUploadCredentialResponse struct {
+	Headers    map[string]*string               `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                           `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetUploadCredentialResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetUploadCredentialResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUploadCredentialResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetUploadCredentialResponse) SetHeaders(v map[string]*string) *GetUploadCredentialResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetUploadCredentialResponse) SetStatusCode(v int32) *GetUploadCredentialResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetUploadCredentialResponse) SetBody(v *GetUploadCredentialResponseBody) *GetUploadCredentialResponse {
 	s.Body = v
 	return s
 }
@@ -5929,6 +6405,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -6542,6 +7019,119 @@ func (client *Client) DeleteMatrixDataByRowIds(request *DeleteMatrixDataByRowIds
 	headers := &DeleteMatrixDataByRowIdsHeaders{}
 	_result = &DeleteMatrixDataByRowIdsResponse{}
 	_body, _err := client.DeleteMatrixDataByRowIdsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 附件上传callback
+//
+// @param request - FileUploadCallbackRequest
+//
+// @param headers - FileUploadCallbackHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return FileUploadCallbackResponse
+func (client *Client) FileUploadCallbackWithOptions(appType *string, request *FileUploadCallbackRequest, headers *FileUploadCallbackHeaders, runtime *util.RuntimeOptions) (_result *FileUploadCallbackResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.BusinessType)) {
+		query["businessType"] = request.BusinessType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FileName)) {
+		query["fileName"] = request.FileName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FileSize)) {
+		query["fileSize"] = request.FileSize
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FileSource)) {
+		query["fileSource"] = request.FileSource
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FormUuid)) {
+		query["formUuid"] = request.FormUuid
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Language)) {
+		query["language"] = request.Language
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ObjectName)) {
+		query["objectName"] = request.ObjectName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ProcInstId)) {
+		query["procInstId"] = request.ProcInstId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SystemToken)) {
+		query["systemToken"] = request.SystemToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UploadToken)) {
+		query["uploadToken"] = request.UploadToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		query["userId"] = request.UserId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("FileUploadCallback"),
+		Version:     tea.String("yida_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/yida/app/" + tea.StringValue(appType) + "/file/uploadCallback"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &FileUploadCallbackResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 附件上传callback
+//
+// @param request - FileUploadCallbackRequest
+//
+// @return FileUploadCallbackResponse
+func (client *Client) FileUploadCallback(appType *string, request *FileUploadCallbackRequest) (_result *FileUploadCallbackResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &FileUploadCallbackHeaders{}
+	_result = &FileUploadCallbackResponse{}
+	_body, _err := client.FileUploadCallbackWithOptions(appType, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7402,6 +7992,103 @@ func (client *Client) GetRoleDetailById(request *GetRoleDetailByIdRequest) (_res
 	headers := &GetRoleDetailByIdHeaders{}
 	_result = &GetRoleDetailByIdResponse{}
 	_body, _err := client.GetRoleDetailByIdWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取文件上传的授权链接
+//
+// @param request - GetUploadCredentialRequest
+//
+// @param headers - GetUploadCredentialHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetUploadCredentialResponse
+func (client *Client) GetUploadCredentialWithOptions(appType *string, request *GetUploadCredentialRequest, headers *GetUploadCredentialHeaders, runtime *util.RuntimeOptions) (_result *GetUploadCredentialResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ContentType)) {
+		query["contentType"] = request.ContentType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FileName)) {
+		query["fileName"] = request.FileName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FileSize)) {
+		query["fileSize"] = request.FileSize
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.FormUuid)) {
+		query["formUuid"] = request.FormUuid
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ProcInstId)) {
+		query["procInstId"] = request.ProcInstId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SystemToken)) {
+		query["systemToken"] = request.SystemToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		query["userId"] = request.UserId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetUploadCredential"),
+		Version:     tea.String("yida_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/yida/app/" + tea.StringValue(appType) + "/file/credential"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetUploadCredentialResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取文件上传的授权链接
+//
+// @param request - GetUploadCredentialRequest
+//
+// @return GetUploadCredentialResponse
+func (client *Client) GetUploadCredential(appType *string, request *GetUploadCredentialRequest) (_result *GetUploadCredentialResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetUploadCredentialHeaders{}
+	_result = &GetUploadCredentialResponse{}
+	_body, _err := client.GetUploadCredentialWithOptions(appType, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -3298,6 +3298,17 @@ func (s *GetClassWithDeletedHeaders) SetXAcsDingtalkAccessToken(v string) *GetCl
 	return s
 }
 
+type GetClassWithDeletedRequest struct {
+}
+
+func (s GetClassWithDeletedRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetClassWithDeletedRequest) GoString() string {
+	return s.String()
+}
+
 type GetClassWithDeletedResponseBody struct {
 	Result *GetClassWithDeletedResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
 }
@@ -4648,6 +4659,17 @@ func (s *GetMachineHeaders) SetCommonHeaders(v map[string]*string) *GetMachineHe
 func (s *GetMachineHeaders) SetXAcsDingtalkAccessToken(v string) *GetMachineHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetMachineRequest struct {
+}
+
+func (s GetMachineRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMachineRequest) GoString() string {
+	return s.String()
 }
 
 type GetMachineResponseBody struct {
@@ -11584,6 +11606,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -13012,12 +13035,18 @@ func (client *Client) GetCheckinRecordByUser(request *GetCheckinRecordByUserRequ
 //
 // 班次查询（包含已删除班次）
 //
+// @param request - GetClassWithDeletedRequest
+//
 // @param headers - GetClassWithDeletedHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetClassWithDeletedResponse
-func (client *Client) GetClassWithDeletedWithOptions(classId *string, headers *GetClassWithDeletedHeaders, runtime *util.RuntimeOptions) (_result *GetClassWithDeletedResponse, _err error) {
+func (client *Client) GetClassWithDeletedWithOptions(classId *string, request *GetClassWithDeletedRequest, headers *GetClassWithDeletedHeaders, runtime *util.RuntimeOptions) (_result *GetClassWithDeletedResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13054,12 +13083,14 @@ func (client *Client) GetClassWithDeletedWithOptions(classId *string, headers *G
 //
 // 班次查询（包含已删除班次）
 //
+// @param request - GetClassWithDeletedRequest
+//
 // @return GetClassWithDeletedResponse
-func (client *Client) GetClassWithDeleted(classId *string) (_result *GetClassWithDeletedResponse, _err error) {
+func (client *Client) GetClassWithDeleted(classId *string, request *GetClassWithDeletedRequest) (_result *GetClassWithDeletedResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetClassWithDeletedHeaders{}
 	_result = &GetClassWithDeletedResponse{}
-	_body, _err := client.GetClassWithDeletedWithOptions(classId, headers, runtime)
+	_body, _err := client.GetClassWithDeletedWithOptions(classId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13395,12 +13426,18 @@ func (client *Client) GetLeaveType(request *GetLeaveTypeRequest) (_result *GetLe
 //
 // 根据设备id获取考勤机信息
 //
+// @param request - GetMachineRequest
+//
 // @param headers - GetMachineHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetMachineResponse
-func (client *Client) GetMachineWithOptions(devId *string, headers *GetMachineHeaders, runtime *util.RuntimeOptions) (_result *GetMachineResponse, _err error) {
+func (client *Client) GetMachineWithOptions(devId *string, request *GetMachineRequest, headers *GetMachineHeaders, runtime *util.RuntimeOptions) (_result *GetMachineResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13437,12 +13474,14 @@ func (client *Client) GetMachineWithOptions(devId *string, headers *GetMachineHe
 //
 // 根据设备id获取考勤机信息
 //
+// @param request - GetMachineRequest
+//
 // @return GetMachineResponse
-func (client *Client) GetMachine(devId *string) (_result *GetMachineResponse, _err error) {
+func (client *Client) GetMachine(devId *string, request *GetMachineRequest) (_result *GetMachineResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetMachineHeaders{}
 	_result = &GetMachineResponse{}
-	_body, _err := client.GetMachineWithOptions(devId, headers, runtime)
+	_body, _err := client.GetMachineWithOptions(devId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

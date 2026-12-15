@@ -3218,6 +3218,17 @@ func (s *GetCrmProcCodesHeaders) SetXAcsDingtalkAccessToken(v string) *GetCrmPro
 	return s
 }
 
+type GetCrmProcCodesRequest struct {
+}
+
+func (s GetCrmProcCodesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCrmProcCodesRequest) GoString() string {
+	return s.String()
+}
+
 type GetCrmProcCodesResponseBody struct {
 	Result []*string `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 }
@@ -20904,6 +20915,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -22218,12 +22230,18 @@ func (client *Client) GetConditionFormComponent(request *GetConditionFormCompone
 //
 // 获取CRM所有流程code
 //
+// @param request - GetCrmProcCodesRequest
+//
 // @param headers - GetCrmProcCodesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetCrmProcCodesResponse
-func (client *Client) GetCrmProcCodesWithOptions(headers *GetCrmProcCodesHeaders, runtime *util.RuntimeOptions) (_result *GetCrmProcCodesResponse, _err error) {
+func (client *Client) GetCrmProcCodesWithOptions(request *GetCrmProcCodesRequest, headers *GetCrmProcCodesHeaders, runtime *util.RuntimeOptions) (_result *GetCrmProcCodesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -22260,12 +22278,14 @@ func (client *Client) GetCrmProcCodesWithOptions(headers *GetCrmProcCodesHeaders
 //
 // 获取CRM所有流程code
 //
+// @param request - GetCrmProcCodesRequest
+//
 // @return GetCrmProcCodesResponse
-func (client *Client) GetCrmProcCodes() (_result *GetCrmProcCodesResponse, _err error) {
+func (client *Client) GetCrmProcCodes(request *GetCrmProcCodesRequest) (_result *GetCrmProcCodesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetCrmProcCodesHeaders{}
 	_result = &GetCrmProcCodesResponse{}
-	_body, _err := client.GetCrmProcCodesWithOptions(headers, runtime)
+	_body, _err := client.GetCrmProcCodesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

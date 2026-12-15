@@ -142,6 +142,17 @@ func (s *CustomeRpcCallResponse) SetBody(v *CustomeRpcCallResponseBody) *Custome
 	return s
 }
 
+type ProjectSetupRequest struct {
+}
+
+func (s ProjectSetupRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ProjectSetupRequest) GoString() string {
+	return s.String()
+}
+
 type ProjectSetupResponseBody struct {
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
@@ -203,13 +214,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -305,12 +316,18 @@ func (client *Client) CustomeRpcCall(request *CustomeRpcCallRequest) (_result *C
 //
 // 直签立项审批
 //
+// @param request - ProjectSetupRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ProjectSetupResponse
-func (client *Client) ProjectSetupWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *ProjectSetupResponse, _err error) {
+func (client *Client) ProjectSetupWithOptions(request *ProjectSetupRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ProjectSetupResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -338,12 +355,14 @@ func (client *Client) ProjectSetupWithOptions(headers map[string]*string, runtim
 //
 // 直签立项审批
 //
+// @param request - ProjectSetupRequest
+//
 // @return ProjectSetupResponse
-func (client *Client) ProjectSetup() (_result *ProjectSetupResponse, _err error) {
+func (client *Client) ProjectSetup(request *ProjectSetupRequest) (_result *ProjectSetupResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &ProjectSetupResponse{}
-	_body, _err := client.ProjectSetupWithOptions(headers, runtime)
+	_body, _err := client.ProjectSetupWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

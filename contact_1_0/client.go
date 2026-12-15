@@ -4240,6 +4240,17 @@ func (s *DeleteContactHideBySceneSettingHeaders) SetXAcsDingtalkAccessToken(v st
 	return s
 }
 
+type DeleteContactHideBySceneSettingRequest struct {
+}
+
+func (s DeleteContactHideBySceneSettingRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteContactHideBySceneSettingRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteContactHideBySceneSettingResponseBody struct {
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
@@ -4309,6 +4320,17 @@ func (s *DeleteContactHideSettingHeaders) SetXAcsDingtalkAccessToken(v string) *
 	return s
 }
 
+type DeleteContactHideSettingRequest struct {
+}
+
+func (s DeleteContactHideSettingRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteContactHideSettingRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteContactHideSettingResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -4353,6 +4375,17 @@ func (s *DeleteContactRestrictSettingHeaders) SetCommonHeaders(v map[string]*str
 func (s *DeleteContactRestrictSettingHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteContactRestrictSettingHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DeleteContactRestrictSettingRequest struct {
+}
+
+func (s DeleteContactRestrictSettingRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteContactRestrictSettingRequest) GoString() string {
+	return s.String()
 }
 
 type DeleteContactRestrictSettingResponseBody struct {
@@ -4427,6 +4460,17 @@ func (s *DeleteEmpAttributeHideBySceneSettingHeaders) SetXAcsDingtalkAccessToken
 	return s
 }
 
+type DeleteEmpAttributeHideBySceneSettingRequest struct {
+}
+
+func (s DeleteEmpAttributeHideBySceneSettingRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteEmpAttributeHideBySceneSettingRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteEmpAttributeHideBySceneSettingResponseBody struct {
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
@@ -4496,6 +4540,17 @@ func (s *DeleteEmpAttributeVisibilityHeaders) SetXAcsDingtalkAccessToken(v strin
 	return s
 }
 
+type DeleteEmpAttributeVisibilityRequest struct {
+}
+
+func (s DeleteEmpAttributeVisibilityRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteEmpAttributeVisibilityRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteEmpAttributeVisibilityResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -4540,6 +4595,17 @@ func (s *DeleteManagementGroupHeaders) SetCommonHeaders(v map[string]*string) *D
 func (s *DeleteManagementGroupHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteManagementGroupHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DeleteManagementGroupRequest struct {
+}
+
+func (s DeleteManagementGroupRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteManagementGroupRequest) GoString() string {
+	return s.String()
 }
 
 type DeleteManagementGroupResponse struct {
@@ -5260,6 +5326,17 @@ func (s *GetCardInUserHolderHeaders) SetXAcsDingtalkAccessToken(v string) *GetCa
 	return s
 }
 
+type GetCardInUserHolderRequest struct {
+}
+
+func (s GetCardInUserHolderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCardInUserHolderRequest) GoString() string {
+	return s.String()
+}
+
 type GetCardInUserHolderResponseBody struct {
 	// This parameter is required.
 	AvatarUrl          *string `json:"avatarUrl,omitempty" xml:"avatarUrl,omitempty"`
@@ -5400,6 +5477,17 @@ func (s *GetCardInfoHeaders) SetCommonHeaders(v map[string]*string) *GetCardInfo
 func (s *GetCardInfoHeaders) SetXAcsDingtalkAccessToken(v string) *GetCardInfoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetCardInfoRequest struct {
+}
+
+func (s GetCardInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCardInfoRequest) GoString() string {
+	return s.String()
 }
 
 type GetCardInfoResponseBody struct {
@@ -5791,6 +5879,17 @@ func (s *GetContactHideBySceneSettingHeaders) SetXAcsDingtalkAccessToken(v strin
 	return s
 }
 
+type GetContactHideBySceneSettingRequest struct {
+}
+
+func (s GetContactHideBySceneSettingRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContactHideBySceneSettingRequest) GoString() string {
+	return s.String()
+}
+
 type GetContactHideBySceneSettingResponseBody struct {
 	// example:
 	//
@@ -5998,6 +6097,17 @@ func (s *GetCooperateOrgInviteInfoHeaders) SetXAcsDingtalkAccessToken(v string) 
 	return s
 }
 
+type GetCooperateOrgInviteInfoRequest struct {
+}
+
+func (s GetCooperateOrgInviteInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCooperateOrgInviteInfoRequest) GoString() string {
+	return s.String()
+}
+
 type GetCooperateOrgInviteInfoResponseBody struct {
 	// This parameter is required.
 	InviteUrl *string `json:"inviteUrl,omitempty" xml:"inviteUrl,omitempty"`
@@ -6066,6 +6176,17 @@ func (s *GetCorpCardStyleListHeaders) SetCommonHeaders(v map[string]*string) *Ge
 func (s *GetCorpCardStyleListHeaders) SetXAcsDingtalkAccessToken(v string) *GetCorpCardStyleListHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetCorpCardStyleListRequest struct {
+}
+
+func (s GetCorpCardStyleListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCorpCardStyleListRequest) GoString() string {
+	return s.String()
 }
 
 type GetCorpCardStyleListResponseBody struct {
@@ -6223,6 +6344,17 @@ func (s *GetEmpAttributeHideBySceneSettingHeaders) SetCommonHeaders(v map[string
 func (s *GetEmpAttributeHideBySceneSettingHeaders) SetXAcsDingtalkAccessToken(v string) *GetEmpAttributeHideBySceneSettingHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetEmpAttributeHideBySceneSettingRequest struct {
+}
+
+func (s GetEmpAttributeHideBySceneSettingRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetEmpAttributeHideBySceneSettingRequest) GoString() string {
+	return s.String()
 }
 
 type GetEmpAttributeHideBySceneSettingResponseBody struct {
@@ -6424,6 +6556,17 @@ func (s *GetLatestDingIndexHeaders) SetCommonHeaders(v map[string]*string) *GetL
 func (s *GetLatestDingIndexHeaders) SetXAcsDingtalkAccessToken(v string) *GetLatestDingIndexHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetLatestDingIndexRequest struct {
+}
+
+func (s GetLatestDingIndexRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetLatestDingIndexRequest) GoString() string {
+	return s.String()
 }
 
 type GetLatestDingIndexResponseBody struct {
@@ -7069,6 +7212,17 @@ func (s *GetUserHeaders) SetCommonHeaders(v map[string]*string) *GetUserHeaders 
 func (s *GetUserHeaders) SetXAcsDingtalkAccessToken(v string) *GetUserHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetUserRequest struct {
+}
+
+func (s GetUserRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUserRequest) GoString() string {
+	return s.String()
 }
 
 type GetUserResponseBody struct {
@@ -11257,6 +11411,17 @@ func (s *QueryResourceManagementMembersHeaders) SetXAcsDingtalkAccessToken(v str
 	return s
 }
 
+type QueryResourceManagementMembersRequest struct {
+}
+
+func (s QueryResourceManagementMembersRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryResourceManagementMembersRequest) GoString() string {
+	return s.String()
+}
+
 type QueryResourceManagementMembersResponseBody struct {
 	Members []*QueryResourceManagementMembersResponseBodyMembers `json:"members,omitempty" xml:"members,omitempty" type:"Repeated"`
 }
@@ -11455,6 +11620,17 @@ func (s *QueryUserManagementResourcesHeaders) SetCommonHeaders(v map[string]*str
 func (s *QueryUserManagementResourcesHeaders) SetXAcsDingtalkAccessToken(v string) *QueryUserManagementResourcesHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryUserManagementResourcesRequest struct {
+}
+
+func (s QueryUserManagementResourcesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryUserManagementResourcesRequest) GoString() string {
+	return s.String()
 }
 
 type QueryUserManagementResourcesResponseBody struct {
@@ -13751,6 +13927,17 @@ func (s *TalentQueryPersonalityTagHeaders) SetCommonHeaders(v map[string]*string
 func (s *TalentQueryPersonalityTagHeaders) SetXAcsDingtalkAccessToken(v string) *TalentQueryPersonalityTagHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type TalentQueryPersonalityTagRequest struct {
+}
+
+func (s TalentQueryPersonalityTagRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s TalentQueryPersonalityTagRequest) GoString() string {
+	return s.String()
 }
 
 type TalentQueryPersonalityTagResponseBody struct {
@@ -16249,6 +16436,160 @@ func (s *UpdateTitleAuditStatusResponse) SetBody(v *UpdateTitleAuditStatusRespon
 	return s
 }
 
+type UpdateUserCustomFieldsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s UpdateUserCustomFieldsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateUserCustomFieldsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateUserCustomFieldsHeaders) SetCommonHeaders(v map[string]*string) *UpdateUserCustomFieldsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *UpdateUserCustomFieldsHeaders) SetXAcsDingtalkAccessToken(v string) *UpdateUserCustomFieldsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type UpdateUserCustomFieldsRequest struct {
+	// This parameter is required.
+	ExtAttrs           []*UpdateUserCustomFieldsRequestExtAttrs `json:"extAttrs,omitempty" xml:"extAttrs,omitempty" type:"Repeated"`
+	ExtAttrsUpdateMode *int32                                   `json:"extAttrsUpdateMode,omitempty" xml:"extAttrsUpdateMode,omitempty"`
+	// This parameter is required.
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s UpdateUserCustomFieldsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateUserCustomFieldsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateUserCustomFieldsRequest) SetExtAttrs(v []*UpdateUserCustomFieldsRequestExtAttrs) *UpdateUserCustomFieldsRequest {
+	s.ExtAttrs = v
+	return s
+}
+
+func (s *UpdateUserCustomFieldsRequest) SetExtAttrsUpdateMode(v int32) *UpdateUserCustomFieldsRequest {
+	s.ExtAttrsUpdateMode = &v
+	return s
+}
+
+func (s *UpdateUserCustomFieldsRequest) SetUserId(v string) *UpdateUserCustomFieldsRequest {
+	s.UserId = &v
+	return s
+}
+
+type UpdateUserCustomFieldsRequestExtAttrs struct {
+	// This parameter is required.
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// This parameter is required.
+	Value *UpdateUserCustomFieldsRequestExtAttrsValue `json:"value,omitempty" xml:"value,omitempty" type:"Struct"`
+}
+
+func (s UpdateUserCustomFieldsRequestExtAttrs) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateUserCustomFieldsRequestExtAttrs) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateUserCustomFieldsRequestExtAttrs) SetCode(v string) *UpdateUserCustomFieldsRequestExtAttrs {
+	s.Code = &v
+	return s
+}
+
+func (s *UpdateUserCustomFieldsRequestExtAttrs) SetValue(v *UpdateUserCustomFieldsRequestExtAttrsValue) *UpdateUserCustomFieldsRequestExtAttrs {
+	s.Value = v
+	return s
+}
+
+type UpdateUserCustomFieldsRequestExtAttrsValue struct {
+	Images []*string `json:"images,omitempty" xml:"images,omitempty" type:"Repeated"`
+	Text   *string   `json:"text,omitempty" xml:"text,omitempty"`
+	Url    *string   `json:"url,omitempty" xml:"url,omitempty"`
+}
+
+func (s UpdateUserCustomFieldsRequestExtAttrsValue) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateUserCustomFieldsRequestExtAttrsValue) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateUserCustomFieldsRequestExtAttrsValue) SetImages(v []*string) *UpdateUserCustomFieldsRequestExtAttrsValue {
+	s.Images = v
+	return s
+}
+
+func (s *UpdateUserCustomFieldsRequestExtAttrsValue) SetText(v string) *UpdateUserCustomFieldsRequestExtAttrsValue {
+	s.Text = &v
+	return s
+}
+
+func (s *UpdateUserCustomFieldsRequestExtAttrsValue) SetUrl(v string) *UpdateUserCustomFieldsRequestExtAttrsValue {
+	s.Url = &v
+	return s
+}
+
+type UpdateUserCustomFieldsResponseBody struct {
+	Result *bool `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s UpdateUserCustomFieldsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateUserCustomFieldsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateUserCustomFieldsResponseBody) SetResult(v bool) *UpdateUserCustomFieldsResponseBody {
+	s.Result = &v
+	return s
+}
+
+type UpdateUserCustomFieldsResponse struct {
+	Headers    map[string]*string                  `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                              `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpdateUserCustomFieldsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpdateUserCustomFieldsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateUserCustomFieldsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateUserCustomFieldsResponse) SetHeaders(v map[string]*string) *UpdateUserCustomFieldsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpdateUserCustomFieldsResponse) SetStatusCode(v int32) *UpdateUserCustomFieldsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpdateUserCustomFieldsResponse) SetBody(v *UpdateUserCustomFieldsResponseBody) *UpdateUserCustomFieldsResponse {
+	s.Body = v
+	return s
+}
+
 type UpdateUserOwnnessHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -16756,6 +17097,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -18953,12 +19295,18 @@ func (client *Client) DelOrgAccUserOwnness(request *DelOrgAccUserOwnnessRequest)
 //
 // 删除通讯录组织架构分场景隐藏设置
 //
+// @param request - DeleteContactHideBySceneSettingRequest
+//
 // @param headers - DeleteContactHideBySceneSettingHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteContactHideBySceneSettingResponse
-func (client *Client) DeleteContactHideBySceneSettingWithOptions(settingId *string, headers *DeleteContactHideBySceneSettingHeaders, runtime *util.RuntimeOptions) (_result *DeleteContactHideBySceneSettingResponse, _err error) {
+func (client *Client) DeleteContactHideBySceneSettingWithOptions(settingId *string, request *DeleteContactHideBySceneSettingRequest, headers *DeleteContactHideBySceneSettingHeaders, runtime *util.RuntimeOptions) (_result *DeleteContactHideBySceneSettingResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -18995,12 +19343,14 @@ func (client *Client) DeleteContactHideBySceneSettingWithOptions(settingId *stri
 //
 // 删除通讯录组织架构分场景隐藏设置
 //
+// @param request - DeleteContactHideBySceneSettingRequest
+//
 // @return DeleteContactHideBySceneSettingResponse
-func (client *Client) DeleteContactHideBySceneSetting(settingId *string) (_result *DeleteContactHideBySceneSettingResponse, _err error) {
+func (client *Client) DeleteContactHideBySceneSetting(settingId *string, request *DeleteContactHideBySceneSettingRequest) (_result *DeleteContactHideBySceneSettingResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteContactHideBySceneSettingHeaders{}
 	_result = &DeleteContactHideBySceneSettingResponse{}
-	_body, _err := client.DeleteContactHideBySceneSettingWithOptions(settingId, headers, runtime)
+	_body, _err := client.DeleteContactHideBySceneSettingWithOptions(settingId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19012,12 +19362,18 @@ func (client *Client) DeleteContactHideBySceneSetting(settingId *string) (_resul
 //
 // 删除通讯录隐藏设置
 //
+// @param request - DeleteContactHideSettingRequest
+//
 // @param headers - DeleteContactHideSettingHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteContactHideSettingResponse
-func (client *Client) DeleteContactHideSettingWithOptions(settingId *string, headers *DeleteContactHideSettingHeaders, runtime *util.RuntimeOptions) (_result *DeleteContactHideSettingResponse, _err error) {
+func (client *Client) DeleteContactHideSettingWithOptions(settingId *string, request *DeleteContactHideSettingRequest, headers *DeleteContactHideSettingHeaders, runtime *util.RuntimeOptions) (_result *DeleteContactHideSettingResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19054,12 +19410,14 @@ func (client *Client) DeleteContactHideSettingWithOptions(settingId *string, hea
 //
 // 删除通讯录隐藏设置
 //
+// @param request - DeleteContactHideSettingRequest
+//
 // @return DeleteContactHideSettingResponse
-func (client *Client) DeleteContactHideSetting(settingId *string) (_result *DeleteContactHideSettingResponse, _err error) {
+func (client *Client) DeleteContactHideSetting(settingId *string, request *DeleteContactHideSettingRequest) (_result *DeleteContactHideSettingResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteContactHideSettingHeaders{}
 	_result = &DeleteContactHideSettingResponse{}
-	_body, _err := client.DeleteContactHideSettingWithOptions(settingId, headers, runtime)
+	_body, _err := client.DeleteContactHideSettingWithOptions(settingId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19071,12 +19429,18 @@ func (client *Client) DeleteContactHideSetting(settingId *string) (_result *Dele
 //
 // 删除限制查看通讯录设置
 //
+// @param request - DeleteContactRestrictSettingRequest
+//
 // @param headers - DeleteContactRestrictSettingHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteContactRestrictSettingResponse
-func (client *Client) DeleteContactRestrictSettingWithOptions(settingId *string, headers *DeleteContactRestrictSettingHeaders, runtime *util.RuntimeOptions) (_result *DeleteContactRestrictSettingResponse, _err error) {
+func (client *Client) DeleteContactRestrictSettingWithOptions(settingId *string, request *DeleteContactRestrictSettingRequest, headers *DeleteContactRestrictSettingHeaders, runtime *util.RuntimeOptions) (_result *DeleteContactRestrictSettingResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19113,12 +19477,14 @@ func (client *Client) DeleteContactRestrictSettingWithOptions(settingId *string,
 //
 // 删除限制查看通讯录设置
 //
+// @param request - DeleteContactRestrictSettingRequest
+//
 // @return DeleteContactRestrictSettingResponse
-func (client *Client) DeleteContactRestrictSetting(settingId *string) (_result *DeleteContactRestrictSettingResponse, _err error) {
+func (client *Client) DeleteContactRestrictSetting(settingId *string, request *DeleteContactRestrictSettingRequest) (_result *DeleteContactRestrictSettingResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteContactRestrictSettingHeaders{}
 	_result = &DeleteContactRestrictSettingResponse{}
-	_body, _err := client.DeleteContactRestrictSettingWithOptions(settingId, headers, runtime)
+	_body, _err := client.DeleteContactRestrictSettingWithOptions(settingId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19130,12 +19496,18 @@ func (client *Client) DeleteContactRestrictSetting(settingId *string) (_result *
 //
 // 删除员工属性分场景隐藏设置
 //
+// @param request - DeleteEmpAttributeHideBySceneSettingRequest
+//
 // @param headers - DeleteEmpAttributeHideBySceneSettingHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteEmpAttributeHideBySceneSettingResponse
-func (client *Client) DeleteEmpAttributeHideBySceneSettingWithOptions(settingId *string, headers *DeleteEmpAttributeHideBySceneSettingHeaders, runtime *util.RuntimeOptions) (_result *DeleteEmpAttributeHideBySceneSettingResponse, _err error) {
+func (client *Client) DeleteEmpAttributeHideBySceneSettingWithOptions(settingId *string, request *DeleteEmpAttributeHideBySceneSettingRequest, headers *DeleteEmpAttributeHideBySceneSettingHeaders, runtime *util.RuntimeOptions) (_result *DeleteEmpAttributeHideBySceneSettingResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19172,12 +19544,14 @@ func (client *Client) DeleteEmpAttributeHideBySceneSettingWithOptions(settingId 
 //
 // 删除员工属性分场景隐藏设置
 //
+// @param request - DeleteEmpAttributeHideBySceneSettingRequest
+//
 // @return DeleteEmpAttributeHideBySceneSettingResponse
-func (client *Client) DeleteEmpAttributeHideBySceneSetting(settingId *string) (_result *DeleteEmpAttributeHideBySceneSettingResponse, _err error) {
+func (client *Client) DeleteEmpAttributeHideBySceneSetting(settingId *string, request *DeleteEmpAttributeHideBySceneSettingRequest) (_result *DeleteEmpAttributeHideBySceneSettingResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteEmpAttributeHideBySceneSettingHeaders{}
 	_result = &DeleteEmpAttributeHideBySceneSettingResponse{}
-	_body, _err := client.DeleteEmpAttributeHideBySceneSettingWithOptions(settingId, headers, runtime)
+	_body, _err := client.DeleteEmpAttributeHideBySceneSettingWithOptions(settingId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19189,12 +19563,18 @@ func (client *Client) DeleteEmpAttributeHideBySceneSetting(settingId *string) (_
 //
 // 删除员工字段可见性设置
 //
+// @param request - DeleteEmpAttributeVisibilityRequest
+//
 // @param headers - DeleteEmpAttributeVisibilityHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteEmpAttributeVisibilityResponse
-func (client *Client) DeleteEmpAttributeVisibilityWithOptions(settingId *string, headers *DeleteEmpAttributeVisibilityHeaders, runtime *util.RuntimeOptions) (_result *DeleteEmpAttributeVisibilityResponse, _err error) {
+func (client *Client) DeleteEmpAttributeVisibilityWithOptions(settingId *string, request *DeleteEmpAttributeVisibilityRequest, headers *DeleteEmpAttributeVisibilityHeaders, runtime *util.RuntimeOptions) (_result *DeleteEmpAttributeVisibilityResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19231,12 +19611,14 @@ func (client *Client) DeleteEmpAttributeVisibilityWithOptions(settingId *string,
 //
 // 删除员工字段可见性设置
 //
+// @param request - DeleteEmpAttributeVisibilityRequest
+//
 // @return DeleteEmpAttributeVisibilityResponse
-func (client *Client) DeleteEmpAttributeVisibility(settingId *string) (_result *DeleteEmpAttributeVisibilityResponse, _err error) {
+func (client *Client) DeleteEmpAttributeVisibility(settingId *string, request *DeleteEmpAttributeVisibilityRequest) (_result *DeleteEmpAttributeVisibilityResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteEmpAttributeVisibilityHeaders{}
 	_result = &DeleteEmpAttributeVisibilityResponse{}
-	_body, _err := client.DeleteEmpAttributeVisibilityWithOptions(settingId, headers, runtime)
+	_body, _err := client.DeleteEmpAttributeVisibilityWithOptions(settingId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19248,12 +19630,18 @@ func (client *Client) DeleteEmpAttributeVisibility(settingId *string) (_result *
 //
 // 删除管理组
 //
+// @param request - DeleteManagementGroupRequest
+//
 // @param headers - DeleteManagementGroupHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteManagementGroupResponse
-func (client *Client) DeleteManagementGroupWithOptions(groupId *string, headers *DeleteManagementGroupHeaders, runtime *util.RuntimeOptions) (_result *DeleteManagementGroupResponse, _err error) {
+func (client *Client) DeleteManagementGroupWithOptions(groupId *string, request *DeleteManagementGroupRequest, headers *DeleteManagementGroupHeaders, runtime *util.RuntimeOptions) (_result *DeleteManagementGroupResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19290,12 +19678,14 @@ func (client *Client) DeleteManagementGroupWithOptions(groupId *string, headers 
 //
 // 删除管理组
 //
+// @param request - DeleteManagementGroupRequest
+//
 // @return DeleteManagementGroupResponse
-func (client *Client) DeleteManagementGroup(groupId *string) (_result *DeleteManagementGroupResponse, _err error) {
+func (client *Client) DeleteManagementGroup(groupId *string, request *DeleteManagementGroupRequest) (_result *DeleteManagementGroupResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteManagementGroupHeaders{}
 	_result = &DeleteManagementGroupResponse{}
-	_body, _err := client.DeleteManagementGroupWithOptions(groupId, headers, runtime)
+	_body, _err := client.DeleteManagementGroupWithOptions(groupId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19714,12 +20104,18 @@ func (client *Client) GetBranchAuthData(request *GetBranchAuthDataRequest) (_res
 //
 // 查询用户名片夹中的某张名片信息
 //
+// @param request - GetCardInUserHolderRequest
+//
 // @param headers - GetCardInUserHolderHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetCardInUserHolderResponse
-func (client *Client) GetCardInUserHolderWithOptions(cardId *string, headers *GetCardInUserHolderHeaders, runtime *util.RuntimeOptions) (_result *GetCardInUserHolderResponse, _err error) {
+func (client *Client) GetCardInUserHolderWithOptions(cardId *string, request *GetCardInUserHolderRequest, headers *GetCardInUserHolderHeaders, runtime *util.RuntimeOptions) (_result *GetCardInUserHolderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19756,12 +20152,14 @@ func (client *Client) GetCardInUserHolderWithOptions(cardId *string, headers *Ge
 //
 // 查询用户名片夹中的某张名片信息
 //
+// @param request - GetCardInUserHolderRequest
+//
 // @return GetCardInUserHolderResponse
-func (client *Client) GetCardInUserHolder(cardId *string) (_result *GetCardInUserHolderResponse, _err error) {
+func (client *Client) GetCardInUserHolder(cardId *string, request *GetCardInUserHolderRequest) (_result *GetCardInUserHolderResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetCardInUserHolderHeaders{}
 	_result = &GetCardInUserHolderResponse{}
-	_body, _err := client.GetCardInUserHolderWithOptions(cardId, headers, runtime)
+	_body, _err := client.GetCardInUserHolderWithOptions(cardId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19773,12 +20171,18 @@ func (client *Client) GetCardInUserHolder(cardId *string) (_result *GetCardInUse
 //
 // 查询用户名片信息
 //
+// @param request - GetCardInfoRequest
+//
 // @param headers - GetCardInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetCardInfoResponse
-func (client *Client) GetCardInfoWithOptions(cardId *string, headers *GetCardInfoHeaders, runtime *util.RuntimeOptions) (_result *GetCardInfoResponse, _err error) {
+func (client *Client) GetCardInfoWithOptions(cardId *string, request *GetCardInfoRequest, headers *GetCardInfoHeaders, runtime *util.RuntimeOptions) (_result *GetCardInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19815,12 +20219,14 @@ func (client *Client) GetCardInfoWithOptions(cardId *string, headers *GetCardInf
 //
 // 查询用户名片信息
 //
+// @param request - GetCardInfoRequest
+//
 // @return GetCardInfoResponse
-func (client *Client) GetCardInfo(cardId *string) (_result *GetCardInfoResponse, _err error) {
+func (client *Client) GetCardInfo(cardId *string, request *GetCardInfoRequest) (_result *GetCardInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetCardInfoHeaders{}
 	_result = &GetCardInfoResponse{}
-	_body, _err := client.GetCardInfoWithOptions(cardId, headers, runtime)
+	_body, _err := client.GetCardInfoWithOptions(cardId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19832,12 +20238,18 @@ func (client *Client) GetCardInfo(cardId *string) (_result *GetCardInfoResponse,
 //
 // 获取通讯录组织架构分场景隐藏设置
 //
+// @param request - GetContactHideBySceneSettingRequest
+//
 // @param headers - GetContactHideBySceneSettingHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetContactHideBySceneSettingResponse
-func (client *Client) GetContactHideBySceneSettingWithOptions(settingId *string, headers *GetContactHideBySceneSettingHeaders, runtime *util.RuntimeOptions) (_result *GetContactHideBySceneSettingResponse, _err error) {
+func (client *Client) GetContactHideBySceneSettingWithOptions(settingId *string, request *GetContactHideBySceneSettingRequest, headers *GetContactHideBySceneSettingHeaders, runtime *util.RuntimeOptions) (_result *GetContactHideBySceneSettingResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19874,12 +20286,14 @@ func (client *Client) GetContactHideBySceneSettingWithOptions(settingId *string,
 //
 // 获取通讯录组织架构分场景隐藏设置
 //
+// @param request - GetContactHideBySceneSettingRequest
+//
 // @return GetContactHideBySceneSettingResponse
-func (client *Client) GetContactHideBySceneSetting(settingId *string) (_result *GetContactHideBySceneSettingResponse, _err error) {
+func (client *Client) GetContactHideBySceneSetting(settingId *string, request *GetContactHideBySceneSettingRequest) (_result *GetContactHideBySceneSettingResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetContactHideBySceneSettingHeaders{}
 	_result = &GetContactHideBySceneSettingResponse{}
-	_body, _err := client.GetContactHideBySceneSettingWithOptions(settingId, headers, runtime)
+	_body, _err := client.GetContactHideBySceneSettingWithOptions(settingId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19891,12 +20305,18 @@ func (client *Client) GetContactHideBySceneSetting(settingId *string) (_result *
 //
 // 获取邀请加入合作空间链接，分享链接之后企业可以申请加入
 //
+// @param request - GetCooperateOrgInviteInfoRequest
+//
 // @param headers - GetCooperateOrgInviteInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetCooperateOrgInviteInfoResponse
-func (client *Client) GetCooperateOrgInviteInfoWithOptions(cooperateCorpId *string, headers *GetCooperateOrgInviteInfoHeaders, runtime *util.RuntimeOptions) (_result *GetCooperateOrgInviteInfoResponse, _err error) {
+func (client *Client) GetCooperateOrgInviteInfoWithOptions(cooperateCorpId *string, request *GetCooperateOrgInviteInfoRequest, headers *GetCooperateOrgInviteInfoHeaders, runtime *util.RuntimeOptions) (_result *GetCooperateOrgInviteInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19933,12 +20353,14 @@ func (client *Client) GetCooperateOrgInviteInfoWithOptions(cooperateCorpId *stri
 //
 // 获取邀请加入合作空间链接，分享链接之后企业可以申请加入
 //
+// @param request - GetCooperateOrgInviteInfoRequest
+//
 // @return GetCooperateOrgInviteInfoResponse
-func (client *Client) GetCooperateOrgInviteInfo(cooperateCorpId *string) (_result *GetCooperateOrgInviteInfoResponse, _err error) {
+func (client *Client) GetCooperateOrgInviteInfo(cooperateCorpId *string, request *GetCooperateOrgInviteInfoRequest) (_result *GetCooperateOrgInviteInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetCooperateOrgInviteInfoHeaders{}
 	_result = &GetCooperateOrgInviteInfoResponse{}
-	_body, _err := client.GetCooperateOrgInviteInfoWithOptions(cooperateCorpId, headers, runtime)
+	_body, _err := client.GetCooperateOrgInviteInfoWithOptions(cooperateCorpId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19950,12 +20372,18 @@ func (client *Client) GetCooperateOrgInviteInfo(cooperateCorpId *string) (_resul
 //
 // 查询企业模板列表
 //
+// @param request - GetCorpCardStyleListRequest
+//
 // @param headers - GetCorpCardStyleListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetCorpCardStyleListResponse
-func (client *Client) GetCorpCardStyleListWithOptions(headers *GetCorpCardStyleListHeaders, runtime *util.RuntimeOptions) (_result *GetCorpCardStyleListResponse, _err error) {
+func (client *Client) GetCorpCardStyleListWithOptions(request *GetCorpCardStyleListRequest, headers *GetCorpCardStyleListHeaders, runtime *util.RuntimeOptions) (_result *GetCorpCardStyleListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19992,12 +20420,14 @@ func (client *Client) GetCorpCardStyleListWithOptions(headers *GetCorpCardStyleL
 //
 // 查询企业模板列表
 //
+// @param request - GetCorpCardStyleListRequest
+//
 // @return GetCorpCardStyleListResponse
-func (client *Client) GetCorpCardStyleList() (_result *GetCorpCardStyleListResponse, _err error) {
+func (client *Client) GetCorpCardStyleList(request *GetCorpCardStyleListRequest) (_result *GetCorpCardStyleListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetCorpCardStyleListHeaders{}
 	_result = &GetCorpCardStyleListResponse{}
-	_body, _err := client.GetCorpCardStyleListWithOptions(headers, runtime)
+	_body, _err := client.GetCorpCardStyleListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20082,12 +20512,18 @@ func (client *Client) GetDingIdByMigrationDingId(request *GetDingIdByMigrationDi
 //
 // 获取员工属性分场景隐藏设置
 //
+// @param request - GetEmpAttributeHideBySceneSettingRequest
+//
 // @param headers - GetEmpAttributeHideBySceneSettingHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetEmpAttributeHideBySceneSettingResponse
-func (client *Client) GetEmpAttributeHideBySceneSettingWithOptions(settingId *string, headers *GetEmpAttributeHideBySceneSettingHeaders, runtime *util.RuntimeOptions) (_result *GetEmpAttributeHideBySceneSettingResponse, _err error) {
+func (client *Client) GetEmpAttributeHideBySceneSettingWithOptions(settingId *string, request *GetEmpAttributeHideBySceneSettingRequest, headers *GetEmpAttributeHideBySceneSettingHeaders, runtime *util.RuntimeOptions) (_result *GetEmpAttributeHideBySceneSettingResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -20124,12 +20560,14 @@ func (client *Client) GetEmpAttributeHideBySceneSettingWithOptions(settingId *st
 //
 // 获取员工属性分场景隐藏设置
 //
+// @param request - GetEmpAttributeHideBySceneSettingRequest
+//
 // @return GetEmpAttributeHideBySceneSettingResponse
-func (client *Client) GetEmpAttributeHideBySceneSetting(settingId *string) (_result *GetEmpAttributeHideBySceneSettingResponse, _err error) {
+func (client *Client) GetEmpAttributeHideBySceneSetting(settingId *string, request *GetEmpAttributeHideBySceneSettingRequest) (_result *GetEmpAttributeHideBySceneSettingResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetEmpAttributeHideBySceneSettingHeaders{}
 	_result = &GetEmpAttributeHideBySceneSettingResponse{}
-	_body, _err := client.GetEmpAttributeHideBySceneSettingWithOptions(settingId, headers, runtime)
+	_body, _err := client.GetEmpAttributeHideBySceneSettingWithOptions(settingId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20141,12 +20579,18 @@ func (client *Client) GetEmpAttributeHideBySceneSetting(settingId *string) (_res
 //
 // 获取企业最新的钉钉指数
 //
+// @param request - GetLatestDingIndexRequest
+//
 // @param headers - GetLatestDingIndexHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetLatestDingIndexResponse
-func (client *Client) GetLatestDingIndexWithOptions(headers *GetLatestDingIndexHeaders, runtime *util.RuntimeOptions) (_result *GetLatestDingIndexResponse, _err error) {
+func (client *Client) GetLatestDingIndexWithOptions(request *GetLatestDingIndexRequest, headers *GetLatestDingIndexHeaders, runtime *util.RuntimeOptions) (_result *GetLatestDingIndexResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -20183,12 +20627,14 @@ func (client *Client) GetLatestDingIndexWithOptions(headers *GetLatestDingIndexH
 //
 // 获取企业最新的钉钉指数
 //
+// @param request - GetLatestDingIndexRequest
+//
 // @return GetLatestDingIndexResponse
-func (client *Client) GetLatestDingIndex() (_result *GetLatestDingIndexResponse, _err error) {
+func (client *Client) GetLatestDingIndex(request *GetLatestDingIndexRequest) (_result *GetLatestDingIndexResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetLatestDingIndexHeaders{}
 	_result = &GetLatestDingIndexResponse{}
-	_body, _err := client.GetLatestDingIndexWithOptions(headers, runtime)
+	_body, _err := client.GetLatestDingIndexWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20565,12 +21011,18 @@ func (client *Client) GetUnionIdByMigrationUnionId(request *GetUnionIdByMigratio
 //
 // 获取用户个人信息
 //
+// @param request - GetUserRequest
+//
 // @param headers - GetUserHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetUserResponse
-func (client *Client) GetUserWithOptions(unionId *string, headers *GetUserHeaders, runtime *util.RuntimeOptions) (_result *GetUserResponse, _err error) {
+func (client *Client) GetUserWithOptions(unionId *string, request *GetUserRequest, headers *GetUserHeaders, runtime *util.RuntimeOptions) (_result *GetUserResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -20607,12 +21059,14 @@ func (client *Client) GetUserWithOptions(unionId *string, headers *GetUserHeader
 //
 // 获取用户个人信息
 //
+// @param request - GetUserRequest
+//
 // @return GetUserResponse
-func (client *Client) GetUser(unionId *string) (_result *GetUserResponse, _err error) {
+func (client *Client) GetUser(unionId *string, request *GetUserRequest) (_result *GetUserResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetUserHeaders{}
 	_result = &GetUserResponse{}
-	_body, _err := client.GetUserWithOptions(unionId, headers, runtime)
+	_body, _err := client.GetUserWithOptions(unionId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22707,12 +23161,18 @@ func (client *Client) QueryCorpUserStatistic(request *QueryCorpUserStatisticRequ
 //
 // 查询可管理资源的成员
 //
+// @param request - QueryResourceManagementMembersRequest
+//
 // @param headers - QueryResourceManagementMembersHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryResourceManagementMembersResponse
-func (client *Client) QueryResourceManagementMembersWithOptions(resourceId *string, headers *QueryResourceManagementMembersHeaders, runtime *util.RuntimeOptions) (_result *QueryResourceManagementMembersResponse, _err error) {
+func (client *Client) QueryResourceManagementMembersWithOptions(resourceId *string, request *QueryResourceManagementMembersRequest, headers *QueryResourceManagementMembersHeaders, runtime *util.RuntimeOptions) (_result *QueryResourceManagementMembersResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -22749,12 +23209,14 @@ func (client *Client) QueryResourceManagementMembersWithOptions(resourceId *stri
 //
 // 查询可管理资源的成员
 //
+// @param request - QueryResourceManagementMembersRequest
+//
 // @return QueryResourceManagementMembersResponse
-func (client *Client) QueryResourceManagementMembers(resourceId *string) (_result *QueryResourceManagementMembersResponse, _err error) {
+func (client *Client) QueryResourceManagementMembers(resourceId *string, request *QueryResourceManagementMembersRequest) (_result *QueryResourceManagementMembersResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryResourceManagementMembersHeaders{}
 	_result = &QueryResourceManagementMembersResponse{}
-	_body, _err := client.QueryResourceManagementMembersWithOptions(resourceId, headers, runtime)
+	_body, _err := client.QueryResourceManagementMembersWithOptions(resourceId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22843,12 +23305,18 @@ func (client *Client) QueryStatus(request *QueryStatusRequest) (_result *QuerySt
 //
 // 查询用户可以管理的资源
 //
+// @param request - QueryUserManagementResourcesRequest
+//
 // @param headers - QueryUserManagementResourcesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryUserManagementResourcesResponse
-func (client *Client) QueryUserManagementResourcesWithOptions(userId *string, headers *QueryUserManagementResourcesHeaders, runtime *util.RuntimeOptions) (_result *QueryUserManagementResourcesResponse, _err error) {
+func (client *Client) QueryUserManagementResourcesWithOptions(userId *string, request *QueryUserManagementResourcesRequest, headers *QueryUserManagementResourcesHeaders, runtime *util.RuntimeOptions) (_result *QueryUserManagementResourcesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -22885,12 +23353,14 @@ func (client *Client) QueryUserManagementResourcesWithOptions(userId *string, he
 //
 // 查询用户可以管理的资源
 //
+// @param request - QueryUserManagementResourcesRequest
+//
 // @return QueryUserManagementResourcesResponse
-func (client *Client) QueryUserManagementResources(userId *string) (_result *QueryUserManagementResourcesResponse, _err error) {
+func (client *Client) QueryUserManagementResources(userId *string, request *QueryUserManagementResourcesRequest) (_result *QueryUserManagementResourcesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryUserManagementResourcesHeaders{}
 	_result = &QueryUserManagementResourcesResponse{}
-	_body, _err := client.QueryUserManagementResourcesWithOptions(userId, headers, runtime)
+	_body, _err := client.QueryUserManagementResourcesWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24409,12 +24879,18 @@ func (client *Client) TalentQueryObjectiveTag(request *TalentQueryObjectiveTagRe
 //
 // 人才标签：查询企业个性标签
 //
+// @param request - TalentQueryPersonalityTagRequest
+//
 // @param headers - TalentQueryPersonalityTagHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return TalentQueryPersonalityTagResponse
-func (client *Client) TalentQueryPersonalityTagWithOptions(headers *TalentQueryPersonalityTagHeaders, runtime *util.RuntimeOptions) (_result *TalentQueryPersonalityTagResponse, _err error) {
+func (client *Client) TalentQueryPersonalityTagWithOptions(request *TalentQueryPersonalityTagRequest, headers *TalentQueryPersonalityTagHeaders, runtime *util.RuntimeOptions) (_result *TalentQueryPersonalityTagResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -24451,12 +24927,14 @@ func (client *Client) TalentQueryPersonalityTagWithOptions(headers *TalentQueryP
 //
 // 人才标签：查询企业个性标签
 //
+// @param request - TalentQueryPersonalityTagRequest
+//
 // @return TalentQueryPersonalityTagResponse
-func (client *Client) TalentQueryPersonalityTag() (_result *TalentQueryPersonalityTagResponse, _err error) {
+func (client *Client) TalentQueryPersonalityTag(request *TalentQueryPersonalityTagRequest) (_result *TalentQueryPersonalityTagResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &TalentQueryPersonalityTagHeaders{}
 	_result = &TalentQueryPersonalityTagResponse{}
-	_body, _err := client.TalentQueryPersonalityTagWithOptions(headers, runtime)
+	_body, _err := client.TalentQueryPersonalityTagWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26020,6 +26498,87 @@ func (client *Client) UpdateTitleAuditStatus(request *UpdateTitleAuditStatusRequ
 	headers := &UpdateTitleAuditStatusHeaders{}
 	_result = &UpdateTitleAuditStatusResponse{}
 	_body, _err := client.UpdateTitleAuditStatusWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新员工自定义字段
+//
+// @param request - UpdateUserCustomFieldsRequest
+//
+// @param headers - UpdateUserCustomFieldsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateUserCustomFieldsResponse
+func (client *Client) UpdateUserCustomFieldsWithOptions(request *UpdateUserCustomFieldsRequest, headers *UpdateUserCustomFieldsHeaders, runtime *util.RuntimeOptions) (_result *UpdateUserCustomFieldsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ExtAttrs)) {
+		body["extAttrs"] = request.ExtAttrs
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ExtAttrsUpdateMode)) {
+		body["extAttrsUpdateMode"] = request.ExtAttrsUpdateMode
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		body["userId"] = request.UserId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpdateUserCustomFields"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/users/customFields/update"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpdateUserCustomFieldsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新员工自定义字段
+//
+// @param request - UpdateUserCustomFieldsRequest
+//
+// @return UpdateUserCustomFieldsResponse
+func (client *Client) UpdateUserCustomFields(request *UpdateUserCustomFieldsRequest) (_result *UpdateUserCustomFieldsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &UpdateUserCustomFieldsHeaders{}
+	_result = &UpdateUserCustomFieldsResponse{}
+	_body, _err := client.UpdateUserCustomFieldsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

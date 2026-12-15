@@ -891,6 +891,17 @@ func (s *QueryDeviceVideoConferenceBookHeaders) SetXAcsDingtalkAccessToken(v str
 	return s
 }
 
+type QueryDeviceVideoConferenceBookRequest struct {
+}
+
+func (s QueryDeviceVideoConferenceBookRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDeviceVideoConferenceBookRequest) GoString() string {
+	return s.String()
+}
+
 type QueryDeviceVideoConferenceBookResponseBody struct {
 	// This parameter is required.
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
@@ -1466,6 +1477,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -2132,12 +2144,18 @@ func (client *Client) MachineUsersUpdate(request *MachineUsersUpdateRequest) (_r
 //
 // 查询硬件视频会议预约信息
 //
+// @param request - QueryDeviceVideoConferenceBookRequest
+//
 // @param headers - QueryDeviceVideoConferenceBookHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryDeviceVideoConferenceBookResponse
-func (client *Client) QueryDeviceVideoConferenceBookWithOptions(deviceId *string, bookId *string, headers *QueryDeviceVideoConferenceBookHeaders, runtime *util.RuntimeOptions) (_result *QueryDeviceVideoConferenceBookResponse, _err error) {
+func (client *Client) QueryDeviceVideoConferenceBookWithOptions(deviceId *string, bookId *string, request *QueryDeviceVideoConferenceBookRequest, headers *QueryDeviceVideoConferenceBookHeaders, runtime *util.RuntimeOptions) (_result *QueryDeviceVideoConferenceBookResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -2174,12 +2192,14 @@ func (client *Client) QueryDeviceVideoConferenceBookWithOptions(deviceId *string
 //
 // 查询硬件视频会议预约信息
 //
+// @param request - QueryDeviceVideoConferenceBookRequest
+//
 // @return QueryDeviceVideoConferenceBookResponse
-func (client *Client) QueryDeviceVideoConferenceBook(deviceId *string, bookId *string) (_result *QueryDeviceVideoConferenceBookResponse, _err error) {
+func (client *Client) QueryDeviceVideoConferenceBook(deviceId *string, bookId *string, request *QueryDeviceVideoConferenceBookRequest) (_result *QueryDeviceVideoConferenceBookResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryDeviceVideoConferenceBookHeaders{}
 	_result = &QueryDeviceVideoConferenceBookResponse{}
-	_body, _err := client.QueryDeviceVideoConferenceBookWithOptions(deviceId, bookId, headers, runtime)
+	_body, _err := client.QueryDeviceVideoConferenceBookWithOptions(deviceId, bookId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

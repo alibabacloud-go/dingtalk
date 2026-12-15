@@ -3494,6 +3494,174 @@ func (s *CreateShortcutResponse) SetBody(v *CreateShortcutResponseBody) *CreateS
 	return s
 }
 
+type CreateShortcutAPIHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s CreateShortcutAPIHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateShortcutAPIHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *CreateShortcutAPIHeaders) SetCommonHeaders(v map[string]*string) *CreateShortcutAPIHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *CreateShortcutAPIHeaders) SetXAcsDingtalkAccessToken(v string) *CreateShortcutAPIHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type CreateShortcutAPIRequest struct {
+	// This parameter is required.
+	OperatorId *string `json:"operatorId,omitempty" xml:"operatorId,omitempty"`
+	// This parameter is required.
+	SourceResourceId *string `json:"sourceResourceId,omitempty" xml:"sourceResourceId,omitempty"`
+	// This parameter is required.
+	SourceResourceType *string `json:"sourceResourceType,omitempty" xml:"sourceResourceType,omitempty"`
+	// This parameter is required.
+	TargetResourceId   *string `json:"targetResourceId,omitempty" xml:"targetResourceId,omitempty"`
+	TargetResourceName *string `json:"targetResourceName,omitempty" xml:"targetResourceName,omitempty"`
+	// This parameter is required.
+	TargetResourceType *string `json:"targetResourceType,omitempty" xml:"targetResourceType,omitempty"`
+}
+
+func (s CreateShortcutAPIRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateShortcutAPIRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateShortcutAPIRequest) SetOperatorId(v string) *CreateShortcutAPIRequest {
+	s.OperatorId = &v
+	return s
+}
+
+func (s *CreateShortcutAPIRequest) SetSourceResourceId(v string) *CreateShortcutAPIRequest {
+	s.SourceResourceId = &v
+	return s
+}
+
+func (s *CreateShortcutAPIRequest) SetSourceResourceType(v string) *CreateShortcutAPIRequest {
+	s.SourceResourceType = &v
+	return s
+}
+
+func (s *CreateShortcutAPIRequest) SetTargetResourceId(v string) *CreateShortcutAPIRequest {
+	s.TargetResourceId = &v
+	return s
+}
+
+func (s *CreateShortcutAPIRequest) SetTargetResourceName(v string) *CreateShortcutAPIRequest {
+	s.TargetResourceName = &v
+	return s
+}
+
+func (s *CreateShortcutAPIRequest) SetTargetResourceType(v string) *CreateShortcutAPIRequest {
+	s.TargetResourceType = &v
+	return s
+}
+
+type CreateShortcutAPIResponseBody struct {
+	OpenDentryInfo *CreateShortcutAPIResponseBodyOpenDentryInfo `json:"openDentryInfo,omitempty" xml:"openDentryInfo,omitempty" type:"Struct"`
+}
+
+func (s CreateShortcutAPIResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateShortcutAPIResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateShortcutAPIResponseBody) SetOpenDentryInfo(v *CreateShortcutAPIResponseBodyOpenDentryInfo) *CreateShortcutAPIResponseBody {
+	s.OpenDentryInfo = v
+	return s
+}
+
+type CreateShortcutAPIResponseBodyOpenDentryInfo struct {
+	DentryUuid    *string `json:"dentryUuid,omitempty" xml:"dentryUuid,omitempty"`
+	DriveDentryId *string `json:"driveDentryId,omitempty" xml:"driveDentryId,omitempty"`
+	DriveSpaceId  *string `json:"driveSpaceId,omitempty" xml:"driveSpaceId,omitempty"`
+	Extension     *string `json:"extension,omitempty" xml:"extension,omitempty"`
+	Name          *string `json:"name,omitempty" xml:"name,omitempty"`
+	Url           *string `json:"url,omitempty" xml:"url,omitempty"`
+}
+
+func (s CreateShortcutAPIResponseBodyOpenDentryInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateShortcutAPIResponseBodyOpenDentryInfo) GoString() string {
+	return s.String()
+}
+
+func (s *CreateShortcutAPIResponseBodyOpenDentryInfo) SetDentryUuid(v string) *CreateShortcutAPIResponseBodyOpenDentryInfo {
+	s.DentryUuid = &v
+	return s
+}
+
+func (s *CreateShortcutAPIResponseBodyOpenDentryInfo) SetDriveDentryId(v string) *CreateShortcutAPIResponseBodyOpenDentryInfo {
+	s.DriveDentryId = &v
+	return s
+}
+
+func (s *CreateShortcutAPIResponseBodyOpenDentryInfo) SetDriveSpaceId(v string) *CreateShortcutAPIResponseBodyOpenDentryInfo {
+	s.DriveSpaceId = &v
+	return s
+}
+
+func (s *CreateShortcutAPIResponseBodyOpenDentryInfo) SetExtension(v string) *CreateShortcutAPIResponseBodyOpenDentryInfo {
+	s.Extension = &v
+	return s
+}
+
+func (s *CreateShortcutAPIResponseBodyOpenDentryInfo) SetName(v string) *CreateShortcutAPIResponseBodyOpenDentryInfo {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateShortcutAPIResponseBodyOpenDentryInfo) SetUrl(v string) *CreateShortcutAPIResponseBodyOpenDentryInfo {
+	s.Url = &v
+	return s
+}
+
+type CreateShortcutAPIResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateShortcutAPIResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateShortcutAPIResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateShortcutAPIResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateShortcutAPIResponse) SetHeaders(v map[string]*string) *CreateShortcutAPIResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateShortcutAPIResponse) SetStatusCode(v int32) *CreateShortcutAPIResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateShortcutAPIResponse) SetBody(v *CreateShortcutAPIResponseBody) *CreateShortcutAPIResponse {
+	s.Body = v
+	return s
+}
+
 type CreateShortcutForMigrateHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -5592,6 +5760,17 @@ func (s *GetTaskInfoHeaders) SetXAcsDingtalkAccessToken(v string) *GetTaskInfoHe
 	return s
 }
 
+type GetTaskInfoRequest struct {
+}
+
+func (s GetTaskInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetTaskInfoRequest) GoString() string {
+	return s.String()
+}
+
 type GetTaskInfoResponseBody struct {
 	// example:
 	//
@@ -6886,6 +7065,236 @@ func (s *ListHotDocsResponse) SetStatusCode(v int32) *ListHotDocsResponse {
 }
 
 func (s *ListHotDocsResponse) SetBody(v *ListHotDocsResponseBody) *ListHotDocsResponse {
+	s.Body = v
+	return s
+}
+
+type ListOrgOuterMembersHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListOrgOuterMembersHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgOuterMembersHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgOuterMembersHeaders) SetCommonHeaders(v map[string]*string) *ListOrgOuterMembersHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListOrgOuterMembersHeaders) SetXAcsDingtalkAccessToken(v string) *ListOrgOuterMembersHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListOrgOuterMembersRequest struct {
+	DentryUuids []*string `json:"dentryUuids,omitempty" xml:"dentryUuids,omitempty" type:"Repeated"`
+	MaxResults  *int32    `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	MemberTypes []*string `json:"memberTypes,omitempty" xml:"memberTypes,omitempty" type:"Repeated"`
+	NextToken   *string   `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// This parameter is required.
+	OperatorId *string `json:"operatorId,omitempty" xml:"operatorId,omitempty"`
+}
+
+func (s ListOrgOuterMembersRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgOuterMembersRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgOuterMembersRequest) SetDentryUuids(v []*string) *ListOrgOuterMembersRequest {
+	s.DentryUuids = v
+	return s
+}
+
+func (s *ListOrgOuterMembersRequest) SetMaxResults(v int32) *ListOrgOuterMembersRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersRequest) SetMemberTypes(v []*string) *ListOrgOuterMembersRequest {
+	s.MemberTypes = v
+	return s
+}
+
+func (s *ListOrgOuterMembersRequest) SetNextToken(v string) *ListOrgOuterMembersRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersRequest) SetOperatorId(v string) *ListOrgOuterMembersRequest {
+	s.OperatorId = &v
+	return s
+}
+
+type ListOrgOuterMembersShrinkRequest struct {
+	DentryUuidsShrink *string `json:"dentryUuids,omitempty" xml:"dentryUuids,omitempty"`
+	MaxResults        *int32  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	MemberTypesShrink *string `json:"memberTypes,omitempty" xml:"memberTypes,omitempty"`
+	NextToken         *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// This parameter is required.
+	OperatorId *string `json:"operatorId,omitempty" xml:"operatorId,omitempty"`
+}
+
+func (s ListOrgOuterMembersShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgOuterMembersShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgOuterMembersShrinkRequest) SetDentryUuidsShrink(v string) *ListOrgOuterMembersShrinkRequest {
+	s.DentryUuidsShrink = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersShrinkRequest) SetMaxResults(v int32) *ListOrgOuterMembersShrinkRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersShrinkRequest) SetMemberTypesShrink(v string) *ListOrgOuterMembersShrinkRequest {
+	s.MemberTypesShrink = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersShrinkRequest) SetNextToken(v string) *ListOrgOuterMembersShrinkRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersShrinkRequest) SetOperatorId(v string) *ListOrgOuterMembersShrinkRequest {
+	s.OperatorId = &v
+	return s
+}
+
+type ListOrgOuterMembersResponseBody struct {
+	HasMore   *bool                                   `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
+	Items     []*ListOrgOuterMembersResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	NextToken *string                                 `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+}
+
+func (s ListOrgOuterMembersResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgOuterMembersResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgOuterMembersResponseBody) SetHasMore(v bool) *ListOrgOuterMembersResponseBody {
+	s.HasMore = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBody) SetItems(v []*ListOrgOuterMembersResponseBodyItems) *ListOrgOuterMembersResponseBody {
+	s.Items = v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBody) SetNextToken(v string) *ListOrgOuterMembersResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+type ListOrgOuterMembersResponseBodyItems struct {
+	CreatedTime   *string `json:"createdTime,omitempty" xml:"createdTime,omitempty"`
+	DentryUuid    *string `json:"dentryUuid,omitempty" xml:"dentryUuid,omitempty"`
+	MemberId      *string `json:"memberId,omitempty" xml:"memberId,omitempty"`
+	MemberName    *string `json:"memberName,omitempty" xml:"memberName,omitempty"`
+	MemberRoleId  *string `json:"memberRoleId,omitempty" xml:"memberRoleId,omitempty"`
+	MemberType    *string `json:"memberType,omitempty" xml:"memberType,omitempty"`
+	NodeName      *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
+	OutsideCorpId *string `json:"outsideCorpId,omitempty" xml:"outsideCorpId,omitempty"`
+	UpdatedTime   *string `json:"updatedTime,omitempty" xml:"updatedTime,omitempty"`
+}
+
+func (s ListOrgOuterMembersResponseBodyItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgOuterMembersResponseBodyItems) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgOuterMembersResponseBodyItems) SetCreatedTime(v string) *ListOrgOuterMembersResponseBodyItems {
+	s.CreatedTime = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBodyItems) SetDentryUuid(v string) *ListOrgOuterMembersResponseBodyItems {
+	s.DentryUuid = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBodyItems) SetMemberId(v string) *ListOrgOuterMembersResponseBodyItems {
+	s.MemberId = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBodyItems) SetMemberName(v string) *ListOrgOuterMembersResponseBodyItems {
+	s.MemberName = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBodyItems) SetMemberRoleId(v string) *ListOrgOuterMembersResponseBodyItems {
+	s.MemberRoleId = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBodyItems) SetMemberType(v string) *ListOrgOuterMembersResponseBodyItems {
+	s.MemberType = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBodyItems) SetNodeName(v string) *ListOrgOuterMembersResponseBodyItems {
+	s.NodeName = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBodyItems) SetOutsideCorpId(v string) *ListOrgOuterMembersResponseBodyItems {
+	s.OutsideCorpId = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponseBodyItems) SetUpdatedTime(v string) *ListOrgOuterMembersResponseBodyItems {
+	s.UpdatedTime = &v
+	return s
+}
+
+type ListOrgOuterMembersResponse struct {
+	Headers    map[string]*string               `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                           `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListOrgOuterMembersResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListOrgOuterMembersResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgOuterMembersResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgOuterMembersResponse) SetHeaders(v map[string]*string) *ListOrgOuterMembersResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponse) SetStatusCode(v int32) *ListOrgOuterMembersResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListOrgOuterMembersResponse) SetBody(v *ListOrgOuterMembersResponseBody) *ListOrgOuterMembersResponse {
 	s.Body = v
 	return s
 }
@@ -9879,6 +10288,17 @@ func (s *QueryMineSpaceHeaders) SetCommonHeaders(v map[string]*string) *QueryMin
 func (s *QueryMineSpaceHeaders) SetXAcsDingtalkAccessToken(v string) *QueryMineSpaceHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryMineSpaceRequest struct {
+}
+
+func (s QueryMineSpaceRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryMineSpaceRequest) GoString() string {
+	return s.String()
 }
 
 type QueryMineSpaceResponse struct {
@@ -13447,6 +13867,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -14337,6 +14758,99 @@ func (client *Client) CreateShortcut(request *CreateShortcutRequest) (_result *C
 	headers := &CreateShortcutHeaders{}
 	_result = &CreateShortcutResponse{}
 	_body, _err := client.CreateShortcutWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建快捷方式（企业应用授权）
+//
+// @param request - CreateShortcutAPIRequest
+//
+// @param headers - CreateShortcutAPIHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateShortcutAPIResponse
+func (client *Client) CreateShortcutAPIWithOptions(request *CreateShortcutAPIRequest, headers *CreateShortcutAPIHeaders, runtime *util.RuntimeOptions) (_result *CreateShortcutAPIResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.OperatorId)) {
+		body["operatorId"] = request.OperatorId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SourceResourceId)) {
+		body["sourceResourceId"] = request.SourceResourceId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SourceResourceType)) {
+		body["sourceResourceType"] = request.SourceResourceType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TargetResourceId)) {
+		body["targetResourceId"] = request.TargetResourceId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TargetResourceName)) {
+		body["targetResourceName"] = request.TargetResourceName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TargetResourceType)) {
+		body["targetResourceType"] = request.TargetResourceType
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateShortcutAPI"),
+		Version:     tea.String("doc_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/doc/app/resource/shortcut/createV3"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateShortcutAPIResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建快捷方式（企业应用授权）
+//
+// @param request - CreateShortcutAPIRequest
+//
+// @return CreateShortcutAPIResponse
+func (client *Client) CreateShortcutAPI(request *CreateShortcutAPIRequest) (_result *CreateShortcutAPIResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &CreateShortcutAPIHeaders{}
+	_result = &CreateShortcutAPIResponse{}
+	_body, _err := client.CreateShortcutAPIWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15705,12 +16219,18 @@ func (client *Client) GetStarInfo(dentryUuid *string, request *GetStarInfoReques
 //
 // 获取任务信息
 //
+// @param request - GetTaskInfoRequest
+//
 // @param headers - GetTaskInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTaskInfoResponse
-func (client *Client) GetTaskInfoWithOptions(taskId *string, headers *GetTaskInfoHeaders, runtime *util.RuntimeOptions) (_result *GetTaskInfoResponse, _err error) {
+func (client *Client) GetTaskInfoWithOptions(taskId *string, request *GetTaskInfoRequest, headers *GetTaskInfoHeaders, runtime *util.RuntimeOptions) (_result *GetTaskInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -15747,12 +16267,14 @@ func (client *Client) GetTaskInfoWithOptions(taskId *string, headers *GetTaskInf
 //
 // 获取任务信息
 //
+// @param request - GetTaskInfoRequest
+//
 // @return GetTaskInfoResponse
-func (client *Client) GetTaskInfo(taskId *string) (_result *GetTaskInfoResponse, _err error) {
+func (client *Client) GetTaskInfo(taskId *string, request *GetTaskInfoRequest) (_result *GetTaskInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetTaskInfoHeaders{}
 	_result = &GetTaskInfoResponse{}
-	_body, _err := client.GetTaskInfoWithOptions(taskId, headers, runtime)
+	_body, _err := client.GetTaskInfoWithOptions(taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16588,6 +17110,105 @@ func (client *Client) ListHotDocs(teamId *string, request *ListHotDocsRequest) (
 	headers := &ListHotDocsHeaders{}
 	_result = &ListHotDocsResponse{}
 	_body, _err := client.ListHotDocsWithOptions(teamId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询企业外部成员列表
+//
+// @param tmpReq - ListOrgOuterMembersRequest
+//
+// @param headers - ListOrgOuterMembersHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListOrgOuterMembersResponse
+func (client *Client) ListOrgOuterMembersWithOptions(tmpReq *ListOrgOuterMembersRequest, headers *ListOrgOuterMembersHeaders, runtime *util.RuntimeOptions) (_result *ListOrgOuterMembersResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
+	if _err != nil {
+		return _result, _err
+	}
+	request := &ListOrgOuterMembersShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.DentryUuids)) {
+		request.DentryUuidsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DentryUuids, tea.String("dentryUuids"), tea.String("json"))
+	}
+
+	if !tea.BoolValue(util.IsUnset(tmpReq.MemberTypes)) {
+		request.MemberTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.MemberTypes, tea.String("memberTypes"), tea.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.DentryUuidsShrink)) {
+		body["dentryUuids"] = request.DentryUuidsShrink
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		body["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MemberTypesShrink)) {
+		body["memberTypes"] = request.MemberTypesShrink
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		body["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.OperatorId)) {
+		body["operatorId"] = request.OperatorId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListOrgOuterMembers"),
+		Version:     tea.String("doc_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/doc/org/outerMembers"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListOrgOuterMembersResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询企业外部成员列表
+//
+// @param request - ListOrgOuterMembersRequest
+//
+// @return ListOrgOuterMembersResponse
+func (client *Client) ListOrgOuterMembers(request *ListOrgOuterMembersRequest) (_result *ListOrgOuterMembersResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListOrgOuterMembersHeaders{}
+	_result = &ListOrgOuterMembersResponse{}
+	_body, _err := client.ListOrgOuterMembersWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17908,12 +18529,18 @@ func (client *Client) QueryItemByUrl(request *QueryItemByUrlRequest) (_result *Q
 //
 // 查询用户的「我的文档」
 //
+// @param request - QueryMineSpaceRequest
+//
 // @param headers - QueryMineSpaceHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryMineSpaceResponse
-func (client *Client) QueryMineSpaceWithOptions(unionId *string, headers *QueryMineSpaceHeaders, runtime *util.RuntimeOptions) (_result *QueryMineSpaceResponse, _err error) {
+func (client *Client) QueryMineSpaceWithOptions(unionId *string, request *QueryMineSpaceRequest, headers *QueryMineSpaceHeaders, runtime *util.RuntimeOptions) (_result *QueryMineSpaceResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -17950,12 +18577,14 @@ func (client *Client) QueryMineSpaceWithOptions(unionId *string, headers *QueryM
 //
 // 查询用户的「我的文档」
 //
+// @param request - QueryMineSpaceRequest
+//
 // @return QueryMineSpaceResponse
-func (client *Client) QueryMineSpace(unionId *string) (_result *QueryMineSpaceResponse, _err error) {
+func (client *Client) QueryMineSpace(unionId *string, request *QueryMineSpaceRequest) (_result *QueryMineSpaceResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryMineSpaceHeaders{}
 	_result = &QueryMineSpaceResponse{}
-	_body, _err := client.QueryMineSpaceWithOptions(unionId, headers, runtime)
+	_body, _err := client.QueryMineSpaceWithOptions(unionId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

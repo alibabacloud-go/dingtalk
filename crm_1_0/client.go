@@ -12688,6 +12688,17 @@ func (s *GetCrmGroupChatHeaders) SetXAcsDingtalkAccessToken(v string) *GetCrmGro
 	return s
 }
 
+type GetCrmGroupChatRequest struct {
+}
+
+func (s GetCrmGroupChatRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCrmGroupChatRequest) GoString() string {
+	return s.String()
+}
+
 type GetCrmGroupChatResponseBody struct {
 	ChatId    *string `json:"chatId,omitempty" xml:"chatId,omitempty"`
 	GmtCreate *int64  `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
@@ -14772,6 +14783,17 @@ func (s *GetOfficialAccountContactInfoHeaders) SetXAcsDingtalkAccessToken(v stri
 	return s
 }
 
+type GetOfficialAccountContactInfoRequest struct {
+}
+
+func (s GetOfficialAccountContactInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetOfficialAccountContactInfoRequest) GoString() string {
+	return s.String()
+}
+
 type GetOfficialAccountContactInfoResponseBody struct {
 	AuthItems []*string `json:"authItems,omitempty" xml:"authItems,omitempty" type:"Repeated"`
 	// example:
@@ -16209,6 +16231,17 @@ func (s *ListClueTagHeaders) SetCommonHeaders(v map[string]*string) *ListClueTag
 func (s *ListClueTagHeaders) SetXAcsDingtalkAccessToken(v string) *ListClueTagHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListClueTagRequest struct {
+}
+
+func (s ListClueTagRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListClueTagRequest) GoString() string {
+	return s.String()
 }
 
 type ListClueTagResponseBody struct {
@@ -21877,6 +21910,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -24591,12 +24625,18 @@ func (client *Client) GetContacts(request *GetContactsRequest) (_result *GetCont
 //
 // 获取单个客户群
 //
+// @param request - GetCrmGroupChatRequest
+//
 // @param headers - GetCrmGroupChatHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetCrmGroupChatResponse
-func (client *Client) GetCrmGroupChatWithOptions(openConversationId *string, headers *GetCrmGroupChatHeaders, runtime *util.RuntimeOptions) (_result *GetCrmGroupChatResponse, _err error) {
+func (client *Client) GetCrmGroupChatWithOptions(openConversationId *string, request *GetCrmGroupChatRequest, headers *GetCrmGroupChatHeaders, runtime *util.RuntimeOptions) (_result *GetCrmGroupChatResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -24633,12 +24673,14 @@ func (client *Client) GetCrmGroupChatWithOptions(openConversationId *string, hea
 //
 // 获取单个客户群
 //
+// @param request - GetCrmGroupChatRequest
+//
 // @return GetCrmGroupChatResponse
-func (client *Client) GetCrmGroupChat(openConversationId *string) (_result *GetCrmGroupChatResponse, _err error) {
+func (client *Client) GetCrmGroupChat(openConversationId *string, request *GetCrmGroupChatRequest) (_result *GetCrmGroupChatResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetCrmGroupChatHeaders{}
 	_result = &GetCrmGroupChatResponse{}
-	_body, _err := client.GetCrmGroupChatWithOptions(openConversationId, headers, runtime)
+	_body, _err := client.GetCrmGroupChatWithOptions(openConversationId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25274,12 +25316,18 @@ func (client *Client) GetObjectData(request *GetObjectDataRequest) (_result *Get
 //
 // 获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权
 //
+// @param request - GetOfficialAccountContactInfoRequest
+//
 // @param headers - GetOfficialAccountContactInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetOfficialAccountContactInfoResponse
-func (client *Client) GetOfficialAccountContactInfoWithOptions(userId *string, headers *GetOfficialAccountContactInfoHeaders, runtime *util.RuntimeOptions) (_result *GetOfficialAccountContactInfoResponse, _err error) {
+func (client *Client) GetOfficialAccountContactInfoWithOptions(userId *string, request *GetOfficialAccountContactInfoRequest, headers *GetOfficialAccountContactInfoHeaders, runtime *util.RuntimeOptions) (_result *GetOfficialAccountContactInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -25316,12 +25364,14 @@ func (client *Client) GetOfficialAccountContactInfoWithOptions(userId *string, h
 //
 // 获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权
 //
+// @param request - GetOfficialAccountContactInfoRequest
+//
 // @return GetOfficialAccountContactInfoResponse
-func (client *Client) GetOfficialAccountContactInfo(userId *string) (_result *GetOfficialAccountContactInfoResponse, _err error) {
+func (client *Client) GetOfficialAccountContactInfo(userId *string, request *GetOfficialAccountContactInfoRequest) (_result *GetOfficialAccountContactInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetOfficialAccountContactInfoHeaders{}
 	_result = &GetOfficialAccountContactInfoResponse{}
-	_body, _err := client.GetOfficialAccountContactInfoWithOptions(userId, headers, runtime)
+	_body, _err := client.GetOfficialAccountContactInfoWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25961,12 +26011,18 @@ func (client *Client) ListBenefitLicense(request *ListBenefitLicenseRequest) (_r
 //
 // 获取线索标签列表
 //
+// @param request - ListClueTagRequest
+//
 // @param headers - ListClueTagHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListClueTagResponse
-func (client *Client) ListClueTagWithOptions(headers *ListClueTagHeaders, runtime *util.RuntimeOptions) (_result *ListClueTagResponse, _err error) {
+func (client *Client) ListClueTagWithOptions(request *ListClueTagRequest, headers *ListClueTagHeaders, runtime *util.RuntimeOptions) (_result *ListClueTagResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -26003,12 +26059,14 @@ func (client *Client) ListClueTagWithOptions(headers *ListClueTagHeaders, runtim
 //
 // 获取线索标签列表
 //
+// @param request - ListClueTagRequest
+//
 // @return ListClueTagResponse
-func (client *Client) ListClueTag() (_result *ListClueTagResponse, _err error) {
+func (client *Client) ListClueTag(request *ListClueTagRequest) (_result *ListClueTagResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListClueTagHeaders{}
 	_result = &ListClueTagResponse{}
-	_body, _err := client.ListClueTagWithOptions(headers, runtime)
+	_body, _err := client.ListClueTagWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

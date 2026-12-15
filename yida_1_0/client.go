@@ -8368,6 +8368,10 @@ func (s *GetOpenUrlHeaders) SetXAcsDingtalkAccessToken(v string) *GetOpenUrlHead
 }
 
 type GetOpenUrlRequest struct {
+	// example:
+	//
+	// vpc(国内版宜搭)/sgp_vpc(海外版宜搭)
+	Env *string `json:"env,omitempty" xml:"env,omitempty"`
 	// This parameter is required.
 	//
 	// example:
@@ -8402,6 +8406,11 @@ func (s GetOpenUrlRequest) String() string {
 
 func (s GetOpenUrlRequest) GoString() string {
 	return s.String()
+}
+
+func (s *GetOpenUrlRequest) SetEnv(v string) *GetOpenUrlRequest {
+	s.Env = &v
+	return s
 }
 
 func (s *GetOpenUrlRequest) SetFileUrl(v string) *GetOpenUrlRequest {
@@ -21428,6 +21437,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -25268,6 +25278,10 @@ func (client *Client) GetOpenUrlWithOptions(appType *string, request *GetOpenUrl
 		return _result, _err
 	}
 	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Env)) {
+		query["env"] = request.Env
+	}
+
 	if !tea.BoolValue(util.IsUnset(request.FileUrl)) {
 		query["fileUrl"] = request.FileUrl
 	}

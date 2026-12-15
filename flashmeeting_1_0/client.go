@@ -742,6 +742,17 @@ func (s *GetShanhuiByShanhuiKeyHeaders) SetXAcsDingtalkAccessToken(v string) *Ge
 	return s
 }
 
+type GetShanhuiByShanhuiKeyRequest struct {
+}
+
+func (s GetShanhuiByShanhuiKeyRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetShanhuiByShanhuiKeyRequest) GoString() string {
+	return s.String()
+}
+
 type GetShanhuiByShanhuiKeyResponseBody struct {
 	Result *GetShanhuiByShanhuiKeyResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
 	// example:
@@ -1433,6 +1444,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1860,12 +1872,18 @@ func (client *Client) GetShanhuiByCalendar(request *GetShanhuiByCalendarRequest)
 //
 // 根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等
 //
+// @param request - GetShanhuiByShanhuiKeyRequest
+//
 // @param headers - GetShanhuiByShanhuiKeyHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetShanhuiByShanhuiKeyResponse
-func (client *Client) GetShanhuiByShanhuiKeyWithOptions(flashmeetingKey *string, headers *GetShanhuiByShanhuiKeyHeaders, runtime *util.RuntimeOptions) (_result *GetShanhuiByShanhuiKeyResponse, _err error) {
+func (client *Client) GetShanhuiByShanhuiKeyWithOptions(flashmeetingKey *string, request *GetShanhuiByShanhuiKeyRequest, headers *GetShanhuiByShanhuiKeyHeaders, runtime *util.RuntimeOptions) (_result *GetShanhuiByShanhuiKeyResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1902,12 +1920,14 @@ func (client *Client) GetShanhuiByShanhuiKeyWithOptions(flashmeetingKey *string,
 //
 // 根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等
 //
+// @param request - GetShanhuiByShanhuiKeyRequest
+//
 // @return GetShanhuiByShanhuiKeyResponse
-func (client *Client) GetShanhuiByShanhuiKey(flashmeetingKey *string) (_result *GetShanhuiByShanhuiKeyResponse, _err error) {
+func (client *Client) GetShanhuiByShanhuiKey(flashmeetingKey *string, request *GetShanhuiByShanhuiKeyRequest) (_result *GetShanhuiByShanhuiKeyResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetShanhuiByShanhuiKeyHeaders{}
 	_result = &GetShanhuiByShanhuiKeyResponse{}
-	_body, _err := client.GetShanhuiByShanhuiKeyWithOptions(flashmeetingKey, headers, runtime)
+	_body, _err := client.GetShanhuiByShanhuiKeyWithOptions(flashmeetingKey, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

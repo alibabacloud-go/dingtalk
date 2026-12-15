@@ -8639,6 +8639,17 @@ func (s *GetWorkspaceHeaders) SetXAcsDingtalkAccessToken(v string) *GetWorkspace
 	return s
 }
 
+type GetWorkspaceRequest struct {
+}
+
+func (s GetWorkspaceRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetWorkspaceRequest) GoString() string {
+	return s.String()
+}
+
 type GetWorkspaceResponseBody struct {
 	// This parameter is required.
 	IsDeleted *bool `json:"isDeleted,omitempty" xml:"isDeleted,omitempty"`
@@ -13479,6 +13490,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -18437,12 +18449,18 @@ func (client *Client) GetTemplateById(templateId *string, request *GetTemplateBy
 //
 // 查询知识库信息
 //
+// @param request - GetWorkspaceRequest
+//
 // @param headers - GetWorkspaceHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetWorkspaceResponse
-func (client *Client) GetWorkspaceWithOptions(workspaceId *string, headers *GetWorkspaceHeaders, runtime *util.RuntimeOptions) (_result *GetWorkspaceResponse, _err error) {
+func (client *Client) GetWorkspaceWithOptions(workspaceId *string, request *GetWorkspaceRequest, headers *GetWorkspaceHeaders, runtime *util.RuntimeOptions) (_result *GetWorkspaceResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -18479,12 +18497,14 @@ func (client *Client) GetWorkspaceWithOptions(workspaceId *string, headers *GetW
 //
 // 查询知识库信息
 //
+// @param request - GetWorkspaceRequest
+//
 // @return GetWorkspaceResponse
-func (client *Client) GetWorkspace(workspaceId *string) (_result *GetWorkspaceResponse, _err error) {
+func (client *Client) GetWorkspace(workspaceId *string, request *GetWorkspaceRequest) (_result *GetWorkspaceResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetWorkspaceHeaders{}
 	_result = &GetWorkspaceResponse{}
-	_body, _err := client.GetWorkspaceWithOptions(workspaceId, headers, runtime)
+	_body, _err := client.GetWorkspaceWithOptions(workspaceId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

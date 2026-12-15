@@ -4545,6 +4545,17 @@ func (s *DeleteRosterFieldFormResponse) SetBody(v *DeleteRosterFieldFormResponse
 	return s
 }
 
+type DeviceMarketManagerRequest struct {
+}
+
+func (s DeviceMarketManagerRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeviceMarketManagerRequest) GoString() string {
+	return s.String()
+}
+
 type DeviceMarketManagerResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
@@ -4589,6 +4600,17 @@ func (s *DeviceMarketManagerResponse) SetStatusCode(v int32) *DeviceMarketManage
 func (s *DeviceMarketManagerResponse) SetBody(v *DeviceMarketManagerResponseBody) *DeviceMarketManagerResponse {
 	s.Body = v
 	return s
+}
+
+type DeviceMarketOrderManagerRequest struct {
+}
+
+func (s DeviceMarketOrderManagerRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeviceMarketOrderManagerRequest) GoString() string {
+	return s.String()
 }
 
 type DeviceMarketOrderManagerResponseBody struct {
@@ -5246,6 +5268,17 @@ func (s *GetAllDismissionReasonsHeaders) SetCommonHeaders(v map[string]*string) 
 func (s *GetAllDismissionReasonsHeaders) SetXAcsDingtalkAccessToken(v string) *GetAllDismissionReasonsHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetAllDismissionReasonsRequest struct {
+}
+
+func (s GetAllDismissionReasonsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAllDismissionReasonsRequest) GoString() string {
+	return s.String()
 }
 
 type GetAllDismissionReasonsResponseBody struct {
@@ -11907,6 +11940,17 @@ func (s *QueryPositionVersionHeaders) SetXAcsDingtalkAccessToken(v string) *Quer
 	return s
 }
 
+type QueryPositionVersionRequest struct {
+}
+
+func (s QueryPositionVersionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPositionVersionRequest) GoString() string {
+	return s.String()
+}
+
 type QueryPositionVersionResponseBody struct {
 	Result *string `json:"result,omitempty" xml:"result,omitempty"`
 }
@@ -15609,13 +15653,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -17228,12 +17272,18 @@ func (client *Client) DeleteRosterFieldForm(request *DeleteRosterFieldFormReques
 //
 // 智能人事设备市场管理
 //
+// @param request - DeviceMarketManagerRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeviceMarketManagerResponse
-func (client *Client) DeviceMarketManagerWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeviceMarketManagerResponse, _err error) {
+func (client *Client) DeviceMarketManagerWithOptions(request *DeviceMarketManagerRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeviceMarketManagerResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -17261,12 +17311,14 @@ func (client *Client) DeviceMarketManagerWithOptions(headers map[string]*string,
 //
 // 智能人事设备市场管理
 //
+// @param request - DeviceMarketManagerRequest
+//
 // @return DeviceMarketManagerResponse
-func (client *Client) DeviceMarketManager() (_result *DeviceMarketManagerResponse, _err error) {
+func (client *Client) DeviceMarketManager(request *DeviceMarketManagerRequest) (_result *DeviceMarketManagerResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &DeviceMarketManagerResponse{}
-	_body, _err := client.DeviceMarketManagerWithOptions(headers, runtime)
+	_body, _err := client.DeviceMarketManagerWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17278,12 +17330,18 @@ func (client *Client) DeviceMarketManager() (_result *DeviceMarketManagerRespons
 //
 // 智能人事设备定向管理接口
 //
+// @param request - DeviceMarketOrderManagerRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeviceMarketOrderManagerResponse
-func (client *Client) DeviceMarketOrderManagerWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeviceMarketOrderManagerResponse, _err error) {
+func (client *Client) DeviceMarketOrderManagerWithOptions(request *DeviceMarketOrderManagerRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeviceMarketOrderManagerResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -17311,12 +17369,14 @@ func (client *Client) DeviceMarketOrderManagerWithOptions(headers map[string]*st
 //
 // 智能人事设备定向管理接口
 //
+// @param request - DeviceMarketOrderManagerRequest
+//
 // @return DeviceMarketOrderManagerResponse
-func (client *Client) DeviceMarketOrderManager() (_result *DeviceMarketOrderManagerResponse, _err error) {
+func (client *Client) DeviceMarketOrderManager(request *DeviceMarketOrderManagerRequest) (_result *DeviceMarketOrderManagerResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &DeviceMarketOrderManagerResponse{}
-	_body, _err := client.DeviceMarketOrderManagerWithOptions(headers, runtime)
+	_body, _err := client.DeviceMarketOrderManagerWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17670,12 +17730,18 @@ func (client *Client) EsignRollback(request *EsignRollbackRequest) (_result *Esi
 //
 // 获取所有离职原因
 //
+// @param request - GetAllDismissionReasonsRequest
+//
 // @param headers - GetAllDismissionReasonsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAllDismissionReasonsResponse
-func (client *Client) GetAllDismissionReasonsWithOptions(headers *GetAllDismissionReasonsHeaders, runtime *util.RuntimeOptions) (_result *GetAllDismissionReasonsResponse, _err error) {
+func (client *Client) GetAllDismissionReasonsWithOptions(request *GetAllDismissionReasonsRequest, headers *GetAllDismissionReasonsHeaders, runtime *util.RuntimeOptions) (_result *GetAllDismissionReasonsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -17712,12 +17778,14 @@ func (client *Client) GetAllDismissionReasonsWithOptions(headers *GetAllDismissi
 //
 // 获取所有离职原因
 //
+// @param request - GetAllDismissionReasonsRequest
+//
 // @return GetAllDismissionReasonsResponse
-func (client *Client) GetAllDismissionReasons() (_result *GetAllDismissionReasonsResponse, _err error) {
+func (client *Client) GetAllDismissionReasons(request *GetAllDismissionReasonsRequest) (_result *GetAllDismissionReasonsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetAllDismissionReasonsHeaders{}
 	_result = &GetAllDismissionReasonsResponse{}
-	_body, _err := client.GetAllDismissionReasonsWithOptions(headers, runtime)
+	_body, _err := client.GetAllDismissionReasonsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20367,12 +20435,18 @@ func (client *Client) QueryMicroAppView(request *QueryMicroAppViewRequest) (_res
 //
 // 查询企业职位版本
 //
+// @param request - QueryPositionVersionRequest
+//
 // @param headers - QueryPositionVersionHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryPositionVersionResponse
-func (client *Client) QueryPositionVersionWithOptions(headers *QueryPositionVersionHeaders, runtime *util.RuntimeOptions) (_result *QueryPositionVersionResponse, _err error) {
+func (client *Client) QueryPositionVersionWithOptions(request *QueryPositionVersionRequest, headers *QueryPositionVersionHeaders, runtime *util.RuntimeOptions) (_result *QueryPositionVersionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -20409,12 +20483,14 @@ func (client *Client) QueryPositionVersionWithOptions(headers *QueryPositionVers
 //
 // 查询企业职位版本
 //
+// @param request - QueryPositionVersionRequest
+//
 // @return QueryPositionVersionResponse
-func (client *Client) QueryPositionVersion() (_result *QueryPositionVersionResponse, _err error) {
+func (client *Client) QueryPositionVersion(request *QueryPositionVersionRequest) (_result *QueryPositionVersionResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryPositionVersionHeaders{}
 	_result = &QueryPositionVersionResponse{}
-	_body, _err := client.QueryPositionVersionWithOptions(headers, runtime)
+	_body, _err := client.QueryPositionVersionWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -1194,6 +1194,99 @@ func (s *DeleteMinutesMediaResponse) SetBody(v *DeleteMinutesMediaResponseBody) 
 	return s
 }
 
+type EndMinutesHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s EndMinutesHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s EndMinutesHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *EndMinutesHeaders) SetCommonHeaders(v map[string]*string) *EndMinutesHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *EndMinutesHeaders) SetXAcsDingtalkAccessToken(v string) *EndMinutesHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type EndMinutesRequest struct {
+	// This parameter is required.
+	UnionId *string `json:"unionId,omitempty" xml:"unionId,omitempty"`
+}
+
+func (s EndMinutesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s EndMinutesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *EndMinutesRequest) SetUnionId(v string) *EndMinutesRequest {
+	s.UnionId = &v
+	return s
+}
+
+type EndMinutesResponseBody struct {
+	Status   *int32  `json:"status,omitempty" xml:"status,omitempty"`
+	TaskUuid *string `json:"taskUuid,omitempty" xml:"taskUuid,omitempty"`
+}
+
+func (s EndMinutesResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s EndMinutesResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *EndMinutesResponseBody) SetStatus(v int32) *EndMinutesResponseBody {
+	s.Status = &v
+	return s
+}
+
+func (s *EndMinutesResponseBody) SetTaskUuid(v string) *EndMinutesResponseBody {
+	s.TaskUuid = &v
+	return s
+}
+
+type EndMinutesResponse struct {
+	Headers    map[string]*string      `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                  `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *EndMinutesResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s EndMinutesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s EndMinutesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *EndMinutesResponse) SetHeaders(v map[string]*string) *EndMinutesResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *EndMinutesResponse) SetStatusCode(v int32) *EndMinutesResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *EndMinutesResponse) SetBody(v *EndMinutesResponseBody) *EndMinutesResponse {
+	s.Body = v
+	return s
+}
+
 type ExportMinutesTaskResultHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -1669,6 +1762,208 @@ func (s *ListMinutesAttachmentsResponse) SetStatusCode(v int32) *ListMinutesAtta
 }
 
 func (s *ListMinutesAttachmentsResponse) SetBody(v *ListMinutesAttachmentsResponseBody) *ListMinutesAttachmentsResponse {
+	s.Body = v
+	return s
+}
+
+type ListMinutesCollaboratorsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListMinutesCollaboratorsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListMinutesCollaboratorsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListMinutesCollaboratorsHeaders) SetCommonHeaders(v map[string]*string) *ListMinutesCollaboratorsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsHeaders) SetXAcsDingtalkAccessToken(v string) *ListMinutesCollaboratorsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListMinutesCollaboratorsRequest struct {
+	// This parameter is required.
+	//
+	// example:
+	//
+	// lJcRnm39OsU4jlFVmRGXXXXX
+	UnionId *string `json:"unionId,omitempty" xml:"unionId,omitempty"`
+}
+
+func (s ListMinutesCollaboratorsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListMinutesCollaboratorsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListMinutesCollaboratorsRequest) SetUnionId(v string) *ListMinutesCollaboratorsRequest {
+	s.UnionId = &v
+	return s
+}
+
+type ListMinutesCollaboratorsResponseBody struct {
+	Groups            []*ListMinutesCollaboratorsResponseBodyGroups         `json:"groups,omitempty" xml:"groups,omitempty" type:"Repeated"`
+	ShareScopeConfig  *ListMinutesCollaboratorsResponseBodyShareScopeConfig `json:"shareScopeConfig,omitempty" xml:"shareScopeConfig,omitempty" type:"Struct"`
+	ShareScopeVersion *int32                                                `json:"shareScopeVersion,omitempty" xml:"shareScopeVersion,omitempty"`
+}
+
+func (s ListMinutesCollaboratorsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListMinutesCollaboratorsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListMinutesCollaboratorsResponseBody) SetGroups(v []*ListMinutesCollaboratorsResponseBodyGroups) *ListMinutesCollaboratorsResponseBody {
+	s.Groups = v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBody) SetShareScopeConfig(v *ListMinutesCollaboratorsResponseBodyShareScopeConfig) *ListMinutesCollaboratorsResponseBody {
+	s.ShareScopeConfig = v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBody) SetShareScopeVersion(v int32) *ListMinutesCollaboratorsResponseBody {
+	s.ShareScopeVersion = &v
+	return s
+}
+
+type ListMinutesCollaboratorsResponseBodyGroups struct {
+	Members []*ListMinutesCollaboratorsResponseBodyGroupsMembers `json:"members,omitempty" xml:"members,omitempty" type:"Repeated"`
+	Title   *string                                              `json:"title,omitempty" xml:"title,omitempty"`
+}
+
+func (s ListMinutesCollaboratorsResponseBodyGroups) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListMinutesCollaboratorsResponseBodyGroups) GoString() string {
+	return s.String()
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyGroups) SetMembers(v []*ListMinutesCollaboratorsResponseBodyGroupsMembers) *ListMinutesCollaboratorsResponseBodyGroups {
+	s.Members = v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyGroups) SetTitle(v string) *ListMinutesCollaboratorsResponseBodyGroups {
+	s.Title = &v
+	return s
+}
+
+type ListMinutesCollaboratorsResponseBodyGroupsMembers struct {
+	MemberType         *string   `json:"memberType,omitempty" xml:"memberType,omitempty"`
+	Name               *string   `json:"name,omitempty" xml:"name,omitempty"`
+	OpenConversationId *string   `json:"openConversationId,omitempty" xml:"openConversationId,omitempty"`
+	RoleSubResourceIds []*string `json:"roleSubResourceIds,omitempty" xml:"roleSubResourceIds,omitempty" type:"Repeated"`
+	RoleType           *string   `json:"roleType,omitempty" xml:"roleType,omitempty"`
+	UnionId            *string   `json:"unionId,omitempty" xml:"unionId,omitempty"`
+}
+
+func (s ListMinutesCollaboratorsResponseBodyGroupsMembers) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListMinutesCollaboratorsResponseBodyGroupsMembers) GoString() string {
+	return s.String()
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyGroupsMembers) SetMemberType(v string) *ListMinutesCollaboratorsResponseBodyGroupsMembers {
+	s.MemberType = &v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyGroupsMembers) SetName(v string) *ListMinutesCollaboratorsResponseBodyGroupsMembers {
+	s.Name = &v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyGroupsMembers) SetOpenConversationId(v string) *ListMinutesCollaboratorsResponseBodyGroupsMembers {
+	s.OpenConversationId = &v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyGroupsMembers) SetRoleSubResourceIds(v []*string) *ListMinutesCollaboratorsResponseBodyGroupsMembers {
+	s.RoleSubResourceIds = v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyGroupsMembers) SetRoleType(v string) *ListMinutesCollaboratorsResponseBodyGroupsMembers {
+	s.RoleType = &v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyGroupsMembers) SetUnionId(v string) *ListMinutesCollaboratorsResponseBodyGroupsMembers {
+	s.UnionId = &v
+	return s
+}
+
+type ListMinutesCollaboratorsResponseBodyShareScopeConfig struct {
+	RoleCode           *string   `json:"roleCode,omitempty" xml:"roleCode,omitempty"`
+	RoleSubResourceIds []*string `json:"roleSubResourceIds,omitempty" xml:"roleSubResourceIds,omitempty" type:"Repeated"`
+	ShareScope         *int32    `json:"shareScope,omitempty" xml:"shareScope,omitempty"`
+}
+
+func (s ListMinutesCollaboratorsResponseBodyShareScopeConfig) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListMinutesCollaboratorsResponseBodyShareScopeConfig) GoString() string {
+	return s.String()
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyShareScopeConfig) SetRoleCode(v string) *ListMinutesCollaboratorsResponseBodyShareScopeConfig {
+	s.RoleCode = &v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyShareScopeConfig) SetRoleSubResourceIds(v []*string) *ListMinutesCollaboratorsResponseBodyShareScopeConfig {
+	s.RoleSubResourceIds = v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponseBodyShareScopeConfig) SetShareScope(v int32) *ListMinutesCollaboratorsResponseBodyShareScopeConfig {
+	s.ShareScope = &v
+	return s
+}
+
+type ListMinutesCollaboratorsResponse struct {
+	Headers    map[string]*string                    `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListMinutesCollaboratorsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListMinutesCollaboratorsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListMinutesCollaboratorsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListMinutesCollaboratorsResponse) SetHeaders(v map[string]*string) *ListMinutesCollaboratorsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponse) SetStatusCode(v int32) *ListMinutesCollaboratorsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListMinutesCollaboratorsResponse) SetBody(v *ListMinutesCollaboratorsResponseBody) *ListMinutesCollaboratorsResponse {
 	s.Body = v
 	return s
 }
@@ -2357,6 +2652,93 @@ func (s *QueryCreateMinutesListResponse) SetBody(v *QueryCreateMinutesListRespon
 	return s
 }
 
+type QueryDingTalkAoneDeviceStatusHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryDingTalkAoneDeviceStatusHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDingTalkAoneDeviceStatusHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryDingTalkAoneDeviceStatusHeaders) SetCommonHeaders(v map[string]*string) *QueryDingTalkAoneDeviceStatusHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryDingTalkAoneDeviceStatusHeaders) SetXAcsDingtalkAccessToken(v string) *QueryDingTalkAoneDeviceStatusHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryDingTalkAoneDeviceStatusRequest struct {
+	// This parameter is required.
+	Sn *string `json:"sn,omitempty" xml:"sn,omitempty"`
+}
+
+func (s QueryDingTalkAoneDeviceStatusRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDingTalkAoneDeviceStatusRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryDingTalkAoneDeviceStatusRequest) SetSn(v string) *QueryDingTalkAoneDeviceStatusRequest {
+	s.Sn = &v
+	return s
+}
+
+type QueryDingTalkAoneDeviceStatusResponseBody struct {
+	Status *int32 `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s QueryDingTalkAoneDeviceStatusResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDingTalkAoneDeviceStatusResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryDingTalkAoneDeviceStatusResponseBody) SetStatus(v int32) *QueryDingTalkAoneDeviceStatusResponseBody {
+	s.Status = &v
+	return s
+}
+
+type QueryDingTalkAoneDeviceStatusResponse struct {
+	Headers    map[string]*string                         `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                     `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryDingTalkAoneDeviceStatusResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryDingTalkAoneDeviceStatusResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDingTalkAoneDeviceStatusResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryDingTalkAoneDeviceStatusResponse) SetHeaders(v map[string]*string) *QueryDingTalkAoneDeviceStatusResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryDingTalkAoneDeviceStatusResponse) SetStatusCode(v int32) *QueryDingTalkAoneDeviceStatusResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryDingTalkAoneDeviceStatusResponse) SetBody(v *QueryDingTalkAoneDeviceStatusResponseBody) *QueryDingTalkAoneDeviceStatusResponse {
+	s.Body = v
+	return s
+}
+
 type QueryMinutesBasicInfoHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -2874,6 +3256,8 @@ func (s *QueryMinutesShareListHeaders) SetXAcsDingtalkAccessToken(v string) *Que
 }
 
 type QueryMinutesShareListRequest struct {
+	GmtCreateEnd   *int64 `json:"gmtCreateEnd,omitempty" xml:"gmtCreateEnd,omitempty"`
+	GmtCreateStart *int64 `json:"gmtCreateStart,omitempty" xml:"gmtCreateStart,omitempty"`
 	// This parameter is required.
 	MaxResults *int32  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
 	NextToken  *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
@@ -2888,6 +3272,16 @@ func (s QueryMinutesShareListRequest) String() string {
 
 func (s QueryMinutesShareListRequest) GoString() string {
 	return s.String()
+}
+
+func (s *QueryMinutesShareListRequest) SetGmtCreateEnd(v int64) *QueryMinutesShareListRequest {
+	s.GmtCreateEnd = &v
+	return s
+}
+
+func (s *QueryMinutesShareListRequest) SetGmtCreateStart(v int64) *QueryMinutesShareListRequest {
+	s.GmtCreateStart = &v
+	return s
 }
 
 func (s *QueryMinutesShareListRequest) SetMaxResults(v int32) *QueryMinutesShareListRequest {
@@ -5475,6 +5869,17 @@ func (s *QueryUserMinutesPermissionHeaders) SetXAcsDingtalkAccessToken(v string)
 	return s
 }
 
+type QueryUserMinutesPermissionRequest struct {
+}
+
+func (s QueryUserMinutesPermissionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryUserMinutesPermissionRequest) GoString() string {
+	return s.String()
+}
+
 type QueryUserMinutesPermissionResponseBody struct {
 	HasPermission      *bool     `json:"hasPermission,omitempty" xml:"hasPermission,omitempty"`
 	RoleSubResourceIds []*string `json:"roleSubResourceIds,omitempty" xml:"roleSubResourceIds,omitempty" type:"Repeated"`
@@ -5640,6 +6045,119 @@ func (s *RegenerateChaptersResponse) SetStatusCode(v int32) *RegenerateChaptersR
 }
 
 func (s *RegenerateChaptersResponse) SetBody(v *RegenerateChaptersResponseBody) *RegenerateChaptersResponse {
+	s.Body = v
+	return s
+}
+
+type SendSmartDeviceRecordCommandHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s SendSmartDeviceRecordCommandHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SendSmartDeviceRecordCommandHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *SendSmartDeviceRecordCommandHeaders) SetCommonHeaders(v map[string]*string) *SendSmartDeviceRecordCommandHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *SendSmartDeviceRecordCommandHeaders) SetXAcsDingtalkAccessToken(v string) *SendSmartDeviceRecordCommandHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type SendSmartDeviceRecordCommandRequest struct {
+	// This parameter is required.
+	Action     *string            `json:"action,omitempty" xml:"action,omitempty"`
+	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
+	ExpireTime *int64             `json:"expireTime,omitempty" xml:"expireTime,omitempty"`
+	// This parameter is required.
+	Sn *string `json:"sn,omitempty" xml:"sn,omitempty"`
+	// This parameter is required.
+	TaskType *int32 `json:"taskType,omitempty" xml:"taskType,omitempty"`
+}
+
+func (s SendSmartDeviceRecordCommandRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SendSmartDeviceRecordCommandRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SendSmartDeviceRecordCommandRequest) SetAction(v string) *SendSmartDeviceRecordCommandRequest {
+	s.Action = &v
+	return s
+}
+
+func (s *SendSmartDeviceRecordCommandRequest) SetAttributes(v map[string]*string) *SendSmartDeviceRecordCommandRequest {
+	s.Attributes = v
+	return s
+}
+
+func (s *SendSmartDeviceRecordCommandRequest) SetExpireTime(v int64) *SendSmartDeviceRecordCommandRequest {
+	s.ExpireTime = &v
+	return s
+}
+
+func (s *SendSmartDeviceRecordCommandRequest) SetSn(v string) *SendSmartDeviceRecordCommandRequest {
+	s.Sn = &v
+	return s
+}
+
+func (s *SendSmartDeviceRecordCommandRequest) SetTaskType(v int32) *SendSmartDeviceRecordCommandRequest {
+	s.TaskType = &v
+	return s
+}
+
+type SendSmartDeviceRecordCommandResponseBody struct {
+	Result interface{} `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s SendSmartDeviceRecordCommandResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SendSmartDeviceRecordCommandResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *SendSmartDeviceRecordCommandResponseBody) SetResult(v interface{}) *SendSmartDeviceRecordCommandResponseBody {
+	s.Result = v
+	return s
+}
+
+type SendSmartDeviceRecordCommandResponse struct {
+	Headers    map[string]*string                        `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                    `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *SendSmartDeviceRecordCommandResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s SendSmartDeviceRecordCommandResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SendSmartDeviceRecordCommandResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SendSmartDeviceRecordCommandResponse) SetHeaders(v map[string]*string) *SendSmartDeviceRecordCommandResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *SendSmartDeviceRecordCommandResponse) SetStatusCode(v int32) *SendSmartDeviceRecordCommandResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *SendSmartDeviceRecordCommandResponse) SetBody(v *SendSmartDeviceRecordCommandResponseBody) *SendSmartDeviceRecordCommandResponse {
 	s.Body = v
 	return s
 }
@@ -6331,6 +6849,99 @@ func (s *UpdateMinutesTitleResponse) SetBody(v *UpdateMinutesTitleResponseBody) 
 	return s
 }
 
+type UpdateNextDeviceRecordTaskAttributesHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s UpdateNextDeviceRecordTaskAttributesHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateNextDeviceRecordTaskAttributesHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateNextDeviceRecordTaskAttributesHeaders) SetCommonHeaders(v map[string]*string) *UpdateNextDeviceRecordTaskAttributesHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *UpdateNextDeviceRecordTaskAttributesHeaders) SetXAcsDingtalkAccessToken(v string) *UpdateNextDeviceRecordTaskAttributesHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type UpdateNextDeviceRecordTaskAttributesRequest struct {
+	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
+	// This parameter is required.
+	Sn *string `json:"sn,omitempty" xml:"sn,omitempty"`
+}
+
+func (s UpdateNextDeviceRecordTaskAttributesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateNextDeviceRecordTaskAttributesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateNextDeviceRecordTaskAttributesRequest) SetAttributes(v map[string]*string) *UpdateNextDeviceRecordTaskAttributesRequest {
+	s.Attributes = v
+	return s
+}
+
+func (s *UpdateNextDeviceRecordTaskAttributesRequest) SetSn(v string) *UpdateNextDeviceRecordTaskAttributesRequest {
+	s.Sn = &v
+	return s
+}
+
+type UpdateNextDeviceRecordTaskAttributesResponseBody struct {
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s UpdateNextDeviceRecordTaskAttributesResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateNextDeviceRecordTaskAttributesResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateNextDeviceRecordTaskAttributesResponseBody) SetSuccess(v bool) *UpdateNextDeviceRecordTaskAttributesResponseBody {
+	s.Success = &v
+	return s
+}
+
+type UpdateNextDeviceRecordTaskAttributesResponse struct {
+	Headers    map[string]*string                                `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                            `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpdateNextDeviceRecordTaskAttributesResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpdateNextDeviceRecordTaskAttributesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateNextDeviceRecordTaskAttributesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateNextDeviceRecordTaskAttributesResponse) SetHeaders(v map[string]*string) *UpdateNextDeviceRecordTaskAttributesResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpdateNextDeviceRecordTaskAttributesResponse) SetStatusCode(v int32) *UpdateNextDeviceRecordTaskAttributesResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpdateNextDeviceRecordTaskAttributesResponse) SetBody(v *UpdateNextDeviceRecordTaskAttributesResponseBody) *UpdateNextDeviceRecordTaskAttributesResponse {
+	s.Body = v
+	return s
+}
+
 type UpdatePermissionHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -6836,6 +7447,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -7530,6 +8142,79 @@ func (client *Client) DeleteMinutesMedia(request *DeleteMinutesMediaRequest) (_r
 
 // Summary:
 //
+// 结束听记
+//
+// @param request - EndMinutesRequest
+//
+// @param headers - EndMinutesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return EndMinutesResponse
+func (client *Client) EndMinutesWithOptions(taskUuid *string, request *EndMinutesRequest, headers *EndMinutesHeaders, runtime *util.RuntimeOptions) (_result *EndMinutesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.UnionId)) {
+		query["unionId"] = request.UnionId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("EndMinutes"),
+		Version:     tea.String("minutes_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/minutes/flashMinutes/tasks/" + tea.StringValue(taskUuid) + "/end"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &EndMinutesResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 结束听记
+//
+// @param request - EndMinutesRequest
+//
+// @return EndMinutesResponse
+func (client *Client) EndMinutes(taskUuid *string, request *EndMinutesRequest) (_result *EndMinutesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &EndMinutesHeaders{}
+	_result = &EndMinutesResponse{}
+	_body, _err := client.EndMinutesWithOptions(taskUuid, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 导出闪记任务结果
 //
 // @param request - ExportMinutesTaskResultRequest
@@ -7800,6 +8485,79 @@ func (client *Client) ListMinutesAttachments(taskUuid *string, request *ListMinu
 	headers := &ListMinutesAttachmentsHeaders{}
 	_result = &ListMinutesAttachmentsResponse{}
 	_body, _err := client.ListMinutesAttachmentsWithOptions(taskUuid, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询听记协作者列表
+//
+// @param request - ListMinutesCollaboratorsRequest
+//
+// @param headers - ListMinutesCollaboratorsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMinutesCollaboratorsResponse
+func (client *Client) ListMinutesCollaboratorsWithOptions(taskUuid *string, request *ListMinutesCollaboratorsRequest, headers *ListMinutesCollaboratorsHeaders, runtime *util.RuntimeOptions) (_result *ListMinutesCollaboratorsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.UnionId)) {
+		query["unionId"] = request.UnionId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListMinutesCollaborators"),
+		Version:     tea.String("minutes_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/minutes/" + tea.StringValue(taskUuid) + "/collaborators"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListMinutesCollaboratorsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询听记协作者列表
+//
+// @param request - ListMinutesCollaboratorsRequest
+//
+// @return ListMinutesCollaboratorsResponse
+func (client *Client) ListMinutesCollaborators(taskUuid *string, request *ListMinutesCollaboratorsRequest) (_result *ListMinutesCollaboratorsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListMinutesCollaboratorsHeaders{}
+	_result = &ListMinutesCollaboratorsResponse{}
+	_body, _err := client.ListMinutesCollaboratorsWithOptions(taskUuid, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8133,6 +8891,79 @@ func (client *Client) QueryCreateMinutesList(request *QueryCreateMinutesListRequ
 
 // Summary:
 //
+// 查询A1设备状态
+//
+// @param request - QueryDingTalkAoneDeviceStatusRequest
+//
+// @param headers - QueryDingTalkAoneDeviceStatusHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryDingTalkAoneDeviceStatusResponse
+func (client *Client) QueryDingTalkAoneDeviceStatusWithOptions(request *QueryDingTalkAoneDeviceStatusRequest, headers *QueryDingTalkAoneDeviceStatusHeaders, runtime *util.RuntimeOptions) (_result *QueryDingTalkAoneDeviceStatusResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Sn)) {
+		body["sn"] = request.Sn
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryDingTalkAoneDeviceStatus"),
+		Version:     tea.String("minutes_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/minutes/smartdevice/device/status"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryDingTalkAoneDeviceStatusResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询A1设备状态
+//
+// @param request - QueryDingTalkAoneDeviceStatusRequest
+//
+// @return QueryDingTalkAoneDeviceStatusResponse
+func (client *Client) QueryDingTalkAoneDeviceStatus(request *QueryDingTalkAoneDeviceStatusRequest) (_result *QueryDingTalkAoneDeviceStatusResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryDingTalkAoneDeviceStatusHeaders{}
+	_result = &QueryDingTalkAoneDeviceStatusResponse{}
+	_body, _err := client.QueryDingTalkAoneDeviceStatusWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 查询闪记基本信息
 //
 // @param request - QueryMinutesBasicInfoRequest
@@ -8444,6 +9275,14 @@ func (client *Client) QueryMinutesShareListWithOptions(request *QueryMinutesShar
 		return _result, _err
 	}
 	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.GmtCreateEnd)) {
+		query["gmtCreateEnd"] = request.GmtCreateEnd
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.GmtCreateStart)) {
+		query["gmtCreateStart"] = request.GmtCreateStart
+	}
+
 	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
 		query["maxResults"] = request.MaxResults
 	}
@@ -9371,12 +10210,18 @@ func (client *Client) QueryUserAvailableDiyTemplates(request *QueryUserAvailable
 //
 // 查询指定用户对某篇听记的权限
 //
+// @param request - QueryUserMinutesPermissionRequest
+//
 // @param headers - QueryUserMinutesPermissionHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryUserMinutesPermissionResponse
-func (client *Client) QueryUserMinutesPermissionWithOptions(taskUuid *string, unionId *string, headers *QueryUserMinutesPermissionHeaders, runtime *util.RuntimeOptions) (_result *QueryUserMinutesPermissionResponse, _err error) {
+func (client *Client) QueryUserMinutesPermissionWithOptions(taskUuid *string, unionId *string, request *QueryUserMinutesPermissionRequest, headers *QueryUserMinutesPermissionHeaders, runtime *util.RuntimeOptions) (_result *QueryUserMinutesPermissionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -9413,12 +10258,14 @@ func (client *Client) QueryUserMinutesPermissionWithOptions(taskUuid *string, un
 //
 // 查询指定用户对某篇听记的权限
 //
+// @param request - QueryUserMinutesPermissionRequest
+//
 // @return QueryUserMinutesPermissionResponse
-func (client *Client) QueryUserMinutesPermission(taskUuid *string, unionId *string) (_result *QueryUserMinutesPermissionResponse, _err error) {
+func (client *Client) QueryUserMinutesPermission(taskUuid *string, unionId *string, request *QueryUserMinutesPermissionRequest) (_result *QueryUserMinutesPermissionResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryUserMinutesPermissionHeaders{}
 	_result = &QueryUserMinutesPermissionResponse{}
-	_body, _err := client.QueryUserMinutesPermissionWithOptions(taskUuid, unionId, headers, runtime)
+	_body, _err := client.QueryUserMinutesPermissionWithOptions(taskUuid, unionId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9502,6 +10349,95 @@ func (client *Client) RegenerateChapters(request *RegenerateChaptersRequest) (_r
 	headers := &RegenerateChaptersHeaders{}
 	_result = &RegenerateChaptersResponse{}
 	_body, _err := client.RegenerateChaptersWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 发送智能硬件录音指令
+//
+// @param request - SendSmartDeviceRecordCommandRequest
+//
+// @param headers - SendSmartDeviceRecordCommandHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SendSmartDeviceRecordCommandResponse
+func (client *Client) SendSmartDeviceRecordCommandWithOptions(request *SendSmartDeviceRecordCommandRequest, headers *SendSmartDeviceRecordCommandHeaders, runtime *util.RuntimeOptions) (_result *SendSmartDeviceRecordCommandResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Action)) {
+		body["action"] = request.Action
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Attributes)) {
+		body["attributes"] = request.Attributes
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ExpireTime)) {
+		body["expireTime"] = request.ExpireTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Sn)) {
+		body["sn"] = request.Sn
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TaskType)) {
+		body["taskType"] = request.TaskType
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("SendSmartDeviceRecordCommand"),
+		Version:     tea.String("minutes_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/minutes/smartdevice/record/command"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &SendSmartDeviceRecordCommandResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 发送智能硬件录音指令
+//
+// @param request - SendSmartDeviceRecordCommandRequest
+//
+// @return SendSmartDeviceRecordCommandResponse
+func (client *Client) SendSmartDeviceRecordCommand(request *SendSmartDeviceRecordCommandRequest) (_result *SendSmartDeviceRecordCommandResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &SendSmartDeviceRecordCommandHeaders{}
+	_result = &SendSmartDeviceRecordCommandResponse{}
+	_body, _err := client.SendSmartDeviceRecordCommandWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9895,6 +10831,83 @@ func (client *Client) UpdateMinutesTitle(taskUuid *string, request *UpdateMinute
 	headers := &UpdateMinutesTitleHeaders{}
 	_result = &UpdateMinutesTitleResponse{}
 	_body, _err := client.UpdateMinutesTitleWithOptions(taskUuid, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新下次设备录音属性
+//
+// @param request - UpdateNextDeviceRecordTaskAttributesRequest
+//
+// @param headers - UpdateNextDeviceRecordTaskAttributesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateNextDeviceRecordTaskAttributesResponse
+func (client *Client) UpdateNextDeviceRecordTaskAttributesWithOptions(request *UpdateNextDeviceRecordTaskAttributesRequest, headers *UpdateNextDeviceRecordTaskAttributesHeaders, runtime *util.RuntimeOptions) (_result *UpdateNextDeviceRecordTaskAttributesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Attributes)) {
+		body["attributes"] = request.Attributes
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Sn)) {
+		body["sn"] = request.Sn
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpdateNextDeviceRecordTaskAttributes"),
+		Version:     tea.String("minutes_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/minutes/smartdevice/task/record/attributes"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpdateNextDeviceRecordTaskAttributesResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新下次设备录音属性
+//
+// @param request - UpdateNextDeviceRecordTaskAttributesRequest
+//
+// @return UpdateNextDeviceRecordTaskAttributesResponse
+func (client *Client) UpdateNextDeviceRecordTaskAttributes(request *UpdateNextDeviceRecordTaskAttributesRequest) (_result *UpdateNextDeviceRecordTaskAttributesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &UpdateNextDeviceRecordTaskAttributesHeaders{}
+	_result = &UpdateNextDeviceRecordTaskAttributesResponse{}
+	_body, _err := client.UpdateNextDeviceRecordTaskAttributesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

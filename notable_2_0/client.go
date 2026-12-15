@@ -354,6 +354,17 @@ func (s *DeleteFieldHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteFieldHe
 	return s
 }
 
+type DeleteFieldRequest struct {
+}
+
+func (s DeleteFieldRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteFieldRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteFieldResponseBody struct {
 	// example:
 	//
@@ -516,6 +527,17 @@ func (s *DeleteSheetHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteSheetHe
 	return s
 }
 
+type DeleteSheetRequest struct {
+}
+
+func (s DeleteSheetRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSheetRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteSheetResponseBody struct {
 	// example:
 	//
@@ -586,6 +608,17 @@ func (s *GetAllFieldsHeaders) SetCommonHeaders(v map[string]*string) *GetAllFiel
 func (s *GetAllFieldsHeaders) SetXAcsDingtalkAccessToken(v string) *GetAllFieldsHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetAllFieldsRequest struct {
+}
+
+func (s GetAllFieldsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAllFieldsRequest) GoString() string {
+	return s.String()
 }
 
 type GetAllFieldsResponseBody struct {
@@ -717,6 +750,17 @@ func (s *GetAllSheetsHeaders) SetXAcsDingtalkAccessToken(v string) *GetAllSheets
 	return s
 }
 
+type GetAllSheetsRequest struct {
+}
+
+func (s GetAllSheetsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAllSheetsRequest) GoString() string {
+	return s.String()
+}
+
 type GetAllSheetsResponseBody struct {
 	Value []*GetAllSheetsResponseBodyValue `json:"value,omitempty" xml:"value,omitempty" type:"Repeated"`
 }
@@ -807,6 +851,17 @@ func (s *GetRecordHeaders) SetCommonHeaders(v map[string]*string) *GetRecordHead
 func (s *GetRecordHeaders) SetXAcsDingtalkAccessToken(v string) *GetRecordHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetRecordRequest struct {
+}
+
+func (s GetRecordRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetRecordRequest) GoString() string {
+	return s.String()
 }
 
 type GetRecordResponseBody struct {
@@ -1015,6 +1070,17 @@ func (s *GetSheetHeaders) SetCommonHeaders(v map[string]*string) *GetSheetHeader
 func (s *GetSheetHeaders) SetXAcsDingtalkAccessToken(v string) *GetSheetHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetSheetRequest struct {
+}
+
+func (s GetSheetRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSheetRequest) GoString() string {
+	return s.String()
 }
 
 type GetSheetResponseBody struct {
@@ -1546,6 +1612,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1722,12 +1789,18 @@ func (client *Client) CreateSheet(baseId *string, request *CreateSheetRequest) (
 //
 // 删除数据表字段
 //
+// @param request - DeleteFieldRequest
+//
 // @param headers - DeleteFieldHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteFieldResponse
-func (client *Client) DeleteFieldWithOptions(baseId *string, sheetIdOrName *string, fieldIdOrName *string, headers *DeleteFieldHeaders, runtime *util.RuntimeOptions) (_result *DeleteFieldResponse, _err error) {
+func (client *Client) DeleteFieldWithOptions(baseId *string, sheetIdOrName *string, fieldIdOrName *string, request *DeleteFieldRequest, headers *DeleteFieldHeaders, runtime *util.RuntimeOptions) (_result *DeleteFieldResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1764,12 +1837,14 @@ func (client *Client) DeleteFieldWithOptions(baseId *string, sheetIdOrName *stri
 //
 // 删除数据表字段
 //
+// @param request - DeleteFieldRequest
+//
 // @return DeleteFieldResponse
-func (client *Client) DeleteField(baseId *string, sheetIdOrName *string, fieldIdOrName *string) (_result *DeleteFieldResponse, _err error) {
+func (client *Client) DeleteField(baseId *string, sheetIdOrName *string, fieldIdOrName *string, request *DeleteFieldRequest) (_result *DeleteFieldResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteFieldHeaders{}
 	_result = &DeleteFieldResponse{}
-	_body, _err := client.DeleteFieldWithOptions(baseId, sheetIdOrName, fieldIdOrName, headers, runtime)
+	_body, _err := client.DeleteFieldWithOptions(baseId, sheetIdOrName, fieldIdOrName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1854,12 +1929,18 @@ func (client *Client) DeleteRecords(baseId *string, sheetIdOrName *string, reque
 //
 // 删除数据表
 //
+// @param request - DeleteSheetRequest
+//
 // @param headers - DeleteSheetHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteSheetResponse
-func (client *Client) DeleteSheetWithOptions(baseId *string, sheetIdOrName *string, headers *DeleteSheetHeaders, runtime *util.RuntimeOptions) (_result *DeleteSheetResponse, _err error) {
+func (client *Client) DeleteSheetWithOptions(baseId *string, sheetIdOrName *string, request *DeleteSheetRequest, headers *DeleteSheetHeaders, runtime *util.RuntimeOptions) (_result *DeleteSheetResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1896,12 +1977,14 @@ func (client *Client) DeleteSheetWithOptions(baseId *string, sheetIdOrName *stri
 //
 // 删除数据表
 //
+// @param request - DeleteSheetRequest
+//
 // @return DeleteSheetResponse
-func (client *Client) DeleteSheet(baseId *string, sheetIdOrName *string) (_result *DeleteSheetResponse, _err error) {
+func (client *Client) DeleteSheet(baseId *string, sheetIdOrName *string, request *DeleteSheetRequest) (_result *DeleteSheetResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteSheetHeaders{}
 	_result = &DeleteSheetResponse{}
-	_body, _err := client.DeleteSheetWithOptions(baseId, sheetIdOrName, headers, runtime)
+	_body, _err := client.DeleteSheetWithOptions(baseId, sheetIdOrName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1913,12 +1996,18 @@ func (client *Client) DeleteSheet(baseId *string, sheetIdOrName *string) (_resul
 //
 // 获取所有字段
 //
+// @param request - GetAllFieldsRequest
+//
 // @param headers - GetAllFieldsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAllFieldsResponse
-func (client *Client) GetAllFieldsWithOptions(baseId *string, sheetIdOrName *string, headers *GetAllFieldsHeaders, runtime *util.RuntimeOptions) (_result *GetAllFieldsResponse, _err error) {
+func (client *Client) GetAllFieldsWithOptions(baseId *string, sheetIdOrName *string, request *GetAllFieldsRequest, headers *GetAllFieldsHeaders, runtime *util.RuntimeOptions) (_result *GetAllFieldsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1955,12 +2044,14 @@ func (client *Client) GetAllFieldsWithOptions(baseId *string, sheetIdOrName *str
 //
 // 获取所有字段
 //
+// @param request - GetAllFieldsRequest
+//
 // @return GetAllFieldsResponse
-func (client *Client) GetAllFields(baseId *string, sheetIdOrName *string) (_result *GetAllFieldsResponse, _err error) {
+func (client *Client) GetAllFields(baseId *string, sheetIdOrName *string, request *GetAllFieldsRequest) (_result *GetAllFieldsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetAllFieldsHeaders{}
 	_result = &GetAllFieldsResponse{}
-	_body, _err := client.GetAllFieldsWithOptions(baseId, sheetIdOrName, headers, runtime)
+	_body, _err := client.GetAllFieldsWithOptions(baseId, sheetIdOrName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1972,12 +2063,18 @@ func (client *Client) GetAllFields(baseId *string, sheetIdOrName *string) (_resu
 //
 // 获取所有数据表
 //
+// @param request - GetAllSheetsRequest
+//
 // @param headers - GetAllSheetsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAllSheetsResponse
-func (client *Client) GetAllSheetsWithOptions(baseId *string, headers *GetAllSheetsHeaders, runtime *util.RuntimeOptions) (_result *GetAllSheetsResponse, _err error) {
+func (client *Client) GetAllSheetsWithOptions(baseId *string, request *GetAllSheetsRequest, headers *GetAllSheetsHeaders, runtime *util.RuntimeOptions) (_result *GetAllSheetsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -2014,12 +2111,14 @@ func (client *Client) GetAllSheetsWithOptions(baseId *string, headers *GetAllShe
 //
 // 获取所有数据表
 //
+// @param request - GetAllSheetsRequest
+//
 // @return GetAllSheetsResponse
-func (client *Client) GetAllSheets(baseId *string) (_result *GetAllSheetsResponse, _err error) {
+func (client *Client) GetAllSheets(baseId *string, request *GetAllSheetsRequest) (_result *GetAllSheetsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetAllSheetsHeaders{}
 	_result = &GetAllSheetsResponse{}
-	_body, _err := client.GetAllSheetsWithOptions(baseId, headers, runtime)
+	_body, _err := client.GetAllSheetsWithOptions(baseId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2031,12 +2130,18 @@ func (client *Client) GetAllSheets(baseId *string) (_result *GetAllSheetsRespons
 //
 // 获取记录
 //
+// @param request - GetRecordRequest
+//
 // @param headers - GetRecordHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetRecordResponse
-func (client *Client) GetRecordWithOptions(baseId *string, sheetIdOrName *string, recordId *string, headers *GetRecordHeaders, runtime *util.RuntimeOptions) (_result *GetRecordResponse, _err error) {
+func (client *Client) GetRecordWithOptions(baseId *string, sheetIdOrName *string, recordId *string, request *GetRecordRequest, headers *GetRecordHeaders, runtime *util.RuntimeOptions) (_result *GetRecordResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -2073,12 +2178,14 @@ func (client *Client) GetRecordWithOptions(baseId *string, sheetIdOrName *string
 //
 // 获取记录
 //
+// @param request - GetRecordRequest
+//
 // @return GetRecordResponse
-func (client *Client) GetRecord(baseId *string, sheetIdOrName *string, recordId *string) (_result *GetRecordResponse, _err error) {
+func (client *Client) GetRecord(baseId *string, sheetIdOrName *string, recordId *string, request *GetRecordRequest) (_result *GetRecordResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetRecordHeaders{}
 	_result = &GetRecordResponse{}
-	_body, _err := client.GetRecordWithOptions(baseId, sheetIdOrName, recordId, headers, runtime)
+	_body, _err := client.GetRecordWithOptions(baseId, sheetIdOrName, recordId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2167,12 +2274,18 @@ func (client *Client) GetRecords(baseId *string, sheetIdOrName *string, request 
 //
 // 获取数据表
 //
+// @param request - GetSheetRequest
+//
 // @param headers - GetSheetHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSheetResponse
-func (client *Client) GetSheetWithOptions(baseId *string, sheetIdOrName *string, headers *GetSheetHeaders, runtime *util.RuntimeOptions) (_result *GetSheetResponse, _err error) {
+func (client *Client) GetSheetWithOptions(baseId *string, sheetIdOrName *string, request *GetSheetRequest, headers *GetSheetHeaders, runtime *util.RuntimeOptions) (_result *GetSheetResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -2209,12 +2322,14 @@ func (client *Client) GetSheetWithOptions(baseId *string, sheetIdOrName *string,
 //
 // 获取数据表
 //
+// @param request - GetSheetRequest
+//
 // @return GetSheetResponse
-func (client *Client) GetSheet(baseId *string, sheetIdOrName *string) (_result *GetSheetResponse, _err error) {
+func (client *Client) GetSheet(baseId *string, sheetIdOrName *string, request *GetSheetRequest) (_result *GetSheetResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSheetHeaders{}
 	_result = &GetSheetResponse{}
-	_body, _err := client.GetSheetWithOptions(baseId, sheetIdOrName, headers, runtime)
+	_body, _err := client.GetSheetWithOptions(baseId, sheetIdOrName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

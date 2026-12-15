@@ -185,6 +185,138 @@ func (s *AddRoleMemberResponse) SetBody(v *AddRoleMemberResponseBody) *AddRoleMe
 	return s
 }
 
+type AddRoleMemberVersionTwoHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s AddRoleMemberVersionTwoHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AddRoleMemberVersionTwoHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *AddRoleMemberVersionTwoHeaders) SetCommonHeaders(v map[string]*string) *AddRoleMemberVersionTwoHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *AddRoleMemberVersionTwoHeaders) SetXAcsDingtalkAccessToken(v string) *AddRoleMemberVersionTwoHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type AddRoleMemberVersionTwoRequest struct {
+	RoleMemberList []*AddRoleMemberVersionTwoRequestRoleMemberList `json:"roleMemberList,omitempty" xml:"roleMemberList,omitempty" type:"Repeated"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// union_id
+	OperatorId *string `json:"operatorId,omitempty" xml:"operatorId,omitempty"`
+}
+
+func (s AddRoleMemberVersionTwoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AddRoleMemberVersionTwoRequest) GoString() string {
+	return s.String()
+}
+
+func (s *AddRoleMemberVersionTwoRequest) SetRoleMemberList(v []*AddRoleMemberVersionTwoRequestRoleMemberList) *AddRoleMemberVersionTwoRequest {
+	s.RoleMemberList = v
+	return s
+}
+
+func (s *AddRoleMemberVersionTwoRequest) SetOperatorId(v string) *AddRoleMemberVersionTwoRequest {
+	s.OperatorId = &v
+	return s
+}
+
+type AddRoleMemberVersionTwoRequestRoleMemberList struct {
+	MemberId            *string `json:"memberId,omitempty" xml:"memberId,omitempty"`
+	MemberIdBelongOrgId *int64  `json:"memberIdBelongOrgId,omitempty" xml:"memberIdBelongOrgId,omitempty"`
+	MemberType          *string `json:"memberType,omitempty" xml:"memberType,omitempty"`
+	RoleId              *string `json:"roleId,omitempty" xml:"roleId,omitempty"`
+}
+
+func (s AddRoleMemberVersionTwoRequestRoleMemberList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AddRoleMemberVersionTwoRequestRoleMemberList) GoString() string {
+	return s.String()
+}
+
+func (s *AddRoleMemberVersionTwoRequestRoleMemberList) SetMemberId(v string) *AddRoleMemberVersionTwoRequestRoleMemberList {
+	s.MemberId = &v
+	return s
+}
+
+func (s *AddRoleMemberVersionTwoRequestRoleMemberList) SetMemberIdBelongOrgId(v int64) *AddRoleMemberVersionTwoRequestRoleMemberList {
+	s.MemberIdBelongOrgId = &v
+	return s
+}
+
+func (s *AddRoleMemberVersionTwoRequestRoleMemberList) SetMemberType(v string) *AddRoleMemberVersionTwoRequestRoleMemberList {
+	s.MemberType = &v
+	return s
+}
+
+func (s *AddRoleMemberVersionTwoRequestRoleMemberList) SetRoleId(v string) *AddRoleMemberVersionTwoRequestRoleMemberList {
+	s.RoleId = &v
+	return s
+}
+
+type AddRoleMemberVersionTwoResponseBody struct {
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s AddRoleMemberVersionTwoResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AddRoleMemberVersionTwoResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *AddRoleMemberVersionTwoResponseBody) SetSuccess(v bool) *AddRoleMemberVersionTwoResponseBody {
+	s.Success = &v
+	return s
+}
+
+type AddRoleMemberVersionTwoResponse struct {
+	Headers    map[string]*string                   `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                               `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *AddRoleMemberVersionTwoResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s AddRoleMemberVersionTwoResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AddRoleMemberVersionTwoResponse) GoString() string {
+	return s.String()
+}
+
+func (s *AddRoleMemberVersionTwoResponse) SetHeaders(v map[string]*string) *AddRoleMemberVersionTwoResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *AddRoleMemberVersionTwoResponse) SetStatusCode(v int32) *AddRoleMemberVersionTwoResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *AddRoleMemberVersionTwoResponse) SetBody(v *AddRoleMemberVersionTwoResponseBody) *AddRoleMemberVersionTwoResponse {
+	s.Body = v
+	return s
+}
+
 type ChangeSwitchHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -412,6 +544,129 @@ func (s *CopyWorkflowResponse) SetStatusCode(v int32) *CopyWorkflowResponse {
 }
 
 func (s *CopyWorkflowResponse) SetBody(v *CopyWorkflowResponseBody) *CopyWorkflowResponse {
+	s.Body = v
+	return s
+}
+
+type CreateExportTaskHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s CreateExportTaskHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateExportTaskHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *CreateExportTaskHeaders) SetCommonHeaders(v map[string]*string) *CreateExportTaskHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *CreateExportTaskHeaders) SetXAcsDingtalkAccessToken(v string) *CreateExportTaskHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type CreateExportTaskRequest struct {
+	// This parameter is required.
+	Format *string `json:"format,omitempty" xml:"format,omitempty"`
+	// This parameter is required.
+	Scope   *string `json:"scope,omitempty" xml:"scope,omitempty"`
+	TableId *string `json:"tableId,omitempty" xml:"tableId,omitempty"`
+	ViewId  *string `json:"viewId,omitempty" xml:"viewId,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// union_id
+	OperatorId *string `json:"operatorId,omitempty" xml:"operatorId,omitempty"`
+}
+
+func (s CreateExportTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateExportTaskRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateExportTaskRequest) SetFormat(v string) *CreateExportTaskRequest {
+	s.Format = &v
+	return s
+}
+
+func (s *CreateExportTaskRequest) SetScope(v string) *CreateExportTaskRequest {
+	s.Scope = &v
+	return s
+}
+
+func (s *CreateExportTaskRequest) SetTableId(v string) *CreateExportTaskRequest {
+	s.TableId = &v
+	return s
+}
+
+func (s *CreateExportTaskRequest) SetViewId(v string) *CreateExportTaskRequest {
+	s.ViewId = &v
+	return s
+}
+
+func (s *CreateExportTaskRequest) SetOperatorId(v string) *CreateExportTaskRequest {
+	s.OperatorId = &v
+	return s
+}
+
+type CreateExportTaskResponseBody struct {
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
+}
+
+func (s CreateExportTaskResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateExportTaskResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateExportTaskResponseBody) SetStatus(v string) *CreateExportTaskResponseBody {
+	s.Status = &v
+	return s
+}
+
+func (s *CreateExportTaskResponseBody) SetTaskId(v string) *CreateExportTaskResponseBody {
+	s.TaskId = &v
+	return s
+}
+
+type CreateExportTaskResponse struct {
+	Headers    map[string]*string            `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                        `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateExportTaskResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateExportTaskResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateExportTaskResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateExportTaskResponse) SetHeaders(v map[string]*string) *CreateExportTaskResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateExportTaskResponse) SetStatusCode(v int32) *CreateExportTaskResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateExportTaskResponse) SetBody(v *CreateExportTaskResponseBody) *CreateExportTaskResponse {
 	s.Body = v
 	return s
 }
@@ -3646,6 +3901,122 @@ func (s *MarkExternalAuthControlledSheetResponse) SetBody(v *MarkExternalAuthCon
 	return s
 }
 
+type NotableQueryExportTaskHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s NotableQueryExportTaskHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s NotableQueryExportTaskHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *NotableQueryExportTaskHeaders) SetCommonHeaders(v map[string]*string) *NotableQueryExportTaskHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *NotableQueryExportTaskHeaders) SetXAcsDingtalkAccessToken(v string) *NotableQueryExportTaskHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type NotableQueryExportTaskRequest struct {
+	// This parameter is required.
+	//
+	// example:
+	//
+	// union_id
+	OperatorId *string `json:"operatorId,omitempty" xml:"operatorId,omitempty"`
+	// This parameter is required.
+	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
+}
+
+func (s NotableQueryExportTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s NotableQueryExportTaskRequest) GoString() string {
+	return s.String()
+}
+
+func (s *NotableQueryExportTaskRequest) SetOperatorId(v string) *NotableQueryExportTaskRequest {
+	s.OperatorId = &v
+	return s
+}
+
+func (s *NotableQueryExportTaskRequest) SetTaskId(v string) *NotableQueryExportTaskRequest {
+	s.TaskId = &v
+	return s
+}
+
+type NotableQueryExportTaskResponseBody struct {
+	DownloadUrl *string `json:"downloadUrl,omitempty" xml:"downloadUrl,omitempty"`
+	FileName    *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	Status      *string `json:"status,omitempty" xml:"status,omitempty"`
+	TaskId      *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
+}
+
+func (s NotableQueryExportTaskResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s NotableQueryExportTaskResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *NotableQueryExportTaskResponseBody) SetDownloadUrl(v string) *NotableQueryExportTaskResponseBody {
+	s.DownloadUrl = &v
+	return s
+}
+
+func (s *NotableQueryExportTaskResponseBody) SetFileName(v string) *NotableQueryExportTaskResponseBody {
+	s.FileName = &v
+	return s
+}
+
+func (s *NotableQueryExportTaskResponseBody) SetStatus(v string) *NotableQueryExportTaskResponseBody {
+	s.Status = &v
+	return s
+}
+
+func (s *NotableQueryExportTaskResponseBody) SetTaskId(v string) *NotableQueryExportTaskResponseBody {
+	s.TaskId = &v
+	return s
+}
+
+type NotableQueryExportTaskResponse struct {
+	Headers    map[string]*string                  `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                              `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *NotableQueryExportTaskResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s NotableQueryExportTaskResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s NotableQueryExportTaskResponse) GoString() string {
+	return s.String()
+}
+
+func (s *NotableQueryExportTaskResponse) SetHeaders(v map[string]*string) *NotableQueryExportTaskResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *NotableQueryExportTaskResponse) SetStatusCode(v int32) *NotableQueryExportTaskResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *NotableQueryExportTaskResponse) SetBody(v *NotableQueryExportTaskResponseBody) *NotableQueryExportTaskResponse {
+	s.Body = v
+	return s
+}
+
 type PrepareImportUploadHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -4280,6 +4651,122 @@ func (s *QueryDocAllRolesResponse) SetStatusCode(v int32) *QueryDocAllRolesRespo
 }
 
 func (s *QueryDocAllRolesResponse) SetBody(v *QueryDocAllRolesResponseBody) *QueryDocAllRolesResponse {
+	s.Body = v
+	return s
+}
+
+type QueryExportTaskHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryExportTaskHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryExportTaskHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryExportTaskHeaders) SetCommonHeaders(v map[string]*string) *QueryExportTaskHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryExportTaskHeaders) SetXAcsDingtalkAccessToken(v string) *QueryExportTaskHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryExportTaskRequest struct {
+	// This parameter is required.
+	//
+	// example:
+	//
+	// union_id
+	OperatorId *string `json:"operatorId,omitempty" xml:"operatorId,omitempty"`
+	// This parameter is required.
+	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
+}
+
+func (s QueryExportTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryExportTaskRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryExportTaskRequest) SetOperatorId(v string) *QueryExportTaskRequest {
+	s.OperatorId = &v
+	return s
+}
+
+func (s *QueryExportTaskRequest) SetTaskId(v string) *QueryExportTaskRequest {
+	s.TaskId = &v
+	return s
+}
+
+type QueryExportTaskResponseBody struct {
+	DownloadUrl *string `json:"downloadUrl,omitempty" xml:"downloadUrl,omitempty"`
+	FileName    *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	Status      *string `json:"status,omitempty" xml:"status,omitempty"`
+	TaskId      *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
+}
+
+func (s QueryExportTaskResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryExportTaskResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryExportTaskResponseBody) SetDownloadUrl(v string) *QueryExportTaskResponseBody {
+	s.DownloadUrl = &v
+	return s
+}
+
+func (s *QueryExportTaskResponseBody) SetFileName(v string) *QueryExportTaskResponseBody {
+	s.FileName = &v
+	return s
+}
+
+func (s *QueryExportTaskResponseBody) SetStatus(v string) *QueryExportTaskResponseBody {
+	s.Status = &v
+	return s
+}
+
+func (s *QueryExportTaskResponseBody) SetTaskId(v string) *QueryExportTaskResponseBody {
+	s.TaskId = &v
+	return s
+}
+
+type QueryExportTaskResponse struct {
+	Headers    map[string]*string           `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                       `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryExportTaskResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryExportTaskResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryExportTaskResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryExportTaskResponse) SetHeaders(v map[string]*string) *QueryExportTaskResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryExportTaskResponse) SetStatusCode(v int32) *QueryExportTaskResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryExportTaskResponse) SetBody(v *QueryExportTaskResponseBody) *QueryExportTaskResponse {
 	s.Body = v
 	return s
 }
@@ -5527,6 +6014,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -5613,6 +6101,85 @@ func (client *Client) AddRoleMember(baseId *string, request *AddRoleMemberReques
 	headers := &AddRoleMemberHeaders{}
 	_result = &AddRoleMemberResponse{}
 	_body, _err := client.AddRoleMemberWithOptions(baseId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 添加角色成员V2
+//
+// @param request - AddRoleMemberVersionTwoRequest
+//
+// @param headers - AddRoleMemberVersionTwoHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddRoleMemberVersionTwoResponse
+func (client *Client) AddRoleMemberVersionTwoWithOptions(baseId *string, request *AddRoleMemberVersionTwoRequest, headers *AddRoleMemberVersionTwoHeaders, runtime *util.RuntimeOptions) (_result *AddRoleMemberVersionTwoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.OperatorId)) {
+		query["operatorId"] = request.OperatorId
+	}
+
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.RoleMemberList)) {
+		body["roleMemberList"] = request.RoleMemberList
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("AddRoleMemberVersionTwo"),
+		Version:     tea.String("notable_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/notable/auth/role/member/v2/" + tea.StringValue(baseId)),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &AddRoleMemberVersionTwoResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 添加角色成员V2
+//
+// @param request - AddRoleMemberVersionTwoRequest
+//
+// @return AddRoleMemberVersionTwoResponse
+func (client *Client) AddRoleMemberVersionTwo(baseId *string, request *AddRoleMemberVersionTwoRequest) (_result *AddRoleMemberVersionTwoResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &AddRoleMemberVersionTwoHeaders{}
+	_result = &AddRoleMemberVersionTwoResponse{}
+	_body, _err := client.AddRoleMemberVersionTwoWithOptions(baseId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5783,6 +6350,97 @@ func (client *Client) CopyWorkflow(baseId *string, request *CopyWorkflowRequest)
 	headers := &CopyWorkflowHeaders{}
 	_result = &CopyWorkflowResponse{}
 	_body, _err := client.CopyWorkflowWithOptions(baseId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建导出任务
+//
+// @param request - CreateExportTaskRequest
+//
+// @param headers - CreateExportTaskHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateExportTaskResponse
+func (client *Client) CreateExportTaskWithOptions(baseId *string, request *CreateExportTaskRequest, headers *CreateExportTaskHeaders, runtime *util.RuntimeOptions) (_result *CreateExportTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.OperatorId)) {
+		query["operatorId"] = request.OperatorId
+	}
+
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Format)) {
+		body["format"] = request.Format
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Scope)) {
+		body["scope"] = request.Scope
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TableId)) {
+		body["tableId"] = request.TableId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ViewId)) {
+		body["viewId"] = request.ViewId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateExportTask"),
+		Version:     tea.String("notable_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/notable/bases/" + tea.StringValue(baseId) + "/export/tasks"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateExportTaskResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建导出任务
+//
+// @param request - CreateExportTaskRequest
+//
+// @return CreateExportTaskResponse
+func (client *Client) CreateExportTask(baseId *string, request *CreateExportTaskRequest) (_result *CreateExportTaskResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &CreateExportTaskHeaders{}
+	_result = &CreateExportTaskResponse{}
+	_body, _err := client.CreateExportTaskWithOptions(baseId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7619,6 +8277,83 @@ func (client *Client) MarkExternalAuthControlledSheet(baseId *string, sheetIdOrN
 
 // Summary:
 //
+// 查询导出任务
+//
+// @param request - NotableQueryExportTaskRequest
+//
+// @param headers - NotableQueryExportTaskHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return NotableQueryExportTaskResponse
+func (client *Client) NotableQueryExportTaskWithOptions(baseId *string, request *NotableQueryExportTaskRequest, headers *NotableQueryExportTaskHeaders, runtime *util.RuntimeOptions) (_result *NotableQueryExportTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.OperatorId)) {
+		query["operatorId"] = request.OperatorId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TaskId)) {
+		query["taskId"] = request.TaskId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("NotableQueryExportTask"),
+		Version:     tea.String("notable_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/notable/bases/" + tea.StringValue(baseId) + "/export/task"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &NotableQueryExportTaskResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询导出任务
+//
+// @param request - NotableQueryExportTaskRequest
+//
+// @return NotableQueryExportTaskResponse
+func (client *Client) NotableQueryExportTask(baseId *string, request *NotableQueryExportTaskRequest) (_result *NotableQueryExportTaskResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &NotableQueryExportTaskHeaders{}
+	_result = &NotableQueryExportTaskResponse{}
+	_body, _err := client.NotableQueryExportTaskWithOptions(baseId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 申请加密导入上传链接
 //
 // @param request - PrepareImportUploadRequest
@@ -7932,6 +8667,83 @@ func (client *Client) QueryDocAllRoles(baseId *string, request *QueryDocAllRoles
 	headers := &QueryDocAllRolesHeaders{}
 	_result = &QueryDocAllRolesResponse{}
 	_body, _err := client.QueryDocAllRolesWithOptions(baseId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询导出任务
+//
+// @param request - QueryExportTaskRequest
+//
+// @param headers - QueryExportTaskHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryExportTaskResponse
+func (client *Client) QueryExportTaskWithOptions(baseId *string, request *QueryExportTaskRequest, headers *QueryExportTaskHeaders, runtime *util.RuntimeOptions) (_result *QueryExportTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.OperatorId)) {
+		query["operatorId"] = request.OperatorId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TaskId)) {
+		query["taskId"] = request.TaskId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryExportTask"),
+		Version:     tea.String("notable_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/notable/bases/" + tea.StringValue(baseId) + "/export/tasks"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryExportTaskResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询导出任务
+//
+// @param request - QueryExportTaskRequest
+//
+// @return QueryExportTaskResponse
+func (client *Client) QueryExportTask(baseId *string, request *QueryExportTaskRequest) (_result *QueryExportTaskResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryExportTaskHeaders{}
+	_result = &QueryExportTaskResponse{}
+	_body, _err := client.QueryExportTaskWithOptions(baseId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

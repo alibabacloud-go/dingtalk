@@ -3036,6 +3036,17 @@ func (s *GetBookkeepingUserListHeaders) SetXAcsDingtalkAccessToken(v string) *Ge
 	return s
 }
 
+type GetBookkeepingUserListRequest struct {
+}
+
+func (s GetBookkeepingUserListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetBookkeepingUserListRequest) GoString() string {
+	return s.String()
+}
+
 type GetBookkeepingUserListResponseBody struct {
 	// This parameter is required.
 	Result []*string `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
@@ -3601,6 +3612,17 @@ func (s *GetFormTemplateInfoHeaders) SetCommonHeaders(v map[string]*string) *Get
 func (s *GetFormTemplateInfoHeaders) SetXAcsDingtalkAccessToken(v string) *GetFormTemplateInfoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetFormTemplateInfoRequest struct {
+}
+
+func (s GetFormTemplateInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetFormTemplateInfoRequest) GoString() string {
+	return s.String()
 }
 
 type GetFormTemplateInfoResponseBody struct {
@@ -4842,6 +4864,17 @@ func (s *GetIsNewVersionHeaders) SetXAcsDingtalkAccessToken(v string) *GetIsNewV
 	return s
 }
 
+type GetIsNewVersionRequest struct {
+}
+
+func (s GetIsNewVersionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetIsNewVersionRequest) GoString() string {
+	return s.String()
+}
+
 type GetIsNewVersionResponseBody struct {
 	Result  *bool `json:"result,omitempty" xml:"result,omitempty"`
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
@@ -4915,6 +4948,17 @@ func (s *GetMultiCompanyInfoByCodeHeaders) SetCommonHeaders(v map[string]*string
 func (s *GetMultiCompanyInfoByCodeHeaders) SetXAcsDingtalkAccessToken(v string) *GetMultiCompanyInfoByCodeHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetMultiCompanyInfoByCodeRequest struct {
+}
+
+func (s GetMultiCompanyInfoByCodeRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMultiCompanyInfoByCodeRequest) GoString() string {
+	return s.String()
 }
 
 type GetMultiCompanyInfoByCodeResponseBody struct {
@@ -5899,6 +5943,17 @@ func (s *GetYongYouOrgRelationHeaders) SetCommonHeaders(v map[string]*string) *G
 func (s *GetYongYouOrgRelationHeaders) SetXAcsDingtalkAccessToken(v string) *GetYongYouOrgRelationHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetYongYouOrgRelationRequest struct {
+}
+
+func (s GetYongYouOrgRelationRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetYongYouOrgRelationRequest) GoString() string {
+	return s.String()
 }
 
 type GetYongYouOrgRelationResponseBody struct {
@@ -7309,6 +7364,17 @@ func (s *QueryFinanceCompanyInfoHeaders) SetXAcsDingtalkAccessToken(v string) *Q
 	return s
 }
 
+type QueryFinanceCompanyInfoRequest struct {
+}
+
+func (s QueryFinanceCompanyInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryFinanceCompanyInfoRequest) GoString() string {
+	return s.String()
+}
+
 type QueryFinanceCompanyInfoResponseBody struct {
 	CompanyName *string `json:"companyName,omitempty" xml:"companyName,omitempty"`
 	TaxNature   *string `json:"taxNature,omitempty" xml:"taxNature,omitempty"`
@@ -7388,6 +7454,17 @@ func (s *QueryInvoiceRelationCountHeaders) SetCommonHeaders(v map[string]*string
 func (s *QueryInvoiceRelationCountHeaders) SetXAcsDingtalkAccessToken(v string) *QueryInvoiceRelationCountHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryInvoiceRelationCountRequest struct {
+}
+
+func (s QueryInvoiceRelationCountRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryInvoiceRelationCountRequest) GoString() string {
+	return s.String()
 }
 
 type QueryInvoiceRelationCountResponseBody struct {
@@ -17743,6 +17820,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -18710,12 +18788,18 @@ func (client *Client) DeleteReceipt(request *DeleteReceiptRequest) (_result *Del
 //
 // 获取可以查看账本的用户列表
 //
+// @param request - GetBookkeepingUserListRequest
+//
 // @param headers - GetBookkeepingUserListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetBookkeepingUserListResponse
-func (client *Client) GetBookkeepingUserListWithOptions(headers *GetBookkeepingUserListHeaders, runtime *util.RuntimeOptions) (_result *GetBookkeepingUserListResponse, _err error) {
+func (client *Client) GetBookkeepingUserListWithOptions(request *GetBookkeepingUserListRequest, headers *GetBookkeepingUserListHeaders, runtime *util.RuntimeOptions) (_result *GetBookkeepingUserListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -18752,12 +18836,14 @@ func (client *Client) GetBookkeepingUserListWithOptions(headers *GetBookkeepingU
 //
 // 获取可以查看账本的用户列表
 //
+// @param request - GetBookkeepingUserListRequest
+//
 // @return GetBookkeepingUserListResponse
-func (client *Client) GetBookkeepingUserList() (_result *GetBookkeepingUserListResponse, _err error) {
+func (client *Client) GetBookkeepingUserList(request *GetBookkeepingUserListRequest) (_result *GetBookkeepingUserListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetBookkeepingUserListHeaders{}
 	_result = &GetBookkeepingUserListResponse{}
-	_body, _err := client.GetBookkeepingUserListWithOptions(headers, runtime)
+	_body, _err := client.GetBookkeepingUserListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18988,12 +19074,18 @@ func (client *Client) GetFinanceAccount(request *GetFinanceAccountRequest) (_res
 //
 // 获取智能财务套件模版信息
 //
+// @param request - GetFormTemplateInfoRequest
+//
 // @param headers - GetFormTemplateInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetFormTemplateInfoResponse
-func (client *Client) GetFormTemplateInfoWithOptions(headers *GetFormTemplateInfoHeaders, runtime *util.RuntimeOptions) (_result *GetFormTemplateInfoResponse, _err error) {
+func (client *Client) GetFormTemplateInfoWithOptions(request *GetFormTemplateInfoRequest, headers *GetFormTemplateInfoHeaders, runtime *util.RuntimeOptions) (_result *GetFormTemplateInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19030,12 +19122,14 @@ func (client *Client) GetFormTemplateInfoWithOptions(headers *GetFormTemplateInf
 //
 // 获取智能财务套件模版信息
 //
+// @param request - GetFormTemplateInfoRequest
+//
 // @return GetFormTemplateInfoResponse
-func (client *Client) GetFormTemplateInfo() (_result *GetFormTemplateInfoResponse, _err error) {
+func (client *Client) GetFormTemplateInfo(request *GetFormTemplateInfoRequest) (_result *GetFormTemplateInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetFormTemplateInfoHeaders{}
 	_result = &GetFormTemplateInfoResponse{}
-	_body, _err := client.GetFormTemplateInfoWithOptions(headers, runtime)
+	_body, _err := client.GetFormTemplateInfoWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19126,12 +19220,18 @@ func (client *Client) GetInvoiceByPage(request *GetInvoiceByPageRequest) (_resul
 //
 // 用来给isv提供是否使用智能账本的判断接口
 //
+// @param request - GetIsNewVersionRequest
+//
 // @param headers - GetIsNewVersionHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetIsNewVersionResponse
-func (client *Client) GetIsNewVersionWithOptions(headers *GetIsNewVersionHeaders, runtime *util.RuntimeOptions) (_result *GetIsNewVersionResponse, _err error) {
+func (client *Client) GetIsNewVersionWithOptions(request *GetIsNewVersionRequest, headers *GetIsNewVersionHeaders, runtime *util.RuntimeOptions) (_result *GetIsNewVersionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19168,12 +19268,14 @@ func (client *Client) GetIsNewVersionWithOptions(headers *GetIsNewVersionHeaders
 //
 // 用来给isv提供是否使用智能账本的判断接口
 //
+// @param request - GetIsNewVersionRequest
+//
 // @return GetIsNewVersionResponse
-func (client *Client) GetIsNewVersion() (_result *GetIsNewVersionResponse, _err error) {
+func (client *Client) GetIsNewVersion(request *GetIsNewVersionRequest) (_result *GetIsNewVersionResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetIsNewVersionHeaders{}
 	_result = &GetIsNewVersionResponse{}
-	_body, _err := client.GetIsNewVersionWithOptions(headers, runtime)
+	_body, _err := client.GetIsNewVersionWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19185,12 +19287,18 @@ func (client *Client) GetIsNewVersion() (_result *GetIsNewVersionResponse, _err 
 //
 // 根据comanyCode查询钉钉智能财务多主体信息
 //
+// @param request - GetMultiCompanyInfoByCodeRequest
+//
 // @param headers - GetMultiCompanyInfoByCodeHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetMultiCompanyInfoByCodeResponse
-func (client *Client) GetMultiCompanyInfoByCodeWithOptions(companyCode *string, headers *GetMultiCompanyInfoByCodeHeaders, runtime *util.RuntimeOptions) (_result *GetMultiCompanyInfoByCodeResponse, _err error) {
+func (client *Client) GetMultiCompanyInfoByCodeWithOptions(companyCode *string, request *GetMultiCompanyInfoByCodeRequest, headers *GetMultiCompanyInfoByCodeHeaders, runtime *util.RuntimeOptions) (_result *GetMultiCompanyInfoByCodeResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19227,12 +19335,14 @@ func (client *Client) GetMultiCompanyInfoByCodeWithOptions(companyCode *string, 
 //
 // 根据comanyCode查询钉钉智能财务多主体信息
 //
+// @param request - GetMultiCompanyInfoByCodeRequest
+//
 // @return GetMultiCompanyInfoByCodeResponse
-func (client *Client) GetMultiCompanyInfoByCode(companyCode *string) (_result *GetMultiCompanyInfoByCodeResponse, _err error) {
+func (client *Client) GetMultiCompanyInfoByCode(companyCode *string, request *GetMultiCompanyInfoByCodeRequest) (_result *GetMultiCompanyInfoByCodeResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetMultiCompanyInfoByCodeHeaders{}
 	_result = &GetMultiCompanyInfoByCodeResponse{}
-	_body, _err := client.GetMultiCompanyInfoByCodeWithOptions(companyCode, headers, runtime)
+	_body, _err := client.GetMultiCompanyInfoByCodeWithOptions(companyCode, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19613,12 +19723,18 @@ func (client *Client) GetYongYouOpenApiToken(request *GetYongYouOpenApiTokenRequ
 //
 // 查询钉钉组织绑定的畅捷通组织
 //
+// @param request - GetYongYouOrgRelationRequest
+//
 // @param headers - GetYongYouOrgRelationHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetYongYouOrgRelationResponse
-func (client *Client) GetYongYouOrgRelationWithOptions(headers *GetYongYouOrgRelationHeaders, runtime *util.RuntimeOptions) (_result *GetYongYouOrgRelationResponse, _err error) {
+func (client *Client) GetYongYouOrgRelationWithOptions(request *GetYongYouOrgRelationRequest, headers *GetYongYouOrgRelationHeaders, runtime *util.RuntimeOptions) (_result *GetYongYouOrgRelationResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -19655,12 +19771,14 @@ func (client *Client) GetYongYouOrgRelationWithOptions(headers *GetYongYouOrgRel
 //
 // 查询钉钉组织绑定的畅捷通组织
 //
+// @param request - GetYongYouOrgRelationRequest
+//
 // @return GetYongYouOrgRelationResponse
-func (client *Client) GetYongYouOrgRelation() (_result *GetYongYouOrgRelationResponse, _err error) {
+func (client *Client) GetYongYouOrgRelation(request *GetYongYouOrgRelationRequest) (_result *GetYongYouOrgRelationResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetYongYouOrgRelationHeaders{}
 	_result = &GetYongYouOrgRelationResponse{}
-	_body, _err := client.GetYongYouOrgRelationWithOptions(headers, runtime)
+	_body, _err := client.GetYongYouOrgRelationWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20304,12 +20422,18 @@ func (client *Client) QueryEnterpriseAccountByPage(request *QueryEnterpriseAccou
 //
 // 查询智能财务配置的企业信息
 //
+// @param request - QueryFinanceCompanyInfoRequest
+//
 // @param headers - QueryFinanceCompanyInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryFinanceCompanyInfoResponse
-func (client *Client) QueryFinanceCompanyInfoWithOptions(headers *QueryFinanceCompanyInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryFinanceCompanyInfoResponse, _err error) {
+func (client *Client) QueryFinanceCompanyInfoWithOptions(request *QueryFinanceCompanyInfoRequest, headers *QueryFinanceCompanyInfoHeaders, runtime *util.RuntimeOptions) (_result *QueryFinanceCompanyInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -20346,12 +20470,14 @@ func (client *Client) QueryFinanceCompanyInfoWithOptions(headers *QueryFinanceCo
 //
 // 查询智能财务配置的企业信息
 //
+// @param request - QueryFinanceCompanyInfoRequest
+//
 // @return QueryFinanceCompanyInfoResponse
-func (client *Client) QueryFinanceCompanyInfo() (_result *QueryFinanceCompanyInfoResponse, _err error) {
+func (client *Client) QueryFinanceCompanyInfo(request *QueryFinanceCompanyInfoRequest) (_result *QueryFinanceCompanyInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryFinanceCompanyInfoHeaders{}
 	_result = &QueryFinanceCompanyInfoResponse{}
-	_body, _err := client.QueryFinanceCompanyInfoWithOptions(headers, runtime)
+	_body, _err := client.QueryFinanceCompanyInfoWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20363,12 +20489,18 @@ func (client *Client) QueryFinanceCompanyInfo() (_result *QueryFinanceCompanyInf
 //
 // 查询开票申请单的提单数量
 //
+// @param request - QueryInvoiceRelationCountRequest
+//
 // @param headers - QueryInvoiceRelationCountHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryInvoiceRelationCountResponse
-func (client *Client) QueryInvoiceRelationCountWithOptions(headers *QueryInvoiceRelationCountHeaders, runtime *util.RuntimeOptions) (_result *QueryInvoiceRelationCountResponse, _err error) {
+func (client *Client) QueryInvoiceRelationCountWithOptions(request *QueryInvoiceRelationCountRequest, headers *QueryInvoiceRelationCountHeaders, runtime *util.RuntimeOptions) (_result *QueryInvoiceRelationCountResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -20405,12 +20537,14 @@ func (client *Client) QueryInvoiceRelationCountWithOptions(headers *QueryInvoice
 //
 // 查询开票申请单的提单数量
 //
+// @param request - QueryInvoiceRelationCountRequest
+//
 // @return QueryInvoiceRelationCountResponse
-func (client *Client) QueryInvoiceRelationCount() (_result *QueryInvoiceRelationCountResponse, _err error) {
+func (client *Client) QueryInvoiceRelationCount(request *QueryInvoiceRelationCountRequest) (_result *QueryInvoiceRelationCountResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryInvoiceRelationCountHeaders{}
 	_result = &QueryInvoiceRelationCountResponse{}
-	_body, _err := client.QueryInvoiceRelationCountWithOptions(headers, runtime)
+	_body, _err := client.QueryInvoiceRelationCountWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

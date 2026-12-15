@@ -7894,6 +7894,17 @@ func (s *ListUserTeamsHeaders) SetXAcsDingtalkAccessToken(v string) *ListUserTea
 	return s
 }
 
+type ListUserTeamsRequest struct {
+}
+
+func (s ListUserTeamsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListUserTeamsRequest) GoString() string {
+	return s.String()
+}
+
 type ListUserTeamsResponseBody struct {
 	Teams []*ListUserTeamsResponseBodyTeams `json:"teams,omitempty" xml:"teams,omitempty" type:"Repeated"`
 }
@@ -14294,6 +14305,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -18361,12 +18373,18 @@ func (client *Client) ListTicketOperateRecord(request *ListTicketOperateRecordRe
 //
 // 查询用户所在团队
 //
+// @param request - ListUserTeamsRequest
+//
 // @param headers - ListUserTeamsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListUserTeamsResponse
-func (client *Client) ListUserTeamsWithOptions(userId *string, headers *ListUserTeamsHeaders, runtime *util.RuntimeOptions) (_result *ListUserTeamsResponse, _err error) {
+func (client *Client) ListUserTeamsWithOptions(userId *string, request *ListUserTeamsRequest, headers *ListUserTeamsHeaders, runtime *util.RuntimeOptions) (_result *ListUserTeamsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -18403,12 +18421,14 @@ func (client *Client) ListUserTeamsWithOptions(userId *string, headers *ListUser
 //
 // 查询用户所在团队
 //
+// @param request - ListUserTeamsRequest
+//
 // @return ListUserTeamsResponse
-func (client *Client) ListUserTeams(userId *string) (_result *ListUserTeamsResponse, _err error) {
+func (client *Client) ListUserTeams(userId *string, request *ListUserTeamsRequest) (_result *ListUserTeamsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListUserTeamsHeaders{}
 	_result = &ListUserTeamsResponse{}
-	_body, _err := client.ListUserTeamsWithOptions(userId, headers, runtime)
+	_body, _err := client.ListUserTeamsWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

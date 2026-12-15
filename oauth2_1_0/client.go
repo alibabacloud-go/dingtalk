@@ -32,6 +32,17 @@ func (s *CreateJsapiTicketHeaders) SetXAcsDingtalkAccessToken(v string) *CreateJ
 	return s
 }
 
+type CreateJsapiTicketRequest struct {
+}
+
+func (s CreateJsapiTicketRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateJsapiTicketRequest) GoString() string {
+	return s.String()
+}
+
 type CreateJsapiTicketResponseBody struct {
 	ExpireIn    *int64  `json:"expireIn,omitempty" xml:"expireIn,omitempty"`
 	JsapiTicket *string `json:"jsapiTicket,omitempty" xml:"jsapiTicket,omitempty"`
@@ -575,6 +586,17 @@ func (s *GetPersonalAuthRuleHeaders) SetCommonHeaders(v map[string]*string) *Get
 func (s *GetPersonalAuthRuleHeaders) SetXAcsDingtalkAccessToken(v string) *GetPersonalAuthRuleHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetPersonalAuthRuleRequest struct {
+}
+
+func (s GetPersonalAuthRuleRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetPersonalAuthRuleRequest) GoString() string {
+	return s.String()
 }
 
 type GetPersonalAuthRuleResponseBody struct {
@@ -1266,13 +1288,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -1285,12 +1307,18 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 //
 // 生成jsapi ticket
 //
+// @param request - CreateJsapiTicketRequest
+//
 // @param headers - CreateJsapiTicketHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateJsapiTicketResponse
-func (client *Client) CreateJsapiTicketWithOptions(headers *CreateJsapiTicketHeaders, runtime *util.RuntimeOptions) (_result *CreateJsapiTicketResponse, _err error) {
+func (client *Client) CreateJsapiTicketWithOptions(request *CreateJsapiTicketRequest, headers *CreateJsapiTicketHeaders, runtime *util.RuntimeOptions) (_result *CreateJsapiTicketResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1327,12 +1355,14 @@ func (client *Client) CreateJsapiTicketWithOptions(headers *CreateJsapiTicketHea
 //
 // 生成jsapi ticket
 //
+// @param request - CreateJsapiTicketRequest
+//
 // @return CreateJsapiTicketResponse
-func (client *Client) CreateJsapiTicket() (_result *CreateJsapiTicketResponse, _err error) {
+func (client *Client) CreateJsapiTicket(request *CreateJsapiTicketRequest) (_result *CreateJsapiTicketResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &CreateJsapiTicketHeaders{}
 	_result = &CreateJsapiTicketResponse{}
-	_body, _err := client.CreateJsapiTicketWithOptions(headers, runtime)
+	_body, _err := client.CreateJsapiTicketWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1561,12 +1591,18 @@ func (client *Client) GetCorpAccessToken(request *GetCorpAccessTokenRequest) (_r
 //
 // 查询个人授权记录
 //
+// @param request - GetPersonalAuthRuleRequest
+//
 // @param headers - GetPersonalAuthRuleHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetPersonalAuthRuleResponse
-func (client *Client) GetPersonalAuthRuleWithOptions(headers *GetPersonalAuthRuleHeaders, runtime *util.RuntimeOptions) (_result *GetPersonalAuthRuleResponse, _err error) {
+func (client *Client) GetPersonalAuthRuleWithOptions(request *GetPersonalAuthRuleRequest, headers *GetPersonalAuthRuleHeaders, runtime *util.RuntimeOptions) (_result *GetPersonalAuthRuleResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1603,12 +1639,14 @@ func (client *Client) GetPersonalAuthRuleWithOptions(headers *GetPersonalAuthRul
 //
 // 查询个人授权记录
 //
+// @param request - GetPersonalAuthRuleRequest
+//
 // @return GetPersonalAuthRuleResponse
-func (client *Client) GetPersonalAuthRule() (_result *GetPersonalAuthRuleResponse, _err error) {
+func (client *Client) GetPersonalAuthRule(request *GetPersonalAuthRuleRequest) (_result *GetPersonalAuthRuleResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetPersonalAuthRuleHeaders{}
 	_result = &GetPersonalAuthRuleResponse{}
-	_body, _err := client.GetPersonalAuthRuleWithOptions(headers, runtime)
+	_body, _err := client.GetPersonalAuthRuleWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

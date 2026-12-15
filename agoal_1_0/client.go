@@ -2586,6 +2586,17 @@ func (s *AgoalFiscalYearschemeListHeaders) SetXAcsDingtalkAccessToken(v string) 
 	return s
 }
 
+type AgoalFiscalYearschemeListRequest struct {
+}
+
+func (s AgoalFiscalYearschemeListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AgoalFiscalYearschemeListRequest) GoString() string {
+	return s.String()
+}
+
 type AgoalFiscalYearschemeListResponseBody struct {
 	Content []*OpenFiscalYearSchemeDTO `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 	Success *bool                      `json:"success,omitempty" xml:"success,omitempty"`
@@ -3735,6 +3746,17 @@ func (s *AgoalOrgObjectiveRuleListHeaders) SetXAcsDingtalkAccessToken(v string) 
 	return s
 }
 
+type AgoalOrgObjectiveRuleListRequest struct {
+}
+
+func (s AgoalOrgObjectiveRuleListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AgoalOrgObjectiveRuleListRequest) GoString() string {
+	return s.String()
+}
+
 type AgoalOrgObjectiveRuleListResponseBody struct {
 	// This parameter is required.
 	Content []*OpenOrgObjectiveRuleDTO `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
@@ -4599,6 +4621,17 @@ func (s *AgoalUserAdminListHeaders) SetXAcsDingtalkAccessToken(v string) *AgoalU
 	return s
 }
 
+type AgoalUserAdminListRequest struct {
+}
+
+func (s AgoalUserAdminListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AgoalUserAdminListRequest) GoString() string {
+	return s.String()
+}
+
 type AgoalUserAdminListResponseBody struct {
 	// This parameter is required.
 	Content []*OpenUserAdminDTO `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
@@ -5309,6 +5342,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -5716,12 +5750,18 @@ func (client *Client) AgoalFieldUpdate(request *AgoalFieldUpdateRequest) (_resul
 //
 // agoal财年方案列表
 //
+// @param request - AgoalFiscalYearschemeListRequest
+//
 // @param headers - AgoalFiscalYearschemeListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AgoalFiscalYearschemeListResponse
-func (client *Client) AgoalFiscalYearschemeListWithOptions(headers *AgoalFiscalYearschemeListHeaders, runtime *util.RuntimeOptions) (_result *AgoalFiscalYearschemeListResponse, _err error) {
+func (client *Client) AgoalFiscalYearschemeListWithOptions(request *AgoalFiscalYearschemeListRequest, headers *AgoalFiscalYearschemeListHeaders, runtime *util.RuntimeOptions) (_result *AgoalFiscalYearschemeListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5758,12 +5798,14 @@ func (client *Client) AgoalFiscalYearschemeListWithOptions(headers *AgoalFiscalY
 //
 // agoal财年方案列表
 //
+// @param request - AgoalFiscalYearschemeListRequest
+//
 // @return AgoalFiscalYearschemeListResponse
-func (client *Client) AgoalFiscalYearschemeList() (_result *AgoalFiscalYearschemeListResponse, _err error) {
+func (client *Client) AgoalFiscalYearschemeList(request *AgoalFiscalYearschemeListRequest) (_result *AgoalFiscalYearschemeListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &AgoalFiscalYearschemeListHeaders{}
 	_result = &AgoalFiscalYearschemeListResponse{}
-	_body, _err := client.AgoalFiscalYearschemeListWithOptions(headers, runtime)
+	_body, _err := client.AgoalFiscalYearschemeListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6401,12 +6443,18 @@ func (client *Client) AgoalOrgObjectiveQuery(request *AgoalOrgObjectiveQueryRequ
 //
 // 获取Agoal目标规则列表
 //
+// @param request - AgoalOrgObjectiveRuleListRequest
+//
 // @param headers - AgoalOrgObjectiveRuleListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AgoalOrgObjectiveRuleListResponse
-func (client *Client) AgoalOrgObjectiveRuleListWithOptions(headers *AgoalOrgObjectiveRuleListHeaders, runtime *util.RuntimeOptions) (_result *AgoalOrgObjectiveRuleListResponse, _err error) {
+func (client *Client) AgoalOrgObjectiveRuleListWithOptions(request *AgoalOrgObjectiveRuleListRequest, headers *AgoalOrgObjectiveRuleListHeaders, runtime *util.RuntimeOptions) (_result *AgoalOrgObjectiveRuleListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -6443,12 +6491,14 @@ func (client *Client) AgoalOrgObjectiveRuleListWithOptions(headers *AgoalOrgObje
 //
 // 获取Agoal目标规则列表
 //
+// @param request - AgoalOrgObjectiveRuleListRequest
+//
 // @return AgoalOrgObjectiveRuleListResponse
-func (client *Client) AgoalOrgObjectiveRuleList() (_result *AgoalOrgObjectiveRuleListResponse, _err error) {
+func (client *Client) AgoalOrgObjectiveRuleList(request *AgoalOrgObjectiveRuleListRequest) (_result *AgoalOrgObjectiveRuleListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &AgoalOrgObjectiveRuleListHeaders{}
 	_result = &AgoalOrgObjectiveRuleListResponse{}
-	_body, _err := client.AgoalOrgObjectiveRuleListWithOptions(headers, runtime)
+	_body, _err := client.AgoalOrgObjectiveRuleListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6926,12 +6976,18 @@ func (client *Client) AgoalSendMessage(request *AgoalSendMessageRequest) (_resul
 //
 // 获取Agoal管理员列表
 //
+// @param request - AgoalUserAdminListRequest
+//
 // @param headers - AgoalUserAdminListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AgoalUserAdminListResponse
-func (client *Client) AgoalUserAdminListWithOptions(headers *AgoalUserAdminListHeaders, runtime *util.RuntimeOptions) (_result *AgoalUserAdminListResponse, _err error) {
+func (client *Client) AgoalUserAdminListWithOptions(request *AgoalUserAdminListRequest, headers *AgoalUserAdminListHeaders, runtime *util.RuntimeOptions) (_result *AgoalUserAdminListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -6968,12 +7024,14 @@ func (client *Client) AgoalUserAdminListWithOptions(headers *AgoalUserAdminListH
 //
 // 获取Agoal管理员列表
 //
+// @param request - AgoalUserAdminListRequest
+//
 // @return AgoalUserAdminListResponse
-func (client *Client) AgoalUserAdminList() (_result *AgoalUserAdminListResponse, _err error) {
+func (client *Client) AgoalUserAdminList(request *AgoalUserAdminListRequest) (_result *AgoalUserAdminListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &AgoalUserAdminListHeaders{}
 	_result = &AgoalUserAdminListResponse{}
-	_body, _err := client.AgoalUserAdminListWithOptions(headers, runtime)
+	_body, _err := client.AgoalUserAdminListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

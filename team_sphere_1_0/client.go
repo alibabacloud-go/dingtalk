@@ -1437,6 +1437,17 @@ func (s *GetFootprintProjectHeaders) SetXAcsDingtalkAccessToken(v string) *GetFo
 	return s
 }
 
+type GetFootprintProjectRequest struct {
+}
+
+func (s GetFootprintProjectRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetFootprintProjectRequest) GoString() string {
+	return s.String()
+}
+
 type GetFootprintProjectResponseBody struct {
 	Result []*GetFootprintProjectResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 }
@@ -1605,6 +1616,17 @@ func (s *GetFootprintTaskHeaders) SetCommonHeaders(v map[string]*string) *GetFoo
 func (s *GetFootprintTaskHeaders) SetXAcsDingtalkAccessToken(v string) *GetFootprintTaskHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetFootprintTaskRequest struct {
+}
+
+func (s GetFootprintTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetFootprintTaskRequest) GoString() string {
+	return s.String()
 }
 
 type GetFootprintTaskResponseBody struct {
@@ -2714,6 +2736,17 @@ func (s *GetThingOrgIdByDingOrgIdHeaders) SetXAcsDingtalkAccessToken(v string) *
 	return s
 }
 
+type GetThingOrgIdByDingOrgIdRequest struct {
+}
+
+func (s GetThingOrgIdByDingOrgIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThingOrgIdByDingOrgIdRequest) GoString() string {
+	return s.String()
+}
+
 type GetThingOrgIdByDingOrgIdResponseBody struct {
 	// This parameter is required.
 	Result *GetThingOrgIdByDingOrgIdResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
@@ -2929,6 +2962,17 @@ func (s *ListAllTaskViewHeaders) SetCommonHeaders(v map[string]*string) *ListAll
 func (s *ListAllTaskViewHeaders) SetXAcsDingtalkAccessToken(v string) *ListAllTaskViewHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListAllTaskViewRequest struct {
+}
+
+func (s ListAllTaskViewRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAllTaskViewRequest) GoString() string {
+	return s.String()
 }
 
 type ListAllTaskViewResponseBody struct {
@@ -6156,6 +6200,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -6678,12 +6723,18 @@ func (client *Client) DeleteProjectMembersV3(userId *string, projectId *string, 
 //
 // 获取最近访问的项目
 //
+// @param request - GetFootprintProjectRequest
+//
 // @param headers - GetFootprintProjectHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetFootprintProjectResponse
-func (client *Client) GetFootprintProjectWithOptions(userId *string, headers *GetFootprintProjectHeaders, runtime *util.RuntimeOptions) (_result *GetFootprintProjectResponse, _err error) {
+func (client *Client) GetFootprintProjectWithOptions(userId *string, request *GetFootprintProjectRequest, headers *GetFootprintProjectHeaders, runtime *util.RuntimeOptions) (_result *GetFootprintProjectResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -6720,12 +6771,14 @@ func (client *Client) GetFootprintProjectWithOptions(userId *string, headers *Ge
 //
 // 获取最近访问的项目
 //
+// @param request - GetFootprintProjectRequest
+//
 // @return GetFootprintProjectResponse
-func (client *Client) GetFootprintProject(userId *string) (_result *GetFootprintProjectResponse, _err error) {
+func (client *Client) GetFootprintProject(userId *string, request *GetFootprintProjectRequest) (_result *GetFootprintProjectResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetFootprintProjectHeaders{}
 	_result = &GetFootprintProjectResponse{}
-	_body, _err := client.GetFootprintProjectWithOptions(userId, headers, runtime)
+	_body, _err := client.GetFootprintProjectWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6737,12 +6790,18 @@ func (client *Client) GetFootprintProject(userId *string) (_result *GetFootprint
 //
 // 获取最近访问的任务
 //
+// @param request - GetFootprintTaskRequest
+//
 // @param headers - GetFootprintTaskHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetFootprintTaskResponse
-func (client *Client) GetFootprintTaskWithOptions(userId *string, headers *GetFootprintTaskHeaders, runtime *util.RuntimeOptions) (_result *GetFootprintTaskResponse, _err error) {
+func (client *Client) GetFootprintTaskWithOptions(userId *string, request *GetFootprintTaskRequest, headers *GetFootprintTaskHeaders, runtime *util.RuntimeOptions) (_result *GetFootprintTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -6779,12 +6838,14 @@ func (client *Client) GetFootprintTaskWithOptions(userId *string, headers *GetFo
 //
 // 获取最近访问的任务
 //
+// @param request - GetFootprintTaskRequest
+//
 // @return GetFootprintTaskResponse
-func (client *Client) GetFootprintTask(userId *string) (_result *GetFootprintTaskResponse, _err error) {
+func (client *Client) GetFootprintTask(userId *string, request *GetFootprintTaskRequest) (_result *GetFootprintTaskResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetFootprintTaskHeaders{}
 	_result = &GetFootprintTaskResponse{}
-	_body, _err := client.GetFootprintTaskWithOptions(userId, headers, runtime)
+	_body, _err := client.GetFootprintTaskWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7197,12 +7258,18 @@ func (client *Client) GetTbUserIdByDingUserId(request *GetTbUserIdByDingUserIdRe
 //
 // 获取快办企业ID
 //
+// @param request - GetThingOrgIdByDingOrgIdRequest
+//
 // @param headers - GetThingOrgIdByDingOrgIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetThingOrgIdByDingOrgIdResponse
-func (client *Client) GetThingOrgIdByDingOrgIdWithOptions(headers *GetThingOrgIdByDingOrgIdHeaders, runtime *util.RuntimeOptions) (_result *GetThingOrgIdByDingOrgIdResponse, _err error) {
+func (client *Client) GetThingOrgIdByDingOrgIdWithOptions(request *GetThingOrgIdByDingOrgIdRequest, headers *GetThingOrgIdByDingOrgIdHeaders, runtime *util.RuntimeOptions) (_result *GetThingOrgIdByDingOrgIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -7239,12 +7306,14 @@ func (client *Client) GetThingOrgIdByDingOrgIdWithOptions(headers *GetThingOrgId
 //
 // 获取快办企业ID
 //
+// @param request - GetThingOrgIdByDingOrgIdRequest
+//
 // @return GetThingOrgIdByDingOrgIdResponse
-func (client *Client) GetThingOrgIdByDingOrgId() (_result *GetThingOrgIdByDingOrgIdResponse, _err error) {
+func (client *Client) GetThingOrgIdByDingOrgId(request *GetThingOrgIdByDingOrgIdRequest) (_result *GetThingOrgIdByDingOrgIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetThingOrgIdByDingOrgIdHeaders{}
 	_result = &GetThingOrgIdByDingOrgIdResponse{}
-	_body, _err := client.GetThingOrgIdByDingOrgIdWithOptions(headers, runtime)
+	_body, _err := client.GetThingOrgIdByDingOrgIdWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7345,12 +7414,18 @@ func (client *Client) GetUserJoinedProjectsV3(userId *string, request *GetUserJo
 //
 // 获取全部任务
 //
+// @param request - ListAllTaskViewRequest
+//
 // @param headers - ListAllTaskViewHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAllTaskViewResponse
-func (client *Client) ListAllTaskViewWithOptions(userId *string, headers *ListAllTaskViewHeaders, runtime *util.RuntimeOptions) (_result *ListAllTaskViewResponse, _err error) {
+func (client *Client) ListAllTaskViewWithOptions(userId *string, request *ListAllTaskViewRequest, headers *ListAllTaskViewHeaders, runtime *util.RuntimeOptions) (_result *ListAllTaskViewResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -7387,12 +7462,14 @@ func (client *Client) ListAllTaskViewWithOptions(userId *string, headers *ListAl
 //
 // 获取全部任务
 //
+// @param request - ListAllTaskViewRequest
+//
 // @return ListAllTaskViewResponse
-func (client *Client) ListAllTaskView(userId *string) (_result *ListAllTaskViewResponse, _err error) {
+func (client *Client) ListAllTaskView(userId *string, request *ListAllTaskViewRequest) (_result *ListAllTaskViewResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListAllTaskViewHeaders{}
 	_result = &ListAllTaskViewResponse{}
-	_body, _err := client.ListAllTaskViewWithOptions(userId, headers, runtime)
+	_body, _err := client.ListAllTaskViewWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

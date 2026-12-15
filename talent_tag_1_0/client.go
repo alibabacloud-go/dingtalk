@@ -1160,6 +1160,17 @@ func (s *TalentV2QueryPersonalityTagHeaders) SetXAcsDingtalkAccessToken(v string
 	return s
 }
 
+type TalentV2QueryPersonalityTagRequest struct {
+}
+
+func (s TalentV2QueryPersonalityTagRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s TalentV2QueryPersonalityTagRequest) GoString() string {
+	return s.String()
+}
+
 type TalentV2QueryPersonalityTagResponseBody struct {
 	Result *TalentV2QueryPersonalityTagResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
 }
@@ -1588,6 +1599,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -2327,12 +2339,18 @@ func (client *Client) TalentV2QueryObjectiveTag(request *TalentV2QueryObjectiveT
 //
 // 人才标签：查询企业个性标签
 //
+// @param request - TalentV2QueryPersonalityTagRequest
+//
 // @param headers - TalentV2QueryPersonalityTagHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return TalentV2QueryPersonalityTagResponse
-func (client *Client) TalentV2QueryPersonalityTagWithOptions(headers *TalentV2QueryPersonalityTagHeaders, runtime *util.RuntimeOptions) (_result *TalentV2QueryPersonalityTagResponse, _err error) {
+func (client *Client) TalentV2QueryPersonalityTagWithOptions(request *TalentV2QueryPersonalityTagRequest, headers *TalentV2QueryPersonalityTagHeaders, runtime *util.RuntimeOptions) (_result *TalentV2QueryPersonalityTagResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -2369,12 +2387,14 @@ func (client *Client) TalentV2QueryPersonalityTagWithOptions(headers *TalentV2Qu
 //
 // 人才标签：查询企业个性标签
 //
+// @param request - TalentV2QueryPersonalityTagRequest
+//
 // @return TalentV2QueryPersonalityTagResponse
-func (client *Client) TalentV2QueryPersonalityTag() (_result *TalentV2QueryPersonalityTagResponse, _err error) {
+func (client *Client) TalentV2QueryPersonalityTag(request *TalentV2QueryPersonalityTagRequest) (_result *TalentV2QueryPersonalityTagResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &TalentV2QueryPersonalityTagHeaders{}
 	_result = &TalentV2QueryPersonalityTagResponse{}
-	_body, _err := client.TalentV2QueryPersonalityTagWithOptions(headers, runtime)
+	_body, _err := client.TalentV2QueryPersonalityTagWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

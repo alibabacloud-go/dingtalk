@@ -2332,6 +2332,17 @@ func (s *GetPeriodListHeaders) SetXAcsDingtalkAccessToken(v string) *GetPeriodLi
 	return s
 }
 
+type GetPeriodListRequest struct {
+}
+
+func (s GetPeriodListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetPeriodListRequest) GoString() string {
+	return s.String()
+}
+
 type GetPeriodListResponseBody struct {
 	Data    *GetPeriodListResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	Success *bool                          `json:"success,omitempty" xml:"success,omitempty"`
@@ -4643,6 +4654,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -5428,12 +5440,18 @@ func (client *Client) DeletePermission(request *DeletePermissionRequest) (_resul
 //
 // 获取周期列表
 //
+// @param request - GetPeriodListRequest
+//
 // @param headers - GetPeriodListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetPeriodListResponse
-func (client *Client) GetPeriodListWithOptions(headers *GetPeriodListHeaders, runtime *util.RuntimeOptions) (_result *GetPeriodListResponse, _err error) {
+func (client *Client) GetPeriodListWithOptions(request *GetPeriodListRequest, headers *GetPeriodListHeaders, runtime *util.RuntimeOptions) (_result *GetPeriodListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5470,12 +5488,14 @@ func (client *Client) GetPeriodListWithOptions(headers *GetPeriodListHeaders, ru
 //
 // 获取周期列表
 //
+// @param request - GetPeriodListRequest
+//
 // @return GetPeriodListResponse
-func (client *Client) GetPeriodList() (_result *GetPeriodListResponse, _err error) {
+func (client *Client) GetPeriodList(request *GetPeriodListRequest) (_result *GetPeriodListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetPeriodListHeaders{}
 	_result = &GetPeriodListResponse{}
-	_body, _err := client.GetPeriodListWithOptions(headers, runtime)
+	_body, _err := client.GetPeriodListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -846,8 +846,9 @@ type CreateKanjianTaskRequest struct {
 	// example:
 	//
 	// summarize issues
-	ReportContent *string                             `json:"reportContent,omitempty" xml:"reportContent,omitempty"`
-	SubTasks      []*CreateKanjianTaskRequestSubTasks `json:"subTasks,omitempty" xml:"subTasks,omitempty" type:"Repeated"`
+	ReportContent *string                                 `json:"reportContent,omitempty" xml:"reportContent,omitempty"`
+	ReportFields  []*CreateKanjianTaskRequestReportFields `json:"reportFields,omitempty" xml:"reportFields,omitempty" type:"Repeated"`
+	SubTasks      []*CreateKanjianTaskRequestSubTasks     `json:"subTasks,omitempty" xml:"subTasks,omitempty" type:"Repeated"`
 }
 
 func (s CreateKanjianTaskRequest) String() string {
@@ -888,8 +889,101 @@ func (s *CreateKanjianTaskRequest) SetReportContent(v string) *CreateKanjianTask
 	return s
 }
 
+func (s *CreateKanjianTaskRequest) SetReportFields(v []*CreateKanjianTaskRequestReportFields) *CreateKanjianTaskRequest {
+	s.ReportFields = v
+	return s
+}
+
 func (s *CreateKanjianTaskRequest) SetSubTasks(v []*CreateKanjianTaskRequestSubTasks) *CreateKanjianTaskRequest {
 	s.SubTasks = v
+	return s
+}
+
+type CreateKanjianTaskRequestReportFields struct {
+	// example:
+	//
+	// f2
+	Id *string `json:"id,omitempty" xml:"id,omitempty"`
+	// example:
+	//
+	// 迎宾情况
+	Label       *string                                        `json:"label,omitempty" xml:"label,omitempty"`
+	ListVisible *bool                                          `json:"listVisible,omitempty" xml:"listVisible,omitempty"`
+	Options     []*CreateKanjianTaskRequestReportFieldsOptions `json:"options,omitempty" xml:"options,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 是否对每位进店顾客打招呼
+	Requirement *string `json:"requirement,omitempty" xml:"requirement,omitempty"`
+	// example:
+	//
+	// single_select
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s CreateKanjianTaskRequestReportFields) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateKanjianTaskRequestReportFields) GoString() string {
+	return s.String()
+}
+
+func (s *CreateKanjianTaskRequestReportFields) SetId(v string) *CreateKanjianTaskRequestReportFields {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateKanjianTaskRequestReportFields) SetLabel(v string) *CreateKanjianTaskRequestReportFields {
+	s.Label = &v
+	return s
+}
+
+func (s *CreateKanjianTaskRequestReportFields) SetListVisible(v bool) *CreateKanjianTaskRequestReportFields {
+	s.ListVisible = &v
+	return s
+}
+
+func (s *CreateKanjianTaskRequestReportFields) SetOptions(v []*CreateKanjianTaskRequestReportFieldsOptions) *CreateKanjianTaskRequestReportFields {
+	s.Options = v
+	return s
+}
+
+func (s *CreateKanjianTaskRequestReportFields) SetRequirement(v string) *CreateKanjianTaskRequestReportFields {
+	s.Requirement = &v
+	return s
+}
+
+func (s *CreateKanjianTaskRequestReportFields) SetType(v string) *CreateKanjianTaskRequestReportFields {
+	s.Type = &v
+	return s
+}
+
+type CreateKanjianTaskRequestReportFieldsOptions struct {
+	// example:
+	//
+	// 每位顾客进店都有打招呼
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// example:
+	//
+	// 已迎宾
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s CreateKanjianTaskRequestReportFieldsOptions) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateKanjianTaskRequestReportFieldsOptions) GoString() string {
+	return s.String()
+}
+
+func (s *CreateKanjianTaskRequestReportFieldsOptions) SetDescription(v string) *CreateKanjianTaskRequestReportFieldsOptions {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateKanjianTaskRequestReportFieldsOptions) SetName(v string) *CreateKanjianTaskRequestReportFieldsOptions {
+	s.Name = &v
 	return s
 }
 
@@ -1446,6 +1540,17 @@ func (s *DeleteRecordingScheduleHeaders) SetCommonHeaders(v map[string]*string) 
 func (s *DeleteRecordingScheduleHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteRecordingScheduleHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type DeleteRecordingScheduleRequest struct {
+}
+
+func (s DeleteRecordingScheduleRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteRecordingScheduleRequest) GoString() string {
+	return s.String()
 }
 
 type DeleteRecordingScheduleResponseBody struct {
@@ -2248,6 +2353,144 @@ func (s *GetAudioFileInfoResponse) SetBody(v *GetAudioFileInfoResponseBody) *Get
 	return s
 }
 
+type GetAudioTranscriptHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetAudioTranscriptHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAudioTranscriptHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetAudioTranscriptHeaders) SetCommonHeaders(v map[string]*string) *GetAudioTranscriptHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetAudioTranscriptHeaders) SetXAcsDingtalkAccessToken(v string) *GetAudioTranscriptHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetAudioTranscriptRequest struct {
+}
+
+func (s GetAudioTranscriptRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAudioTranscriptRequest) GoString() string {
+	return s.String()
+}
+
+type GetAudioTranscriptResponseBody struct {
+	Result *GetAudioTranscriptResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+}
+
+func (s GetAudioTranscriptResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAudioTranscriptResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetAudioTranscriptResponseBody) SetResult(v *GetAudioTranscriptResponseBodyResult) *GetAudioTranscriptResponseBody {
+	s.Result = v
+	return s
+}
+
+type GetAudioTranscriptResponseBodyResult struct {
+	Sentences []*GetAudioTranscriptResponseBodyResultSentences `json:"sentences,omitempty" xml:"sentences,omitempty" type:"Repeated"`
+	Status    *string                                          `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s GetAudioTranscriptResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAudioTranscriptResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *GetAudioTranscriptResponseBodyResult) SetSentences(v []*GetAudioTranscriptResponseBodyResultSentences) *GetAudioTranscriptResponseBodyResult {
+	s.Sentences = v
+	return s
+}
+
+func (s *GetAudioTranscriptResponseBodyResult) SetStatus(v string) *GetAudioTranscriptResponseBodyResult {
+	s.Status = &v
+	return s
+}
+
+type GetAudioTranscriptResponseBodyResultSentences struct {
+	Channel   *string `json:"channel,omitempty" xml:"channel,omitempty"`
+	EndTime   *int64  `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	StartTime *int64  `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	Text      *string `json:"text,omitempty" xml:"text,omitempty"`
+}
+
+func (s GetAudioTranscriptResponseBodyResultSentences) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAudioTranscriptResponseBodyResultSentences) GoString() string {
+	return s.String()
+}
+
+func (s *GetAudioTranscriptResponseBodyResultSentences) SetChannel(v string) *GetAudioTranscriptResponseBodyResultSentences {
+	s.Channel = &v
+	return s
+}
+
+func (s *GetAudioTranscriptResponseBodyResultSentences) SetEndTime(v int64) *GetAudioTranscriptResponseBodyResultSentences {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetAudioTranscriptResponseBodyResultSentences) SetStartTime(v int64) *GetAudioTranscriptResponseBodyResultSentences {
+	s.StartTime = &v
+	return s
+}
+
+func (s *GetAudioTranscriptResponseBodyResultSentences) SetText(v string) *GetAudioTranscriptResponseBodyResultSentences {
+	s.Text = &v
+	return s
+}
+
+type GetAudioTranscriptResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetAudioTranscriptResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetAudioTranscriptResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAudioTranscriptResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetAudioTranscriptResponse) SetHeaders(v map[string]*string) *GetAudioTranscriptResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetAudioTranscriptResponse) SetStatusCode(v int32) *GetAudioTranscriptResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetAudioTranscriptResponse) SetBody(v *GetAudioTranscriptResponseBody) *GetAudioTranscriptResponse {
+	s.Body = v
+	return s
+}
+
 type GetCustomerInfoHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -2888,7 +3131,8 @@ type GetKanjianRecordResponseBodyResult struct {
 	// example:
 	//
 	// exec0001
-	ExecutionId *string `json:"executionId,omitempty" xml:"executionId,omitempty"`
+	ExecutionId *string                                     `json:"executionId,omitempty" xml:"executionId,omitempty"`
+	Fields      []*GetKanjianRecordResponseBodyResultFields `json:"fields,omitempty" xml:"fields,omitempty" type:"Repeated"`
 	// example:
 	//
 	// task0001
@@ -2972,6 +3216,11 @@ func (s *GetKanjianRecordResponseBodyResult) SetExecutionId(v string) *GetKanjia
 	return s
 }
 
+func (s *GetKanjianRecordResponseBodyResult) SetFields(v []*GetKanjianRecordResponseBodyResultFields) *GetKanjianRecordResponseBodyResult {
+	s.Fields = v
+	return s
+}
+
 func (s *GetKanjianRecordResponseBodyResult) SetMainTaskId(v string) *GetKanjianRecordResponseBodyResult {
 	s.MainTaskId = &v
 	return s
@@ -3029,6 +3278,65 @@ func (s *GetKanjianRecordResponseBodyResult) SetUploadProgress(v int64) *GetKanj
 
 func (s *GetKanjianRecordResponseBodyResult) SetVersionNo(v int64) *GetKanjianRecordResponseBodyResult {
 	s.VersionNo = &v
+	return s
+}
+
+type GetKanjianRecordResponseBodyResultFields struct {
+	// example:
+	//
+	// f1
+	Id *string `json:"id,omitempty" xml:"id,omitempty"`
+	// example:
+	//
+	// 迎宾情况
+	Label       *string `json:"label,omitempty" xml:"label,omitempty"`
+	ListVisible *bool   `json:"listVisible,omitempty" xml:"listVisible,omitempty"`
+	// example:
+	//
+	// FILLED
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// example:
+	//
+	// single_select
+	Type  *string     `json:"type,omitempty" xml:"type,omitempty"`
+	Value interface{} `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s GetKanjianRecordResponseBodyResultFields) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetKanjianRecordResponseBodyResultFields) GoString() string {
+	return s.String()
+}
+
+func (s *GetKanjianRecordResponseBodyResultFields) SetId(v string) *GetKanjianRecordResponseBodyResultFields {
+	s.Id = &v
+	return s
+}
+
+func (s *GetKanjianRecordResponseBodyResultFields) SetLabel(v string) *GetKanjianRecordResponseBodyResultFields {
+	s.Label = &v
+	return s
+}
+
+func (s *GetKanjianRecordResponseBodyResultFields) SetListVisible(v bool) *GetKanjianRecordResponseBodyResultFields {
+	s.ListVisible = &v
+	return s
+}
+
+func (s *GetKanjianRecordResponseBodyResultFields) SetStatus(v string) *GetKanjianRecordResponseBodyResultFields {
+	s.Status = &v
+	return s
+}
+
+func (s *GetKanjianRecordResponseBodyResultFields) SetType(v string) *GetKanjianRecordResponseBodyResultFields {
+	s.Type = &v
+	return s
+}
+
+func (s *GetKanjianRecordResponseBodyResultFields) SetValue(v interface{}) *GetKanjianRecordResponseBodyResultFields {
+	s.Value = v
 	return s
 }
 
@@ -3149,7 +3457,8 @@ type GetKanjianTaskResponseBodyResult struct {
 	// example:
 	//
 	// summarize issues
-	ReportContent *string `json:"reportContent,omitempty" xml:"reportContent,omitempty"`
+	ReportContent *string                                         `json:"reportContent,omitempty" xml:"reportContent,omitempty"`
+	ReportFields  []*GetKanjianTaskResponseBodyResultReportFields `json:"reportFields,omitempty" xml:"reportFields,omitempty" type:"Repeated"`
 	// example:
 	//
 	// RUNNING
@@ -3209,6 +3518,11 @@ func (s *GetKanjianTaskResponseBodyResult) SetReportContent(v string) *GetKanjia
 	return s
 }
 
+func (s *GetKanjianTaskResponseBodyResult) SetReportFields(v []*GetKanjianTaskResponseBodyResultReportFields) *GetKanjianTaskResponseBodyResult {
+	s.ReportFields = v
+	return s
+}
+
 func (s *GetKanjianTaskResponseBodyResult) SetStatus(v string) *GetKanjianTaskResponseBodyResult {
 	s.Status = &v
 	return s
@@ -3221,6 +3535,94 @@ func (s *GetKanjianTaskResponseBodyResult) SetSubTasks(v []*GetKanjianTaskRespon
 
 func (s *GetKanjianTaskResponseBodyResult) SetTaskId(v string) *GetKanjianTaskResponseBodyResult {
 	s.TaskId = &v
+	return s
+}
+
+type GetKanjianTaskResponseBodyResultReportFields struct {
+	// example:
+	//
+	// f2
+	Id *string `json:"id,omitempty" xml:"id,omitempty"`
+	// example:
+	//
+	// 迎宾情况
+	Label       *string                                                `json:"label,omitempty" xml:"label,omitempty"`
+	ListVisible *bool                                                  `json:"listVisible,omitempty" xml:"listVisible,omitempty"`
+	Options     []*GetKanjianTaskResponseBodyResultReportFieldsOptions `json:"options,omitempty" xml:"options,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 是否对每位进店顾客打招呼
+	Requirement *string `json:"requirement,omitempty" xml:"requirement,omitempty"`
+	// example:
+	//
+	// single_select
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s GetKanjianTaskResponseBodyResultReportFields) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetKanjianTaskResponseBodyResultReportFields) GoString() string {
+	return s.String()
+}
+
+func (s *GetKanjianTaskResponseBodyResultReportFields) SetId(v string) *GetKanjianTaskResponseBodyResultReportFields {
+	s.Id = &v
+	return s
+}
+
+func (s *GetKanjianTaskResponseBodyResultReportFields) SetLabel(v string) *GetKanjianTaskResponseBodyResultReportFields {
+	s.Label = &v
+	return s
+}
+
+func (s *GetKanjianTaskResponseBodyResultReportFields) SetListVisible(v bool) *GetKanjianTaskResponseBodyResultReportFields {
+	s.ListVisible = &v
+	return s
+}
+
+func (s *GetKanjianTaskResponseBodyResultReportFields) SetOptions(v []*GetKanjianTaskResponseBodyResultReportFieldsOptions) *GetKanjianTaskResponseBodyResultReportFields {
+	s.Options = v
+	return s
+}
+
+func (s *GetKanjianTaskResponseBodyResultReportFields) SetRequirement(v string) *GetKanjianTaskResponseBodyResultReportFields {
+	s.Requirement = &v
+	return s
+}
+
+func (s *GetKanjianTaskResponseBodyResultReportFields) SetType(v string) *GetKanjianTaskResponseBodyResultReportFields {
+	s.Type = &v
+	return s
+}
+
+type GetKanjianTaskResponseBodyResultReportFieldsOptions struct {
+	// example:
+	//
+	// 每位顾客进店都有打招呼
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// example:
+	//
+	// 已迎宾
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s GetKanjianTaskResponseBodyResultReportFieldsOptions) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetKanjianTaskResponseBodyResultReportFieldsOptions) GoString() string {
+	return s.String()
+}
+
+func (s *GetKanjianTaskResponseBodyResultReportFieldsOptions) SetDescription(v string) *GetKanjianTaskResponseBodyResultReportFieldsOptions {
+	s.Description = &v
+	return s
+}
+
+func (s *GetKanjianTaskResponseBodyResultReportFieldsOptions) SetName(v string) *GetKanjianTaskResponseBodyResultReportFieldsOptions {
+	s.Name = &v
 	return s
 }
 
@@ -3327,6 +3729,17 @@ func (s *GetRecordingScheduleHeaders) SetCommonHeaders(v map[string]*string) *Ge
 func (s *GetRecordingScheduleHeaders) SetXAcsDingtalkAccessToken(v string) *GetRecordingScheduleHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetRecordingScheduleRequest struct {
+}
+
+func (s GetRecordingScheduleRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetRecordingScheduleRequest) GoString() string {
+	return s.String()
 }
 
 type GetRecordingScheduleResponseBody struct {
@@ -4490,6 +4903,17 @@ func (s *GetSolutionConfigHeaders) SetXAcsDingtalkAccessToken(v string) *GetSolu
 	return s
 }
 
+type GetSolutionConfigRequest struct {
+}
+
+func (s GetSolutionConfigRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSolutionConfigRequest) GoString() string {
+	return s.String()
+}
+
 type GetSolutionConfigResponseBody struct {
 	Result *GetSolutionConfigResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
 }
@@ -4655,6 +5079,17 @@ func (s *GetTeamHeaders) SetCommonHeaders(v map[string]*string) *GetTeamHeaders 
 func (s *GetTeamHeaders) SetXAcsDingtalkAccessToken(v string) *GetTeamHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetTeamRequest struct {
+}
+
+func (s GetTeamRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetTeamRequest) GoString() string {
+	return s.String()
 }
 
 type GetTeamResponseBody struct {
@@ -4864,6 +5299,17 @@ func (s *GetTeamMemberHeaders) SetCommonHeaders(v map[string]*string) *GetTeamMe
 func (s *GetTeamMemberHeaders) SetXAcsDingtalkAccessToken(v string) *GetTeamMemberHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetTeamMemberRequest struct {
+}
+
+func (s GetTeamMemberRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetTeamMemberRequest) GoString() string {
+	return s.String()
 }
 
 type GetTeamMemberResponseBody struct {
@@ -6377,7 +6823,8 @@ type ListKanjianTasksResponseBodyResultItems struct {
 	// example:
 	//
 	// summarize issues
-	ReportContent *string `json:"reportContent,omitempty" xml:"reportContent,omitempty"`
+	ReportContent *string                                                `json:"reportContent,omitempty" xml:"reportContent,omitempty"`
+	ReportFields  []*ListKanjianTasksResponseBodyResultItemsReportFields `json:"reportFields,omitempty" xml:"reportFields,omitempty" type:"Repeated"`
 	// example:
 	//
 	// RUNNING
@@ -6437,6 +6884,11 @@ func (s *ListKanjianTasksResponseBodyResultItems) SetReportContent(v string) *Li
 	return s
 }
 
+func (s *ListKanjianTasksResponseBodyResultItems) SetReportFields(v []*ListKanjianTasksResponseBodyResultItemsReportFields) *ListKanjianTasksResponseBodyResultItems {
+	s.ReportFields = v
+	return s
+}
+
 func (s *ListKanjianTasksResponseBodyResultItems) SetStatus(v string) *ListKanjianTasksResponseBodyResultItems {
 	s.Status = &v
 	return s
@@ -6449,6 +6901,94 @@ func (s *ListKanjianTasksResponseBodyResultItems) SetSubTasks(v []*ListKanjianTa
 
 func (s *ListKanjianTasksResponseBodyResultItems) SetTaskId(v string) *ListKanjianTasksResponseBodyResultItems {
 	s.TaskId = &v
+	return s
+}
+
+type ListKanjianTasksResponseBodyResultItemsReportFields struct {
+	// example:
+	//
+	// f2
+	Id *string `json:"id,omitempty" xml:"id,omitempty"`
+	// example:
+	//
+	// 迎宾情况
+	Label       *string                                                       `json:"label,omitempty" xml:"label,omitempty"`
+	ListVisible *bool                                                         `json:"listVisible,omitempty" xml:"listVisible,omitempty"`
+	Options     []*ListKanjianTasksResponseBodyResultItemsReportFieldsOptions `json:"options,omitempty" xml:"options,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 是否对每位进店顾客打招呼
+	Requirement *string `json:"requirement,omitempty" xml:"requirement,omitempty"`
+	// example:
+	//
+	// single_select
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s ListKanjianTasksResponseBodyResultItemsReportFields) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListKanjianTasksResponseBodyResultItemsReportFields) GoString() string {
+	return s.String()
+}
+
+func (s *ListKanjianTasksResponseBodyResultItemsReportFields) SetId(v string) *ListKanjianTasksResponseBodyResultItemsReportFields {
+	s.Id = &v
+	return s
+}
+
+func (s *ListKanjianTasksResponseBodyResultItemsReportFields) SetLabel(v string) *ListKanjianTasksResponseBodyResultItemsReportFields {
+	s.Label = &v
+	return s
+}
+
+func (s *ListKanjianTasksResponseBodyResultItemsReportFields) SetListVisible(v bool) *ListKanjianTasksResponseBodyResultItemsReportFields {
+	s.ListVisible = &v
+	return s
+}
+
+func (s *ListKanjianTasksResponseBodyResultItemsReportFields) SetOptions(v []*ListKanjianTasksResponseBodyResultItemsReportFieldsOptions) *ListKanjianTasksResponseBodyResultItemsReportFields {
+	s.Options = v
+	return s
+}
+
+func (s *ListKanjianTasksResponseBodyResultItemsReportFields) SetRequirement(v string) *ListKanjianTasksResponseBodyResultItemsReportFields {
+	s.Requirement = &v
+	return s
+}
+
+func (s *ListKanjianTasksResponseBodyResultItemsReportFields) SetType(v string) *ListKanjianTasksResponseBodyResultItemsReportFields {
+	s.Type = &v
+	return s
+}
+
+type ListKanjianTasksResponseBodyResultItemsReportFieldsOptions struct {
+	// example:
+	//
+	// 每位顾客进店都有打招呼
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// example:
+	//
+	// 已迎宾
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s ListKanjianTasksResponseBodyResultItemsReportFieldsOptions) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListKanjianTasksResponseBodyResultItemsReportFieldsOptions) GoString() string {
+	return s.String()
+}
+
+func (s *ListKanjianTasksResponseBodyResultItemsReportFieldsOptions) SetDescription(v string) *ListKanjianTasksResponseBodyResultItemsReportFieldsOptions {
+	s.Description = &v
+	return s
+}
+
+func (s *ListKanjianTasksResponseBodyResultItemsReportFieldsOptions) SetName(v string) *ListKanjianTasksResponseBodyResultItemsReportFieldsOptions {
+	s.Name = &v
 	return s
 }
 
@@ -8926,6 +9466,182 @@ func (s *QueryFileInfoByMinutesIdResponse) SetBody(v *QueryFileInfoByMinutesIdRe
 	return s
 }
 
+type QueryRawAudioFileHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryRawAudioFileHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRawAudioFileHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRawAudioFileHeaders) SetCommonHeaders(v map[string]*string) *QueryRawAudioFileHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryRawAudioFileHeaders) SetXAcsDingtalkAccessToken(v string) *QueryRawAudioFileHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryRawAudioFileRequest struct {
+	EndTimestamp *int64  `json:"endTimestamp,omitempty" xml:"endTimestamp,omitempty"`
+	MaxResults   *int32  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken    *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// This parameter is required.
+	Sn             *string `json:"sn,omitempty" xml:"sn,omitempty"`
+	StartTimestamp *int64  `json:"startTimestamp,omitempty" xml:"startTimestamp,omitempty"`
+}
+
+func (s QueryRawAudioFileRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRawAudioFileRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRawAudioFileRequest) SetEndTimestamp(v int64) *QueryRawAudioFileRequest {
+	s.EndTimestamp = &v
+	return s
+}
+
+func (s *QueryRawAudioFileRequest) SetMaxResults(v int32) *QueryRawAudioFileRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *QueryRawAudioFileRequest) SetNextToken(v string) *QueryRawAudioFileRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *QueryRawAudioFileRequest) SetSn(v string) *QueryRawAudioFileRequest {
+	s.Sn = &v
+	return s
+}
+
+func (s *QueryRawAudioFileRequest) SetStartTimestamp(v int64) *QueryRawAudioFileRequest {
+	s.StartTimestamp = &v
+	return s
+}
+
+type QueryRawAudioFileResponseBody struct {
+	NextToken  *string                                `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	Result     []*QueryRawAudioFileResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
+	TotalCount *int64                                 `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
+}
+
+func (s QueryRawAudioFileResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRawAudioFileResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRawAudioFileResponseBody) SetNextToken(v string) *QueryRawAudioFileResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+func (s *QueryRawAudioFileResponseBody) SetResult(v []*QueryRawAudioFileResponseBodyResult) *QueryRawAudioFileResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *QueryRawAudioFileResponseBody) SetTotalCount(v int64) *QueryRawAudioFileResponseBody {
+	s.TotalCount = &v
+	return s
+}
+
+type QueryRawAudioFileResponseBodyResult struct {
+	CreateTime    *int64  `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	CreatorUserId *string `json:"creatorUserId,omitempty" xml:"creatorUserId,omitempty"`
+	Duration      *int64  `json:"duration,omitempty" xml:"duration,omitempty"`
+	FileId        *string `json:"fileId,omitempty" xml:"fileId,omitempty"`
+	FileName      *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	FileSize      *int64  `json:"fileSize,omitempty" xml:"fileSize,omitempty"`
+	Sn            *string `json:"sn,omitempty" xml:"sn,omitempty"`
+}
+
+func (s QueryRawAudioFileResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRawAudioFileResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRawAudioFileResponseBodyResult) SetCreateTime(v int64) *QueryRawAudioFileResponseBodyResult {
+	s.CreateTime = &v
+	return s
+}
+
+func (s *QueryRawAudioFileResponseBodyResult) SetCreatorUserId(v string) *QueryRawAudioFileResponseBodyResult {
+	s.CreatorUserId = &v
+	return s
+}
+
+func (s *QueryRawAudioFileResponseBodyResult) SetDuration(v int64) *QueryRawAudioFileResponseBodyResult {
+	s.Duration = &v
+	return s
+}
+
+func (s *QueryRawAudioFileResponseBodyResult) SetFileId(v string) *QueryRawAudioFileResponseBodyResult {
+	s.FileId = &v
+	return s
+}
+
+func (s *QueryRawAudioFileResponseBodyResult) SetFileName(v string) *QueryRawAudioFileResponseBodyResult {
+	s.FileName = &v
+	return s
+}
+
+func (s *QueryRawAudioFileResponseBodyResult) SetFileSize(v int64) *QueryRawAudioFileResponseBodyResult {
+	s.FileSize = &v
+	return s
+}
+
+func (s *QueryRawAudioFileResponseBodyResult) SetSn(v string) *QueryRawAudioFileResponseBodyResult {
+	s.Sn = &v
+	return s
+}
+
+type QueryRawAudioFileResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryRawAudioFileResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryRawAudioFileResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRawAudioFileResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRawAudioFileResponse) SetHeaders(v map[string]*string) *QueryRawAudioFileResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryRawAudioFileResponse) SetStatusCode(v int32) *QueryRawAudioFileResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryRawAudioFileResponse) SetBody(v *QueryRawAudioFileResponseBody) *QueryRawAudioFileResponse {
+	s.Body = v
+	return s
+}
+
 type QuerySalesInsightsHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -10873,8 +11589,9 @@ type UpdateKanjianTaskRequest struct {
 	// example:
 	//
 	// summarize issues
-	ReportContent *string                             `json:"reportContent,omitempty" xml:"reportContent,omitempty"`
-	SubTasks      []*UpdateKanjianTaskRequestSubTasks `json:"subTasks,omitempty" xml:"subTasks,omitempty" type:"Repeated"`
+	ReportContent *string                                 `json:"reportContent,omitempty" xml:"reportContent,omitempty"`
+	ReportFields  []*UpdateKanjianTaskRequestReportFields `json:"reportFields,omitempty" xml:"reportFields,omitempty" type:"Repeated"`
+	SubTasks      []*UpdateKanjianTaskRequestSubTasks     `json:"subTasks,omitempty" xml:"subTasks,omitempty" type:"Repeated"`
 	// example:
 	//
 	// task0001
@@ -10919,6 +11636,11 @@ func (s *UpdateKanjianTaskRequest) SetReportContent(v string) *UpdateKanjianTask
 	return s
 }
 
+func (s *UpdateKanjianTaskRequest) SetReportFields(v []*UpdateKanjianTaskRequestReportFields) *UpdateKanjianTaskRequest {
+	s.ReportFields = v
+	return s
+}
+
 func (s *UpdateKanjianTaskRequest) SetSubTasks(v []*UpdateKanjianTaskRequestSubTasks) *UpdateKanjianTaskRequest {
 	s.SubTasks = v
 	return s
@@ -10926,6 +11648,94 @@ func (s *UpdateKanjianTaskRequest) SetSubTasks(v []*UpdateKanjianTaskRequestSubT
 
 func (s *UpdateKanjianTaskRequest) SetTaskId(v string) *UpdateKanjianTaskRequest {
 	s.TaskId = &v
+	return s
+}
+
+type UpdateKanjianTaskRequestReportFields struct {
+	// example:
+	//
+	// f2
+	Id *string `json:"id,omitempty" xml:"id,omitempty"`
+	// example:
+	//
+	// 迎宾情况
+	Label       *string                                        `json:"label,omitempty" xml:"label,omitempty"`
+	ListVisible *bool                                          `json:"listVisible,omitempty" xml:"listVisible,omitempty"`
+	Options     []*UpdateKanjianTaskRequestReportFieldsOptions `json:"options,omitempty" xml:"options,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 是否对每位进店顾客打招呼
+	Requirement *string `json:"requirement,omitempty" xml:"requirement,omitempty"`
+	// example:
+	//
+	// single_select
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s UpdateKanjianTaskRequestReportFields) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateKanjianTaskRequestReportFields) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateKanjianTaskRequestReportFields) SetId(v string) *UpdateKanjianTaskRequestReportFields {
+	s.Id = &v
+	return s
+}
+
+func (s *UpdateKanjianTaskRequestReportFields) SetLabel(v string) *UpdateKanjianTaskRequestReportFields {
+	s.Label = &v
+	return s
+}
+
+func (s *UpdateKanjianTaskRequestReportFields) SetListVisible(v bool) *UpdateKanjianTaskRequestReportFields {
+	s.ListVisible = &v
+	return s
+}
+
+func (s *UpdateKanjianTaskRequestReportFields) SetOptions(v []*UpdateKanjianTaskRequestReportFieldsOptions) *UpdateKanjianTaskRequestReportFields {
+	s.Options = v
+	return s
+}
+
+func (s *UpdateKanjianTaskRequestReportFields) SetRequirement(v string) *UpdateKanjianTaskRequestReportFields {
+	s.Requirement = &v
+	return s
+}
+
+func (s *UpdateKanjianTaskRequestReportFields) SetType(v string) *UpdateKanjianTaskRequestReportFields {
+	s.Type = &v
+	return s
+}
+
+type UpdateKanjianTaskRequestReportFieldsOptions struct {
+	// example:
+	//
+	// 每位顾客进店都有打招呼
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// example:
+	//
+	// 已迎宾
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s UpdateKanjianTaskRequestReportFieldsOptions) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateKanjianTaskRequestReportFieldsOptions) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateKanjianTaskRequestReportFieldsOptions) SetDescription(v string) *UpdateKanjianTaskRequestReportFieldsOptions {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateKanjianTaskRequestReportFieldsOptions) SetName(v string) *UpdateKanjianTaskRequestReportFieldsOptions {
+	s.Name = &v
 	return s
 }
 
@@ -11642,6 +12452,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -12177,6 +12988,10 @@ func (client *Client) CreateKanjianTaskWithOptions(request *CreateKanjianTaskReq
 		body["reportContent"] = request.ReportContent
 	}
 
+	if !tea.BoolValue(util.IsUnset(request.ReportFields)) {
+		body["reportFields"] = request.ReportFields
+	}
+
 	if !tea.BoolValue(util.IsUnset(request.SubTasks)) {
 		body["subTasks"] = request.SubTasks
 	}
@@ -12488,12 +13303,18 @@ func (client *Client) DeleteKanjianTask(request *DeleteKanjianTaskRequest) (_res
 //
 // 删除录制计划
 //
+// @param request - DeleteRecordingScheduleRequest
+//
 // @param headers - DeleteRecordingScheduleHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteRecordingScheduleResponse
-func (client *Client) DeleteRecordingScheduleWithOptions(taskId *string, headers *DeleteRecordingScheduleHeaders, runtime *util.RuntimeOptions) (_result *DeleteRecordingScheduleResponse, _err error) {
+func (client *Client) DeleteRecordingScheduleWithOptions(taskId *string, request *DeleteRecordingScheduleRequest, headers *DeleteRecordingScheduleHeaders, runtime *util.RuntimeOptions) (_result *DeleteRecordingScheduleResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -12530,12 +13351,14 @@ func (client *Client) DeleteRecordingScheduleWithOptions(taskId *string, headers
 //
 // 删除录制计划
 //
+// @param request - DeleteRecordingScheduleRequest
+//
 // @return DeleteRecordingScheduleResponse
-func (client *Client) DeleteRecordingSchedule(taskId *string) (_result *DeleteRecordingScheduleResponse, _err error) {
+func (client *Client) DeleteRecordingSchedule(taskId *string, request *DeleteRecordingScheduleRequest) (_result *DeleteRecordingScheduleResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteRecordingScheduleHeaders{}
 	_result = &DeleteRecordingScheduleResponse{}
-	_body, _err := client.DeleteRecordingScheduleWithOptions(taskId, headers, runtime)
+	_body, _err := client.DeleteRecordingScheduleWithOptions(taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12926,6 +13749,73 @@ func (client *Client) GetAudioFileInfo(request *GetAudioFileInfoRequest) (_resul
 
 // Summary:
 //
+// 获取音频转写信息
+//
+// @param request - GetAudioTranscriptRequest
+//
+// @param headers - GetAudioTranscriptHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAudioTranscriptResponse
+func (client *Client) GetAudioTranscriptWithOptions(fileId *string, request *GetAudioTranscriptRequest, headers *GetAudioTranscriptHeaders, runtime *util.RuntimeOptions) (_result *GetAudioTranscriptResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetAudioTranscript"),
+		Version:     tea.String("dvi_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/dvi/audio/raw/files/" + tea.StringValue(fileId) + "/transcripts"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetAudioTranscriptResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取音频转写信息
+//
+// @param request - GetAudioTranscriptRequest
+//
+// @return GetAudioTranscriptResponse
+func (client *Client) GetAudioTranscript(fileId *string, request *GetAudioTranscriptRequest) (_result *GetAudioTranscriptResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetAudioTranscriptHeaders{}
+	_result = &GetAudioTranscriptResponse{}
+	_body, _err := client.GetAudioTranscriptWithOptions(fileId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 查询客户数据
 //
 // @param request - GetCustomerInfoRequest
@@ -13293,12 +14183,18 @@ func (client *Client) GetKanjianTask(request *GetKanjianTaskRequest) (_result *G
 //
 // 获取录制计划
 //
+// @param request - GetRecordingScheduleRequest
+//
 // @param headers - GetRecordingScheduleHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetRecordingScheduleResponse
-func (client *Client) GetRecordingScheduleWithOptions(taskId *string, headers *GetRecordingScheduleHeaders, runtime *util.RuntimeOptions) (_result *GetRecordingScheduleResponse, _err error) {
+func (client *Client) GetRecordingScheduleWithOptions(taskId *string, request *GetRecordingScheduleRequest, headers *GetRecordingScheduleHeaders, runtime *util.RuntimeOptions) (_result *GetRecordingScheduleResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13335,12 +14231,14 @@ func (client *Client) GetRecordingScheduleWithOptions(taskId *string, headers *G
 //
 // 获取录制计划
 //
+// @param request - GetRecordingScheduleRequest
+//
 // @return GetRecordingScheduleResponse
-func (client *Client) GetRecordingSchedule(taskId *string) (_result *GetRecordingScheduleResponse, _err error) {
+func (client *Client) GetRecordingSchedule(taskId *string, request *GetRecordingScheduleRequest) (_result *GetRecordingScheduleResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetRecordingScheduleHeaders{}
 	_result = &GetRecordingScheduleResponse{}
-	_body, _err := client.GetRecordingScheduleWithOptions(taskId, headers, runtime)
+	_body, _err := client.GetRecordingScheduleWithOptions(taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13717,12 +14615,18 @@ func (client *Client) GetServiceRecordTranscript(request *GetServiceRecordTransc
 //
 // 获取分析方案配置
 //
+// @param request - GetSolutionConfigRequest
+//
 // @param headers - GetSolutionConfigHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSolutionConfigResponse
-func (client *Client) GetSolutionConfigWithOptions(headers *GetSolutionConfigHeaders, runtime *util.RuntimeOptions) (_result *GetSolutionConfigResponse, _err error) {
+func (client *Client) GetSolutionConfigWithOptions(request *GetSolutionConfigRequest, headers *GetSolutionConfigHeaders, runtime *util.RuntimeOptions) (_result *GetSolutionConfigResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13759,12 +14663,14 @@ func (client *Client) GetSolutionConfigWithOptions(headers *GetSolutionConfigHea
 //
 // 获取分析方案配置
 //
+// @param request - GetSolutionConfigRequest
+//
 // @return GetSolutionConfigResponse
-func (client *Client) GetSolutionConfig() (_result *GetSolutionConfigResponse, _err error) {
+func (client *Client) GetSolutionConfig(request *GetSolutionConfigRequest) (_result *GetSolutionConfigResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSolutionConfigHeaders{}
 	_result = &GetSolutionConfigResponse{}
-	_body, _err := client.GetSolutionConfigWithOptions(headers, runtime)
+	_body, _err := client.GetSolutionConfigWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13776,12 +14682,18 @@ func (client *Client) GetSolutionConfig() (_result *GetSolutionConfigResponse, _
 //
 // 获取团队信息
 //
+// @param request - GetTeamRequest
+//
 // @param headers - GetTeamHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTeamResponse
-func (client *Client) GetTeamWithOptions(teamCode *string, headers *GetTeamHeaders, runtime *util.RuntimeOptions) (_result *GetTeamResponse, _err error) {
+func (client *Client) GetTeamWithOptions(teamCode *string, request *GetTeamRequest, headers *GetTeamHeaders, runtime *util.RuntimeOptions) (_result *GetTeamResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13818,12 +14730,14 @@ func (client *Client) GetTeamWithOptions(teamCode *string, headers *GetTeamHeade
 //
 // 获取团队信息
 //
+// @param request - GetTeamRequest
+//
 // @return GetTeamResponse
-func (client *Client) GetTeam(teamCode *string) (_result *GetTeamResponse, _err error) {
+func (client *Client) GetTeam(teamCode *string, request *GetTeamRequest) (_result *GetTeamResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetTeamHeaders{}
 	_result = &GetTeamResponse{}
-	_body, _err := client.GetTeamWithOptions(teamCode, headers, runtime)
+	_body, _err := client.GetTeamWithOptions(teamCode, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13835,12 +14749,18 @@ func (client *Client) GetTeam(teamCode *string) (_result *GetTeamResponse, _err 
 //
 // 查询团队成员
 //
+// @param request - GetTeamMemberRequest
+//
 // @param headers - GetTeamMemberHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTeamMemberResponse
-func (client *Client) GetTeamMemberWithOptions(teamCode *string, headers *GetTeamMemberHeaders, runtime *util.RuntimeOptions) (_result *GetTeamMemberResponse, _err error) {
+func (client *Client) GetTeamMemberWithOptions(teamCode *string, request *GetTeamMemberRequest, headers *GetTeamMemberHeaders, runtime *util.RuntimeOptions) (_result *GetTeamMemberResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13877,12 +14797,14 @@ func (client *Client) GetTeamMemberWithOptions(teamCode *string, headers *GetTea
 //
 // 查询团队成员
 //
+// @param request - GetTeamMemberRequest
+//
 // @return GetTeamMemberResponse
-func (client *Client) GetTeamMember(teamCode *string) (_result *GetTeamMemberResponse, _err error) {
+func (client *Client) GetTeamMember(teamCode *string, request *GetTeamMemberRequest) (_result *GetTeamMemberResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetTeamMemberHeaders{}
 	_result = &GetTeamMemberResponse{}
-	_body, _err := client.GetTeamMemberWithOptions(teamCode, headers, runtime)
+	_body, _err := client.GetTeamMemberWithOptions(teamCode, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15471,6 +16393,95 @@ func (client *Client) QueryFileInfoByMinutesId(request *QueryFileInfoByMinutesId
 
 // Summary:
 //
+// 分页查询指定设备的完整原始录音文件
+//
+// @param request - QueryRawAudioFileRequest
+//
+// @param headers - QueryRawAudioFileHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryRawAudioFileResponse
+func (client *Client) QueryRawAudioFileWithOptions(request *QueryRawAudioFileRequest, headers *QueryRawAudioFileHeaders, runtime *util.RuntimeOptions) (_result *QueryRawAudioFileResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.EndTimestamp)) {
+		query["endTimestamp"] = request.EndTimestamp
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Sn)) {
+		query["sn"] = request.Sn
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StartTimestamp)) {
+		query["startTimestamp"] = request.StartTimestamp
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryRawAudioFile"),
+		Version:     tea.String("dvi_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/dvi/audio/raw/files"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryRawAudioFileResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询指定设备的完整原始录音文件
+//
+// @param request - QueryRawAudioFileRequest
+//
+// @return QueryRawAudioFileResponse
+func (client *Client) QueryRawAudioFile(request *QueryRawAudioFileRequest) (_result *QueryRawAudioFileResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryRawAudioFileHeaders{}
+	_result = &QueryRawAudioFileResponse{}
+	_body, _err := client.QueryRawAudioFileWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 查询销售洞察数据
 //
 // @param tmpReq - QuerySalesInsightsRequest
@@ -16439,6 +17450,10 @@ func (client *Client) UpdateKanjianTaskWithOptions(request *UpdateKanjianTaskReq
 
 	if !tea.BoolValue(util.IsUnset(request.ReportContent)) {
 		body["reportContent"] = request.ReportContent
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ReportFields)) {
+		body["reportFields"] = request.ReportFields
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.SubTasks)) {

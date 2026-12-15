@@ -817,6 +817,17 @@ func (s *CreateTopboxResponse) SetBody(v *CreateTopboxResponseBody) *CreateTopbo
 	return s
 }
 
+type GroupManagerDeviceMarketRequest struct {
+}
+
+func (s GroupManagerDeviceMarketRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GroupManagerDeviceMarketRequest) GoString() string {
+	return s.String()
+}
+
 type GroupManagerDeviceMarketResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
@@ -878,13 +889,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -1309,12 +1320,18 @@ func (client *Client) CreateTopbox(request *CreateTopboxRequest) (_result *Creat
 //
 // 群设备市场管理
 //
+// @param request - GroupManagerDeviceMarketRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GroupManagerDeviceMarketResponse
-func (client *Client) GroupManagerDeviceMarketWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *GroupManagerDeviceMarketResponse, _err error) {
+func (client *Client) GroupManagerDeviceMarketWithOptions(request *GroupManagerDeviceMarketRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *GroupManagerDeviceMarketResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -1342,12 +1359,14 @@ func (client *Client) GroupManagerDeviceMarketWithOptions(headers map[string]*st
 //
 // 群设备市场管理
 //
+// @param request - GroupManagerDeviceMarketRequest
+//
 // @return GroupManagerDeviceMarketResponse
-func (client *Client) GroupManagerDeviceMarket() (_result *GroupManagerDeviceMarketResponse, _err error) {
+func (client *Client) GroupManagerDeviceMarket(request *GroupManagerDeviceMarketRequest) (_result *GroupManagerDeviceMarketResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &GroupManagerDeviceMarketResponse{}
-	_body, _err := client.GroupManagerDeviceMarketWithOptions(headers, runtime)
+	_body, _err := client.GroupManagerDeviceMarketWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

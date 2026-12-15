@@ -6318,6 +6318,17 @@ func (s *HrbrainLabelCategoryTreeHeaders) SetXAcsDingtalkAccessToken(v string) *
 	return s
 }
 
+type HrbrainLabelCategoryTreeRequest struct {
+}
+
+func (s HrbrainLabelCategoryTreeRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s HrbrainLabelCategoryTreeRequest) GoString() string {
+	return s.String()
+}
+
 type HrbrainLabelCategoryTreeResponseBody struct {
 	Content   []*HrbrainLabelCategoryTreeResponseBodyContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 	RequestId *string                                        `json:"requestId,omitempty" xml:"requestId,omitempty"`
@@ -9167,6 +9178,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -12172,12 +12184,18 @@ func (client *Client) HrbrainImportWorkExp(request *HrbrainImportWorkExpRequest)
 //
 // 标签分类树查询
 //
+// @param request - HrbrainLabelCategoryTreeRequest
+//
 // @param headers - HrbrainLabelCategoryTreeHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return HrbrainLabelCategoryTreeResponse
-func (client *Client) HrbrainLabelCategoryTreeWithOptions(headers *HrbrainLabelCategoryTreeHeaders, runtime *util.RuntimeOptions) (_result *HrbrainLabelCategoryTreeResponse, _err error) {
+func (client *Client) HrbrainLabelCategoryTreeWithOptions(request *HrbrainLabelCategoryTreeRequest, headers *HrbrainLabelCategoryTreeHeaders, runtime *util.RuntimeOptions) (_result *HrbrainLabelCategoryTreeResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -12214,12 +12232,14 @@ func (client *Client) HrbrainLabelCategoryTreeWithOptions(headers *HrbrainLabelC
 //
 // 标签分类树查询
 //
+// @param request - HrbrainLabelCategoryTreeRequest
+//
 // @return HrbrainLabelCategoryTreeResponse
-func (client *Client) HrbrainLabelCategoryTree() (_result *HrbrainLabelCategoryTreeResponse, _err error) {
+func (client *Client) HrbrainLabelCategoryTree(request *HrbrainLabelCategoryTreeRequest) (_result *HrbrainLabelCategoryTreeResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &HrbrainLabelCategoryTreeHeaders{}
 	_result = &HrbrainLabelCategoryTreeResponse{}
-	_body, _err := client.HrbrainLabelCategoryTreeWithOptions(headers, runtime)
+	_body, _err := client.HrbrainLabelCategoryTreeWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

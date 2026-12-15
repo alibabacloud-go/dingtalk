@@ -1261,6 +1261,17 @@ func (s *GetWholeDeviceGroupHeaders) SetXAcsDingtalkAccessToken(v string) *GetWh
 	return s
 }
 
+type GetWholeDeviceGroupRequest struct {
+}
+
+func (s GetWholeDeviceGroupRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetWholeDeviceGroupRequest) GoString() string {
+	return s.String()
+}
+
 type GetWholeDeviceGroupResponseBody struct {
 	Result  *string `json:"result,omitempty" xml:"result,omitempty"`
 	Success *bool   `json:"success,omitempty" xml:"success,omitempty"`
@@ -3849,6 +3860,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -4620,12 +4632,18 @@ func (client *Client) GetDeviceGroupInfo(request *GetDeviceGroupInfoRequest) (_r
 //
 // 获取设备全员群标识
 //
+// @param request - GetWholeDeviceGroupRequest
+//
 // @param headers - GetWholeDeviceGroupHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetWholeDeviceGroupResponse
-func (client *Client) GetWholeDeviceGroupWithOptions(headers *GetWholeDeviceGroupHeaders, runtime *util.RuntimeOptions) (_result *GetWholeDeviceGroupResponse, _err error) {
+func (client *Client) GetWholeDeviceGroupWithOptions(request *GetWholeDeviceGroupRequest, headers *GetWholeDeviceGroupHeaders, runtime *util.RuntimeOptions) (_result *GetWholeDeviceGroupResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -4662,12 +4680,14 @@ func (client *Client) GetWholeDeviceGroupWithOptions(headers *GetWholeDeviceGrou
 //
 // 获取设备全员群标识
 //
+// @param request - GetWholeDeviceGroupRequest
+//
 // @return GetWholeDeviceGroupResponse
-func (client *Client) GetWholeDeviceGroup() (_result *GetWholeDeviceGroupResponse, _err error) {
+func (client *Client) GetWholeDeviceGroup(request *GetWholeDeviceGroupRequest) (_result *GetWholeDeviceGroupResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetWholeDeviceGroupHeaders{}
 	_result = &GetWholeDeviceGroupResponse{}
-	_body, _err := client.GetWholeDeviceGroupWithOptions(headers, runtime)
+	_body, _err := client.GetWholeDeviceGroupWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

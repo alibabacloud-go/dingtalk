@@ -2727,6 +2727,17 @@ func (s *GetFlowByIdHeaders) SetXAcsDingtalkAccessToken(v string) *GetFlowByIdHe
 	return s
 }
 
+type GetFlowByIdRequest struct {
+}
+
+func (s GetFlowByIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetFlowByIdRequest) GoString() string {
+	return s.String()
+}
+
 type GetFlowByIdResponseBody struct {
 	CandidateId   *string `json:"candidateId,omitempty" xml:"candidateId,omitempty"`
 	CandidateName *string `json:"candidateName,omitempty" xml:"candidateName,omitempty"`
@@ -3067,6 +3078,17 @@ func (s *GetJobInfoByJobIdHeaders) SetCommonHeaders(v map[string]*string) *GetJo
 func (s *GetJobInfoByJobIdHeaders) SetXAcsDingtalkAccessToken(v string) *GetJobInfoByJobIdHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetJobInfoByJobIdRequest struct {
+}
+
+func (s GetJobInfoByJobIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetJobInfoByJobIdRequest) GoString() string {
+	return s.String()
 }
 
 type GetJobInfoByJobIdResponseBody struct {
@@ -5533,6 +5555,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -6546,12 +6569,18 @@ func (client *Client) GetFileUploadInfo(request *GetFileUploadInfoRequest) (_res
 //
 // 根据流程id获取流程详情
 //
+// @param request - GetFlowByIdRequest
+//
 // @param headers - GetFlowByIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetFlowByIdResponse
-func (client *Client) GetFlowByIdWithOptions(flowId *string, headers *GetFlowByIdHeaders, runtime *util.RuntimeOptions) (_result *GetFlowByIdResponse, _err error) {
+func (client *Client) GetFlowByIdWithOptions(flowId *string, request *GetFlowByIdRequest, headers *GetFlowByIdHeaders, runtime *util.RuntimeOptions) (_result *GetFlowByIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -6588,12 +6617,14 @@ func (client *Client) GetFlowByIdWithOptions(flowId *string, headers *GetFlowByI
 //
 // 根据流程id获取流程详情
 //
+// @param request - GetFlowByIdRequest
+//
 // @return GetFlowByIdResponse
-func (client *Client) GetFlowById(flowId *string) (_result *GetFlowByIdResponse, _err error) {
+func (client *Client) GetFlowById(flowId *string, request *GetFlowByIdRequest) (_result *GetFlowByIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetFlowByIdHeaders{}
 	_result = &GetFlowByIdResponse{}
-	_body, _err := client.GetFlowByIdWithOptions(flowId, headers, runtime)
+	_body, _err := client.GetFlowByIdWithOptions(flowId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6759,12 +6790,18 @@ func (client *Client) GetJobAuth(jobId *string, request *GetJobAuthRequest) (_re
 //
 // 根据职位id获取职位信息
 //
+// @param request - GetJobInfoByJobIdRequest
+//
 // @param headers - GetJobInfoByJobIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetJobInfoByJobIdResponse
-func (client *Client) GetJobInfoByJobIdWithOptions(jobId *string, headers *GetJobInfoByJobIdHeaders, runtime *util.RuntimeOptions) (_result *GetJobInfoByJobIdResponse, _err error) {
+func (client *Client) GetJobInfoByJobIdWithOptions(jobId *string, request *GetJobInfoByJobIdRequest, headers *GetJobInfoByJobIdHeaders, runtime *util.RuntimeOptions) (_result *GetJobInfoByJobIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -6801,12 +6838,14 @@ func (client *Client) GetJobInfoByJobIdWithOptions(jobId *string, headers *GetJo
 //
 // 根据职位id获取职位信息
 //
+// @param request - GetJobInfoByJobIdRequest
+//
 // @return GetJobInfoByJobIdResponse
-func (client *Client) GetJobInfoByJobId(jobId *string) (_result *GetJobInfoByJobIdResponse, _err error) {
+func (client *Client) GetJobInfoByJobId(jobId *string, request *GetJobInfoByJobIdRequest) (_result *GetJobInfoByJobIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetJobInfoByJobIdHeaders{}
 	_result = &GetJobInfoByJobIdResponse{}
-	_body, _err := client.GetJobInfoByJobIdWithOptions(jobId, headers, runtime)
+	_body, _err := client.GetJobInfoByJobIdWithOptions(jobId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -463,6 +463,139 @@ func (s *InstallCoolAppResponse) SetBody(v *InstallCoolAppResponseBody) *Install
 	return s
 }
 
+type PushAppUserEventHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s PushAppUserEventHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PushAppUserEventHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *PushAppUserEventHeaders) SetCommonHeaders(v map[string]*string) *PushAppUserEventHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *PushAppUserEventHeaders) SetXAcsDingtalkAccessToken(v string) *PushAppUserEventHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type PushAppUserEventRequest struct {
+	// This parameter is required.
+	EventId *string `json:"eventId,omitempty" xml:"eventId,omitempty"`
+	// This parameter is required.
+	EventKey   *string `json:"eventKey,omitempty" xml:"eventKey,omitempty"`
+	OccurredAt *string `json:"occurredAt,omitempty" xml:"occurredAt,omitempty"`
+	// This parameter is required.
+	Payload interface{} `json:"payload,omitempty" xml:"payload,omitempty"`
+	// This parameter is required.
+	PayloadSchemaVersion *string `json:"payloadSchemaVersion,omitempty" xml:"payloadSchemaVersion,omitempty"`
+	// This parameter is required.
+	UserIds []*string `json:"userIds,omitempty" xml:"userIds,omitempty" type:"Repeated"`
+}
+
+func (s PushAppUserEventRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PushAppUserEventRequest) GoString() string {
+	return s.String()
+}
+
+func (s *PushAppUserEventRequest) SetEventId(v string) *PushAppUserEventRequest {
+	s.EventId = &v
+	return s
+}
+
+func (s *PushAppUserEventRequest) SetEventKey(v string) *PushAppUserEventRequest {
+	s.EventKey = &v
+	return s
+}
+
+func (s *PushAppUserEventRequest) SetOccurredAt(v string) *PushAppUserEventRequest {
+	s.OccurredAt = &v
+	return s
+}
+
+func (s *PushAppUserEventRequest) SetPayload(v interface{}) *PushAppUserEventRequest {
+	s.Payload = v
+	return s
+}
+
+func (s *PushAppUserEventRequest) SetPayloadSchemaVersion(v string) *PushAppUserEventRequest {
+	s.PayloadSchemaVersion = &v
+	return s
+}
+
+func (s *PushAppUserEventRequest) SetUserIds(v []*string) *PushAppUserEventRequest {
+	s.UserIds = v
+	return s
+}
+
+type PushAppUserEventResponseBody struct {
+	Duplicate *bool   `json:"duplicate,omitempty" xml:"duplicate,omitempty"`
+	EventId   *string `json:"eventId,omitempty" xml:"eventId,omitempty"`
+	Status    *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s PushAppUserEventResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PushAppUserEventResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *PushAppUserEventResponseBody) SetDuplicate(v bool) *PushAppUserEventResponseBody {
+	s.Duplicate = &v
+	return s
+}
+
+func (s *PushAppUserEventResponseBody) SetEventId(v string) *PushAppUserEventResponseBody {
+	s.EventId = &v
+	return s
+}
+
+func (s *PushAppUserEventResponseBody) SetStatus(v string) *PushAppUserEventResponseBody {
+	s.Status = &v
+	return s
+}
+
+type PushAppUserEventResponse struct {
+	Headers    map[string]*string            `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                        `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *PushAppUserEventResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s PushAppUserEventResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PushAppUserEventResponse) GoString() string {
+	return s.String()
+}
+
+func (s *PushAppUserEventResponse) SetHeaders(v map[string]*string) *PushAppUserEventResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *PushAppUserEventResponse) SetStatusCode(v int32) *PushAppUserEventResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *PushAppUserEventResponse) SetBody(v *PushAppUserEventResponseBody) *PushAppUserEventResponse {
+	s.Body = v
+	return s
+}
+
 type RePushSuiteTicketRequest struct {
 	SuiteId     *int64  `json:"suiteId,omitempty" xml:"suiteId,omitempty"`
 	SuiteSecret *string `json:"suiteSecret,omitempty" xml:"suiteSecret,omitempty"`
@@ -547,13 +680,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -828,6 +961,99 @@ func (client *Client) InstallCoolApp(request *InstallCoolAppRequest) (_result *I
 	headers := &InstallCoolAppHeaders{}
 	_result = &InstallCoolAppResponse{}
 	_body, _err := client.InstallCoolAppWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 推送应用用户事件
+//
+// @param request - PushAppUserEventRequest
+//
+// @param headers - PushAppUserEventHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PushAppUserEventResponse
+func (client *Client) PushAppUserEventWithOptions(request *PushAppUserEventRequest, headers *PushAppUserEventHeaders, runtime *util.RuntimeOptions) (_result *PushAppUserEventResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.EventId)) {
+		body["eventId"] = request.EventId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.EventKey)) {
+		body["eventKey"] = request.EventKey
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.OccurredAt)) {
+		body["occurredAt"] = request.OccurredAt
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Payload)) {
+		body["payload"] = request.Payload
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PayloadSchemaVersion)) {
+		body["payloadSchemaVersion"] = request.PayloadSchemaVersion
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserIds)) {
+		body["userIds"] = request.UserIds
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("PushAppUserEvent"),
+		Version:     tea.String("event_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/event/user/push"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &PushAppUserEventResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 推送应用用户事件
+//
+// @param request - PushAppUserEventRequest
+//
+// @return PushAppUserEventResponse
+func (client *Client) PushAppUserEvent(request *PushAppUserEventRequest) (_result *PushAppUserEventResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &PushAppUserEventHeaders{}
+	_result = &PushAppUserEventResponse{}
+	_body, _err := client.PushAppUserEventWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

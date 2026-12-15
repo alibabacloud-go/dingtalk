@@ -6356,6 +6356,17 @@ func (s *QueryPayAccountListHeaders) SetXAcsDingtalkAccessToken(v string) *Query
 	return s
 }
 
+type QueryPayAccountListRequest struct {
+}
+
+func (s QueryPayAccountListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPayAccountListRequest) GoString() string {
+	return s.String()
+}
+
 type QueryPayAccountListResponseBody struct {
 	// This parameter is required.
 	PayAccountVOList []*QueryPayAccountListResponseBodyPayAccountVOList `json:"payAccountVOList,omitempty" xml:"payAccountVOList,omitempty" type:"Repeated"`
@@ -6924,6 +6935,17 @@ func (s *QueryUserAlipayAccountHeaders) SetCommonHeaders(v map[string]*string) *
 func (s *QueryUserAlipayAccountHeaders) SetXAcsDingtalkAccessToken(v string) *QueryUserAlipayAccountHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryUserAlipayAccountRequest struct {
+}
+
+func (s QueryUserAlipayAccountRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryUserAlipayAccountRequest) GoString() string {
+	return s.String()
 }
 
 type QueryUserAlipayAccountResponseBody struct {
@@ -9378,6 +9400,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -11306,12 +11329,18 @@ func (client *Client) QueryBatchTradeOrder(request *QueryBatchTradeOrderRequest)
 //
 // 查询付款账号列表
 //
+// @param request - QueryPayAccountListRequest
+//
 // @param headers - QueryPayAccountListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryPayAccountListResponse
-func (client *Client) QueryPayAccountListWithOptions(headers *QueryPayAccountListHeaders, runtime *util.RuntimeOptions) (_result *QueryPayAccountListResponse, _err error) {
+func (client *Client) QueryPayAccountListWithOptions(request *QueryPayAccountListRequest, headers *QueryPayAccountListHeaders, runtime *util.RuntimeOptions) (_result *QueryPayAccountListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -11348,12 +11377,14 @@ func (client *Client) QueryPayAccountListWithOptions(headers *QueryPayAccountLis
 //
 // 查询付款账号列表
 //
+// @param request - QueryPayAccountListRequest
+//
 // @return QueryPayAccountListResponse
-func (client *Client) QueryPayAccountList() (_result *QueryPayAccountListResponse, _err error) {
+func (client *Client) QueryPayAccountList(request *QueryPayAccountListRequest) (_result *QueryPayAccountListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryPayAccountListHeaders{}
 	_result = &QueryPayAccountListResponse{}
-	_body, _err := client.QueryPayAccountListWithOptions(headers, runtime)
+	_body, _err := client.QueryPayAccountListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11539,12 +11570,18 @@ func (client *Client) QueryUserAgreement(request *QueryUserAgreementRequest) (_r
 //
 // 获取用户绑定支付宝信息
 //
+// @param request - QueryUserAlipayAccountRequest
+//
 // @param headers - QueryUserAlipayAccountHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryUserAlipayAccountResponse
-func (client *Client) QueryUserAlipayAccountWithOptions(headers *QueryUserAlipayAccountHeaders, runtime *util.RuntimeOptions) (_result *QueryUserAlipayAccountResponse, _err error) {
+func (client *Client) QueryUserAlipayAccountWithOptions(request *QueryUserAlipayAccountRequest, headers *QueryUserAlipayAccountHeaders, runtime *util.RuntimeOptions) (_result *QueryUserAlipayAccountResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -11581,12 +11618,14 @@ func (client *Client) QueryUserAlipayAccountWithOptions(headers *QueryUserAlipay
 //
 // 获取用户绑定支付宝信息
 //
+// @param request - QueryUserAlipayAccountRequest
+//
 // @return QueryUserAlipayAccountResponse
-func (client *Client) QueryUserAlipayAccount() (_result *QueryUserAlipayAccountResponse, _err error) {
+func (client *Client) QueryUserAlipayAccount(request *QueryUserAlipayAccountRequest) (_result *QueryUserAlipayAccountResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryUserAlipayAccountHeaders{}
 	_result = &QueryUserAlipayAccountResponse{}
-	_body, _err := client.QueryUserAlipayAccountWithOptions(headers, runtime)
+	_body, _err := client.QueryUserAlipayAccountWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

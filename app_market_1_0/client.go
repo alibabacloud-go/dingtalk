@@ -678,6 +678,17 @@ func (s *QueryMarketOrderHeaders) SetXAcsDingtalkAccessToken(v string) *QueryMar
 	return s
 }
 
+type QueryMarketOrderRequest struct {
+}
+
+func (s QueryMarketOrderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryMarketOrderRequest) GoString() string {
+	return s.String()
+}
+
 type QueryMarketOrderResponseBody struct {
 	// This parameter is required.
 	//
@@ -1088,6 +1099,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1580,12 +1592,18 @@ func (client *Client) NotifyOnCrmDataChange(request *NotifyOnCrmDataChangeReques
 //
 // 应用市场订单查询
 //
+// @param request - QueryMarketOrderRequest
+//
 // @param headers - QueryMarketOrderHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryMarketOrderResponse
-func (client *Client) QueryMarketOrderWithOptions(orderId *string, headers *QueryMarketOrderHeaders, runtime *util.RuntimeOptions) (_result *QueryMarketOrderResponse, _err error) {
+func (client *Client) QueryMarketOrderWithOptions(orderId *string, request *QueryMarketOrderRequest, headers *QueryMarketOrderHeaders, runtime *util.RuntimeOptions) (_result *QueryMarketOrderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1622,12 +1640,14 @@ func (client *Client) QueryMarketOrderWithOptions(orderId *string, headers *Quer
 //
 // 应用市场订单查询
 //
+// @param request - QueryMarketOrderRequest
+//
 // @return QueryMarketOrderResponse
-func (client *Client) QueryMarketOrder(orderId *string) (_result *QueryMarketOrderResponse, _err error) {
+func (client *Client) QueryMarketOrder(orderId *string, request *QueryMarketOrderRequest) (_result *QueryMarketOrderResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryMarketOrderHeaders{}
 	_result = &QueryMarketOrderResponse{}
-	_body, _err := client.QueryMarketOrderWithOptions(orderId, headers, runtime)
+	_body, _err := client.QueryMarketOrderWithOptions(orderId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

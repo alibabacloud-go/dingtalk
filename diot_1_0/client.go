@@ -998,6 +998,17 @@ func (s *DeviceConferenceResponse) SetBody(v *DeviceConferenceResponseBody) *Dev
 	return s
 }
 
+type DiotMamaRequest struct {
+}
+
+func (s DiotMamaRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DiotMamaRequest) GoString() string {
+	return s.String()
+}
+
 type DiotMamaResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
@@ -1042,6 +1053,17 @@ func (s *DiotMamaResponse) SetStatusCode(v int32) *DiotMamaResponse {
 func (s *DiotMamaResponse) SetBody(v *DiotMamaResponseBody) *DiotMamaResponse {
 	s.Body = v
 	return s
+}
+
+type DiotMarketManagerTestRequest struct {
+}
+
+func (s DiotMarketManagerTestRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DiotMarketManagerTestRequest) GoString() string {
+	return s.String()
 }
 
 type DiotMarketManagerTestResponseBody struct {
@@ -1090,6 +1112,17 @@ func (s *DiotMarketManagerTestResponse) SetBody(v *DiotMarketManagerTestResponse
 	return s
 }
 
+type DiotSystemMarkTestRequest struct {
+}
+
+func (s DiotSystemMarkTestRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DiotSystemMarkTestRequest) GoString() string {
+	return s.String()
+}
+
 type DiotSystemMarkTestResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
@@ -1134,6 +1167,17 @@ func (s *DiotSystemMarkTestResponse) SetStatusCode(v int32) *DiotSystemMarkTestR
 func (s *DiotSystemMarkTestResponse) SetBody(v *DiotSystemMarkTestResponseBody) *DiotSystemMarkTestResponse {
 	s.Body = v
 	return s
+}
+
+type DiotMarketManagerRequest struct {
+}
+
+func (s DiotMarketManagerRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DiotMarketManagerRequest) GoString() string {
+	return s.String()
 }
 
 type DiotMarketManagerResponseBody struct {
@@ -2140,6 +2184,17 @@ func (s *RegisterDeviceResponse) SetBody(v *RegisterDeviceResponseBody) *Registe
 	return s
 }
 
+type UpgradeDeviceRequest struct {
+}
+
+func (s UpgradeDeviceRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpgradeDeviceRequest) GoString() string {
+	return s.String()
+}
+
 type UpgradeDeviceResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
@@ -2184,6 +2239,17 @@ func (s *UpgradeDeviceResponse) SetStatusCode(v int32) *UpgradeDeviceResponse {
 func (s *UpgradeDeviceResponse) SetBody(v *UpgradeDeviceResponseBody) *UpgradeDeviceResponse {
 	s.Body = v
 	return s
+}
+
+type WorkbenchTransformInfoRequest struct {
+}
+
+func (s WorkbenchTransformInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s WorkbenchTransformInfoRequest) GoString() string {
+	return s.String()
 }
 
 type WorkbenchTransformInfoResponseBody struct {
@@ -2247,13 +2313,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -2812,12 +2878,18 @@ func (client *Client) DeviceConference(request *DeviceConferenceRequest) (_resul
 //
 // 钉钉物联Mama接口
 //
+// @param request - DiotMamaRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DiotMamaResponse
-func (client *Client) DiotMamaWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *DiotMamaResponse, _err error) {
+func (client *Client) DiotMamaWithOptions(request *DiotMamaRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DiotMamaResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -2845,12 +2917,14 @@ func (client *Client) DiotMamaWithOptions(headers map[string]*string, runtime *u
 //
 // 钉钉物联Mama接口
 //
+// @param request - DiotMamaRequest
+//
 // @return DiotMamaResponse
-func (client *Client) DiotMama() (_result *DiotMamaResponse, _err error) {
+func (client *Client) DiotMama(request *DiotMamaRequest) (_result *DiotMamaResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &DiotMamaResponse{}
-	_body, _err := client.DiotMamaWithOptions(headers, runtime)
+	_body, _err := client.DiotMamaWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2862,12 +2936,18 @@ func (client *Client) DiotMama() (_result *DiotMamaResponse, _err error) {
 //
 // diot官方市场处理
 //
+// @param request - DiotMarketManagerTestRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DiotMarketManagerTestResponse
-func (client *Client) DiotMarketManagerTestWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *DiotMarketManagerTestResponse, _err error) {
+func (client *Client) DiotMarketManagerTestWithOptions(request *DiotMarketManagerTestRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DiotMarketManagerTestResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -2895,12 +2975,14 @@ func (client *Client) DiotMarketManagerTestWithOptions(headers map[string]*strin
 //
 // diot官方市场处理
 //
+// @param request - DiotMarketManagerTestRequest
+//
 // @return DiotMarketManagerTestResponse
-func (client *Client) DiotMarketManagerTest() (_result *DiotMarketManagerTestResponse, _err error) {
+func (client *Client) DiotMarketManagerTest(request *DiotMarketManagerTestRequest) (_result *DiotMarketManagerTestResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &DiotMarketManagerTestResponse{}
-	_body, _err := client.DiotMarketManagerTestWithOptions(headers, runtime)
+	_body, _err := client.DiotMarketManagerTestWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2912,12 +2994,18 @@ func (client *Client) DiotMarketManagerTest() (_result *DiotMarketManagerTestRes
 //
 // 钉钉物联系统测试
 //
+// @param request - DiotSystemMarkTestRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DiotSystemMarkTestResponse
-func (client *Client) DiotSystemMarkTestWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *DiotSystemMarkTestResponse, _err error) {
+func (client *Client) DiotSystemMarkTestWithOptions(request *DiotSystemMarkTestRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DiotSystemMarkTestResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -2945,12 +3033,14 @@ func (client *Client) DiotSystemMarkTestWithOptions(headers map[string]*string, 
 //
 // 钉钉物联系统测试
 //
+// @param request - DiotSystemMarkTestRequest
+//
 // @return DiotSystemMarkTestResponse
-func (client *Client) DiotSystemMarkTest() (_result *DiotSystemMarkTestResponse, _err error) {
+func (client *Client) DiotSystemMarkTest(request *DiotSystemMarkTestRequest) (_result *DiotSystemMarkTestResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &DiotSystemMarkTestResponse{}
-	_body, _err := client.DiotSystemMarkTestWithOptions(headers, runtime)
+	_body, _err := client.DiotSystemMarkTestWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2962,12 +3052,18 @@ func (client *Client) DiotSystemMarkTest() (_result *DiotSystemMarkTestResponse,
 //
 // 钉钉物联市场管理
 //
+// @param request - DiotMarketManagerRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DiotMarketManagerResponse
-func (client *Client) Diot_Market_ManagerWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *DiotMarketManagerResponse, _err error) {
+func (client *Client) Diot_Market_ManagerWithOptions(request *DiotMarketManagerRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DiotMarketManagerResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -2995,12 +3091,14 @@ func (client *Client) Diot_Market_ManagerWithOptions(headers map[string]*string,
 //
 // 钉钉物联市场管理
 //
+// @param request - DiotMarketManagerRequest
+//
 // @return DiotMarketManagerResponse
-func (client *Client) Diot_Market_Manager() (_result *DiotMarketManagerResponse, _err error) {
+func (client *Client) Diot_Market_Manager(request *DiotMarketManagerRequest) (_result *DiotMarketManagerResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &DiotMarketManagerResponse{}
-	_body, _err := client.Diot_Market_ManagerWithOptions(headers, runtime)
+	_body, _err := client.Diot_Market_ManagerWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3493,12 +3591,18 @@ func (client *Client) RegisterDevice(request *RegisterDeviceRequest) (_result *R
 //
 // 升级设备
 //
+// @param request - UpgradeDeviceRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UpgradeDeviceResponse
-func (client *Client) UpgradeDeviceWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpgradeDeviceResponse, _err error) {
+func (client *Client) UpgradeDeviceWithOptions(request *UpgradeDeviceRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpgradeDeviceResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -3526,12 +3630,14 @@ func (client *Client) UpgradeDeviceWithOptions(headers map[string]*string, runti
 //
 // 升级设备
 //
+// @param request - UpgradeDeviceRequest
+//
 // @return UpgradeDeviceResponse
-func (client *Client) UpgradeDevice() (_result *UpgradeDeviceResponse, _err error) {
+func (client *Client) UpgradeDevice(request *UpgradeDeviceRequest) (_result *UpgradeDeviceResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &UpgradeDeviceResponse{}
-	_body, _err := client.UpgradeDeviceWithOptions(headers, runtime)
+	_body, _err := client.UpgradeDeviceWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3543,12 +3649,18 @@ func (client *Client) UpgradeDevice() (_result *UpgradeDeviceResponse, _err erro
 //
 // 获取工作台流转物联信息
 //
+// @param request - WorkbenchTransformInfoRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return WorkbenchTransformInfoResponse
-func (client *Client) WorkbenchTransformInfoWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *WorkbenchTransformInfoResponse, _err error) {
+func (client *Client) WorkbenchTransformInfoWithOptions(request *WorkbenchTransformInfoRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *WorkbenchTransformInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -3576,12 +3688,14 @@ func (client *Client) WorkbenchTransformInfoWithOptions(headers map[string]*stri
 //
 // 获取工作台流转物联信息
 //
+// @param request - WorkbenchTransformInfoRequest
+//
 // @return WorkbenchTransformInfoResponse
-func (client *Client) WorkbenchTransformInfo() (_result *WorkbenchTransformInfoResponse, _err error) {
+func (client *Client) WorkbenchTransformInfo(request *WorkbenchTransformInfoRequest) (_result *WorkbenchTransformInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &WorkbenchTransformInfoResponse{}
-	_body, _err := client.WorkbenchTransformInfoWithOptions(headers, runtime)
+	_body, _err := client.WorkbenchTransformInfoWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

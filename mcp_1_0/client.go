@@ -223,6 +223,17 @@ func (s *GetMcpDetailHeaders) SetXAcsDingtalkAccessToken(v string) *GetMcpDetail
 	return s
 }
 
+type GetMcpDetailRequest struct {
+}
+
+func (s GetMcpDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMcpDetailRequest) GoString() string {
+	return s.String()
+}
+
 type GetMcpDetailResponseBody struct {
 	Categories   []*GetMcpDetailResponseBodyCategories `json:"categories,omitempty" xml:"categories,omitempty" type:"Repeated"`
 	Charged      *bool                                 `json:"charged,omitempty" xml:"charged,omitempty"`
@@ -402,6 +413,17 @@ func (s *GetSkillDetailHeaders) SetCommonHeaders(v map[string]*string) *GetSkill
 func (s *GetSkillDetailHeaders) SetXAcsDingtalkAccessToken(v string) *GetSkillDetailHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetSkillDetailRequest struct {
+}
+
+func (s GetSkillDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSkillDetailRequest) GoString() string {
+	return s.String()
 }
 
 type GetSkillDetailResponseBody struct {
@@ -937,6 +959,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1105,12 +1128,18 @@ func (client *Client) DeleteMcp(request *DeleteMcpRequest) (_result *DeleteMcpRe
 //
 // 根据mcpId获取MCP详情
 //
+// @param request - GetMcpDetailRequest
+//
 // @param headers - GetMcpDetailHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetMcpDetailResponse
-func (client *Client) GetMcpDetailWithOptions(mcpId *string, headers *GetMcpDetailHeaders, runtime *util.RuntimeOptions) (_result *GetMcpDetailResponse, _err error) {
+func (client *Client) GetMcpDetailWithOptions(mcpId *string, request *GetMcpDetailRequest, headers *GetMcpDetailHeaders, runtime *util.RuntimeOptions) (_result *GetMcpDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1147,12 +1176,14 @@ func (client *Client) GetMcpDetailWithOptions(mcpId *string, headers *GetMcpDeta
 //
 // 根据mcpId获取MCP详情
 //
+// @param request - GetMcpDetailRequest
+//
 // @return GetMcpDetailResponse
-func (client *Client) GetMcpDetail(mcpId *string) (_result *GetMcpDetailResponse, _err error) {
+func (client *Client) GetMcpDetail(mcpId *string, request *GetMcpDetailRequest) (_result *GetMcpDetailResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetMcpDetailHeaders{}
 	_result = &GetMcpDetailResponse{}
-	_body, _err := client.GetMcpDetailWithOptions(mcpId, headers, runtime)
+	_body, _err := client.GetMcpDetailWithOptions(mcpId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1164,12 +1195,18 @@ func (client *Client) GetMcpDetail(mcpId *string) (_result *GetMcpDetailResponse
 //
 // 根据skillId查询Skill详情及安装包下载链接
 //
+// @param request - GetSkillDetailRequest
+//
 // @param headers - GetSkillDetailHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSkillDetailResponse
-func (client *Client) GetSkillDetailWithOptions(skillId *string, headers *GetSkillDetailHeaders, runtime *util.RuntimeOptions) (_result *GetSkillDetailResponse, _err error) {
+func (client *Client) GetSkillDetailWithOptions(skillId *string, request *GetSkillDetailRequest, headers *GetSkillDetailHeaders, runtime *util.RuntimeOptions) (_result *GetSkillDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1206,12 +1243,14 @@ func (client *Client) GetSkillDetailWithOptions(skillId *string, headers *GetSki
 //
 // 根据skillId查询Skill详情及安装包下载链接
 //
+// @param request - GetSkillDetailRequest
+//
 // @return GetSkillDetailResponse
-func (client *Client) GetSkillDetail(skillId *string) (_result *GetSkillDetailResponse, _err error) {
+func (client *Client) GetSkillDetail(skillId *string, request *GetSkillDetailRequest) (_result *GetSkillDetailResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSkillDetailHeaders{}
 	_result = &GetSkillDetailResponse{}
-	_body, _err := client.GetSkillDetailWithOptions(skillId, headers, runtime)
+	_body, _err := client.GetSkillDetailWithOptions(skillId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

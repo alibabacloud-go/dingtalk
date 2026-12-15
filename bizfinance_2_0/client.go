@@ -2144,12 +2144,12 @@ func (s *CreateBatchPaymentWaitPayOrderResponseBody) SetSuccess(v bool) *CreateB
 }
 
 type CreateBatchPaymentWaitPayOrderResponseBodyResult struct {
-	Amount       *string                                                       `json:"amount,omitempty" xml:"amount,omitempty"`
-	OrderNo      *string                                                       `json:"orderNo,omitempty" xml:"orderNo,omitempty"`
-	OutBizNo     *string                                                       `json:"outBizNo,omitempty" xml:"outBizNo,omitempty"`
-	Status       *string                                                       `json:"status,omitempty" xml:"status,omitempty"`
-	SubOrderList *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList `json:"subOrderList,omitempty" xml:"subOrderList,omitempty" type:"Struct"`
-	TotalCount   *int64                                                        `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
+	Amount       *string                                                         `json:"amount,omitempty" xml:"amount,omitempty"`
+	OrderNo      *string                                                         `json:"orderNo,omitempty" xml:"orderNo,omitempty"`
+	OutBizNo     *string                                                         `json:"outBizNo,omitempty" xml:"outBizNo,omitempty"`
+	Status       *string                                                         `json:"status,omitempty" xml:"status,omitempty"`
+	SubOrderList []*CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList `json:"subOrderList,omitempty" xml:"subOrderList,omitempty" type:"Repeated"`
+	TotalCount   *int64                                                          `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
 }
 
 func (s CreateBatchPaymentWaitPayOrderResponseBodyResult) String() string {
@@ -2180,7 +2180,7 @@ func (s *CreateBatchPaymentWaitPayOrderResponseBodyResult) SetStatus(v string) *
 	return s
 }
 
-func (s *CreateBatchPaymentWaitPayOrderResponseBodyResult) SetSubOrderList(v *CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList) *CreateBatchPaymentWaitPayOrderResponseBodyResult {
+func (s *CreateBatchPaymentWaitPayOrderResponseBodyResult) SetSubOrderList(v []*CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList) *CreateBatchPaymentWaitPayOrderResponseBodyResult {
 	s.SubOrderList = v
 	return s
 }
@@ -5549,6 +5549,17 @@ func (s *PageQueryCorpPayAccountsHeaders) SetXAcsDingtalkAccessToken(v string) *
 	return s
 }
 
+type PageQueryCorpPayAccountsRequest struct {
+}
+
+func (s PageQueryCorpPayAccountsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PageQueryCorpPayAccountsRequest) GoString() string {
+	return s.String()
+}
+
 type PageQueryCorpPayAccountsResponseBody struct {
 	Accounts []*PageQueryCorpPayAccountsResponseBodyAccounts `json:"accounts,omitempty" xml:"accounts,omitempty" type:"Repeated"`
 }
@@ -6296,6 +6307,17 @@ func (s *QueryBankHeaders) SetCommonHeaders(v map[string]*string) *QueryBankHead
 func (s *QueryBankHeaders) SetXAcsDingtalkAccessToken(v string) *QueryBankHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryBankRequest struct {
+}
+
+func (s QueryBankRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryBankRequest) GoString() string {
+	return s.String()
 }
 
 type QueryBankResponseBody struct {
@@ -7752,6 +7774,17 @@ func (s *QueryEnterpriseCodeOpenDetailHeaders) SetXAcsDingtalkAccessToken(v stri
 	return s
 }
 
+type QueryEnterpriseCodeOpenDetailRequest struct {
+}
+
+func (s QueryEnterpriseCodeOpenDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryEnterpriseCodeOpenDetailRequest) GoString() string {
+	return s.String()
+}
+
 type QueryEnterpriseCodeOpenDetailResponseBody struct {
 	EnterpriseId *string `json:"enterpriseId,omitempty" xml:"enterpriseId,omitempty"`
 	OpenedStatus *bool   `json:"openedStatus,omitempty" xml:"openedStatus,omitempty"`
@@ -8327,7 +8360,11 @@ func (s *QueryPaymentBenefitClientIdHeaders) SetXAcsDingtalkAccessToken(v string
 
 type QueryPaymentBenefitClientIdRequest struct {
 	// This parameter is required.
-	QueryPaymentBenefitRequest *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest `json:"queryPaymentBenefitRequest,omitempty" xml:"queryPaymentBenefitRequest,omitempty" type:"Struct"`
+	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
+	// This parameter is required.
+	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
+	// This parameter is required.
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
 }
 
 func (s QueryPaymentBenefitClientIdRequest) String() string {
@@ -8338,58 +8375,18 @@ func (s QueryPaymentBenefitClientIdRequest) GoString() string {
 	return s.String()
 }
 
-func (s *QueryPaymentBenefitClientIdRequest) SetQueryPaymentBenefitRequest(v *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) *QueryPaymentBenefitClientIdRequest {
-	s.QueryPaymentBenefitRequest = v
-	return s
-}
-
-type QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest struct {
-	// This parameter is required.
-	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
-	// This parameter is required.
-	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
-	// This parameter is required.
-	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
-}
-
-func (s QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) String() string {
-	return tea.Prettify(s)
-}
-
-func (s QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) GoString() string {
-	return s.String()
-}
-
-func (s *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) SetClientId(v string) *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest {
+func (s *QueryPaymentBenefitClientIdRequest) SetClientId(v string) *QueryPaymentBenefitClientIdRequest {
 	s.ClientId = &v
 	return s
 }
 
-func (s *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) SetCorpId(v string) *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest {
+func (s *QueryPaymentBenefitClientIdRequest) SetCorpId(v string) *QueryPaymentBenefitClientIdRequest {
 	s.CorpId = &v
 	return s
 }
 
-func (s *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest) SetUserId(v string) *QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest {
+func (s *QueryPaymentBenefitClientIdRequest) SetUserId(v string) *QueryPaymentBenefitClientIdRequest {
 	s.UserId = &v
-	return s
-}
-
-type QueryPaymentBenefitClientIdShrinkRequest struct {
-	// This parameter is required.
-	QueryPaymentBenefitRequestShrink *string `json:"queryPaymentBenefitRequest,omitempty" xml:"queryPaymentBenefitRequest,omitempty"`
-}
-
-func (s QueryPaymentBenefitClientIdShrinkRequest) String() string {
-	return tea.Prettify(s)
-}
-
-func (s QueryPaymentBenefitClientIdShrinkRequest) GoString() string {
-	return s.String()
-}
-
-func (s *QueryPaymentBenefitClientIdShrinkRequest) SetQueryPaymentBenefitRequestShrink(v string) *QueryPaymentBenefitClientIdShrinkRequest {
-	s.QueryPaymentBenefitRequestShrink = &v
 	return s
 }
 
@@ -9603,6 +9600,17 @@ func (s *QueryPermissionUserIdsHeaders) SetXAcsDingtalkAccessToken(v string) *Qu
 	return s
 }
 
+type QueryPermissionUserIdsRequest struct {
+}
+
+func (s QueryPermissionUserIdsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryPermissionUserIdsRequest) GoString() string {
+	return s.String()
+}
+
 type QueryPermissionUserIdsResponseBody struct {
 	DingUserIds []*string `json:"dingUserIds,omitempty" xml:"dingUserIds,omitempty" type:"Repeated"`
 }
@@ -10062,6 +10070,17 @@ func (s *QueryProvinceHeaders) SetCommonHeaders(v map[string]*string) *QueryProv
 func (s *QueryProvinceHeaders) SetXAcsDingtalkAccessToken(v string) *QueryProvinceHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryProvinceRequest struct {
+}
+
+func (s QueryProvinceRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryProvinceRequest) GoString() string {
+	return s.String()
 }
 
 type QueryProvinceResponseBody struct {
@@ -11183,6 +11202,17 @@ func (s *QueryUseNewInvoiceAppHeaders) SetCommonHeaders(v map[string]*string) *Q
 func (s *QueryUseNewInvoiceAppHeaders) SetXAcsDingtalkAccessToken(v string) *QueryUseNewInvoiceAppHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryUseNewInvoiceAppRequest struct {
+}
+
+func (s QueryUseNewInvoiceAppRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryUseNewInvoiceAppRequest) GoString() string {
+	return s.String()
 }
 
 type QueryUseNewInvoiceAppResponseBody struct {
@@ -12342,6 +12372,17 @@ func (s *UpdateInvoiceDataTransferDoneHeaders) SetXAcsDingtalkAccessToken(v stri
 	return s
 }
 
+type UpdateInvoiceDataTransferDoneRequest struct {
+}
+
+func (s UpdateInvoiceDataTransferDoneRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateInvoiceDataTransferDoneRequest) GoString() string {
+	return s.String()
+}
+
 type UpdateInvoiceDataTransferDoneResponseBody struct {
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
@@ -12628,6 +12669,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -15345,12 +15387,18 @@ func (client *Client) OrderBilling(request *OrderBillingRequest) (_result *Order
 //
 // 查询企业支付绑定的付款账户列表
 //
+// @param request - PageQueryCorpPayAccountsRequest
+//
 // @param headers - PageQueryCorpPayAccountsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return PageQueryCorpPayAccountsResponse
-func (client *Client) PageQueryCorpPayAccountsWithOptions(headers *PageQueryCorpPayAccountsHeaders, runtime *util.RuntimeOptions) (_result *PageQueryCorpPayAccountsResponse, _err error) {
+func (client *Client) PageQueryCorpPayAccountsWithOptions(request *PageQueryCorpPayAccountsRequest, headers *PageQueryCorpPayAccountsHeaders, runtime *util.RuntimeOptions) (_result *PageQueryCorpPayAccountsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -15387,12 +15435,14 @@ func (client *Client) PageQueryCorpPayAccountsWithOptions(headers *PageQueryCorp
 //
 // 查询企业支付绑定的付款账户列表
 //
+// @param request - PageQueryCorpPayAccountsRequest
+//
 // @return PageQueryCorpPayAccountsResponse
-func (client *Client) PageQueryCorpPayAccounts() (_result *PageQueryCorpPayAccountsResponse, _err error) {
+func (client *Client) PageQueryCorpPayAccounts(request *PageQueryCorpPayAccountsRequest) (_result *PageQueryCorpPayAccountsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &PageQueryCorpPayAccountsHeaders{}
 	_result = &PageQueryCorpPayAccountsResponse{}
-	_body, _err := client.PageQueryCorpPayAccountsWithOptions(headers, runtime)
+	_body, _err := client.PageQueryCorpPayAccountsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15655,12 +15705,18 @@ func (client *Client) QueryAttachment(request *QueryAttachmentRequest) (_result 
 //
 // 查询银行列表
 //
+// @param request - QueryBankRequest
+//
 // @param headers - QueryBankHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryBankResponse
-func (client *Client) QueryBankWithOptions(headers *QueryBankHeaders, runtime *util.RuntimeOptions) (_result *QueryBankResponse, _err error) {
+func (client *Client) QueryBankWithOptions(request *QueryBankRequest, headers *QueryBankHeaders, runtime *util.RuntimeOptions) (_result *QueryBankResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -15697,12 +15753,14 @@ func (client *Client) QueryBankWithOptions(headers *QueryBankHeaders, runtime *u
 //
 // 查询银行列表
 //
+// @param request - QueryBankRequest
+//
 // @return QueryBankResponse
-func (client *Client) QueryBank() (_result *QueryBankResponse, _err error) {
+func (client *Client) QueryBank(request *QueryBankRequest) (_result *QueryBankResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryBankHeaders{}
 	_result = &QueryBankResponse{}
-	_body, _err := client.QueryBankWithOptions(headers, runtime)
+	_body, _err := client.QueryBankWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16409,12 +16467,18 @@ func (client *Client) QueryEnterpriseAccountSignUrl(request *QueryEnterpriseAcco
 //
 // 查询组织的企业码开通情况
 //
+// @param request - QueryEnterpriseCodeOpenDetailRequest
+//
 // @param headers - QueryEnterpriseCodeOpenDetailHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryEnterpriseCodeOpenDetailResponse
-func (client *Client) QueryEnterpriseCodeOpenDetailWithOptions(headers *QueryEnterpriseCodeOpenDetailHeaders, runtime *util.RuntimeOptions) (_result *QueryEnterpriseCodeOpenDetailResponse, _err error) {
+func (client *Client) QueryEnterpriseCodeOpenDetailWithOptions(request *QueryEnterpriseCodeOpenDetailRequest, headers *QueryEnterpriseCodeOpenDetailHeaders, runtime *util.RuntimeOptions) (_result *QueryEnterpriseCodeOpenDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -16451,12 +16515,14 @@ func (client *Client) QueryEnterpriseCodeOpenDetailWithOptions(headers *QueryEnt
 //
 // 查询组织的企业码开通情况
 //
+// @param request - QueryEnterpriseCodeOpenDetailRequest
+//
 // @return QueryEnterpriseCodeOpenDetailResponse
-func (client *Client) QueryEnterpriseCodeOpenDetail() (_result *QueryEnterpriseCodeOpenDetailResponse, _err error) {
+func (client *Client) QueryEnterpriseCodeOpenDetail(request *QueryEnterpriseCodeOpenDetailRequest) (_result *QueryEnterpriseCodeOpenDetailResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryEnterpriseCodeOpenDetailHeaders{}
 	_result = &QueryEnterpriseCodeOpenDetailResponse{}
-	_body, _err := client.QueryEnterpriseCodeOpenDetailWithOptions(headers, runtime)
+	_body, _err := client.QueryEnterpriseCodeOpenDetailWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16693,27 +16759,29 @@ func (client *Client) QueryPaymentBenefit(request *QueryPaymentBenefitRequest) (
 //
 // 支付笔数/主体权益查询
 //
-// @param tmpReq - QueryPaymentBenefitClientIdRequest
+// @param request - QueryPaymentBenefitClientIdRequest
 //
 // @param headers - QueryPaymentBenefitClientIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryPaymentBenefitClientIdResponse
-func (client *Client) QueryPaymentBenefitClientIdWithOptions(tmpReq *QueryPaymentBenefitClientIdRequest, headers *QueryPaymentBenefitClientIdHeaders, runtime *util.RuntimeOptions) (_result *QueryPaymentBenefitClientIdResponse, _err error) {
-	_err = util.ValidateModel(tmpReq)
+func (client *Client) QueryPaymentBenefitClientIdWithOptions(request *QueryPaymentBenefitClientIdRequest, headers *QueryPaymentBenefitClientIdHeaders, runtime *util.RuntimeOptions) (_result *QueryPaymentBenefitClientIdResponse, _err error) {
+	_err = util.ValidateModel(request)
 	if _err != nil {
 		return _result, _err
 	}
-	request := &QueryPaymentBenefitClientIdShrinkRequest{}
-	openapiutil.Convert(tmpReq, request)
-	if !tea.BoolValue(util.IsUnset(tmpReq.QueryPaymentBenefitRequest)) {
-		request.QueryPaymentBenefitRequestShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.QueryPaymentBenefitRequest, tea.String("queryPaymentBenefitRequest"), tea.String("json"))
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ClientId)) {
+		query["clientId"] = request.ClientId
 	}
 
-	query := map[string]interface{}{}
-	if !tea.BoolValue(util.IsUnset(request.QueryPaymentBenefitRequestShrink)) {
-		query["queryPaymentBenefitRequest"] = request.QueryPaymentBenefitRequestShrink
+	if !tea.BoolValue(util.IsUnset(request.CorpId)) {
+		query["corpId"] = request.CorpId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UserId)) {
+		query["userId"] = request.UserId
 	}
 
 	realHeaders := make(map[string]*string)
@@ -17082,12 +17150,18 @@ func (client *Client) QueryPaymentStatus(request *QueryPaymentStatusRequest) (_r
 //
 // 查询对应权限点的人员staffId
 //
+// @param request - QueryPermissionUserIdsRequest
+//
 // @param headers - QueryPermissionUserIdsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryPermissionUserIdsResponse
-func (client *Client) QueryPermissionUserIdsWithOptions(headers *QueryPermissionUserIdsHeaders, runtime *util.RuntimeOptions) (_result *QueryPermissionUserIdsResponse, _err error) {
+func (client *Client) QueryPermissionUserIdsWithOptions(request *QueryPermissionUserIdsRequest, headers *QueryPermissionUserIdsHeaders, runtime *util.RuntimeOptions) (_result *QueryPermissionUserIdsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -17124,12 +17198,14 @@ func (client *Client) QueryPermissionUserIdsWithOptions(headers *QueryPermission
 //
 // 查询对应权限点的人员staffId
 //
+// @param request - QueryPermissionUserIdsRequest
+//
 // @return QueryPermissionUserIdsResponse
-func (client *Client) QueryPermissionUserIds() (_result *QueryPermissionUserIdsResponse, _err error) {
+func (client *Client) QueryPermissionUserIds(request *QueryPermissionUserIdsRequest) (_result *QueryPermissionUserIdsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryPermissionUserIdsHeaders{}
 	_result = &QueryPermissionUserIdsResponse{}
-	_body, _err := client.QueryPermissionUserIdsWithOptions(headers, runtime)
+	_body, _err := client.QueryPermissionUserIdsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17295,12 +17371,18 @@ func (client *Client) QueryProjectByPage(request *QueryProjectByPageRequest) (_r
 //
 // 查询省份列表
 //
+// @param request - QueryProvinceRequest
+//
 // @param headers - QueryProvinceHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryProvinceResponse
-func (client *Client) QueryProvinceWithOptions(headers *QueryProvinceHeaders, runtime *util.RuntimeOptions) (_result *QueryProvinceResponse, _err error) {
+func (client *Client) QueryProvinceWithOptions(request *QueryProvinceRequest, headers *QueryProvinceHeaders, runtime *util.RuntimeOptions) (_result *QueryProvinceResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -17337,12 +17419,14 @@ func (client *Client) QueryProvinceWithOptions(headers *QueryProvinceHeaders, ru
 //
 // 查询省份列表
 //
+// @param request - QueryProvinceRequest
+//
 // @return QueryProvinceResponse
-func (client *Client) QueryProvince() (_result *QueryProvinceResponse, _err error) {
+func (client *Client) QueryProvince(request *QueryProvinceRequest) (_result *QueryProvinceResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryProvinceHeaders{}
 	_result = &QueryProvinceResponse{}
-	_body, _err := client.QueryProvinceWithOptions(headers, runtime)
+	_body, _err := client.QueryProvinceWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17643,12 +17727,18 @@ func (client *Client) QuerySupplierByPage(request *QuerySupplierByPageRequest) (
 //
 // 查询组织是否命中走新发票应用
 //
+// @param request - QueryUseNewInvoiceAppRequest
+//
 // @param headers - QueryUseNewInvoiceAppHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryUseNewInvoiceAppResponse
-func (client *Client) QueryUseNewInvoiceAppWithOptions(headers *QueryUseNewInvoiceAppHeaders, runtime *util.RuntimeOptions) (_result *QueryUseNewInvoiceAppResponse, _err error) {
+func (client *Client) QueryUseNewInvoiceAppWithOptions(request *QueryUseNewInvoiceAppRequest, headers *QueryUseNewInvoiceAppHeaders, runtime *util.RuntimeOptions) (_result *QueryUseNewInvoiceAppResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -17685,12 +17775,14 @@ func (client *Client) QueryUseNewInvoiceAppWithOptions(headers *QueryUseNewInvoi
 //
 // 查询组织是否命中走新发票应用
 //
+// @param request - QueryUseNewInvoiceAppRequest
+//
 // @return QueryUseNewInvoiceAppResponse
-func (client *Client) QueryUseNewInvoiceApp() (_result *QueryUseNewInvoiceAppResponse, _err error) {
+func (client *Client) QueryUseNewInvoiceApp(request *QueryUseNewInvoiceAppRequest) (_result *QueryUseNewInvoiceAppResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryUseNewInvoiceAppHeaders{}
 	_result = &QueryUseNewInvoiceAppResponse{}
-	_body, _err := client.QueryUseNewInvoiceAppWithOptions(headers, runtime)
+	_body, _err := client.QueryUseNewInvoiceAppWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18355,12 +18447,18 @@ func (client *Client) UpdateInstanceOrderInfo(instanceId *string, request *Updat
 //
 // 发票数据迁移，新发票应用上报已成功搬移数据
 //
+// @param request - UpdateInvoiceDataTransferDoneRequest
+//
 // @param headers - UpdateInvoiceDataTransferDoneHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UpdateInvoiceDataTransferDoneResponse
-func (client *Client) UpdateInvoiceDataTransferDoneWithOptions(headers *UpdateInvoiceDataTransferDoneHeaders, runtime *util.RuntimeOptions) (_result *UpdateInvoiceDataTransferDoneResponse, _err error) {
+func (client *Client) UpdateInvoiceDataTransferDoneWithOptions(request *UpdateInvoiceDataTransferDoneRequest, headers *UpdateInvoiceDataTransferDoneHeaders, runtime *util.RuntimeOptions) (_result *UpdateInvoiceDataTransferDoneResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -18397,12 +18495,14 @@ func (client *Client) UpdateInvoiceDataTransferDoneWithOptions(headers *UpdateIn
 //
 // 发票数据迁移，新发票应用上报已成功搬移数据
 //
+// @param request - UpdateInvoiceDataTransferDoneRequest
+//
 // @return UpdateInvoiceDataTransferDoneResponse
-func (client *Client) UpdateInvoiceDataTransferDone() (_result *UpdateInvoiceDataTransferDoneResponse, _err error) {
+func (client *Client) UpdateInvoiceDataTransferDone(request *UpdateInvoiceDataTransferDoneRequest) (_result *UpdateInvoiceDataTransferDoneResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &UpdateInvoiceDataTransferDoneHeaders{}
 	_result = &UpdateInvoiceDataTransferDoneResponse{}
-	_body, _err := client.UpdateInvoiceDataTransferDoneWithOptions(headers, runtime)
+	_body, _err := client.UpdateInvoiceDataTransferDoneWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -621,6 +621,17 @@ func (s *GetSettingByMiniAppIdHeaders) SetXAcsDingtalkAccessToken(v string) *Get
 	return s
 }
 
+type GetSettingByMiniAppIdRequest struct {
+}
+
+func (s GetSettingByMiniAppIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSettingByMiniAppIdRequest) GoString() string {
+	return s.String()
+}
+
 type GetSettingByMiniAppIdResponseBody struct {
 	// This parameter is required.
 	Result *string `json:"result,omitempty" xml:"result,omitempty"`
@@ -1333,13 +1344,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -1793,12 +1804,18 @@ func (client *Client) GetMiniAppMetaData(request *GetMiniAppMetaDataRequest) (_r
 //
 // 查询小程序配置
 //
+// @param request - GetSettingByMiniAppIdRequest
+//
 // @param headers - GetSettingByMiniAppIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSettingByMiniAppIdResponse
-func (client *Client) GetSettingByMiniAppIdWithOptions(miniAppId *string, headers *GetSettingByMiniAppIdHeaders, runtime *util.RuntimeOptions) (_result *GetSettingByMiniAppIdResponse, _err error) {
+func (client *Client) GetSettingByMiniAppIdWithOptions(miniAppId *string, request *GetSettingByMiniAppIdRequest, headers *GetSettingByMiniAppIdHeaders, runtime *util.RuntimeOptions) (_result *GetSettingByMiniAppIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1835,12 +1852,14 @@ func (client *Client) GetSettingByMiniAppIdWithOptions(miniAppId *string, header
 //
 // 查询小程序配置
 //
+// @param request - GetSettingByMiniAppIdRequest
+//
 // @return GetSettingByMiniAppIdResponse
-func (client *Client) GetSettingByMiniAppId(miniAppId *string) (_result *GetSettingByMiniAppIdResponse, _err error) {
+func (client *Client) GetSettingByMiniAppId(miniAppId *string, request *GetSettingByMiniAppIdRequest) (_result *GetSettingByMiniAppIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetSettingByMiniAppIdHeaders{}
 	_result = &GetSettingByMiniAppIdResponse{}
-	_body, _err := client.GetSettingByMiniAppIdWithOptions(miniAppId, headers, runtime)
+	_body, _err := client.GetSettingByMiniAppIdWithOptions(miniAppId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

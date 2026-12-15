@@ -142,6 +142,17 @@ func (s *ArchiveProjectHeaders) SetXAcsDingtalkAccessToken(v string) *ArchivePro
 	return s
 }
 
+type ArchiveProjectRequest struct {
+}
+
+func (s ArchiveProjectRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ArchiveProjectRequest) GoString() string {
+	return s.String()
+}
+
 type ArchiveProjectResponseBody struct {
 	Result *ArchiveProjectResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
 }
@@ -238,6 +249,17 @@ func (s *ArchiveTaskHeaders) SetCommonHeaders(v map[string]*string) *ArchiveTask
 func (s *ArchiveTaskHeaders) SetXAcsDingtalkAccessToken(v string) *ArchiveTaskHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ArchiveTaskRequest struct {
+}
+
+func (s ArchiveTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ArchiveTaskRequest) GoString() string {
+	return s.String()
 }
 
 type ArchiveTaskResponseBody struct {
@@ -3102,6 +3124,17 @@ func (s *DeleteTaskHeaders) SetXAcsDingtalkAccessToken(v string) *DeleteTaskHead
 	return s
 }
 
+type DeleteTaskRequest struct {
+}
+
+func (s DeleteTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteTaskRequest) GoString() string {
+	return s.String()
+}
+
 type DeleteTaskResponseBody struct {
 	Result map[string]*string `json:"result,omitempty" xml:"result,omitempty"`
 }
@@ -3752,6 +3785,17 @@ func (s *GetOrganizationPriorityListHeaders) SetXAcsDingtalkAccessToken(v string
 	return s
 }
 
+type GetOrganizationPriorityListRequest struct {
+}
+
+func (s GetOrganizationPriorityListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetOrganizationPriorityListRequest) GoString() string {
+	return s.String()
+}
+
 type GetOrganizationPriorityListResponseBody struct {
 	Result []*GetOrganizationPriorityListResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 }
@@ -3866,6 +3910,17 @@ func (s *GetOrganizationTaskHeaders) SetCommonHeaders(v map[string]*string) *Get
 func (s *GetOrganizationTaskHeaders) SetXAcsDingtalkAccessToken(v string) *GetOrganizationTaskHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetOrganizationTaskRequest struct {
+}
+
+func (s GetOrganizationTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetOrganizationTaskRequest) GoString() string {
+	return s.String()
 }
 
 type GetOrganizationTaskResponseBody struct {
@@ -4397,6 +4452,17 @@ func (s *GetProjectStatusListHeaders) SetCommonHeaders(v map[string]*string) *Ge
 func (s *GetProjectStatusListHeaders) SetXAcsDingtalkAccessToken(v string) *GetProjectStatusListHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetProjectStatusListRequest struct {
+}
+
+func (s GetProjectStatusListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetProjectStatusListRequest) GoString() string {
+	return s.String()
 }
 
 type GetProjectStatusListResponseBody struct {
@@ -5221,6 +5287,17 @@ func (s *GetTbProjectSourceHeaders) SetDingSuiteKey(v string) *GetTbProjectSourc
 func (s *GetTbProjectSourceHeaders) SetXAcsDingtalkAccessToken(v string) *GetTbProjectSourceHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetTbProjectSourceRequest struct {
+}
+
+func (s GetTbProjectSourceRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetTbProjectSourceRequest) GoString() string {
+	return s.String()
 }
 
 type GetTbProjectSourceResponseBody struct {
@@ -8469,6 +8546,17 @@ func (s *SuspendProjectHeaders) SetXAcsDingtalkAccessToken(v string) *SuspendPro
 	return s
 }
 
+type SuspendProjectRequest struct {
+}
+
+func (s SuspendProjectRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SuspendProjectRequest) GoString() string {
+	return s.String()
+}
+
 type SuspendProjectResponseBody struct {
 	Result *SuspendProjectResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
 }
@@ -8556,6 +8644,17 @@ func (s *UnSuspendProjectHeaders) SetCommonHeaders(v map[string]*string) *UnSusp
 func (s *UnSuspendProjectHeaders) SetXAcsDingtalkAccessToken(v string) *UnSuspendProjectHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type UnSuspendProjectRequest struct {
+}
+
+func (s UnSuspendProjectRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UnSuspendProjectRequest) GoString() string {
+	return s.String()
 }
 
 type UnSuspendProjectResponseBody struct {
@@ -11458,6 +11557,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -11549,12 +11649,18 @@ func (client *Client) AddProjectMember(userId *string, projectId *string, reques
 //
 // 项目放入回收站
 //
+// @param request - ArchiveProjectRequest
+//
 // @param headers - ArchiveProjectHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ArchiveProjectResponse
-func (client *Client) ArchiveProjectWithOptions(userId *string, projectId *string, headers *ArchiveProjectHeaders, runtime *util.RuntimeOptions) (_result *ArchiveProjectResponse, _err error) {
+func (client *Client) ArchiveProjectWithOptions(userId *string, projectId *string, request *ArchiveProjectRequest, headers *ArchiveProjectHeaders, runtime *util.RuntimeOptions) (_result *ArchiveProjectResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -11591,12 +11697,14 @@ func (client *Client) ArchiveProjectWithOptions(userId *string, projectId *strin
 //
 // 项目放入回收站
 //
+// @param request - ArchiveProjectRequest
+//
 // @return ArchiveProjectResponse
-func (client *Client) ArchiveProject(userId *string, projectId *string) (_result *ArchiveProjectResponse, _err error) {
+func (client *Client) ArchiveProject(userId *string, projectId *string, request *ArchiveProjectRequest) (_result *ArchiveProjectResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ArchiveProjectHeaders{}
 	_result = &ArchiveProjectResponse{}
-	_body, _err := client.ArchiveProjectWithOptions(userId, projectId, headers, runtime)
+	_body, _err := client.ArchiveProjectWithOptions(userId, projectId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11608,12 +11716,18 @@ func (client *Client) ArchiveProject(userId *string, projectId *string) (_result
 //
 // 任务迁移至回收站
 //
+// @param request - ArchiveTaskRequest
+//
 // @param headers - ArchiveTaskHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ArchiveTaskResponse
-func (client *Client) ArchiveTaskWithOptions(userId *string, taskId *string, headers *ArchiveTaskHeaders, runtime *util.RuntimeOptions) (_result *ArchiveTaskResponse, _err error) {
+func (client *Client) ArchiveTaskWithOptions(userId *string, taskId *string, request *ArchiveTaskRequest, headers *ArchiveTaskHeaders, runtime *util.RuntimeOptions) (_result *ArchiveTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -11650,12 +11764,14 @@ func (client *Client) ArchiveTaskWithOptions(userId *string, taskId *string, hea
 //
 // 任务迁移至回收站
 //
+// @param request - ArchiveTaskRequest
+//
 // @return ArchiveTaskResponse
-func (client *Client) ArchiveTask(userId *string, taskId *string) (_result *ArchiveTaskResponse, _err error) {
+func (client *Client) ArchiveTask(userId *string, taskId *string, request *ArchiveTaskRequest) (_result *ArchiveTaskResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ArchiveTaskHeaders{}
 	_result = &ArchiveTaskResponse{}
-	_body, _err := client.ArchiveTaskWithOptions(userId, taskId, headers, runtime)
+	_body, _err := client.ArchiveTaskWithOptions(userId, taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12641,12 +12757,18 @@ func (client *Client) DeleteProjectMember(userId *string, projectId *string, req
 //
 // 删除任务
 //
+// @param request - DeleteTaskRequest
+//
 // @param headers - DeleteTaskHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteTaskResponse
-func (client *Client) DeleteTaskWithOptions(userId *string, taskId *string, headers *DeleteTaskHeaders, runtime *util.RuntimeOptions) (_result *DeleteTaskResponse, _err error) {
+func (client *Client) DeleteTaskWithOptions(userId *string, taskId *string, request *DeleteTaskRequest, headers *DeleteTaskHeaders, runtime *util.RuntimeOptions) (_result *DeleteTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -12683,12 +12805,14 @@ func (client *Client) DeleteTaskWithOptions(userId *string, taskId *string, head
 //
 // 删除任务
 //
+// @param request - DeleteTaskRequest
+//
 // @return DeleteTaskResponse
-func (client *Client) DeleteTask(userId *string, taskId *string) (_result *DeleteTaskResponse, _err error) {
+func (client *Client) DeleteTask(userId *string, taskId *string, request *DeleteTaskRequest) (_result *DeleteTaskResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeleteTaskHeaders{}
 	_result = &DeleteTaskResponse{}
-	_body, _err := client.DeleteTaskWithOptions(userId, taskId, headers, runtime)
+	_body, _err := client.DeleteTaskWithOptions(userId, taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12951,12 +13075,18 @@ func (client *Client) GetOrganizatioTaskByIds(userId *string, request *GetOrgani
 //
 // 获取企业优先级列表
 //
+// @param request - GetOrganizationPriorityListRequest
+//
 // @param headers - GetOrganizationPriorityListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetOrganizationPriorityListResponse
-func (client *Client) GetOrganizationPriorityListWithOptions(userId *string, headers *GetOrganizationPriorityListHeaders, runtime *util.RuntimeOptions) (_result *GetOrganizationPriorityListResponse, _err error) {
+func (client *Client) GetOrganizationPriorityListWithOptions(userId *string, request *GetOrganizationPriorityListRequest, headers *GetOrganizationPriorityListHeaders, runtime *util.RuntimeOptions) (_result *GetOrganizationPriorityListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -12993,12 +13123,14 @@ func (client *Client) GetOrganizationPriorityListWithOptions(userId *string, hea
 //
 // 获取企业优先级列表
 //
+// @param request - GetOrganizationPriorityListRequest
+//
 // @return GetOrganizationPriorityListResponse
-func (client *Client) GetOrganizationPriorityList(userId *string) (_result *GetOrganizationPriorityListResponse, _err error) {
+func (client *Client) GetOrganizationPriorityList(userId *string, request *GetOrganizationPriorityListRequest) (_result *GetOrganizationPriorityListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetOrganizationPriorityListHeaders{}
 	_result = &GetOrganizationPriorityListResponse{}
-	_body, _err := client.GetOrganizationPriorityListWithOptions(userId, headers, runtime)
+	_body, _err := client.GetOrganizationPriorityListWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13010,12 +13142,18 @@ func (client *Client) GetOrganizationPriorityList(userId *string) (_result *GetO
 //
 // 获取自由任务详情
 //
+// @param request - GetOrganizationTaskRequest
+//
 // @param headers - GetOrganizationTaskHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetOrganizationTaskResponse
-func (client *Client) GetOrganizationTaskWithOptions(taskId *string, userId *string, headers *GetOrganizationTaskHeaders, runtime *util.RuntimeOptions) (_result *GetOrganizationTaskResponse, _err error) {
+func (client *Client) GetOrganizationTaskWithOptions(taskId *string, userId *string, request *GetOrganizationTaskRequest, headers *GetOrganizationTaskHeaders, runtime *util.RuntimeOptions) (_result *GetOrganizationTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13052,12 +13190,14 @@ func (client *Client) GetOrganizationTaskWithOptions(taskId *string, userId *str
 //
 // 获取自由任务详情
 //
+// @param request - GetOrganizationTaskRequest
+//
 // @return GetOrganizationTaskResponse
-func (client *Client) GetOrganizationTask(taskId *string, userId *string) (_result *GetOrganizationTaskResponse, _err error) {
+func (client *Client) GetOrganizationTask(taskId *string, userId *string, request *GetOrganizationTaskRequest) (_result *GetOrganizationTaskResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetOrganizationTaskHeaders{}
 	_result = &GetOrganizationTaskResponse{}
-	_body, _err := client.GetOrganizationTaskWithOptions(taskId, userId, headers, runtime)
+	_body, _err := client.GetOrganizationTaskWithOptions(taskId, userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13231,12 +13371,18 @@ func (client *Client) GetProjectMemebers(userId *string, projectId *string, requ
 //
 // 查询项目状态
 //
+// @param request - GetProjectStatusListRequest
+//
 // @param headers - GetProjectStatusListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetProjectStatusListResponse
-func (client *Client) GetProjectStatusListWithOptions(userId *string, projectId *string, headers *GetProjectStatusListHeaders, runtime *util.RuntimeOptions) (_result *GetProjectStatusListResponse, _err error) {
+func (client *Client) GetProjectStatusListWithOptions(userId *string, projectId *string, request *GetProjectStatusListRequest, headers *GetProjectStatusListHeaders, runtime *util.RuntimeOptions) (_result *GetProjectStatusListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13273,12 +13419,14 @@ func (client *Client) GetProjectStatusListWithOptions(userId *string, projectId 
 //
 // 查询项目状态
 //
+// @param request - GetProjectStatusListRequest
+//
 // @return GetProjectStatusListResponse
-func (client *Client) GetProjectStatusList(userId *string, projectId *string) (_result *GetProjectStatusListResponse, _err error) {
+func (client *Client) GetProjectStatusList(userId *string, projectId *string, request *GetProjectStatusListRequest) (_result *GetProjectStatusListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetProjectStatusListHeaders{}
 	_result = &GetProjectStatusListResponse{}
-	_body, _err := client.GetProjectStatusListWithOptions(userId, projectId, headers, runtime)
+	_body, _err := client.GetProjectStatusListWithOptions(userId, projectId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13533,12 +13681,18 @@ func (client *Client) GetTbProjectGray(request *GetTbProjectGrayRequest) (_resul
 //
 // 获取项目来源
 //
+// @param request - GetTbProjectSourceRequest
+//
 // @param headers - GetTbProjectSourceHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTbProjectSourceResponse
-func (client *Client) GetTbProjectSourceWithOptions(headers *GetTbProjectSourceHeaders, runtime *util.RuntimeOptions) (_result *GetTbProjectSourceResponse, _err error) {
+func (client *Client) GetTbProjectSourceWithOptions(request *GetTbProjectSourceRequest, headers *GetTbProjectSourceHeaders, runtime *util.RuntimeOptions) (_result *GetTbProjectSourceResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -13595,12 +13749,14 @@ func (client *Client) GetTbProjectSourceWithOptions(headers *GetTbProjectSourceH
 //
 // 获取项目来源
 //
+// @param request - GetTbProjectSourceRequest
+//
 // @return GetTbProjectSourceResponse
-func (client *Client) GetTbProjectSource() (_result *GetTbProjectSourceResponse, _err error) {
+func (client *Client) GetTbProjectSource(request *GetTbProjectSourceRequest) (_result *GetTbProjectSourceResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetTbProjectSourceHeaders{}
 	_result = &GetTbProjectSourceResponse{}
-	_body, _err := client.GetTbProjectSourceWithOptions(headers, runtime)
+	_body, _err := client.GetTbProjectSourceWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14709,12 +14865,18 @@ func (client *Client) SearchUserTask(userId *string, request *SearchUserTaskRequ
 //
 // 归档项目
 //
+// @param request - SuspendProjectRequest
+//
 // @param headers - SuspendProjectHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SuspendProjectResponse
-func (client *Client) SuspendProjectWithOptions(projectId *string, userId *string, headers *SuspendProjectHeaders, runtime *util.RuntimeOptions) (_result *SuspendProjectResponse, _err error) {
+func (client *Client) SuspendProjectWithOptions(projectId *string, userId *string, request *SuspendProjectRequest, headers *SuspendProjectHeaders, runtime *util.RuntimeOptions) (_result *SuspendProjectResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -14751,12 +14913,14 @@ func (client *Client) SuspendProjectWithOptions(projectId *string, userId *strin
 //
 // 归档项目
 //
+// @param request - SuspendProjectRequest
+//
 // @return SuspendProjectResponse
-func (client *Client) SuspendProject(projectId *string, userId *string) (_result *SuspendProjectResponse, _err error) {
+func (client *Client) SuspendProject(projectId *string, userId *string, request *SuspendProjectRequest) (_result *SuspendProjectResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &SuspendProjectHeaders{}
 	_result = &SuspendProjectResponse{}
-	_body, _err := client.SuspendProjectWithOptions(projectId, userId, headers, runtime)
+	_body, _err := client.SuspendProjectWithOptions(projectId, userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14768,12 +14932,18 @@ func (client *Client) SuspendProject(projectId *string, userId *string) (_result
 //
 // 恢复项目归档
 //
+// @param request - UnSuspendProjectRequest
+//
 // @param headers - UnSuspendProjectHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UnSuspendProjectResponse
-func (client *Client) UnSuspendProjectWithOptions(projectId *string, userId *string, headers *UnSuspendProjectHeaders, runtime *util.RuntimeOptions) (_result *UnSuspendProjectResponse, _err error) {
+func (client *Client) UnSuspendProjectWithOptions(projectId *string, userId *string, request *UnSuspendProjectRequest, headers *UnSuspendProjectHeaders, runtime *util.RuntimeOptions) (_result *UnSuspendProjectResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -14810,12 +14980,14 @@ func (client *Client) UnSuspendProjectWithOptions(projectId *string, userId *str
 //
 // 恢复项目归档
 //
+// @param request - UnSuspendProjectRequest
+//
 // @return UnSuspendProjectResponse
-func (client *Client) UnSuspendProject(projectId *string, userId *string) (_result *UnSuspendProjectResponse, _err error) {
+func (client *Client) UnSuspendProject(projectId *string, userId *string, request *UnSuspendProjectRequest) (_result *UnSuspendProjectResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &UnSuspendProjectHeaders{}
 	_result = &UnSuspendProjectResponse{}
-	_body, _err := client.UnSuspendProjectWithOptions(projectId, userId, headers, runtime)
+	_body, _err := client.UnSuspendProjectWithOptions(projectId, userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

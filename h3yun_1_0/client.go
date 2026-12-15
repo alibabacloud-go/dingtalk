@@ -1622,6 +1622,17 @@ func (s *GetRolesHeaders) SetXAcsDingtalkAccessToken(v string) *GetRolesHeaders 
 	return s
 }
 
+type GetRolesRequest struct {
+}
+
+func (s GetRolesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetRolesRequest) GoString() string {
+	return s.String()
+}
+
 type GetRolesResponseBody struct {
 	// This parameter is required.
 	//
@@ -3967,6 +3978,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -4759,12 +4771,18 @@ func (client *Client) GetRoleUsers(request *GetRoleUsersRequest) (_result *GetRo
 //
 // 获取角色数据
 //
+// @param request - GetRolesRequest
+//
 // @param headers - GetRolesHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetRolesResponse
-func (client *Client) GetRolesWithOptions(headers *GetRolesHeaders, runtime *util.RuntimeOptions) (_result *GetRolesResponse, _err error) {
+func (client *Client) GetRolesWithOptions(request *GetRolesRequest, headers *GetRolesHeaders, runtime *util.RuntimeOptions) (_result *GetRolesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -4801,12 +4819,14 @@ func (client *Client) GetRolesWithOptions(headers *GetRolesHeaders, runtime *uti
 //
 // 获取角色数据
 //
+// @param request - GetRolesRequest
+//
 // @return GetRolesResponse
-func (client *Client) GetRoles() (_result *GetRolesResponse, _err error) {
+func (client *Client) GetRoles(request *GetRolesRequest) (_result *GetRolesResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetRolesHeaders{}
 	_result = &GetRolesResponse{}
-	_body, _err := client.GetRolesWithOptions(headers, runtime)
+	_body, _err := client.GetRolesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -419,6 +419,17 @@ func (s *AddMemberToAppRoleResponse) SetBody(v *AddMemberToAppRoleResponseBody) 
 	return s
 }
 
+type AnheiPRequest struct {
+}
+
+func (s AnheiPRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AnheiPRequest) GoString() string {
+	return s.String()
+}
+
 type AnheiPResponseBody struct {
 	Result *string `json:"result,omitempty" xml:"result,omitempty"`
 }
@@ -463,6 +474,17 @@ func (s *AnheiPResponse) SetStatusCode(v int32) *AnheiPResponse {
 func (s *AnheiPResponse) SetBody(v *AnheiPResponseBody) *AnheiPResponse {
 	s.Body = v
 	return s
+}
+
+type AnheiTest888Request struct {
+}
+
+func (s AnheiTest888Request) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AnheiTest888Request) GoString() string {
+	return s.String()
 }
 
 type AnheiTest888ResponseBody struct {
@@ -511,6 +533,17 @@ func (s *AnheiTest888Response) SetBody(v *AnheiTest888ResponseBody) *AnheiTest88
 	return s
 }
 
+type AnheiTestBRequest struct {
+}
+
+func (s AnheiTestBRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AnheiTestBRequest) GoString() string {
+	return s.String()
+}
+
 type AnheiTestBResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
@@ -555,6 +588,17 @@ func (s *AnheiTestBResponse) SetStatusCode(v int32) *AnheiTestBResponse {
 func (s *AnheiTestBResponse) SetBody(v *AnheiTestBResponseBody) *AnheiTestBResponse {
 	s.Body = v
 	return s
+}
+
+type AnheiTestNineRequest struct {
+}
+
+func (s AnheiTestNineRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AnheiTestNineRequest) GoString() string {
+	return s.String()
 }
 
 type AnheiTestNineResponseBody struct {
@@ -666,6 +710,17 @@ func (s *AppStatusManagerTestResponse) SetBody(v *AppStatusManagerTestResponseBo
 	return s
 }
 
+type AyunTestRequest struct {
+}
+
+func (s AyunTestRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AyunTestRequest) GoString() string {
+	return s.String()
+}
+
 type AyunTestResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
@@ -710,6 +765,17 @@ func (s *AyunTestResponse) SetStatusCode(v int32) *AyunTestResponse {
 func (s *AyunTestResponse) SetBody(v *AyunTestResponseBody) *AyunTestResponse {
 	s.Body = v
 	return s
+}
+
+type AyunTestOnlineRequest struct {
+}
+
+func (s AyunTestOnlineRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AyunTestOnlineRequest) GoString() string {
+	return s.String()
 }
 
 type AyunTestOnlineResponseBody struct {
@@ -1670,6 +1736,17 @@ func (s *GetApaasAppHeaders) SetXAcsDingtalkAccessToken(v string) *GetApaasAppHe
 	return s
 }
 
+type GetApaasAppRequest struct {
+}
+
+func (s GetApaasAppRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetApaasAppRequest) GoString() string {
+	return s.String()
+}
+
 type GetApaasAppResponseBody struct {
 	// This parameter is required.
 	//
@@ -1895,6 +1972,17 @@ func (s *GetAppRoleScopeByRoleIdHeaders) SetXAcsDingtalkAccessToken(v string) *G
 	return s
 }
 
+type GetAppRoleScopeByRoleIdRequest struct {
+}
+
+func (s GetAppRoleScopeByRoleIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAppRoleScopeByRoleIdRequest) GoString() string {
+	return s.String()
+}
+
 type GetAppRoleScopeByRoleIdResponseBody struct {
 	// example:
 	//
@@ -2013,6 +2101,17 @@ func (s *GetInnerAppHeaders) SetCommonHeaders(v map[string]*string) *GetInnerApp
 func (s *GetInnerAppHeaders) SetXAcsDingtalkAccessToken(v string) *GetInnerAppHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetInnerAppRequest struct {
+}
+
+func (s GetInnerAppRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetInnerAppRequest) GoString() string {
+	return s.String()
 }
 
 type GetInnerAppResponseBody struct {
@@ -2148,6 +2247,17 @@ func (s *GetInnerAppInfoHeaders) SetCommonHeaders(v map[string]*string) *GetInne
 func (s *GetInnerAppInfoHeaders) SetXAcsDingtalkAccessToken(v string) *GetInnerAppInfoHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetInnerAppInfoRequest struct {
+}
+
+func (s GetInnerAppInfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetInnerAppInfoRequest) GoString() string {
+	return s.String()
 }
 
 type GetInnerAppInfoResponseBody struct {
@@ -2351,6 +2461,17 @@ func (s *GetMicroAppScopeHeaders) SetXAcsDingtalkAccessToken(v string) *GetMicro
 	return s
 }
 
+type GetMicroAppScopeRequest struct {
+}
+
+func (s GetMicroAppScopeRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMicroAppScopeRequest) GoString() string {
+	return s.String()
+}
+
 type GetMicroAppScopeResponseBody struct {
 	// example:
 	//
@@ -2460,6 +2581,17 @@ func (s *GetMicroAppUserAccessHeaders) SetCommonHeaders(v map[string]*string) *G
 func (s *GetMicroAppUserAccessHeaders) SetXAcsDingtalkAccessToken(v string) *GetMicroAppUserAccessHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetMicroAppUserAccessRequest struct {
+}
+
+func (s GetMicroAppUserAccessRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMicroAppUserAccessRequest) GoString() string {
+	return s.String()
 }
 
 type GetMicroAppUserAccessResponseBody struct {
@@ -2713,6 +2845,17 @@ func (s *GetUserAppDevAccessHeaders) SetCommonHeaders(v map[string]*string) *Get
 func (s *GetUserAppDevAccessHeaders) SetXAcsDingtalkAccessToken(v string) *GetUserAppDevAccessHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetUserAppDevAccessRequest struct {
+}
+
+func (s GetUserAppDevAccessRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetUserAppDevAccessRequest) GoString() string {
+	return s.String()
 }
 
 type GetUserAppDevAccessResponseBody struct {
@@ -3088,6 +3231,17 @@ func (s *ListAllAppHeaders) SetXAcsDingtalkAccessToken(v string) *ListAllAppHead
 	return s
 }
 
+type ListAllAppRequest struct {
+}
+
+func (s ListAllAppRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAllAppRequest) GoString() string {
+	return s.String()
+}
+
 type ListAllAppResponseBody struct {
 	AppList []*ListAllAppResponseBodyAppList `json:"appList,omitempty" xml:"appList,omitempty" type:"Repeated"`
 }
@@ -3266,6 +3420,17 @@ func (s *ListAllInnerAppsHeaders) SetCommonHeaders(v map[string]*string) *ListAl
 func (s *ListAllInnerAppsHeaders) SetXAcsDingtalkAccessToken(v string) *ListAllInnerAppsHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListAllInnerAppsRequest struct {
+}
+
+func (s ListAllInnerAppsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAllInnerAppsRequest) GoString() string {
+	return s.String()
 }
 
 type ListAllInnerAppsResponseBody struct {
@@ -3510,6 +3675,17 @@ func (s *ListAppByClientIdHeaders) SetXAcsDingtalkAccessToken(v string) *ListApp
 	return s
 }
 
+type ListAppByClientIdRequest struct {
+}
+
+func (s ListAppByClientIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAppByClientIdRequest) GoString() string {
+	return s.String()
+}
+
 type ListAppByClientIdResponseBody struct {
 	AgentId        *int64  `json:"agentId,omitempty" xml:"agentId,omitempty"`
 	AppId          *int64  `json:"appId,omitempty" xml:"appId,omitempty"`
@@ -3606,6 +3782,140 @@ func (s *ListAppByClientIdResponse) SetStatusCode(v int32) *ListAppByClientIdRes
 }
 
 func (s *ListAppByClientIdResponse) SetBody(v *ListAppByClientIdResponseBody) *ListAppByClientIdResponse {
+	s.Body = v
+	return s
+}
+
+type ListAppPermissionsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListAppPermissionsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAppPermissionsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListAppPermissionsHeaders) SetCommonHeaders(v map[string]*string) *ListAppPermissionsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListAppPermissionsHeaders) SetXAcsDingtalkAccessToken(v string) *ListAppPermissionsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListAppPermissionsRequest struct {
+}
+
+func (s ListAppPermissionsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAppPermissionsRequest) GoString() string {
+	return s.String()
+}
+
+type ListAppPermissionsResponseBody struct {
+	Result *ListAppPermissionsResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+}
+
+func (s ListAppPermissionsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAppPermissionsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListAppPermissionsResponseBody) SetResult(v *ListAppPermissionsResponseBodyResult) *ListAppPermissionsResponseBody {
+	s.Result = v
+	return s
+}
+
+type ListAppPermissionsResponseBodyResult struct {
+	Permissions []*ListAppPermissionsResponseBodyResultPermissions `json:"permissions,omitempty" xml:"permissions,omitempty" type:"Repeated"`
+}
+
+func (s ListAppPermissionsResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAppPermissionsResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *ListAppPermissionsResponseBodyResult) SetPermissions(v []*ListAppPermissionsResponseBodyResultPermissions) *ListAppPermissionsResponseBodyResult {
+	s.Permissions = v
+	return s
+}
+
+type ListAppPermissionsResponseBodyResultPermissions struct {
+	// if can be null:
+	// true
+	DataScope      map[string]interface{} `json:"dataScope,omitempty" xml:"dataScope,omitempty"`
+	PermissionCode *string                `json:"permissionCode,omitempty" xml:"permissionCode,omitempty"`
+	PermissionInfo *string                `json:"permissionInfo,omitempty" xml:"permissionInfo,omitempty"`
+	PermissionType *string                `json:"permissionType,omitempty" xml:"permissionType,omitempty"`
+}
+
+func (s ListAppPermissionsResponseBodyResultPermissions) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAppPermissionsResponseBodyResultPermissions) GoString() string {
+	return s.String()
+}
+
+func (s *ListAppPermissionsResponseBodyResultPermissions) SetDataScope(v map[string]interface{}) *ListAppPermissionsResponseBodyResultPermissions {
+	s.DataScope = v
+	return s
+}
+
+func (s *ListAppPermissionsResponseBodyResultPermissions) SetPermissionCode(v string) *ListAppPermissionsResponseBodyResultPermissions {
+	s.PermissionCode = &v
+	return s
+}
+
+func (s *ListAppPermissionsResponseBodyResultPermissions) SetPermissionInfo(v string) *ListAppPermissionsResponseBodyResultPermissions {
+	s.PermissionInfo = &v
+	return s
+}
+
+func (s *ListAppPermissionsResponseBodyResultPermissions) SetPermissionType(v string) *ListAppPermissionsResponseBodyResultPermissions {
+	s.PermissionType = &v
+	return s
+}
+
+type ListAppPermissionsResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListAppPermissionsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListAppPermissionsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAppPermissionsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListAppPermissionsResponse) SetHeaders(v map[string]*string) *ListAppPermissionsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListAppPermissionsResponse) SetStatusCode(v int32) *ListAppPermissionsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListAppPermissionsResponse) SetBody(v *ListAppPermissionsResponseBody) *ListAppPermissionsResponse {
 	s.Body = v
 	return s
 }
@@ -3974,6 +4284,17 @@ func (s *ListInnerAppVersionHeaders) SetCommonHeaders(v map[string]*string) *Lis
 func (s *ListInnerAppVersionHeaders) SetXAcsDingtalkAccessToken(v string) *ListInnerAppVersionHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListInnerAppVersionRequest struct {
+}
+
+func (s ListInnerAppVersionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListInnerAppVersionRequest) GoString() string {
+	return s.String()
 }
 
 type ListInnerAppVersionResponseBody struct {
@@ -4564,6 +4885,17 @@ func (s *ListRoleInfoByUserHeaders) SetXAcsDingtalkAccessToken(v string) *ListRo
 	return s
 }
 
+type ListRoleInfoByUserRequest struct {
+}
+
+func (s ListRoleInfoByUserRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListRoleInfoByUserRequest) GoString() string {
+	return s.String()
+}
+
 type ListRoleInfoByUserResponseBody struct {
 	Result []*ListRoleInfoByUserResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 }
@@ -4669,6 +5001,17 @@ func (s *ListUserVilebleAppHeaders) SetCommonHeaders(v map[string]*string) *List
 func (s *ListUserVilebleAppHeaders) SetXAcsDingtalkAccessToken(v string) *ListUserVilebleAppHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListUserVilebleAppRequest struct {
+}
+
+func (s ListUserVilebleAppRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListUserVilebleAppRequest) GoString() string {
+	return s.String()
 }
 
 type ListUserVilebleAppResponseBody struct {
@@ -6797,6 +7140,7 @@ type UpdateRobotRequest struct {
 	Mode            *int32  `json:"mode,omitempty" xml:"mode,omitempty"`
 	Name            *string `json:"name,omitempty" xml:"name,omitempty"`
 	OutgoingUrl     *string `json:"outgoingUrl,omitempty" xml:"outgoingUrl,omitempty"`
+	PreviewMediaId  *string `json:"previewMediaId,omitempty" xml:"previewMediaId,omitempty"`
 	UnifiedAppId    *string `json:"unifiedAppId,omitempty" xml:"unifiedAppId,omitempty"`
 	UserId          *string `json:"userId,omitempty" xml:"userId,omitempty"`
 }
@@ -6841,6 +7185,11 @@ func (s *UpdateRobotRequest) SetName(v string) *UpdateRobotRequest {
 
 func (s *UpdateRobotRequest) SetOutgoingUrl(v string) *UpdateRobotRequest {
 	s.OutgoingUrl = &v
+	return s
+}
+
+func (s *UpdateRobotRequest) SetPreviewMediaId(v string) *UpdateRobotRequest {
+	s.PreviewMediaId = &v
 	return s
 }
 
@@ -6921,13 +7270,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
 	}
 
 	client.Spi = gatewayClient
-	client.SignatureAlgorithm = tea.String("v2")
 	client.EndpointRule = tea.String("")
 	if tea.BoolValue(util.Empty(client.Endpoint)) {
 		client.Endpoint = tea.String("api.dingtalk.com")
@@ -7191,12 +7540,18 @@ func (client *Client) AddMemberToAppRole(agentId *string, roleId *string, reques
 //
 // # AnheiP
 //
+// @param request - AnheiPRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AnheiPResponse
-func (client *Client) AnheiPWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *AnheiPResponse, _err error) {
+func (client *Client) AnheiPWithOptions(request *AnheiPRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *AnheiPResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -7224,12 +7579,14 @@ func (client *Client) AnheiPWithOptions(headers map[string]*string, runtime *uti
 //
 // # AnheiP
 //
+// @param request - AnheiPRequest
+//
 // @return AnheiPResponse
-func (client *Client) AnheiP() (_result *AnheiPResponse, _err error) {
+func (client *Client) AnheiP(request *AnheiPRequest) (_result *AnheiPResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &AnheiPResponse{}
-	_body, _err := client.AnheiPWithOptions(headers, runtime)
+	_body, _err := client.AnheiPWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7241,12 +7598,18 @@ func (client *Client) AnheiP() (_result *AnheiPResponse, _err error) {
 //
 // # AnheiTest888
 //
+// @param request - AnheiTest888Request
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AnheiTest888Response
-func (client *Client) AnheiTest888WithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *AnheiTest888Response, _err error) {
+func (client *Client) AnheiTest888WithOptions(request *AnheiTest888Request, headers map[string]*string, runtime *util.RuntimeOptions) (_result *AnheiTest888Response, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -7274,12 +7637,14 @@ func (client *Client) AnheiTest888WithOptions(headers map[string]*string, runtim
 //
 // # AnheiTest888
 //
+// @param request - AnheiTest888Request
+//
 // @return AnheiTest888Response
-func (client *Client) AnheiTest888() (_result *AnheiTest888Response, _err error) {
+func (client *Client) AnheiTest888(request *AnheiTest888Request) (_result *AnheiTest888Response, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &AnheiTest888Response{}
-	_body, _err := client.AnheiTest888WithOptions(headers, runtime)
+	_body, _err := client.AnheiTest888WithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7291,12 +7656,18 @@ func (client *Client) AnheiTest888() (_result *AnheiTest888Response, _err error)
 //
 // # AnheiTestB
 //
+// @param request - AnheiTestBRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AnheiTestBResponse
-func (client *Client) AnheiTestBWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *AnheiTestBResponse, _err error) {
+func (client *Client) AnheiTestBWithOptions(request *AnheiTestBRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *AnheiTestBResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -7324,12 +7695,14 @@ func (client *Client) AnheiTestBWithOptions(headers map[string]*string, runtime 
 //
 // # AnheiTestB
 //
+// @param request - AnheiTestBRequest
+//
 // @return AnheiTestBResponse
-func (client *Client) AnheiTestB() (_result *AnheiTestBResponse, _err error) {
+func (client *Client) AnheiTestB(request *AnheiTestBRequest) (_result *AnheiTestBResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &AnheiTestBResponse{}
-	_body, _err := client.AnheiTestBWithOptions(headers, runtime)
+	_body, _err := client.AnheiTestBWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7341,12 +7714,18 @@ func (client *Client) AnheiTestB() (_result *AnheiTestBResponse, _err error) {
 //
 // 暗黑测试
 //
+// @param request - AnheiTestNineRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AnheiTestNineResponse
-func (client *Client) AnheiTestNineWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *AnheiTestNineResponse, _err error) {
+func (client *Client) AnheiTestNineWithOptions(request *AnheiTestNineRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *AnheiTestNineResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -7374,12 +7753,14 @@ func (client *Client) AnheiTestNineWithOptions(headers map[string]*string, runti
 //
 // 暗黑测试
 //
+// @param request - AnheiTestNineRequest
+//
 // @return AnheiTestNineResponse
-func (client *Client) AnheiTestNine() (_result *AnheiTestNineResponse, _err error) {
+func (client *Client) AnheiTestNine(request *AnheiTestNineRequest) (_result *AnheiTestNineResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &AnheiTestNineResponse{}
-	_body, _err := client.AnheiTestNineWithOptions(headers, runtime)
+	_body, _err := client.AnheiTestNineWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7455,12 +7836,18 @@ func (client *Client) AppStatusManagerTest(request *AppStatusManagerTestRequest)
 //
 // 能力开放中心录入测试数据
 //
+// @param request - AyunTestRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AyunTestResponse
-func (client *Client) AyunTestWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *AyunTestResponse, _err error) {
+func (client *Client) AyunTestWithOptions(request *AyunTestRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *AyunTestResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -7488,12 +7875,14 @@ func (client *Client) AyunTestWithOptions(headers map[string]*string, runtime *u
 //
 // 能力开放中心录入测试数据
 //
+// @param request - AyunTestRequest
+//
 // @return AyunTestResponse
-func (client *Client) AyunTest() (_result *AyunTestResponse, _err error) {
+func (client *Client) AyunTest(request *AyunTestRequest) (_result *AyunTestResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &AyunTestResponse{}
-	_body, _err := client.AyunTestWithOptions(headers, runtime)
+	_body, _err := client.AyunTestWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7505,12 +7894,18 @@ func (client *Client) AyunTest() (_result *AyunTestResponse, _err error) {
 //
 // openAPI录入上线后的测试
 //
+// @param request - AyunTestOnlineRequest
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return AyunTestOnlineResponse
-func (client *Client) AyunTestOnlineWithOptions(headers map[string]*string, runtime *util.RuntimeOptions) (_result *AyunTestOnlineResponse, _err error) {
+func (client *Client) AyunTestOnlineWithOptions(request *AyunTestOnlineRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *AyunTestOnlineResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	req := &openapi.OpenApiRequest{
 		Headers: headers,
 	}
@@ -7538,12 +7933,14 @@ func (client *Client) AyunTestOnlineWithOptions(headers map[string]*string, runt
 //
 // openAPI录入上线后的测试
 //
+// @param request - AyunTestOnlineRequest
+//
 // @return AyunTestOnlineResponse
-func (client *Client) AyunTestOnline() (_result *AyunTestOnlineResponse, _err error) {
+func (client *Client) AyunTestOnline(request *AyunTestOnlineRequest) (_result *AyunTestOnlineResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &AyunTestOnlineResponse{}
-	_body, _err := client.AyunTestOnlineWithOptions(headers, runtime)
+	_body, _err := client.AyunTestOnlineWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8174,12 +8571,18 @@ func (client *Client) EnableRobot(request *EnableRobotRequest) (_result *EnableR
 //
 // 查询Apaas应用
 //
+// @param request - GetApaasAppRequest
+//
 // @param headers - GetApaasAppHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetApaasAppResponse
-func (client *Client) GetApaasAppWithOptions(bizAppId *string, headers *GetApaasAppHeaders, runtime *util.RuntimeOptions) (_result *GetApaasAppResponse, _err error) {
+func (client *Client) GetApaasAppWithOptions(bizAppId *string, request *GetApaasAppRequest, headers *GetApaasAppHeaders, runtime *util.RuntimeOptions) (_result *GetApaasAppResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -8216,12 +8619,14 @@ func (client *Client) GetApaasAppWithOptions(bizAppId *string, headers *GetApaas
 //
 // 查询Apaas应用
 //
+// @param request - GetApaasAppRequest
+//
 // @return GetApaasAppResponse
-func (client *Client) GetApaasApp(bizAppId *string) (_result *GetApaasAppResponse, _err error) {
+func (client *Client) GetApaasApp(bizAppId *string, request *GetApaasAppRequest) (_result *GetApaasAppResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetApaasAppHeaders{}
 	_result = &GetApaasAppResponse{}
-	_body, _err := client.GetApaasAppWithOptions(bizAppId, headers, runtime)
+	_body, _err := client.GetApaasAppWithOptions(bizAppId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8318,12 +8723,18 @@ func (client *Client) GetAppResourceUseInfo(request *GetAppResourceUseInfoReques
 //
 // 查询指定角色的角色范围
 //
+// @param request - GetAppRoleScopeByRoleIdRequest
+//
 // @param headers - GetAppRoleScopeByRoleIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAppRoleScopeByRoleIdResponse
-func (client *Client) GetAppRoleScopeByRoleIdWithOptions(agentId *string, roleId *string, headers *GetAppRoleScopeByRoleIdHeaders, runtime *util.RuntimeOptions) (_result *GetAppRoleScopeByRoleIdResponse, _err error) {
+func (client *Client) GetAppRoleScopeByRoleIdWithOptions(agentId *string, roleId *string, request *GetAppRoleScopeByRoleIdRequest, headers *GetAppRoleScopeByRoleIdHeaders, runtime *util.RuntimeOptions) (_result *GetAppRoleScopeByRoleIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -8360,12 +8771,14 @@ func (client *Client) GetAppRoleScopeByRoleIdWithOptions(agentId *string, roleId
 //
 // 查询指定角色的角色范围
 //
+// @param request - GetAppRoleScopeByRoleIdRequest
+//
 // @return GetAppRoleScopeByRoleIdResponse
-func (client *Client) GetAppRoleScopeByRoleId(agentId *string, roleId *string) (_result *GetAppRoleScopeByRoleIdResponse, _err error) {
+func (client *Client) GetAppRoleScopeByRoleId(agentId *string, roleId *string, request *GetAppRoleScopeByRoleIdRequest) (_result *GetAppRoleScopeByRoleIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetAppRoleScopeByRoleIdHeaders{}
 	_result = &GetAppRoleScopeByRoleIdResponse{}
-	_body, _err := client.GetAppRoleScopeByRoleIdWithOptions(agentId, roleId, headers, runtime)
+	_body, _err := client.GetAppRoleScopeByRoleIdWithOptions(agentId, roleId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8377,12 +8790,18 @@ func (client *Client) GetAppRoleScopeByRoleId(agentId *string, roleId *string) (
 //
 // 获取企业内部应用
 //
+// @param request - GetInnerAppRequest
+//
 // @param headers - GetInnerAppHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetInnerAppResponse
-func (client *Client) GetInnerAppWithOptions(agentId *string, headers *GetInnerAppHeaders, runtime *util.RuntimeOptions) (_result *GetInnerAppResponse, _err error) {
+func (client *Client) GetInnerAppWithOptions(agentId *string, request *GetInnerAppRequest, headers *GetInnerAppHeaders, runtime *util.RuntimeOptions) (_result *GetInnerAppResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -8419,12 +8838,14 @@ func (client *Client) GetInnerAppWithOptions(agentId *string, headers *GetInnerA
 //
 // 获取企业内部应用
 //
+// @param request - GetInnerAppRequest
+//
 // @return GetInnerAppResponse
-func (client *Client) GetInnerApp(agentId *string) (_result *GetInnerAppResponse, _err error) {
+func (client *Client) GetInnerApp(agentId *string, request *GetInnerAppRequest) (_result *GetInnerAppResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetInnerAppHeaders{}
 	_result = &GetInnerAppResponse{}
-	_body, _err := client.GetInnerAppWithOptions(agentId, headers, runtime)
+	_body, _err := client.GetInnerAppWithOptions(agentId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8436,12 +8857,18 @@ func (client *Client) GetInnerApp(agentId *string) (_result *GetInnerAppResponse
 //
 // 获取企业内部应用信息
 //
+// @param request - GetInnerAppInfoRequest
+//
 // @param headers - GetInnerAppInfoHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetInnerAppInfoResponse
-func (client *Client) GetInnerAppInfoWithOptions(agentId *string, headers *GetInnerAppInfoHeaders, runtime *util.RuntimeOptions) (_result *GetInnerAppInfoResponse, _err error) {
+func (client *Client) GetInnerAppInfoWithOptions(agentId *string, request *GetInnerAppInfoRequest, headers *GetInnerAppInfoHeaders, runtime *util.RuntimeOptions) (_result *GetInnerAppInfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -8478,12 +8905,14 @@ func (client *Client) GetInnerAppInfoWithOptions(agentId *string, headers *GetIn
 //
 // 获取企业内部应用信息
 //
+// @param request - GetInnerAppInfoRequest
+//
 // @return GetInnerAppInfoResponse
-func (client *Client) GetInnerAppInfo(agentId *string) (_result *GetInnerAppInfoResponse, _err error) {
+func (client *Client) GetInnerAppInfo(agentId *string, request *GetInnerAppInfoRequest) (_result *GetInnerAppInfoResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetInnerAppInfoHeaders{}
 	_result = &GetInnerAppInfoResponse{}
-	_body, _err := client.GetInnerAppInfoWithOptions(agentId, headers, runtime)
+	_body, _err := client.GetInnerAppInfoWithOptions(agentId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8495,12 +8924,18 @@ func (client *Client) GetInnerAppInfo(agentId *string) (_result *GetInnerAppInfo
 //
 // 获取企业应用的可使用范围
 //
+// @param request - GetMicroAppScopeRequest
+//
 // @param headers - GetMicroAppScopeHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetMicroAppScopeResponse
-func (client *Client) GetMicroAppScopeWithOptions(agentId *string, headers *GetMicroAppScopeHeaders, runtime *util.RuntimeOptions) (_result *GetMicroAppScopeResponse, _err error) {
+func (client *Client) GetMicroAppScopeWithOptions(agentId *string, request *GetMicroAppScopeRequest, headers *GetMicroAppScopeHeaders, runtime *util.RuntimeOptions) (_result *GetMicroAppScopeResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -8537,12 +8972,14 @@ func (client *Client) GetMicroAppScopeWithOptions(agentId *string, headers *GetM
 //
 // 获取企业应用的可使用范围
 //
+// @param request - GetMicroAppScopeRequest
+//
 // @return GetMicroAppScopeResponse
-func (client *Client) GetMicroAppScope(agentId *string) (_result *GetMicroAppScopeResponse, _err error) {
+func (client *Client) GetMicroAppScope(agentId *string, request *GetMicroAppScopeRequest) (_result *GetMicroAppScopeResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetMicroAppScopeHeaders{}
 	_result = &GetMicroAppScopeResponse{}
-	_body, _err := client.GetMicroAppScopeWithOptions(agentId, headers, runtime)
+	_body, _err := client.GetMicroAppScopeWithOptions(agentId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8554,12 +8991,18 @@ func (client *Client) GetMicroAppScope(agentId *string) (_result *GetMicroAppSco
 //
 // 获取用户对应用的管理权限
 //
+// @param request - GetMicroAppUserAccessRequest
+//
 // @param headers - GetMicroAppUserAccessHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetMicroAppUserAccessResponse
-func (client *Client) GetMicroAppUserAccessWithOptions(agentId *string, userId *string, headers *GetMicroAppUserAccessHeaders, runtime *util.RuntimeOptions) (_result *GetMicroAppUserAccessResponse, _err error) {
+func (client *Client) GetMicroAppUserAccessWithOptions(agentId *string, userId *string, request *GetMicroAppUserAccessRequest, headers *GetMicroAppUserAccessHeaders, runtime *util.RuntimeOptions) (_result *GetMicroAppUserAccessResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -8596,12 +9039,14 @@ func (client *Client) GetMicroAppUserAccessWithOptions(agentId *string, userId *
 //
 // 获取用户对应用的管理权限
 //
+// @param request - GetMicroAppUserAccessRequest
+//
 // @return GetMicroAppUserAccessResponse
-func (client *Client) GetMicroAppUserAccess(agentId *string, userId *string) (_result *GetMicroAppUserAccessResponse, _err error) {
+func (client *Client) GetMicroAppUserAccess(agentId *string, userId *string, request *GetMicroAppUserAccessRequest) (_result *GetMicroAppUserAccessResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetMicroAppUserAccessHeaders{}
 	_result = &GetMicroAppUserAccessResponse{}
-	_body, _err := client.GetMicroAppUserAccessWithOptions(agentId, userId, headers, runtime)
+	_body, _err := client.GetMicroAppUserAccessWithOptions(agentId, userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8686,12 +9131,18 @@ func (client *Client) GetPublishAudit(request *GetPublishAuditRequest) (_result 
 //
 // 用户是否拥有开发者权限
 //
+// @param request - GetUserAppDevAccessRequest
+//
 // @param headers - GetUserAppDevAccessHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetUserAppDevAccessResponse
-func (client *Client) GetUserAppDevAccessWithOptions(userId *string, headers *GetUserAppDevAccessHeaders, runtime *util.RuntimeOptions) (_result *GetUserAppDevAccessResponse, _err error) {
+func (client *Client) GetUserAppDevAccessWithOptions(userId *string, request *GetUserAppDevAccessRequest, headers *GetUserAppDevAccessHeaders, runtime *util.RuntimeOptions) (_result *GetUserAppDevAccessResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -8728,12 +9179,14 @@ func (client *Client) GetUserAppDevAccessWithOptions(userId *string, headers *Ge
 //
 // 用户是否拥有开发者权限
 //
+// @param request - GetUserAppDevAccessRequest
+//
 // @return GetUserAppDevAccessResponse
-func (client *Client) GetUserAppDevAccess(userId *string) (_result *GetUserAppDevAccessResponse, _err error) {
+func (client *Client) GetUserAppDevAccess(userId *string, request *GetUserAppDevAccessRequest) (_result *GetUserAppDevAccessResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetUserAppDevAccessHeaders{}
 	_result = &GetUserAppDevAccessResponse{}
-	_body, _err := client.GetUserAppDevAccessWithOptions(userId, headers, runtime)
+	_body, _err := client.GetUserAppDevAccessWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8971,12 +9424,18 @@ func (client *Client) IsOrgMicroAppVisibleByUserId(request *IsOrgMicroAppVisible
 //
 // 获取企业所有应用列表
 //
+// @param request - ListAllAppRequest
+//
 // @param headers - ListAllAppHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAllAppResponse
-func (client *Client) ListAllAppWithOptions(headers *ListAllAppHeaders, runtime *util.RuntimeOptions) (_result *ListAllAppResponse, _err error) {
+func (client *Client) ListAllAppWithOptions(request *ListAllAppRequest, headers *ListAllAppHeaders, runtime *util.RuntimeOptions) (_result *ListAllAppResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -9013,12 +9472,14 @@ func (client *Client) ListAllAppWithOptions(headers *ListAllAppHeaders, runtime 
 //
 // 获取企业所有应用列表
 //
+// @param request - ListAllAppRequest
+//
 // @return ListAllAppResponse
-func (client *Client) ListAllApp() (_result *ListAllAppResponse, _err error) {
+func (client *Client) ListAllApp(request *ListAllAppRequest) (_result *ListAllAppResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListAllAppHeaders{}
 	_result = &ListAllAppResponse{}
-	_body, _err := client.ListAllAppWithOptions(headers, runtime)
+	_body, _err := client.ListAllAppWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9030,12 +9491,18 @@ func (client *Client) ListAllApp() (_result *ListAllAppResponse, _err error) {
 //
 // 获取企业所有内部应用列表
 //
+// @param request - ListAllInnerAppsRequest
+//
 // @param headers - ListAllInnerAppsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAllInnerAppsResponse
-func (client *Client) ListAllInnerAppsWithOptions(headers *ListAllInnerAppsHeaders, runtime *util.RuntimeOptions) (_result *ListAllInnerAppsResponse, _err error) {
+func (client *Client) ListAllInnerAppsWithOptions(request *ListAllInnerAppsRequest, headers *ListAllInnerAppsHeaders, runtime *util.RuntimeOptions) (_result *ListAllInnerAppsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -9072,12 +9539,14 @@ func (client *Client) ListAllInnerAppsWithOptions(headers *ListAllInnerAppsHeade
 //
 // 获取企业所有内部应用列表
 //
+// @param request - ListAllInnerAppsRequest
+//
 // @return ListAllInnerAppsResponse
-func (client *Client) ListAllInnerApps() (_result *ListAllInnerAppsResponse, _err error) {
+func (client *Client) ListAllInnerApps(request *ListAllInnerAppsRequest) (_result *ListAllInnerAppsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListAllInnerAppsHeaders{}
 	_result = &ListAllInnerAppsResponse{}
-	_body, _err := client.ListAllInnerAppsWithOptions(headers, runtime)
+	_body, _err := client.ListAllInnerAppsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9089,12 +9558,18 @@ func (client *Client) ListAllInnerApps() (_result *ListAllInnerAppsResponse, _er
 //
 // 获取单个企业应用信息
 //
+// @param request - ListAppByClientIdRequest
+//
 // @param headers - ListAppByClientIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAppByClientIdResponse
-func (client *Client) ListAppByClientIdWithOptions(headers *ListAppByClientIdHeaders, runtime *util.RuntimeOptions) (_result *ListAppByClientIdResponse, _err error) {
+func (client *Client) ListAppByClientIdWithOptions(request *ListAppByClientIdRequest, headers *ListAppByClientIdHeaders, runtime *util.RuntimeOptions) (_result *ListAppByClientIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -9131,12 +9606,81 @@ func (client *Client) ListAppByClientIdWithOptions(headers *ListAppByClientIdHea
 //
 // 获取单个企业应用信息
 //
+// @param request - ListAppByClientIdRequest
+//
 // @return ListAppByClientIdResponse
-func (client *Client) ListAppByClientId() (_result *ListAppByClientIdResponse, _err error) {
+func (client *Client) ListAppByClientId(request *ListAppByClientIdRequest) (_result *ListAppByClientIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListAppByClientIdHeaders{}
 	_result = &ListAppByClientIdResponse{}
-	_body, _err := client.ListAppByClientIdWithOptions(headers, runtime)
+	_body, _err := client.ListAppByClientIdWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询应用已开通的权限
+//
+// @param request - ListAppPermissionsRequest
+//
+// @param headers - ListAppPermissionsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAppPermissionsResponse
+func (client *Client) ListAppPermissionsWithOptions(request *ListAppPermissionsRequest, headers *ListAppPermissionsHeaders, runtime *util.RuntimeOptions) (_result *ListAppPermissionsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListAppPermissions"),
+		Version:     tea.String("microApp_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/microApp/selfPermissions"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListAppPermissionsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询应用已开通的权限
+//
+// @param request - ListAppPermissionsRequest
+//
+// @return ListAppPermissionsResponse
+func (client *Client) ListAppPermissions(request *ListAppPermissionsRequest) (_result *ListAppPermissionsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListAppPermissionsHeaders{}
+	_result = &ListAppPermissionsResponse{}
+	_body, _err := client.ListAppPermissionsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9298,12 +9842,18 @@ func (client *Client) ListInnerApp(request *ListInnerAppRequest) (_result *ListI
 //
 // 获取企业内部小程序的版本列表
 //
+// @param request - ListInnerAppVersionRequest
+//
 // @param headers - ListInnerAppVersionHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListInnerAppVersionResponse
-func (client *Client) ListInnerAppVersionWithOptions(agentId *string, headers *ListInnerAppVersionHeaders, runtime *util.RuntimeOptions) (_result *ListInnerAppVersionResponse, _err error) {
+func (client *Client) ListInnerAppVersionWithOptions(agentId *string, request *ListInnerAppVersionRequest, headers *ListInnerAppVersionHeaders, runtime *util.RuntimeOptions) (_result *ListInnerAppVersionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -9340,12 +9890,14 @@ func (client *Client) ListInnerAppVersionWithOptions(agentId *string, headers *L
 //
 // 获取企业内部小程序的版本列表
 //
+// @param request - ListInnerAppVersionRequest
+//
 // @return ListInnerAppVersionResponse
-func (client *Client) ListInnerAppVersion(agentId *string) (_result *ListInnerAppVersionResponse, _err error) {
+func (client *Client) ListInnerAppVersion(agentId *string, request *ListInnerAppVersionRequest) (_result *ListInnerAppVersionResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListInnerAppVersionHeaders{}
 	_result = &ListInnerAppVersionResponse{}
-	_body, _err := client.ListInnerAppVersionWithOptions(agentId, headers, runtime)
+	_body, _err := client.ListInnerAppVersionWithOptions(agentId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9515,12 +10067,18 @@ func (client *Client) ListPendingPublishAudits(request *ListPendingPublishAudits
 //
 // 获取用户在应用中的角色信息列表
 //
+// @param request - ListRoleInfoByUserRequest
+//
 // @param headers - ListRoleInfoByUserHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListRoleInfoByUserResponse
-func (client *Client) ListRoleInfoByUserWithOptions(agentId *string, userId *string, headers *ListRoleInfoByUserHeaders, runtime *util.RuntimeOptions) (_result *ListRoleInfoByUserResponse, _err error) {
+func (client *Client) ListRoleInfoByUserWithOptions(agentId *string, userId *string, request *ListRoleInfoByUserRequest, headers *ListRoleInfoByUserHeaders, runtime *util.RuntimeOptions) (_result *ListRoleInfoByUserResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -9557,12 +10115,14 @@ func (client *Client) ListRoleInfoByUserWithOptions(agentId *string, userId *str
 //
 // 获取用户在应用中的角色信息列表
 //
+// @param request - ListRoleInfoByUserRequest
+//
 // @return ListRoleInfoByUserResponse
-func (client *Client) ListRoleInfoByUser(agentId *string, userId *string) (_result *ListRoleInfoByUserResponse, _err error) {
+func (client *Client) ListRoleInfoByUser(agentId *string, userId *string, request *ListRoleInfoByUserRequest) (_result *ListRoleInfoByUserResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListRoleInfoByUserHeaders{}
 	_result = &ListRoleInfoByUserResponse{}
-	_body, _err := client.ListRoleInfoByUserWithOptions(agentId, userId, headers, runtime)
+	_body, _err := client.ListRoleInfoByUserWithOptions(agentId, userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9574,12 +10134,18 @@ func (client *Client) ListRoleInfoByUser(agentId *string, userId *string) (_resu
 //
 // 列出用户可见的企业应用
 //
+// @param request - ListUserVilebleAppRequest
+//
 // @param headers - ListUserVilebleAppHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListUserVilebleAppResponse
-func (client *Client) ListUserVilebleAppWithOptions(userId *string, headers *ListUserVilebleAppHeaders, runtime *util.RuntimeOptions) (_result *ListUserVilebleAppResponse, _err error) {
+func (client *Client) ListUserVilebleAppWithOptions(userId *string, request *ListUserVilebleAppRequest, headers *ListUserVilebleAppHeaders, runtime *util.RuntimeOptions) (_result *ListUserVilebleAppResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -9616,12 +10182,14 @@ func (client *Client) ListUserVilebleAppWithOptions(userId *string, headers *Lis
 //
 // 列出用户可见的企业应用
 //
+// @param request - ListUserVilebleAppRequest
+//
 // @return ListUserVilebleAppResponse
-func (client *Client) ListUserVilebleApp(userId *string) (_result *ListUserVilebleAppResponse, _err error) {
+func (client *Client) ListUserVilebleApp(userId *string, request *ListUserVilebleAppRequest) (_result *ListUserVilebleAppResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListUserVilebleAppHeaders{}
 	_result = &ListUserVilebleAppResponse{}
-	_body, _err := client.ListUserVilebleAppWithOptions(userId, headers, runtime)
+	_body, _err := client.ListUserVilebleAppWithOptions(userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10955,6 +11523,10 @@ func (client *Client) UpdateRobotWithOptions(request *UpdateRobotRequest, header
 
 	if !tea.BoolValue(util.IsUnset(request.OutgoingUrl)) {
 		body["outgoingUrl"] = request.OutgoingUrl
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PreviewMediaId)) {
+		body["previewMediaId"] = request.PreviewMediaId
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.UnifiedAppId)) {

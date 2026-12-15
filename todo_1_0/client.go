@@ -1203,6 +1203,17 @@ func (s *DeletePersonalTodoTaskHeaders) SetXAcsDingtalkAccessToken(v string) *De
 	return s
 }
 
+type DeletePersonalTodoTaskRequest struct {
+}
+
+func (s DeletePersonalTodoTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeletePersonalTodoTaskRequest) GoString() string {
+	return s.String()
+}
+
 type DeletePersonalTodoTaskResponseBody struct {
 	Success *string `json:"success,omitempty" xml:"success,omitempty"`
 }
@@ -1362,6 +1373,17 @@ func (s *GetTodoTaskHeaders) SetCommonHeaders(v map[string]*string) *GetTodoTask
 func (s *GetTodoTaskHeaders) SetXAcsDingtalkAccessToken(v string) *GetTodoTaskHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetTodoTaskRequest struct {
+}
+
+func (s GetTodoTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetTodoTaskRequest) GoString() string {
+	return s.String()
 }
 
 type GetTodoTaskResponseBody struct {
@@ -1588,6 +1610,17 @@ func (s *GetTodoTaskBySourceIdHeaders) SetXAcsDingtalkAccessToken(v string) *Get
 	return s
 }
 
+type GetTodoTaskBySourceIdRequest struct {
+}
+
+func (s GetTodoTaskBySourceIdRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetTodoTaskBySourceIdRequest) GoString() string {
+	return s.String()
+}
+
 type GetTodoTaskBySourceIdResponseBody struct {
 	BizTag             *string                                     `json:"bizTag,omitempty" xml:"bizTag,omitempty"`
 	CreatedTime        *int64                                      `json:"createdTime,omitempty" xml:"createdTime,omitempty"`
@@ -1804,6 +1837,17 @@ func (s *GetTodoTaskDetailHeaders) SetCommonHeaders(v map[string]*string) *GetTo
 func (s *GetTodoTaskDetailHeaders) SetXAcsDingtalkAccessToken(v string) *GetTodoTaskDetailHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type GetTodoTaskDetailRequest struct {
+}
+
+func (s GetTodoTaskDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetTodoTaskDetailRequest) GoString() string {
+	return s.String()
 }
 
 type GetTodoTaskDetailResponseBody struct {
@@ -2191,6 +2235,17 @@ func (s *GetTodoTypeConfigHeaders) SetXAcsDingtalkAccessToken(v string) *GetTodo
 	return s
 }
 
+type GetTodoTypeConfigRequest struct {
+}
+
+func (s GetTodoTypeConfigRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetTodoTypeConfigRequest) GoString() string {
+	return s.String()
+}
+
 type GetTodoTypeConfigResponseBody struct {
 	ActionList       []*GetTodoTypeConfigResponseBodyActionList       `json:"actionList,omitempty" xml:"actionList,omitempty" type:"Repeated"`
 	BizTag           *string                                          `json:"bizTag,omitempty" xml:"bizTag,omitempty"`
@@ -2408,6 +2463,17 @@ func (s *HideUserTodoTaskHeaders) SetXAcsDingtalkAccessToken(v string) *HideUser
 	return s
 }
 
+type HideUserTodoTaskRequest struct {
+}
+
+func (s HideUserTodoTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s HideUserTodoTaskRequest) GoString() string {
+	return s.String()
+}
+
 type HideUserTodoTaskResponseBody struct {
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
@@ -2475,6 +2541,17 @@ func (s *ListAllBizCategoryHeaders) SetCommonHeaders(v map[string]*string) *List
 func (s *ListAllBizCategoryHeaders) SetXAcsDingtalkAccessToken(v string) *ListAllBizCategoryHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type ListAllBizCategoryRequest struct {
+}
+
+func (s ListAllBizCategoryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListAllBizCategoryRequest) GoString() string {
+	return s.String()
 }
 
 type ListAllBizCategoryResponseBody struct {
@@ -2587,6 +2664,17 @@ func (s *QueryOrgConfigHeaders) SetXAcsDingtalkAccessToken(v string) *QueryOrgCo
 	return s
 }
 
+type QueryOrgConfigRequest struct {
+}
+
+func (s QueryOrgConfigRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryOrgConfigRequest) GoString() string {
+	return s.String()
+}
+
 type QueryOrgConfigResponseBody struct {
 	AppDisplayStyle  *string   `json:"appDisplayStyle,omitempty" xml:"appDisplayStyle,omitempty"`
 	CreatedTime      *int64    `json:"createdTime,omitempty" xml:"createdTime,omitempty"`
@@ -2684,6 +2772,7 @@ type QueryOrgTodoByUserRequest struct {
 	FromDueTime      *int64      `json:"fromDueTime,omitempty" xml:"fromDueTime,omitempty"`
 	IsDone           *bool       `json:"isDone,omitempty" xml:"isDone,omitempty"`
 	MaxResults       *int32      `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	ModifiedTime     *int64      `json:"modifiedTime,omitempty" xml:"modifiedTime,omitempty"`
 	NeedPersonalTodo *bool       `json:"needPersonalTodo,omitempty" xml:"needPersonalTodo,omitempty"`
 	NextToken        *string     `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	OrderBy          *string     `json:"orderBy,omitempty" xml:"orderBy,omitempty"`
@@ -2717,6 +2806,11 @@ func (s *QueryOrgTodoByUserRequest) SetIsDone(v bool) *QueryOrgTodoByUserRequest
 
 func (s *QueryOrgTodoByUserRequest) SetMaxResults(v int32) *QueryOrgTodoByUserRequest {
 	s.MaxResults = &v
+	return s
+}
+
+func (s *QueryOrgTodoByUserRequest) SetModifiedTime(v int64) *QueryOrgTodoByUserRequest {
+	s.ModifiedTime = &v
 	return s
 }
 
@@ -4552,6 +4646,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -5006,12 +5101,18 @@ func (client *Client) CreateTodoTypeConfig(unionId *string, request *CreateTodoT
 //
 // 以用户个人身份删除待办
 //
+// @param request - DeletePersonalTodoTaskRequest
+//
 // @param headers - DeletePersonalTodoTaskHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeletePersonalTodoTaskResponse
-func (client *Client) DeletePersonalTodoTaskWithOptions(taskId *string, headers *DeletePersonalTodoTaskHeaders, runtime *util.RuntimeOptions) (_result *DeletePersonalTodoTaskResponse, _err error) {
+func (client *Client) DeletePersonalTodoTaskWithOptions(taskId *string, request *DeletePersonalTodoTaskRequest, headers *DeletePersonalTodoTaskHeaders, runtime *util.RuntimeOptions) (_result *DeletePersonalTodoTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5048,12 +5149,14 @@ func (client *Client) DeletePersonalTodoTaskWithOptions(taskId *string, headers 
 //
 // 以用户个人身份删除待办
 //
+// @param request - DeletePersonalTodoTaskRequest
+//
 // @return DeletePersonalTodoTaskResponse
-func (client *Client) DeletePersonalTodoTask(taskId *string) (_result *DeletePersonalTodoTaskResponse, _err error) {
+func (client *Client) DeletePersonalTodoTask(taskId *string, request *DeletePersonalTodoTaskRequest) (_result *DeletePersonalTodoTaskResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &DeletePersonalTodoTaskHeaders{}
 	_result = &DeletePersonalTodoTaskResponse{}
-	_body, _err := client.DeletePersonalTodoTaskWithOptions(taskId, headers, runtime)
+	_body, _err := client.DeletePersonalTodoTaskWithOptions(taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5138,12 +5241,18 @@ func (client *Client) DeleteTodoTask(unionId *string, taskId *string, request *D
 //
 // 查询待办
 //
+// @param request - GetTodoTaskRequest
+//
 // @param headers - GetTodoTaskHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTodoTaskResponse
-func (client *Client) GetTodoTaskWithOptions(unionId *string, taskId *string, headers *GetTodoTaskHeaders, runtime *util.RuntimeOptions) (_result *GetTodoTaskResponse, _err error) {
+func (client *Client) GetTodoTaskWithOptions(unionId *string, taskId *string, request *GetTodoTaskRequest, headers *GetTodoTaskHeaders, runtime *util.RuntimeOptions) (_result *GetTodoTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5180,12 +5289,14 @@ func (client *Client) GetTodoTaskWithOptions(unionId *string, taskId *string, he
 //
 // 查询待办
 //
+// @param request - GetTodoTaskRequest
+//
 // @return GetTodoTaskResponse
-func (client *Client) GetTodoTask(unionId *string, taskId *string) (_result *GetTodoTaskResponse, _err error) {
+func (client *Client) GetTodoTask(unionId *string, taskId *string, request *GetTodoTaskRequest) (_result *GetTodoTaskResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetTodoTaskHeaders{}
 	_result = &GetTodoTaskResponse{}
-	_body, _err := client.GetTodoTaskWithOptions(unionId, taskId, headers, runtime)
+	_body, _err := client.GetTodoTaskWithOptions(unionId, taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5197,12 +5308,18 @@ func (client *Client) GetTodoTask(unionId *string, taskId *string) (_result *Get
 //
 // 根据sourceId查询待办详情
 //
+// @param request - GetTodoTaskBySourceIdRequest
+//
 // @param headers - GetTodoTaskBySourceIdHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTodoTaskBySourceIdResponse
-func (client *Client) GetTodoTaskBySourceIdWithOptions(unionId *string, sourceId *string, headers *GetTodoTaskBySourceIdHeaders, runtime *util.RuntimeOptions) (_result *GetTodoTaskBySourceIdResponse, _err error) {
+func (client *Client) GetTodoTaskBySourceIdWithOptions(unionId *string, sourceId *string, request *GetTodoTaskBySourceIdRequest, headers *GetTodoTaskBySourceIdHeaders, runtime *util.RuntimeOptions) (_result *GetTodoTaskBySourceIdResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5239,12 +5356,14 @@ func (client *Client) GetTodoTaskBySourceIdWithOptions(unionId *string, sourceId
 //
 // 根据sourceId查询待办详情
 //
+// @param request - GetTodoTaskBySourceIdRequest
+//
 // @return GetTodoTaskBySourceIdResponse
-func (client *Client) GetTodoTaskBySourceId(unionId *string, sourceId *string) (_result *GetTodoTaskBySourceIdResponse, _err error) {
+func (client *Client) GetTodoTaskBySourceId(unionId *string, sourceId *string, request *GetTodoTaskBySourceIdRequest) (_result *GetTodoTaskBySourceIdResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetTodoTaskBySourceIdHeaders{}
 	_result = &GetTodoTaskBySourceIdResponse{}
-	_body, _err := client.GetTodoTaskBySourceIdWithOptions(unionId, sourceId, headers, runtime)
+	_body, _err := client.GetTodoTaskBySourceIdWithOptions(unionId, sourceId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5256,12 +5375,18 @@ func (client *Client) GetTodoTaskBySourceId(unionId *string, sourceId *string) (
 //
 // 专属钉根据待办ID查询待办详情
 //
+// @param request - GetTodoTaskDetailRequest
+//
 // @param headers - GetTodoTaskDetailHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTodoTaskDetailResponse
-func (client *Client) GetTodoTaskDetailWithOptions(taskId *string, unionId *string, headers *GetTodoTaskDetailHeaders, runtime *util.RuntimeOptions) (_result *GetTodoTaskDetailResponse, _err error) {
+func (client *Client) GetTodoTaskDetailWithOptions(taskId *string, unionId *string, request *GetTodoTaskDetailRequest, headers *GetTodoTaskDetailHeaders, runtime *util.RuntimeOptions) (_result *GetTodoTaskDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5298,12 +5423,14 @@ func (client *Client) GetTodoTaskDetailWithOptions(taskId *string, unionId *stri
 //
 // 专属钉根据待办ID查询待办详情
 //
+// @param request - GetTodoTaskDetailRequest
+//
 // @return GetTodoTaskDetailResponse
-func (client *Client) GetTodoTaskDetail(taskId *string, unionId *string) (_result *GetTodoTaskDetailResponse, _err error) {
+func (client *Client) GetTodoTaskDetail(taskId *string, unionId *string, request *GetTodoTaskDetailRequest) (_result *GetTodoTaskDetailResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetTodoTaskDetailHeaders{}
 	_result = &GetTodoTaskDetailResponse{}
-	_body, _err := client.GetTodoTaskDetailWithOptions(taskId, unionId, headers, runtime)
+	_body, _err := client.GetTodoTaskDetailWithOptions(taskId, unionId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5315,12 +5442,18 @@ func (client *Client) GetTodoTaskDetail(taskId *string, unionId *string) (_resul
 //
 // 根据id获取待办卡片类型配置
 //
+// @param request - GetTodoTypeConfigRequest
+//
 // @param headers - GetTodoTypeConfigHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTodoTypeConfigResponse
-func (client *Client) GetTodoTypeConfigWithOptions(unionId *string, cardTypeId *string, headers *GetTodoTypeConfigHeaders, runtime *util.RuntimeOptions) (_result *GetTodoTypeConfigResponse, _err error) {
+func (client *Client) GetTodoTypeConfigWithOptions(unionId *string, cardTypeId *string, request *GetTodoTypeConfigRequest, headers *GetTodoTypeConfigHeaders, runtime *util.RuntimeOptions) (_result *GetTodoTypeConfigResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5357,12 +5490,14 @@ func (client *Client) GetTodoTypeConfigWithOptions(unionId *string, cardTypeId *
 //
 // 根据id获取待办卡片类型配置
 //
+// @param request - GetTodoTypeConfigRequest
+//
 // @return GetTodoTypeConfigResponse
-func (client *Client) GetTodoTypeConfig(unionId *string, cardTypeId *string) (_result *GetTodoTypeConfigResponse, _err error) {
+func (client *Client) GetTodoTypeConfig(unionId *string, cardTypeId *string, request *GetTodoTypeConfigRequest) (_result *GetTodoTypeConfigResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &GetTodoTypeConfigHeaders{}
 	_result = &GetTodoTypeConfigResponse{}
-	_body, _err := client.GetTodoTypeConfigWithOptions(unionId, cardTypeId, headers, runtime)
+	_body, _err := client.GetTodoTypeConfigWithOptions(unionId, cardTypeId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5374,12 +5509,18 @@ func (client *Client) GetTodoTypeConfig(unionId *string, cardTypeId *string) (_r
 //
 // 根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。
 //
+// @param request - HideUserTodoTaskRequest
+//
 // @param headers - HideUserTodoTaskHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return HideUserTodoTaskResponse
-func (client *Client) HideUserTodoTaskWithOptions(unionId *string, taskId *string, headers *HideUserTodoTaskHeaders, runtime *util.RuntimeOptions) (_result *HideUserTodoTaskResponse, _err error) {
+func (client *Client) HideUserTodoTaskWithOptions(unionId *string, taskId *string, request *HideUserTodoTaskRequest, headers *HideUserTodoTaskHeaders, runtime *util.RuntimeOptions) (_result *HideUserTodoTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5416,12 +5557,14 @@ func (client *Client) HideUserTodoTaskWithOptions(unionId *string, taskId *strin
 //
 // 根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。
 //
+// @param request - HideUserTodoTaskRequest
+//
 // @return HideUserTodoTaskResponse
-func (client *Client) HideUserTodoTask(unionId *string, taskId *string) (_result *HideUserTodoTaskResponse, _err error) {
+func (client *Client) HideUserTodoTask(unionId *string, taskId *string, request *HideUserTodoTaskRequest) (_result *HideUserTodoTaskResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &HideUserTodoTaskHeaders{}
 	_result = &HideUserTodoTaskResponse{}
-	_body, _err := client.HideUserTodoTaskWithOptions(unionId, taskId, headers, runtime)
+	_body, _err := client.HideUserTodoTaskWithOptions(unionId, taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5433,12 +5576,18 @@ func (client *Client) HideUserTodoTask(unionId *string, taskId *string) (_result
 //
 // 查询待办应用下所有二级分类
 //
+// @param request - ListAllBizCategoryRequest
+//
 // @param headers - ListAllBizCategoryHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAllBizCategoryResponse
-func (client *Client) ListAllBizCategoryWithOptions(headers *ListAllBizCategoryHeaders, runtime *util.RuntimeOptions) (_result *ListAllBizCategoryResponse, _err error) {
+func (client *Client) ListAllBizCategoryWithOptions(request *ListAllBizCategoryRequest, headers *ListAllBizCategoryHeaders, runtime *util.RuntimeOptions) (_result *ListAllBizCategoryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5475,12 +5624,14 @@ func (client *Client) ListAllBizCategoryWithOptions(headers *ListAllBizCategoryH
 //
 // 查询待办应用下所有二级分类
 //
+// @param request - ListAllBizCategoryRequest
+//
 // @return ListAllBizCategoryResponse
-func (client *Client) ListAllBizCategory() (_result *ListAllBizCategoryResponse, _err error) {
+func (client *Client) ListAllBizCategory(request *ListAllBizCategoryRequest) (_result *ListAllBizCategoryResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &ListAllBizCategoryHeaders{}
 	_result = &ListAllBizCategoryResponse{}
-	_body, _err := client.ListAllBizCategoryWithOptions(headers, runtime)
+	_body, _err := client.ListAllBizCategoryWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5492,12 +5643,18 @@ func (client *Client) ListAllBizCategory() (_result *ListAllBizCategoryResponse,
 //
 // 查询企业配置
 //
+// @param request - QueryOrgConfigRequest
+//
 // @param headers - QueryOrgConfigHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryOrgConfigResponse
-func (client *Client) QueryOrgConfigWithOptions(headers *QueryOrgConfigHeaders, runtime *util.RuntimeOptions) (_result *QueryOrgConfigResponse, _err error) {
+func (client *Client) QueryOrgConfigWithOptions(request *QueryOrgConfigRequest, headers *QueryOrgConfigHeaders, runtime *util.RuntimeOptions) (_result *QueryOrgConfigResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -5534,12 +5691,14 @@ func (client *Client) QueryOrgConfigWithOptions(headers *QueryOrgConfigHeaders, 
 //
 // 查询企业配置
 //
+// @param request - QueryOrgConfigRequest
+//
 // @return QueryOrgConfigResponse
-func (client *Client) QueryOrgConfig() (_result *QueryOrgConfigResponse, _err error) {
+func (client *Client) QueryOrgConfig(request *QueryOrgConfigRequest) (_result *QueryOrgConfigResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryOrgConfigHeaders{}
 	_result = &QueryOrgConfigResponse{}
-	_body, _err := client.QueryOrgConfigWithOptions(headers, runtime)
+	_body, _err := client.QueryOrgConfigWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5574,6 +5733,10 @@ func (client *Client) QueryOrgTodoByUserWithOptions(unionId *string, request *Qu
 
 	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
 		body["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ModifiedTime)) {
+		body["modifiedTime"] = request.ModifiedTime
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.NeedPersonalTodo)) {

@@ -817,6 +817,17 @@ func (s *QueryIndustryTagListHeaders) SetXAcsDingtalkAccessToken(v string) *Quer
 	return s
 }
 
+type QueryIndustryTagListRequest struct {
+}
+
+func (s QueryIndustryTagListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryIndustryTagListRequest) GoString() string {
+	return s.String()
+}
+
 type QueryIndustryTagListResponseBody struct {
 	// This parameter is required.
 	IndustryList []*string `json:"industryList,omitempty" xml:"industryList,omitempty" type:"Repeated"`
@@ -887,6 +898,17 @@ func (s *QueryRoleTagListHeaders) SetXAcsDingtalkAccessToken(v string) *QueryRol
 	return s
 }
 
+type QueryRoleTagListRequest struct {
+}
+
+func (s QueryRoleTagListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRoleTagListRequest) GoString() string {
+	return s.String()
+}
+
 type QueryRoleTagListResponseBody struct {
 	// This parameter is required.
 	RoleList []*string `json:"roleList,omitempty" xml:"roleList,omitempty" type:"Repeated"`
@@ -955,6 +977,17 @@ func (s *QueryTemplateCategorysHeaders) SetCommonHeaders(v map[string]*string) *
 func (s *QueryTemplateCategorysHeaders) SetXAcsDingtalkAccessToken(v string) *QueryTemplateCategorysHeaders {
 	s.XAcsDingtalkAccessToken = &v
 	return s
+}
+
+type QueryTemplateCategorysRequest struct {
+}
+
+func (s QueryTemplateCategorysRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTemplateCategorysRequest) GoString() string {
+	return s.String()
 }
 
 type QueryTemplateCategorysResponseBody struct {
@@ -1182,6 +1215,7 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = tea.String("dingtalk")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
 		return _err
@@ -1419,12 +1453,18 @@ func (client *Client) BatchUpdateTemplate(request *BatchUpdateTemplateRequest) (
 //
 // 查询行业标签
 //
+// @param request - QueryIndustryTagListRequest
+//
 // @param headers - QueryIndustryTagListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryIndustryTagListResponse
-func (client *Client) QueryIndustryTagListWithOptions(headers *QueryIndustryTagListHeaders, runtime *util.RuntimeOptions) (_result *QueryIndustryTagListResponse, _err error) {
+func (client *Client) QueryIndustryTagListWithOptions(request *QueryIndustryTagListRequest, headers *QueryIndustryTagListHeaders, runtime *util.RuntimeOptions) (_result *QueryIndustryTagListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1461,12 +1501,14 @@ func (client *Client) QueryIndustryTagListWithOptions(headers *QueryIndustryTagL
 //
 // 查询行业标签
 //
+// @param request - QueryIndustryTagListRequest
+//
 // @return QueryIndustryTagListResponse
-func (client *Client) QueryIndustryTagList() (_result *QueryIndustryTagListResponse, _err error) {
+func (client *Client) QueryIndustryTagList(request *QueryIndustryTagListRequest) (_result *QueryIndustryTagListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryIndustryTagListHeaders{}
 	_result = &QueryIndustryTagListResponse{}
-	_body, _err := client.QueryIndustryTagListWithOptions(headers, runtime)
+	_body, _err := client.QueryIndustryTagListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1478,12 +1520,18 @@ func (client *Client) QueryIndustryTagList() (_result *QueryIndustryTagListRespo
 //
 // 查询角色
 //
+// @param request - QueryRoleTagListRequest
+//
 // @param headers - QueryRoleTagListHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryRoleTagListResponse
-func (client *Client) QueryRoleTagListWithOptions(headers *QueryRoleTagListHeaders, runtime *util.RuntimeOptions) (_result *QueryRoleTagListResponse, _err error) {
+func (client *Client) QueryRoleTagListWithOptions(request *QueryRoleTagListRequest, headers *QueryRoleTagListHeaders, runtime *util.RuntimeOptions) (_result *QueryRoleTagListResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1520,12 +1568,14 @@ func (client *Client) QueryRoleTagListWithOptions(headers *QueryRoleTagListHeade
 //
 // 查询角色
 //
+// @param request - QueryRoleTagListRequest
+//
 // @return QueryRoleTagListResponse
-func (client *Client) QueryRoleTagList() (_result *QueryRoleTagListResponse, _err error) {
+func (client *Client) QueryRoleTagList(request *QueryRoleTagListRequest) (_result *QueryRoleTagListResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryRoleTagListHeaders{}
 	_result = &QueryRoleTagListResponse{}
-	_body, _err := client.QueryRoleTagListWithOptions(headers, runtime)
+	_body, _err := client.QueryRoleTagListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1537,12 +1587,18 @@ func (client *Client) QueryRoleTagList() (_result *QueryRoleTagListResponse, _er
 //
 // 查询模板分类
 //
+// @param request - QueryTemplateCategorysRequest
+//
 // @param headers - QueryTemplateCategorysHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryTemplateCategorysResponse
-func (client *Client) QueryTemplateCategorysWithOptions(headers *QueryTemplateCategorysHeaders, runtime *util.RuntimeOptions) (_result *QueryTemplateCategorysResponse, _err error) {
+func (client *Client) QueryTemplateCategorysWithOptions(request *QueryTemplateCategorysRequest, headers *QueryTemplateCategorysHeaders, runtime *util.RuntimeOptions) (_result *QueryTemplateCategorysResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -1579,12 +1635,14 @@ func (client *Client) QueryTemplateCategorysWithOptions(headers *QueryTemplateCa
 //
 // 查询模板分类
 //
+// @param request - QueryTemplateCategorysRequest
+//
 // @return QueryTemplateCategorysResponse
-func (client *Client) QueryTemplateCategorys() (_result *QueryTemplateCategorysResponse, _err error) {
+func (client *Client) QueryTemplateCategorys(request *QueryTemplateCategorysRequest) (_result *QueryTemplateCategorysResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := &QueryTemplateCategorysHeaders{}
 	_result = &QueryTemplateCategorysResponse{}
-	_body, _err := client.QueryTemplateCategorysWithOptions(headers, runtime)
+	_body, _err := client.QueryTemplateCategorysWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
