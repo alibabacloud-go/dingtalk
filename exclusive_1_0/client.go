@@ -8036,6 +8036,156 @@ func (s *GetInActiveUserListResponse) SetBody(v *GetInActiveUserListResponseBody
 	return s
 }
 
+type GetIosCertificateExpiryHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetIosCertificateExpiryHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetIosCertificateExpiryHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetIosCertificateExpiryHeaders) SetCommonHeaders(v map[string]*string) *GetIosCertificateExpiryHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetIosCertificateExpiryHeaders) SetXAcsDingtalkAccessToken(v string) *GetIosCertificateExpiryHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetIosCertificateExpiryRequest struct {
+	Type *int32 `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s GetIosCertificateExpiryRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetIosCertificateExpiryRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetIosCertificateExpiryRequest) SetType(v int32) *GetIosCertificateExpiryRequest {
+	s.Type = &v
+	return s
+}
+
+type GetIosCertificateExpiryResponseBody struct {
+	DingOpenErrcode *int32                                     `json:"dingOpenErrcode,omitempty" xml:"dingOpenErrcode,omitempty"`
+	ErrorMsg        *string                                    `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	Result          *GetIosCertificateExpiryResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+	Success         *bool                                      `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s GetIosCertificateExpiryResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetIosCertificateExpiryResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetIosCertificateExpiryResponseBody) SetDingOpenErrcode(v int32) *GetIosCertificateExpiryResponseBody {
+	s.DingOpenErrcode = &v
+	return s
+}
+
+func (s *GetIosCertificateExpiryResponseBody) SetErrorMsg(v string) *GetIosCertificateExpiryResponseBody {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *GetIosCertificateExpiryResponseBody) SetResult(v *GetIosCertificateExpiryResponseBodyResult) *GetIosCertificateExpiryResponseBody {
+	s.Result = v
+	return s
+}
+
+func (s *GetIosCertificateExpiryResponseBody) SetSuccess(v bool) *GetIosCertificateExpiryResponseBody {
+	s.Success = &v
+	return s
+}
+
+type GetIosCertificateExpiryResponseBodyResult struct {
+	Certificates      []*GetIosCertificateExpiryResponseBodyResultCertificates `json:"certificates,omitempty" xml:"certificates,omitempty" type:"Repeated"`
+	RefreshedAtMillis *int64                                                   `json:"refreshedAtMillis,omitempty" xml:"refreshedAtMillis,omitempty"`
+}
+
+func (s GetIosCertificateExpiryResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetIosCertificateExpiryResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *GetIosCertificateExpiryResponseBodyResult) SetCertificates(v []*GetIosCertificateExpiryResponseBodyResultCertificates) *GetIosCertificateExpiryResponseBodyResult {
+	s.Certificates = v
+	return s
+}
+
+func (s *GetIosCertificateExpiryResponseBodyResult) SetRefreshedAtMillis(v int64) *GetIosCertificateExpiryResponseBodyResult {
+	s.RefreshedAtMillis = &v
+	return s
+}
+
+type GetIosCertificateExpiryResponseBodyResultCertificates struct {
+	CertificateKey  *string `json:"certificateKey,omitempty" xml:"certificateKey,omitempty"`
+	ExpiresAtMillis *int64  `json:"expiresAtMillis,omitempty" xml:"expiresAtMillis,omitempty"`
+}
+
+func (s GetIosCertificateExpiryResponseBodyResultCertificates) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetIosCertificateExpiryResponseBodyResultCertificates) GoString() string {
+	return s.String()
+}
+
+func (s *GetIosCertificateExpiryResponseBodyResultCertificates) SetCertificateKey(v string) *GetIosCertificateExpiryResponseBodyResultCertificates {
+	s.CertificateKey = &v
+	return s
+}
+
+func (s *GetIosCertificateExpiryResponseBodyResultCertificates) SetExpiresAtMillis(v int64) *GetIosCertificateExpiryResponseBodyResultCertificates {
+	s.ExpiresAtMillis = &v
+	return s
+}
+
+type GetIosCertificateExpiryResponse struct {
+	Headers    map[string]*string                   `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                               `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetIosCertificateExpiryResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetIosCertificateExpiryResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetIosCertificateExpiryResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetIosCertificateExpiryResponse) SetHeaders(v map[string]*string) *GetIosCertificateExpiryResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetIosCertificateExpiryResponse) SetStatusCode(v int32) *GetIosCertificateExpiryResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetIosCertificateExpiryResponse) SetBody(v *GetIosCertificateExpiryResponseBody) *GetIosCertificateExpiryResponse {
+	s.Body = v
+	return s
+}
+
 type GetLastOrgAuthDataHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -8719,7 +8869,7 @@ type GetMsgRecordDetailRequest struct {
 	//
 	// example:
 	//
-	// pushkxQ2b2DTDAb0qkTjNdKLmwiEiE
+	// pushkxQxx2b2xxxxxxdKLmwiEiE
 	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty"`
 	// This parameter is required.
 	//
@@ -29366,6 +29516,79 @@ func (client *Client) GetInActiveUserList(request *GetInActiveUserListRequest) (
 	headers := &GetInActiveUserListHeaders{}
 	_result = &GetInActiveUserListResponse{}
 	_body, _err := client.GetInActiveUserListWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询当前调用企业已保存的 iOS 证书有效期
+//
+// @param request - GetIosCertificateExpiryRequest
+//
+// @param headers - GetIosCertificateExpiryHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetIosCertificateExpiryResponse
+func (client *Client) GetIosCertificateExpiryWithOptions(request *GetIosCertificateExpiryRequest, headers *GetIosCertificateExpiryHeaders, runtime *util.RuntimeOptions) (_result *GetIosCertificateExpiryResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Type)) {
+		query["type"] = request.Type
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetIosCertificateExpiry"),
+		Version:     tea.String("exclusive_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/exclusive/app/getIosCertificateExpiry"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetIosCertificateExpiryResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询当前调用企业已保存的 iOS 证书有效期
+//
+// @param request - GetIosCertificateExpiryRequest
+//
+// @return GetIosCertificateExpiryResponse
+func (client *Client) GetIosCertificateExpiry(request *GetIosCertificateExpiryRequest) (_result *GetIosCertificateExpiryResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetIosCertificateExpiryHeaders{}
+	_result = &GetIosCertificateExpiryResponse{}
+	_body, _err := client.GetIosCertificateExpiryWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

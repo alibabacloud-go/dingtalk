@@ -2739,6 +2739,105 @@ func (s *QueryDingTalkAoneDeviceStatusResponse) SetBody(v *QueryDingTalkAoneDevi
 	return s
 }
 
+type QueryDingTalkAtwoDeviceLocationHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryDingTalkAtwoDeviceLocationHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDingTalkAtwoDeviceLocationHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryDingTalkAtwoDeviceLocationHeaders) SetCommonHeaders(v map[string]*string) *QueryDingTalkAtwoDeviceLocationHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryDingTalkAtwoDeviceLocationHeaders) SetXAcsDingtalkAccessToken(v string) *QueryDingTalkAtwoDeviceLocationHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryDingTalkAtwoDeviceLocationRequest struct {
+	// This parameter is required.
+	Sn *string `json:"sn,omitempty" xml:"sn,omitempty"`
+}
+
+func (s QueryDingTalkAtwoDeviceLocationRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDingTalkAtwoDeviceLocationRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryDingTalkAtwoDeviceLocationRequest) SetSn(v string) *QueryDingTalkAtwoDeviceLocationRequest {
+	s.Sn = &v
+	return s
+}
+
+type QueryDingTalkAtwoDeviceLocationResponseBody struct {
+	FormattedAddress *string `json:"formattedAddress,omitempty" xml:"formattedAddress,omitempty"`
+	Latitude         *string `json:"latitude,omitempty" xml:"latitude,omitempty"`
+	Longitude        *string `json:"longitude,omitempty" xml:"longitude,omitempty"`
+}
+
+func (s QueryDingTalkAtwoDeviceLocationResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDingTalkAtwoDeviceLocationResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryDingTalkAtwoDeviceLocationResponseBody) SetFormattedAddress(v string) *QueryDingTalkAtwoDeviceLocationResponseBody {
+	s.FormattedAddress = &v
+	return s
+}
+
+func (s *QueryDingTalkAtwoDeviceLocationResponseBody) SetLatitude(v string) *QueryDingTalkAtwoDeviceLocationResponseBody {
+	s.Latitude = &v
+	return s
+}
+
+func (s *QueryDingTalkAtwoDeviceLocationResponseBody) SetLongitude(v string) *QueryDingTalkAtwoDeviceLocationResponseBody {
+	s.Longitude = &v
+	return s
+}
+
+type QueryDingTalkAtwoDeviceLocationResponse struct {
+	Headers    map[string]*string                           `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                       `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryDingTalkAtwoDeviceLocationResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryDingTalkAtwoDeviceLocationResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryDingTalkAtwoDeviceLocationResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryDingTalkAtwoDeviceLocationResponse) SetHeaders(v map[string]*string) *QueryDingTalkAtwoDeviceLocationResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryDingTalkAtwoDeviceLocationResponse) SetStatusCode(v int32) *QueryDingTalkAtwoDeviceLocationResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryDingTalkAtwoDeviceLocationResponse) SetBody(v *QueryDingTalkAtwoDeviceLocationResponseBody) *QueryDingTalkAtwoDeviceLocationResponse {
+	s.Body = v
+	return s
+}
+
 type QueryMinutesBasicInfoHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -8955,6 +9054,79 @@ func (client *Client) QueryDingTalkAoneDeviceStatus(request *QueryDingTalkAoneDe
 	headers := &QueryDingTalkAoneDeviceStatusHeaders{}
 	_result = &QueryDingTalkAoneDeviceStatusResponse{}
 	_body, _err := client.QueryDingTalkAoneDeviceStatusWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询A2企业版设备位置
+//
+// @param request - QueryDingTalkAtwoDeviceLocationRequest
+//
+// @param headers - QueryDingTalkAtwoDeviceLocationHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryDingTalkAtwoDeviceLocationResponse
+func (client *Client) QueryDingTalkAtwoDeviceLocationWithOptions(request *QueryDingTalkAtwoDeviceLocationRequest, headers *QueryDingTalkAtwoDeviceLocationHeaders, runtime *util.RuntimeOptions) (_result *QueryDingTalkAtwoDeviceLocationResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Sn)) {
+		body["sn"] = request.Sn
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryDingTalkAtwoDeviceLocation"),
+		Version:     tea.String("minutes_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/minutes/smartdevice/device/location"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryDingTalkAtwoDeviceLocationResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询A2企业版设备位置
+//
+// @param request - QueryDingTalkAtwoDeviceLocationRequest
+//
+// @return QueryDingTalkAtwoDeviceLocationResponse
+func (client *Client) QueryDingTalkAtwoDeviceLocation(request *QueryDingTalkAtwoDeviceLocationRequest) (_result *QueryDingTalkAtwoDeviceLocationResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryDingTalkAtwoDeviceLocationHeaders{}
+	_result = &QueryDingTalkAtwoDeviceLocationResponse{}
+	_body, _err := client.QueryDingTalkAtwoDeviceLocationWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

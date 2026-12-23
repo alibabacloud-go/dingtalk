@@ -5856,6 +5856,167 @@ func (s *GetCardInfoResponse) SetBody(v *GetCardInfoResponseBody) *GetCardInfoRe
 	return s
 }
 
+type GetContactBenefitUsageHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetContactBenefitUsageHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContactBenefitUsageHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetContactBenefitUsageHeaders) SetCommonHeaders(v map[string]*string) *GetContactBenefitUsageHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetContactBenefitUsageHeaders) SetXAcsDingtalkAccessToken(v string) *GetContactBenefitUsageHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetContactBenefitUsageRequest struct {
+}
+
+func (s GetContactBenefitUsageRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContactBenefitUsageRequest) GoString() string {
+	return s.String()
+}
+
+type GetContactBenefitUsageResponseBody struct {
+	Contacts           *GetContactBenefitUsageResponseBodyContacts           `json:"contacts,omitempty" xml:"contacts,omitempty" type:"Struct"`
+	EnterpriseAccounts *GetContactBenefitUsageResponseBodyEnterpriseAccounts `json:"enterpriseAccounts,omitempty" xml:"enterpriseAccounts,omitempty" type:"Struct"`
+	SeniorModeMembers  *GetContactBenefitUsageResponseBodySeniorModeMembers  `json:"seniorModeMembers,omitempty" xml:"seniorModeMembers,omitempty" type:"Struct"`
+}
+
+func (s GetContactBenefitUsageResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContactBenefitUsageResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetContactBenefitUsageResponseBody) SetContacts(v *GetContactBenefitUsageResponseBodyContacts) *GetContactBenefitUsageResponseBody {
+	s.Contacts = v
+	return s
+}
+
+func (s *GetContactBenefitUsageResponseBody) SetEnterpriseAccounts(v *GetContactBenefitUsageResponseBodyEnterpriseAccounts) *GetContactBenefitUsageResponseBody {
+	s.EnterpriseAccounts = v
+	return s
+}
+
+func (s *GetContactBenefitUsageResponseBody) SetSeniorModeMembers(v *GetContactBenefitUsageResponseBodySeniorModeMembers) *GetContactBenefitUsageResponseBody {
+	s.SeniorModeMembers = v
+	return s
+}
+
+type GetContactBenefitUsageResponseBodyContacts struct {
+	Limit *int64 `json:"limit,omitempty" xml:"limit,omitempty"`
+	Used  *int64 `json:"used,omitempty" xml:"used,omitempty"`
+}
+
+func (s GetContactBenefitUsageResponseBodyContacts) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContactBenefitUsageResponseBodyContacts) GoString() string {
+	return s.String()
+}
+
+func (s *GetContactBenefitUsageResponseBodyContacts) SetLimit(v int64) *GetContactBenefitUsageResponseBodyContacts {
+	s.Limit = &v
+	return s
+}
+
+func (s *GetContactBenefitUsageResponseBodyContacts) SetUsed(v int64) *GetContactBenefitUsageResponseBodyContacts {
+	s.Used = &v
+	return s
+}
+
+type GetContactBenefitUsageResponseBodyEnterpriseAccounts struct {
+	Limit *int64 `json:"limit,omitempty" xml:"limit,omitempty"`
+	Used  *int64 `json:"used,omitempty" xml:"used,omitempty"`
+}
+
+func (s GetContactBenefitUsageResponseBodyEnterpriseAccounts) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContactBenefitUsageResponseBodyEnterpriseAccounts) GoString() string {
+	return s.String()
+}
+
+func (s *GetContactBenefitUsageResponseBodyEnterpriseAccounts) SetLimit(v int64) *GetContactBenefitUsageResponseBodyEnterpriseAccounts {
+	s.Limit = &v
+	return s
+}
+
+func (s *GetContactBenefitUsageResponseBodyEnterpriseAccounts) SetUsed(v int64) *GetContactBenefitUsageResponseBodyEnterpriseAccounts {
+	s.Used = &v
+	return s
+}
+
+type GetContactBenefitUsageResponseBodySeniorModeMembers struct {
+	Limit *int64 `json:"limit,omitempty" xml:"limit,omitempty"`
+	Used  *int64 `json:"used,omitempty" xml:"used,omitempty"`
+}
+
+func (s GetContactBenefitUsageResponseBodySeniorModeMembers) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContactBenefitUsageResponseBodySeniorModeMembers) GoString() string {
+	return s.String()
+}
+
+func (s *GetContactBenefitUsageResponseBodySeniorModeMembers) SetLimit(v int64) *GetContactBenefitUsageResponseBodySeniorModeMembers {
+	s.Limit = &v
+	return s
+}
+
+func (s *GetContactBenefitUsageResponseBodySeniorModeMembers) SetUsed(v int64) *GetContactBenefitUsageResponseBodySeniorModeMembers {
+	s.Used = &v
+	return s
+}
+
+type GetContactBenefitUsageResponse struct {
+	Headers    map[string]*string                  `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                              `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetContactBenefitUsageResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetContactBenefitUsageResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContactBenefitUsageResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetContactBenefitUsageResponse) SetHeaders(v map[string]*string) *GetContactBenefitUsageResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetContactBenefitUsageResponse) SetStatusCode(v int32) *GetContactBenefitUsageResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetContactBenefitUsageResponse) SetBody(v *GetContactBenefitUsageResponseBody) *GetContactBenefitUsageResponse {
+	s.Body = v
+	return s
+}
+
 type GetContactHideBySceneSettingHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -20227,6 +20388,73 @@ func (client *Client) GetCardInfo(cardId *string, request *GetCardInfoRequest) (
 	headers := &GetCardInfoHeaders{}
 	_result = &GetCardInfoResponse{}
 	_body, _err := client.GetCardInfoWithOptions(cardId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询企业账号、通讯录及高管模式的实际用量和额度
+//
+// @param request - GetContactBenefitUsageRequest
+//
+// @param headers - GetContactBenefitUsageHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetContactBenefitUsageResponse
+func (client *Client) GetContactBenefitUsageWithOptions(request *GetContactBenefitUsageRequest, headers *GetContactBenefitUsageHeaders, runtime *util.RuntimeOptions) (_result *GetContactBenefitUsageResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetContactBenefitUsage"),
+		Version:     tea.String("contact_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/contact/exclusiveBenefitUsage"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetContactBenefitUsageResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询企业账号、通讯录及高管模式的实际用量和额度
+//
+// @param request - GetContactBenefitUsageRequest
+//
+// @return GetContactBenefitUsageResponse
+func (client *Client) GetContactBenefitUsage(request *GetContactBenefitUsageRequest) (_result *GetContactBenefitUsageResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetContactBenefitUsageHeaders{}
+	_result = &GetContactBenefitUsageResponse{}
+	_body, _err := client.GetContactBenefitUsageWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

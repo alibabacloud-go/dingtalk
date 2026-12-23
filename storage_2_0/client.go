@@ -2125,6 +2125,47 @@ func (s *ListRecentsRequest) SetOperatorId(v string) *ListRecentsRequest {
 	return s
 }
 
+type ListRecentsShrinkRequest struct {
+	FileTypesShrink    *string `json:"fileTypes,omitempty" xml:"fileTypes,omitempty"`
+	MaxResults         *int64  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken          *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	OperateTypesShrink *string `json:"operateTypes,omitempty" xml:"operateTypes,omitempty"`
+	OperatorId         *string `json:"operatorId,omitempty" xml:"operatorId,omitempty"`
+}
+
+func (s ListRecentsShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListRecentsShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListRecentsShrinkRequest) SetFileTypesShrink(v string) *ListRecentsShrinkRequest {
+	s.FileTypesShrink = &v
+	return s
+}
+
+func (s *ListRecentsShrinkRequest) SetMaxResults(v int64) *ListRecentsShrinkRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListRecentsShrinkRequest) SetNextToken(v string) *ListRecentsShrinkRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListRecentsShrinkRequest) SetOperateTypesShrink(v string) *ListRecentsShrinkRequest {
+	s.OperateTypesShrink = &v
+	return s
+}
+
+func (s *ListRecentsShrinkRequest) SetOperatorId(v string) *ListRecentsShrinkRequest {
+	s.OperatorId = &v
+	return s
+}
+
 type ListRecentsResponseBody struct {
 	HasMore          *bool                                      `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
 	NextToken        *string                                    `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
@@ -2361,6 +2402,53 @@ func (s *ListStarsRequest) SetSortType(v string) *ListStarsRequest {
 
 func (s *ListStarsRequest) SetSupportResourceTypes(v []*string) *ListStarsRequest {
 	s.SupportResourceTypes = v
+	return s
+}
+
+type ListStarsShrinkRequest struct {
+	MaxResults                 *int64  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken                  *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	OperatorId                 *string `json:"operatorId,omitempty" xml:"operatorId,omitempty"`
+	OrderBy                    *string `json:"orderBy,omitempty" xml:"orderBy,omitempty"`
+	SortType                   *string `json:"sortType,omitempty" xml:"sortType,omitempty"`
+	SupportResourceTypesShrink *string `json:"supportResourceTypes,omitempty" xml:"supportResourceTypes,omitempty"`
+}
+
+func (s ListStarsShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListStarsShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListStarsShrinkRequest) SetMaxResults(v int64) *ListStarsShrinkRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListStarsShrinkRequest) SetNextToken(v string) *ListStarsShrinkRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListStarsShrinkRequest) SetOperatorId(v string) *ListStarsShrinkRequest {
+	s.OperatorId = &v
+	return s
+}
+
+func (s *ListStarsShrinkRequest) SetOrderBy(v string) *ListStarsShrinkRequest {
+	s.OrderBy = &v
+	return s
+}
+
+func (s *ListStarsShrinkRequest) SetSortType(v string) *ListStarsShrinkRequest {
+	s.SortType = &v
+	return s
+}
+
+func (s *ListStarsShrinkRequest) SetSupportResourceTypesShrink(v string) *ListStarsShrinkRequest {
+	s.SupportResourceTypesShrink = &v
 	return s
 }
 
@@ -4735,21 +4823,31 @@ func (client *Client) ListPermissions(dentryUuid *string, request *ListPermissio
 //
 // 获取用户最近访问列表
 //
-// @param request - ListRecentsRequest
+// @param tmpReq - ListRecentsRequest
 //
 // @param headers - ListRecentsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListRecentsResponse
-func (client *Client) ListRecentsWithOptions(request *ListRecentsRequest, headers *ListRecentsHeaders, runtime *util.RuntimeOptions) (_result *ListRecentsResponse, _err error) {
-	_err = util.ValidateModel(request)
+func (client *Client) ListRecentsWithOptions(tmpReq *ListRecentsRequest, headers *ListRecentsHeaders, runtime *util.RuntimeOptions) (_result *ListRecentsResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
 	if _err != nil {
 		return _result, _err
 	}
+	request := &ListRecentsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.FileTypes)) {
+		request.FileTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.FileTypes, tea.String("fileTypes"), tea.String("json"))
+	}
+
+	if !tea.BoolValue(util.IsUnset(tmpReq.OperateTypes)) {
+		request.OperateTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.OperateTypes, tea.String("operateTypes"), tea.String("json"))
+	}
+
 	query := map[string]interface{}{}
-	if !tea.BoolValue(util.IsUnset(request.FileTypes)) {
-		query["fileTypes"] = request.FileTypes
+	if !tea.BoolValue(util.IsUnset(request.FileTypesShrink)) {
+		query["fileTypes"] = request.FileTypesShrink
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
@@ -4760,8 +4858,8 @@ func (client *Client) ListRecentsWithOptions(request *ListRecentsRequest, header
 		query["nextToken"] = request.NextToken
 	}
 
-	if !tea.BoolValue(util.IsUnset(request.OperateTypes)) {
-		query["operateTypes"] = request.OperateTypes
+	if !tea.BoolValue(util.IsUnset(request.OperateTypesShrink)) {
+		query["operateTypes"] = request.OperateTypesShrink
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.OperatorId)) {
@@ -4824,18 +4922,24 @@ func (client *Client) ListRecents(request *ListRecentsRequest) (_result *ListRec
 //
 // 获取用户收藏列表
 //
-// @param request - ListStarsRequest
+// @param tmpReq - ListStarsRequest
 //
 // @param headers - ListStarsHeaders
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListStarsResponse
-func (client *Client) ListStarsWithOptions(request *ListStarsRequest, headers *ListStarsHeaders, runtime *util.RuntimeOptions) (_result *ListStarsResponse, _err error) {
-	_err = util.ValidateModel(request)
+func (client *Client) ListStarsWithOptions(tmpReq *ListStarsRequest, headers *ListStarsHeaders, runtime *util.RuntimeOptions) (_result *ListStarsResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
 	if _err != nil {
 		return _result, _err
 	}
+	request := &ListStarsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.SupportResourceTypes)) {
+		request.SupportResourceTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SupportResourceTypes, tea.String("supportResourceTypes"), tea.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
 		query["maxResults"] = request.MaxResults
@@ -4857,8 +4961,8 @@ func (client *Client) ListStarsWithOptions(request *ListStarsRequest, headers *L
 		query["sortType"] = request.SortType
 	}
 
-	if !tea.BoolValue(util.IsUnset(request.SupportResourceTypes)) {
-		query["supportResourceTypes"] = request.SupportResourceTypes
+	if !tea.BoolValue(util.IsUnset(request.SupportResourceTypesShrink)) {
+		query["supportResourceTypes"] = request.SupportResourceTypesShrink
 	}
 
 	realHeaders := make(map[string]*string)

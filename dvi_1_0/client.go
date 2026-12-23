@@ -5700,6 +5700,151 @@ func (s *ListA1DeviceResponse) SetBody(v *ListA1DeviceResponseBody) *ListA1Devic
 	return s
 }
 
+type ListA1IndustryUserDevicesHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListA1IndustryUserDevicesHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListA1IndustryUserDevicesHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListA1IndustryUserDevicesHeaders) SetCommonHeaders(v map[string]*string) *ListA1IndustryUserDevicesHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListA1IndustryUserDevicesHeaders) SetXAcsDingtalkAccessToken(v string) *ListA1IndustryUserDevicesHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListA1IndustryUserDevicesRequest struct {
+	MaxResults *int32  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken  *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// This parameter is required.
+	UnionId *string `json:"unionId,omitempty" xml:"unionId,omitempty"`
+}
+
+func (s ListA1IndustryUserDevicesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListA1IndustryUserDevicesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListA1IndustryUserDevicesRequest) SetMaxResults(v int32) *ListA1IndustryUserDevicesRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListA1IndustryUserDevicesRequest) SetNextToken(v string) *ListA1IndustryUserDevicesRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListA1IndustryUserDevicesRequest) SetUnionId(v string) *ListA1IndustryUserDevicesRequest {
+	s.UnionId = &v
+	return s
+}
+
+type ListA1IndustryUserDevicesResponseBody struct {
+	Result *ListA1IndustryUserDevicesResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Struct"`
+}
+
+func (s ListA1IndustryUserDevicesResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListA1IndustryUserDevicesResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListA1IndustryUserDevicesResponseBody) SetResult(v *ListA1IndustryUserDevicesResponseBodyResult) *ListA1IndustryUserDevicesResponseBody {
+	s.Result = v
+	return s
+}
+
+type ListA1IndustryUserDevicesResponseBodyResult struct {
+	Items     []*ListA1IndustryUserDevicesResponseBodyResultItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	NextToken *string                                             `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+}
+
+func (s ListA1IndustryUserDevicesResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListA1IndustryUserDevicesResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *ListA1IndustryUserDevicesResponseBodyResult) SetItems(v []*ListA1IndustryUserDevicesResponseBodyResultItems) *ListA1IndustryUserDevicesResponseBodyResult {
+	s.Items = v
+	return s
+}
+
+func (s *ListA1IndustryUserDevicesResponseBodyResult) SetNextToken(v string) *ListA1IndustryUserDevicesResponseBodyResult {
+	s.NextToken = &v
+	return s
+}
+
+type ListA1IndustryUserDevicesResponseBodyResultItems struct {
+	DeviceModel *string `json:"deviceModel,omitempty" xml:"deviceModel,omitempty"`
+	Sn          *string `json:"sn,omitempty" xml:"sn,omitempty"`
+}
+
+func (s ListA1IndustryUserDevicesResponseBodyResultItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListA1IndustryUserDevicesResponseBodyResultItems) GoString() string {
+	return s.String()
+}
+
+func (s *ListA1IndustryUserDevicesResponseBodyResultItems) SetDeviceModel(v string) *ListA1IndustryUserDevicesResponseBodyResultItems {
+	s.DeviceModel = &v
+	return s
+}
+
+func (s *ListA1IndustryUserDevicesResponseBodyResultItems) SetSn(v string) *ListA1IndustryUserDevicesResponseBodyResultItems {
+	s.Sn = &v
+	return s
+}
+
+type ListA1IndustryUserDevicesResponse struct {
+	Headers    map[string]*string                     `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListA1IndustryUserDevicesResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListA1IndustryUserDevicesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListA1IndustryUserDevicesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListA1IndustryUserDevicesResponse) SetHeaders(v map[string]*string) *ListA1IndustryUserDevicesResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListA1IndustryUserDevicesResponse) SetStatusCode(v int32) *ListA1IndustryUserDevicesResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListA1IndustryUserDevicesResponse) SetBody(v *ListA1IndustryUserDevicesResponseBody) *ListA1IndustryUserDevicesResponse {
+	s.Body = v
+	return s
+}
+
 type ListCustomerHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -14959,6 +15104,87 @@ func (client *Client) ListA1Device(request *ListA1DeviceRequest) (_result *ListA
 	headers := &ListA1DeviceHeaders{}
 	_result = &ListA1DeviceResponse{}
 	_body, _err := client.ListA1DeviceWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询指定绑定人在授权企业中的 A1、A2 企业版设备
+//
+// @param request - ListA1IndustryUserDevicesRequest
+//
+// @param headers - ListA1IndustryUserDevicesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListA1IndustryUserDevicesResponse
+func (client *Client) ListA1IndustryUserDevicesWithOptions(request *ListA1IndustryUserDevicesRequest, headers *ListA1IndustryUserDevicesHeaders, runtime *util.RuntimeOptions) (_result *ListA1IndustryUserDevicesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		body["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		body["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UnionId)) {
+		body["unionId"] = request.UnionId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListA1IndustryUserDevices"),
+		Version:     tea.String("dvi_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/dvi/a1/industry/users/devices/query"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListA1IndustryUserDevicesResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询指定绑定人在授权企业中的 A1、A2 企业版设备
+//
+// @param request - ListA1IndustryUserDevicesRequest
+//
+// @return ListA1IndustryUserDevicesResponse
+func (client *Client) ListA1IndustryUserDevices(request *ListA1IndustryUserDevicesRequest) (_result *ListA1IndustryUserDevicesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListA1IndustryUserDevicesHeaders{}
+	_result = &ListA1IndustryUserDevicesResponse{}
+	_body, _err := client.ListA1IndustryUserDevicesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -8783,6 +8783,175 @@ func (s *ListGroupTemplatesByOrgIdResponse) SetBody(v *ListGroupTemplatesByOrgId
 	return s
 }
 
+type ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders) SetCommonHeaders(v map[string]*string) *ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders) SetXAcsDingtalkAccessToken(v string) *ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListOrgMessageOpenSceneGroupsArchiveDetailsRequest struct {
+	MaxResults *int32  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken  *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	StartTime  *int64  `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest) SetMaxResults(v int32) *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest) SetNextToken(v string) *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest) SetStartTime(v int64) *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest {
+	s.StartTime = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest) SetTemplateId(v string) *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest {
+	s.TemplateId = &v
+	return s
+}
+
+type ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody struct {
+	GroupList []*ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList `json:"groupList,omitempty" xml:"groupList,omitempty" type:"Repeated"`
+	HasMore   *bool                                                               `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
+	NextToken *string                                                             `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	Success   *bool                                                               `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody) SetGroupList(v []*ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody {
+	s.GroupList = v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody) SetHasMore(v bool) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody {
+	s.HasMore = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody) SetNextToken(v string) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody) SetSuccess(v bool) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody {
+	s.Success = &v
+	return s
+}
+
+type ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList struct {
+	ArchiveOpenTime    *int64  `json:"archiveOpenTime,omitempty" xml:"archiveOpenTime,omitempty"`
+	CreateTime         *int64  `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	GroupType          *string `json:"groupType,omitempty" xml:"groupType,omitempty"`
+	OpenConversationId *string `json:"openConversationId,omitempty" xml:"openConversationId,omitempty"`
+	OwnerUserId        *string `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
+	Title              *string `json:"title,omitempty" xml:"title,omitempty"`
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList) SetArchiveOpenTime(v int64) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList {
+	s.ArchiveOpenTime = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList) SetCreateTime(v int64) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList {
+	s.CreateTime = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList) SetGroupType(v string) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList {
+	s.GroupType = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList) SetOpenConversationId(v string) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList {
+	s.OpenConversationId = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList) SetOwnerUserId(v string) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList {
+	s.OwnerUserId = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList) SetTitle(v string) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList {
+	s.Title = &v
+	return s
+}
+
+type ListOrgMessageOpenSceneGroupsArchiveDetailsResponse struct {
+	Headers    map[string]*string                                       `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                                   `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListOrgMessageOpenSceneGroupsArchiveDetailsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponse) SetHeaders(v map[string]*string) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponse) SetStatusCode(v int32) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListOrgMessageOpenSceneGroupsArchiveDetailsResponse) SetBody(v *ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody) *ListOrgMessageOpenSceneGroupsArchiveDetailsResponse {
+	s.Body = v
+	return s
+}
+
 type ListOrgTextEmotionHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -25795,6 +25964,91 @@ func (client *Client) ListGroupTemplatesByOrgId(request *ListGroupTemplatesByOrg
 	headers := &ListGroupTemplatesByOrgIdHeaders{}
 	_result = &ListGroupTemplatesByOrgIdResponse{}
 	_body, _err := client.ListGroupTemplatesByOrgIdWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取企业下消息开放场景群明细
+//
+// @param request - ListOrgMessageOpenSceneGroupsArchiveDetailsRequest
+//
+// @param headers - ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListOrgMessageOpenSceneGroupsArchiveDetailsResponse
+func (client *Client) ListOrgMessageOpenSceneGroupsArchiveDetailsWithOptions(request *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest, headers *ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders, runtime *util.RuntimeOptions) (_result *ListOrgMessageOpenSceneGroupsArchiveDetailsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StartTime)) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TemplateId)) {
+		query["templateId"] = request.TemplateId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListOrgMessageOpenSceneGroupsArchiveDetails"),
+		Version:     tea.String("im_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/im/chats/sceneGroups/archiveDetails"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListOrgMessageOpenSceneGroupsArchiveDetailsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取企业下消息开放场景群明细
+//
+// @param request - ListOrgMessageOpenSceneGroupsArchiveDetailsRequest
+//
+// @return ListOrgMessageOpenSceneGroupsArchiveDetailsResponse
+func (client *Client) ListOrgMessageOpenSceneGroupsArchiveDetails(request *ListOrgMessageOpenSceneGroupsArchiveDetailsRequest) (_result *ListOrgMessageOpenSceneGroupsArchiveDetailsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders{}
+	_result = &ListOrgMessageOpenSceneGroupsArchiveDetailsResponse{}
+	_body, _err := client.ListOrgMessageOpenSceneGroupsArchiveDetailsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

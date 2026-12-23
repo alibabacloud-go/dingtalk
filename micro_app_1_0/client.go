@@ -3810,6 +3810,8 @@ func (s *ListAppPermissionsHeaders) SetXAcsDingtalkAccessToken(v string) *ListAp
 }
 
 type ListAppPermissionsRequest struct {
+	// This parameter is required.
+	UnifiedAppId *string `json:"unifiedAppId,omitempty" xml:"unifiedAppId,omitempty"`
 }
 
 func (s ListAppPermissionsRequest) String() string {
@@ -3818,6 +3820,11 @@ func (s ListAppPermissionsRequest) String() string {
 
 func (s ListAppPermissionsRequest) GoString() string {
 	return s.String()
+}
+
+func (s *ListAppPermissionsRequest) SetUnifiedAppId(v string) *ListAppPermissionsRequest {
+	s.UnifiedAppId = &v
+	return s
 }
 
 type ListAppPermissionsResponseBody struct {
@@ -9637,6 +9644,11 @@ func (client *Client) ListAppPermissionsWithOptions(request *ListAppPermissionsR
 	if _err != nil {
 		return _result, _err
 	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.UnifiedAppId)) {
+		query["unifiedAppId"] = request.UnifiedAppId
+	}
+
 	realHeaders := make(map[string]*string)
 	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
 		realHeaders = headers.CommonHeaders
@@ -9648,6 +9660,7 @@ func (client *Client) ListAppPermissionsWithOptions(request *ListAppPermissionsR
 
 	req := &openapi.OpenApiRequest{
 		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
 	}
 	params := &openapi.Params{
 		Action:      tea.String("ListAppPermissions"),
