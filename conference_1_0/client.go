@@ -1958,6 +1958,1217 @@ func (s *GenerateFlashMinutesDocumentUrlResponse) SetBody(v *GenerateFlashMinute
 	return s
 }
 
+type GetAccountBarDataHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetAccountBarDataHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataHeaders) SetCommonHeaders(v map[string]*string) *GetAccountBarDataHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetAccountBarDataHeaders) SetXAcsDingtalkAccessToken(v string) *GetAccountBarDataHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetAccountBarDataRequest struct {
+	// This parameter is required.
+	Business *string `json:"business,omitempty" xml:"business,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-31
+	EndTime      *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-01
+	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+}
+
+func (s GetAccountBarDataRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataRequest) SetBusiness(v string) *GetAccountBarDataRequest {
+	s.Business = &v
+	return s
+}
+
+func (s *GetAccountBarDataRequest) SetEndTime(v string) *GetAccountBarDataRequest {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetAccountBarDataRequest) SetResourceType(v string) *GetAccountBarDataRequest {
+	s.ResourceType = &v
+	return s
+}
+
+func (s *GetAccountBarDataRequest) SetStartTime(v string) *GetAccountBarDataRequest {
+	s.StartTime = &v
+	return s
+}
+
+type GetAccountBarDataResponseBody struct {
+	ConcurrentDataList       []*GetAccountBarDataResponseBodyConcurrentDataList       `json:"concurrentDataList,omitempty" xml:"concurrentDataList,omitempty" type:"Repeated"`
+	CountDataList            []*GetAccountBarDataResponseBodyCountDataList            `json:"countDataList,omitempty" xml:"countDataList,omitempty" type:"Repeated"`
+	DurationDataList         []*GetAccountBarDataResponseBodyDurationDataList         `json:"durationDataList,omitempty" xml:"durationDataList,omitempty" type:"Repeated"`
+	MemberConcurrentDataList []*GetAccountBarDataResponseBodyMemberConcurrentDataList `json:"memberConcurrentDataList,omitempty" xml:"memberConcurrentDataList,omitempty" type:"Repeated"`
+	MemberDurationDataList   []*GetAccountBarDataResponseBodyMemberDurationDataList   `json:"memberDurationDataList,omitempty" xml:"memberDurationDataList,omitempty" type:"Repeated"`
+	PersonDataList           []*GetAccountBarDataResponseBodyPersonDataList           `json:"personDataList,omitempty" xml:"personDataList,omitempty" type:"Repeated"`
+}
+
+func (s GetAccountBarDataResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataResponseBody) SetConcurrentDataList(v []*GetAccountBarDataResponseBodyConcurrentDataList) *GetAccountBarDataResponseBody {
+	s.ConcurrentDataList = v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBody) SetCountDataList(v []*GetAccountBarDataResponseBodyCountDataList) *GetAccountBarDataResponseBody {
+	s.CountDataList = v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBody) SetDurationDataList(v []*GetAccountBarDataResponseBodyDurationDataList) *GetAccountBarDataResponseBody {
+	s.DurationDataList = v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBody) SetMemberConcurrentDataList(v []*GetAccountBarDataResponseBodyMemberConcurrentDataList) *GetAccountBarDataResponseBody {
+	s.MemberConcurrentDataList = v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBody) SetMemberDurationDataList(v []*GetAccountBarDataResponseBodyMemberDurationDataList) *GetAccountBarDataResponseBody {
+	s.MemberDurationDataList = v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBody) SetPersonDataList(v []*GetAccountBarDataResponseBodyPersonDataList) *GetAccountBarDataResponseBody {
+	s.PersonDataList = v
+	return s
+}
+
+type GetAccountBarDataResponseBodyConcurrentDataList struct {
+	Key   *string `json:"key,omitempty" xml:"key,omitempty"`
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s GetAccountBarDataResponseBodyConcurrentDataList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataResponseBodyConcurrentDataList) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataResponseBodyConcurrentDataList) SetKey(v string) *GetAccountBarDataResponseBodyConcurrentDataList {
+	s.Key = &v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBodyConcurrentDataList) SetValue(v string) *GetAccountBarDataResponseBodyConcurrentDataList {
+	s.Value = &v
+	return s
+}
+
+type GetAccountBarDataResponseBodyCountDataList struct {
+	Key   *string `json:"key,omitempty" xml:"key,omitempty"`
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s GetAccountBarDataResponseBodyCountDataList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataResponseBodyCountDataList) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataResponseBodyCountDataList) SetKey(v string) *GetAccountBarDataResponseBodyCountDataList {
+	s.Key = &v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBodyCountDataList) SetValue(v string) *GetAccountBarDataResponseBodyCountDataList {
+	s.Value = &v
+	return s
+}
+
+type GetAccountBarDataResponseBodyDurationDataList struct {
+	Key   *string `json:"key,omitempty" xml:"key,omitempty"`
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s GetAccountBarDataResponseBodyDurationDataList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataResponseBodyDurationDataList) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataResponseBodyDurationDataList) SetKey(v string) *GetAccountBarDataResponseBodyDurationDataList {
+	s.Key = &v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBodyDurationDataList) SetValue(v string) *GetAccountBarDataResponseBodyDurationDataList {
+	s.Value = &v
+	return s
+}
+
+type GetAccountBarDataResponseBodyMemberConcurrentDataList struct {
+	Key   *string `json:"key,omitempty" xml:"key,omitempty"`
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s GetAccountBarDataResponseBodyMemberConcurrentDataList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataResponseBodyMemberConcurrentDataList) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataResponseBodyMemberConcurrentDataList) SetKey(v string) *GetAccountBarDataResponseBodyMemberConcurrentDataList {
+	s.Key = &v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBodyMemberConcurrentDataList) SetValue(v string) *GetAccountBarDataResponseBodyMemberConcurrentDataList {
+	s.Value = &v
+	return s
+}
+
+type GetAccountBarDataResponseBodyMemberDurationDataList struct {
+	Key   *string `json:"key,omitempty" xml:"key,omitempty"`
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s GetAccountBarDataResponseBodyMemberDurationDataList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataResponseBodyMemberDurationDataList) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataResponseBodyMemberDurationDataList) SetKey(v string) *GetAccountBarDataResponseBodyMemberDurationDataList {
+	s.Key = &v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBodyMemberDurationDataList) SetValue(v string) *GetAccountBarDataResponseBodyMemberDurationDataList {
+	s.Value = &v
+	return s
+}
+
+type GetAccountBarDataResponseBodyPersonDataList struct {
+	Key   *string `json:"key,omitempty" xml:"key,omitempty"`
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s GetAccountBarDataResponseBodyPersonDataList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataResponseBodyPersonDataList) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataResponseBodyPersonDataList) SetKey(v string) *GetAccountBarDataResponseBodyPersonDataList {
+	s.Key = &v
+	return s
+}
+
+func (s *GetAccountBarDataResponseBodyPersonDataList) SetValue(v string) *GetAccountBarDataResponseBodyPersonDataList {
+	s.Value = &v
+	return s
+}
+
+type GetAccountBarDataResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetAccountBarDataResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetAccountBarDataResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountBarDataResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountBarDataResponse) SetHeaders(v map[string]*string) *GetAccountBarDataResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetAccountBarDataResponse) SetStatusCode(v int32) *GetAccountBarDataResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetAccountBarDataResponse) SetBody(v *GetAccountBarDataResponseBody) *GetAccountBarDataResponse {
+	s.Body = v
+	return s
+}
+
+type GetAccountConcurrentDetailHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetAccountConcurrentDetailHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountConcurrentDetailHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountConcurrentDetailHeaders) SetCommonHeaders(v map[string]*string) *GetAccountConcurrentDetailHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailHeaders) SetXAcsDingtalkAccessToken(v string) *GetAccountConcurrentDetailHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetAccountConcurrentDetailRequest struct {
+	// This parameter is required.
+	Business   *string `json:"business,omitempty" xml:"business,omitempty"`
+	MaxResults *int32  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken  *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// This parameter is required.
+	StatType *string `json:"statType,omitempty" xml:"statType,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 20261201
+	Time *string `json:"time,omitempty" xml:"time,omitempty"`
+}
+
+func (s GetAccountConcurrentDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountConcurrentDetailRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountConcurrentDetailRequest) SetBusiness(v string) *GetAccountConcurrentDetailRequest {
+	s.Business = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailRequest) SetMaxResults(v int32) *GetAccountConcurrentDetailRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailRequest) SetNextToken(v string) *GetAccountConcurrentDetailRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailRequest) SetStatType(v string) *GetAccountConcurrentDetailRequest {
+	s.StatType = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailRequest) SetTime(v string) *GetAccountConcurrentDetailRequest {
+	s.Time = &v
+	return s
+}
+
+type GetAccountConcurrentDetailResponseBody struct {
+	List       []*GetAccountConcurrentDetailResponseBodyList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
+	MaxResults *int32                                        `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken  *string                                       `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+}
+
+func (s GetAccountConcurrentDetailResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountConcurrentDetailResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountConcurrentDetailResponseBody) SetList(v []*GetAccountConcurrentDetailResponseBodyList) *GetAccountConcurrentDetailResponseBody {
+	s.List = v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBody) SetMaxResults(v int32) *GetAccountConcurrentDetailResponseBody {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBody) SetNextToken(v string) *GetAccountConcurrentDetailResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+type GetAccountConcurrentDetailResponseBodyList struct {
+	Capacity         *string `json:"capacity,omitempty" xml:"capacity,omitempty"`
+	ConferenceId     *string `json:"conferenceId,omitempty" xml:"conferenceId,omitempty"`
+	Creator          *string `json:"creator,omitempty" xml:"creator,omitempty"`
+	CreatorName      *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
+	DeptName         *string `json:"deptName,omitempty" xml:"deptName,omitempty"`
+	EndTime          *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	FreeType         *string `json:"freeType,omitempty" xml:"freeType,omitempty"`
+	PeakMemberCount  *string `json:"peakMemberCount,omitempty" xml:"peakMemberCount,omitempty"`
+	RoomCode         *string `json:"roomCode,omitempty" xml:"roomCode,omitempty"`
+	StartTime        *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TimeLength       *string `json:"timeLength,omitempty" xml:"timeLength,omitempty"`
+	Title            *string `json:"title,omitempty" xml:"title,omitempty"`
+	TotalMemberCount *string `json:"totalMemberCount,omitempty" xml:"totalMemberCount,omitempty"`
+	UserCount        *string `json:"userCount,omitempty" xml:"userCount,omitempty"`
+}
+
+func (s GetAccountConcurrentDetailResponseBodyList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountConcurrentDetailResponseBodyList) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetCapacity(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.Capacity = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetConferenceId(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.ConferenceId = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetCreator(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.Creator = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetCreatorName(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.CreatorName = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetDeptName(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.DeptName = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetEndTime(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetFreeType(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.FreeType = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetPeakMemberCount(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.PeakMemberCount = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetRoomCode(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.RoomCode = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetStartTime(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.StartTime = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetTimeLength(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.TimeLength = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetTitle(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.Title = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetTotalMemberCount(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.TotalMemberCount = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponseBodyList) SetUserCount(v string) *GetAccountConcurrentDetailResponseBodyList {
+	s.UserCount = &v
+	return s
+}
+
+type GetAccountConcurrentDetailResponse struct {
+	Headers    map[string]*string                      `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                  `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetAccountConcurrentDetailResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetAccountConcurrentDetailResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountConcurrentDetailResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountConcurrentDetailResponse) SetHeaders(v map[string]*string) *GetAccountConcurrentDetailResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponse) SetStatusCode(v int32) *GetAccountConcurrentDetailResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetAccountConcurrentDetailResponse) SetBody(v *GetAccountConcurrentDetailResponseBody) *GetAccountConcurrentDetailResponse {
+	s.Body = v
+	return s
+}
+
+type GetAccountGoodsConcurrentDataHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetAccountGoodsConcurrentDataHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountGoodsConcurrentDataHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountGoodsConcurrentDataHeaders) SetCommonHeaders(v map[string]*string) *GetAccountGoodsConcurrentDataHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataHeaders) SetXAcsDingtalkAccessToken(v string) *GetAccountGoodsConcurrentDataHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetAccountGoodsConcurrentDataRequest struct {
+	BizSubType *string `json:"bizSubType,omitempty" xml:"bizSubType,omitempty"`
+	BizType    *string `json:"bizType,omitempty" xml:"bizType,omitempty"`
+	// This parameter is required.
+	Business *string `json:"business,omitempty" xml:"business,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-31
+	EndTime      *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-01
+	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+}
+
+func (s GetAccountGoodsConcurrentDataRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountGoodsConcurrentDataRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountGoodsConcurrentDataRequest) SetBizSubType(v string) *GetAccountGoodsConcurrentDataRequest {
+	s.BizSubType = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataRequest) SetBizType(v string) *GetAccountGoodsConcurrentDataRequest {
+	s.BizType = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataRequest) SetBusiness(v string) *GetAccountGoodsConcurrentDataRequest {
+	s.Business = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataRequest) SetEndTime(v string) *GetAccountGoodsConcurrentDataRequest {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataRequest) SetResourceType(v string) *GetAccountGoodsConcurrentDataRequest {
+	s.ResourceType = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataRequest) SetStartTime(v string) *GetAccountGoodsConcurrentDataRequest {
+	s.StartTime = &v
+	return s
+}
+
+type GetAccountGoodsConcurrentDataResponseBody struct {
+	Result []*GetAccountGoodsConcurrentDataResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
+}
+
+func (s GetAccountGoodsConcurrentDataResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountGoodsConcurrentDataResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountGoodsConcurrentDataResponseBody) SetResult(v []*GetAccountGoodsConcurrentDataResponseBodyResult) *GetAccountGoodsConcurrentDataResponseBody {
+	s.Result = v
+	return s
+}
+
+type GetAccountGoodsConcurrentDataResponseBodyResult struct {
+	ConfTime *string `json:"confTime,omitempty" xml:"confTime,omitempty"`
+	MaxCount *string `json:"maxCount,omitempty" xml:"maxCount,omitempty"`
+	StatDate *string `json:"statDate,omitempty" xml:"statDate,omitempty"`
+	StatTag  *string `json:"statTag,omitempty" xml:"statTag,omitempty"`
+	StatType *string `json:"statType,omitempty" xml:"statType,omitempty"`
+}
+
+func (s GetAccountGoodsConcurrentDataResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountGoodsConcurrentDataResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountGoodsConcurrentDataResponseBodyResult) SetConfTime(v string) *GetAccountGoodsConcurrentDataResponseBodyResult {
+	s.ConfTime = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataResponseBodyResult) SetMaxCount(v string) *GetAccountGoodsConcurrentDataResponseBodyResult {
+	s.MaxCount = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataResponseBodyResult) SetStatDate(v string) *GetAccountGoodsConcurrentDataResponseBodyResult {
+	s.StatDate = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataResponseBodyResult) SetStatTag(v string) *GetAccountGoodsConcurrentDataResponseBodyResult {
+	s.StatTag = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataResponseBodyResult) SetStatType(v string) *GetAccountGoodsConcurrentDataResponseBodyResult {
+	s.StatType = &v
+	return s
+}
+
+type GetAccountGoodsConcurrentDataResponse struct {
+	Headers    map[string]*string                         `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                     `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetAccountGoodsConcurrentDataResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetAccountGoodsConcurrentDataResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountGoodsConcurrentDataResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountGoodsConcurrentDataResponse) SetHeaders(v map[string]*string) *GetAccountGoodsConcurrentDataResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataResponse) SetStatusCode(v int32) *GetAccountGoodsConcurrentDataResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetAccountGoodsConcurrentDataResponse) SetBody(v *GetAccountGoodsConcurrentDataResponseBody) *GetAccountGoodsConcurrentDataResponse {
+	s.Body = v
+	return s
+}
+
+type GetAccountLicenceHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetAccountLicenceHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountLicenceHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountLicenceHeaders) SetCommonHeaders(v map[string]*string) *GetAccountLicenceHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetAccountLicenceHeaders) SetXAcsDingtalkAccessToken(v string) *GetAccountLicenceHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetAccountLicenceRequest struct {
+	// This parameter is required.
+	Business *string `json:"business,omitempty" xml:"business,omitempty"`
+}
+
+func (s GetAccountLicenceRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountLicenceRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountLicenceRequest) SetBusiness(v string) *GetAccountLicenceRequest {
+	s.Business = &v
+	return s
+}
+
+type GetAccountLicenceResponseBody struct {
+	Result []*GetAccountLicenceResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
+}
+
+func (s GetAccountLicenceResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountLicenceResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountLicenceResponseBody) SetResult(v []*GetAccountLicenceResponseBodyResult) *GetAccountLicenceResponseBody {
+	s.Result = v
+	return s
+}
+
+type GetAccountLicenceResponseBodyResult struct {
+	BizSubType  *string `json:"bizSubType,omitempty" xml:"bizSubType,omitempty"`
+	BizType     *string `json:"bizType,omitempty" xml:"bizType,omitempty"`
+	Business    *string `json:"business,omitempty" xml:"business,omitempty"`
+	EndTime     *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	InstanceId  *int64  `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
+	LicenceName *string `json:"licenceName,omitempty" xml:"licenceName,omitempty"`
+	LicenceType *int32  `json:"licenceType,omitempty" xml:"licenceType,omitempty"`
+	OrderCount  *int32  `json:"orderCount,omitempty" xml:"orderCount,omitempty"`
+	StartTime   *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+}
+
+func (s GetAccountLicenceResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountLicenceResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountLicenceResponseBodyResult) SetBizSubType(v string) *GetAccountLicenceResponseBodyResult {
+	s.BizSubType = &v
+	return s
+}
+
+func (s *GetAccountLicenceResponseBodyResult) SetBizType(v string) *GetAccountLicenceResponseBodyResult {
+	s.BizType = &v
+	return s
+}
+
+func (s *GetAccountLicenceResponseBodyResult) SetBusiness(v string) *GetAccountLicenceResponseBodyResult {
+	s.Business = &v
+	return s
+}
+
+func (s *GetAccountLicenceResponseBodyResult) SetEndTime(v string) *GetAccountLicenceResponseBodyResult {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetAccountLicenceResponseBodyResult) SetInstanceId(v int64) *GetAccountLicenceResponseBodyResult {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *GetAccountLicenceResponseBodyResult) SetLicenceName(v string) *GetAccountLicenceResponseBodyResult {
+	s.LicenceName = &v
+	return s
+}
+
+func (s *GetAccountLicenceResponseBodyResult) SetLicenceType(v int32) *GetAccountLicenceResponseBodyResult {
+	s.LicenceType = &v
+	return s
+}
+
+func (s *GetAccountLicenceResponseBodyResult) SetOrderCount(v int32) *GetAccountLicenceResponseBodyResult {
+	s.OrderCount = &v
+	return s
+}
+
+func (s *GetAccountLicenceResponseBodyResult) SetStartTime(v string) *GetAccountLicenceResponseBodyResult {
+	s.StartTime = &v
+	return s
+}
+
+type GetAccountLicenceResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetAccountLicenceResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetAccountLicenceResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountLicenceResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountLicenceResponse) SetHeaders(v map[string]*string) *GetAccountLicenceResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetAccountLicenceResponse) SetStatusCode(v int32) *GetAccountLicenceResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetAccountLicenceResponse) SetBody(v *GetAccountLicenceResponseBody) *GetAccountLicenceResponse {
+	s.Body = v
+	return s
+}
+
+type GetAccountResourceUsageDetailHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetAccountResourceUsageDetailHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountResourceUsageDetailHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountResourceUsageDetailHeaders) SetCommonHeaders(v map[string]*string) *GetAccountResourceUsageDetailHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailHeaders) SetXAcsDingtalkAccessToken(v string) *GetAccountResourceUsageDetailHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetAccountResourceUsageDetailRequest struct {
+	// This parameter is required.
+	Business *string `json:"business,omitempty" xml:"business,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-31
+	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	// This parameter is required.
+	MaxResults   *int32  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken    *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	ResourceType *int32  `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-01
+	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	UnionId   *string `json:"unionId,omitempty" xml:"unionId,omitempty"`
+}
+
+func (s GetAccountResourceUsageDetailRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountResourceUsageDetailRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountResourceUsageDetailRequest) SetBusiness(v string) *GetAccountResourceUsageDetailRequest {
+	s.Business = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailRequest) SetEndTime(v string) *GetAccountResourceUsageDetailRequest {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailRequest) SetMaxResults(v int32) *GetAccountResourceUsageDetailRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailRequest) SetNextToken(v string) *GetAccountResourceUsageDetailRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailRequest) SetResourceType(v int32) *GetAccountResourceUsageDetailRequest {
+	s.ResourceType = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailRequest) SetStartTime(v string) *GetAccountResourceUsageDetailRequest {
+	s.StartTime = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailRequest) SetUnionId(v string) *GetAccountResourceUsageDetailRequest {
+	s.UnionId = &v
+	return s
+}
+
+type GetAccountResourceUsageDetailResponseBody struct {
+	List       []*GetAccountResourceUsageDetailResponseBodyList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
+	MaxResults *int32                                           `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken  *string                                          `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	TotalUsed  *int64                                           `json:"totalUsed,omitempty" xml:"totalUsed,omitempty"`
+}
+
+func (s GetAccountResourceUsageDetailResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountResourceUsageDetailResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountResourceUsageDetailResponseBody) SetList(v []*GetAccountResourceUsageDetailResponseBodyList) *GetAccountResourceUsageDetailResponseBody {
+	s.List = v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBody) SetMaxResults(v int32) *GetAccountResourceUsageDetailResponseBody {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBody) SetNextToken(v string) *GetAccountResourceUsageDetailResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBody) SetTotalUsed(v int64) *GetAccountResourceUsageDetailResponseBody {
+	s.TotalUsed = &v
+	return s
+}
+
+type GetAccountResourceUsageDetailResponseBodyList struct {
+	BizType   *string `json:"bizType,omitempty" xml:"bizType,omitempty"`
+	JobNumber *string `json:"jobNumber,omitempty" xml:"jobNumber,omitempty"`
+	Scene     *string `json:"scene,omitempty" xml:"scene,omitempty"`
+	SceneCode *string `json:"sceneCode,omitempty" xml:"sceneCode,omitempty"`
+	StartTime []byte  `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TaskUuid  *string `json:"taskUuid,omitempty" xml:"taskUuid,omitempty"`
+	Title     *string `json:"title,omitempty" xml:"title,omitempty"`
+	UnionId   *string `json:"unionId,omitempty" xml:"unionId,omitempty"`
+	Used      *int32  `json:"used,omitempty" xml:"used,omitempty"`
+	UserDept  *string `json:"userDept,omitempty" xml:"userDept,omitempty"`
+	UserName  *string `json:"userName,omitempty" xml:"userName,omitempty"`
+}
+
+func (s GetAccountResourceUsageDetailResponseBodyList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountResourceUsageDetailResponseBodyList) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetBizType(v string) *GetAccountResourceUsageDetailResponseBodyList {
+	s.BizType = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetJobNumber(v string) *GetAccountResourceUsageDetailResponseBodyList {
+	s.JobNumber = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetScene(v string) *GetAccountResourceUsageDetailResponseBodyList {
+	s.Scene = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetSceneCode(v string) *GetAccountResourceUsageDetailResponseBodyList {
+	s.SceneCode = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetStartTime(v []byte) *GetAccountResourceUsageDetailResponseBodyList {
+	s.StartTime = v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetTaskUuid(v string) *GetAccountResourceUsageDetailResponseBodyList {
+	s.TaskUuid = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetTitle(v string) *GetAccountResourceUsageDetailResponseBodyList {
+	s.Title = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetUnionId(v string) *GetAccountResourceUsageDetailResponseBodyList {
+	s.UnionId = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetUsed(v int32) *GetAccountResourceUsageDetailResponseBodyList {
+	s.Used = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetUserDept(v string) *GetAccountResourceUsageDetailResponseBodyList {
+	s.UserDept = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponseBodyList) SetUserName(v string) *GetAccountResourceUsageDetailResponseBodyList {
+	s.UserName = &v
+	return s
+}
+
+type GetAccountResourceUsageDetailResponse struct {
+	Headers    map[string]*string                         `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                     `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetAccountResourceUsageDetailResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetAccountResourceUsageDetailResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountResourceUsageDetailResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountResourceUsageDetailResponse) SetHeaders(v map[string]*string) *GetAccountResourceUsageDetailResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponse) SetStatusCode(v int32) *GetAccountResourceUsageDetailResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetAccountResourceUsageDetailResponse) SetBody(v *GetAccountResourceUsageDetailResponseBody) *GetAccountResourceUsageDetailResponse {
+	s.Body = v
+	return s
+}
+
+type GetAccountStatDataHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetAccountStatDataHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountStatDataHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountStatDataHeaders) SetCommonHeaders(v map[string]*string) *GetAccountStatDataHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetAccountStatDataHeaders) SetXAcsDingtalkAccessToken(v string) *GetAccountStatDataHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetAccountStatDataRequest struct {
+	Business *string `json:"business,omitempty" xml:"business,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-31
+	EndTime      *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-01
+	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+}
+
+func (s GetAccountStatDataRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountStatDataRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountStatDataRequest) SetBusiness(v string) *GetAccountStatDataRequest {
+	s.Business = &v
+	return s
+}
+
+func (s *GetAccountStatDataRequest) SetEndTime(v string) *GetAccountStatDataRequest {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetAccountStatDataRequest) SetResourceType(v string) *GetAccountStatDataRequest {
+	s.ResourceType = &v
+	return s
+}
+
+func (s *GetAccountStatDataRequest) SetStartTime(v string) *GetAccountStatDataRequest {
+	s.StartTime = &v
+	return s
+}
+
+type GetAccountStatDataResponseBody struct {
+	Result []*GetAccountStatDataResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
+}
+
+func (s GetAccountStatDataResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountStatDataResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountStatDataResponseBody) SetResult(v []*GetAccountStatDataResponseBodyResult) *GetAccountStatDataResponseBody {
+	s.Result = v
+	return s
+}
+
+type GetAccountStatDataResponseBodyResult struct {
+	Content   *string `json:"content,omitempty" xml:"content,omitempty"`
+	Desc      *string `json:"desc,omitempty" xml:"desc,omitempty"`
+	HoverText *string `json:"hoverText,omitempty" xml:"hoverText,omitempty"`
+	ItemType  *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
+	Title     *string `json:"title,omitempty" xml:"title,omitempty"`
+}
+
+func (s GetAccountStatDataResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountStatDataResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountStatDataResponseBodyResult) SetContent(v string) *GetAccountStatDataResponseBodyResult {
+	s.Content = &v
+	return s
+}
+
+func (s *GetAccountStatDataResponseBodyResult) SetDesc(v string) *GetAccountStatDataResponseBodyResult {
+	s.Desc = &v
+	return s
+}
+
+func (s *GetAccountStatDataResponseBodyResult) SetHoverText(v string) *GetAccountStatDataResponseBodyResult {
+	s.HoverText = &v
+	return s
+}
+
+func (s *GetAccountStatDataResponseBodyResult) SetItemType(v string) *GetAccountStatDataResponseBodyResult {
+	s.ItemType = &v
+	return s
+}
+
+func (s *GetAccountStatDataResponseBodyResult) SetTitle(v string) *GetAccountStatDataResponseBodyResult {
+	s.Title = &v
+	return s
+}
+
+type GetAccountStatDataResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetAccountStatDataResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetAccountStatDataResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetAccountStatDataResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetAccountStatDataResponse) SetHeaders(v map[string]*string) *GetAccountStatDataResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetAccountStatDataResponse) SetStatusCode(v int32) *GetAccountStatDataResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetAccountStatDataResponse) SetBody(v *GetAccountStatDataResponseBody) *GetAccountStatDataResponse {
+	s.Body = v
+	return s
+}
+
 type GetConfDataByConferenceIdHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -2660,6 +3871,651 @@ func (s *GetHistoryConfDataListResponse) SetStatusCode(v int32) *GetHistoryConfD
 }
 
 func (s *GetHistoryConfDataListResponse) SetBody(v *GetHistoryConfDataListResponseBody) *GetHistoryConfDataListResponse {
+	s.Body = v
+	return s
+}
+
+type GetMinuteHistoryListHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetMinuteHistoryListHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMinuteHistoryListHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetMinuteHistoryListHeaders) SetCommonHeaders(v map[string]*string) *GetMinuteHistoryListHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetMinuteHistoryListHeaders) SetXAcsDingtalkAccessToken(v string) *GetMinuteHistoryListHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetMinuteHistoryListRequest struct {
+	BizTypes         []*int32 `json:"bizTypes,omitempty" xml:"bizTypes,omitempty" type:"Repeated"`
+	EndTime          *int64   `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	MaxResults       *int32   `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken        *string  `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	Order            *int32   `json:"order,omitempty" xml:"order,omitempty"`
+	Scene            *string  `json:"scene,omitempty" xml:"scene,omitempty"`
+	StartTime        *int64   `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TranscribeStatus *int32   `json:"transcribeStatus,omitempty" xml:"transcribeStatus,omitempty"`
+	UnionIds         []*int64 `json:"unionIds,omitempty" xml:"unionIds,omitempty" type:"Repeated"`
+}
+
+func (s GetMinuteHistoryListRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMinuteHistoryListRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetMinuteHistoryListRequest) SetBizTypes(v []*int32) *GetMinuteHistoryListRequest {
+	s.BizTypes = v
+	return s
+}
+
+func (s *GetMinuteHistoryListRequest) SetEndTime(v int64) *GetMinuteHistoryListRequest {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListRequest) SetMaxResults(v int32) *GetMinuteHistoryListRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListRequest) SetNextToken(v string) *GetMinuteHistoryListRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListRequest) SetOrder(v int32) *GetMinuteHistoryListRequest {
+	s.Order = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListRequest) SetScene(v string) *GetMinuteHistoryListRequest {
+	s.Scene = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListRequest) SetStartTime(v int64) *GetMinuteHistoryListRequest {
+	s.StartTime = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListRequest) SetTranscribeStatus(v int32) *GetMinuteHistoryListRequest {
+	s.TranscribeStatus = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListRequest) SetUnionIds(v []*int64) *GetMinuteHistoryListRequest {
+	s.UnionIds = v
+	return s
+}
+
+type GetMinuteHistoryListShrinkRequest struct {
+	BizTypesShrink   *string `json:"bizTypes,omitempty" xml:"bizTypes,omitempty"`
+	EndTime          *int64  `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	MaxResults       *int32  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken        *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	Order            *int32  `json:"order,omitempty" xml:"order,omitempty"`
+	Scene            *string `json:"scene,omitempty" xml:"scene,omitempty"`
+	StartTime        *int64  `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TranscribeStatus *int32  `json:"transcribeStatus,omitempty" xml:"transcribeStatus,omitempty"`
+	UnionIdsShrink   *string `json:"unionIds,omitempty" xml:"unionIds,omitempty"`
+}
+
+func (s GetMinuteHistoryListShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMinuteHistoryListShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetMinuteHistoryListShrinkRequest) SetBizTypesShrink(v string) *GetMinuteHistoryListShrinkRequest {
+	s.BizTypesShrink = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListShrinkRequest) SetEndTime(v int64) *GetMinuteHistoryListShrinkRequest {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListShrinkRequest) SetMaxResults(v int32) *GetMinuteHistoryListShrinkRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListShrinkRequest) SetNextToken(v string) *GetMinuteHistoryListShrinkRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListShrinkRequest) SetOrder(v int32) *GetMinuteHistoryListShrinkRequest {
+	s.Order = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListShrinkRequest) SetScene(v string) *GetMinuteHistoryListShrinkRequest {
+	s.Scene = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListShrinkRequest) SetStartTime(v int64) *GetMinuteHistoryListShrinkRequest {
+	s.StartTime = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListShrinkRequest) SetTranscribeStatus(v int32) *GetMinuteHistoryListShrinkRequest {
+	s.TranscribeStatus = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListShrinkRequest) SetUnionIdsShrink(v string) *GetMinuteHistoryListShrinkRequest {
+	s.UnionIdsShrink = &v
+	return s
+}
+
+type GetMinuteHistoryListResponseBody struct {
+	List       []*GetMinuteHistoryListResponseBodyList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
+	MaxResults *int32                                  `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	NextToken  *string                                 `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+}
+
+func (s GetMinuteHistoryListResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMinuteHistoryListResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetMinuteHistoryListResponseBody) SetList(v []*GetMinuteHistoryListResponseBodyList) *GetMinuteHistoryListResponseBody {
+	s.List = v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBody) SetMaxResults(v int32) *GetMinuteHistoryListResponseBody {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBody) SetNextToken(v string) *GetMinuteHistoryListResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+type GetMinuteHistoryListResponseBodyList struct {
+	BizType         *int32  `json:"bizType,omitempty" xml:"bizType,omitempty"`
+	ClearReason     *string `json:"clearReason,omitempty" xml:"clearReason,omitempty"`
+	Duration        *int64  `json:"duration,omitempty" xml:"duration,omitempty"`
+	IsCleared       *int32  `json:"isCleared,omitempty" xml:"isCleared,omitempty"`
+	IsRedirected    *bool   `json:"isRedirected,omitempty" xml:"isRedirected,omitempty"`
+	LatestBeginTime *int64  `json:"latestBeginTime,omitempty" xml:"latestBeginTime,omitempty"`
+	Scene           *string `json:"scene,omitempty" xml:"scene,omitempty"`
+	SpaceSize       *int64  `json:"spaceSize,omitempty" xml:"spaceSize,omitempty"`
+	Title           *string `json:"title,omitempty" xml:"title,omitempty"`
+	UnionId         *string `json:"unionId,omitempty" xml:"unionId,omitempty"`
+	UserName        *string `json:"userName,omitempty" xml:"userName,omitempty"`
+	UserRole        *string `json:"userRole,omitempty" xml:"userRole,omitempty"`
+	Uuid            *string `json:"uuid,omitempty" xml:"uuid,omitempty"`
+}
+
+func (s GetMinuteHistoryListResponseBodyList) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMinuteHistoryListResponseBodyList) GoString() string {
+	return s.String()
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetBizType(v int32) *GetMinuteHistoryListResponseBodyList {
+	s.BizType = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetClearReason(v string) *GetMinuteHistoryListResponseBodyList {
+	s.ClearReason = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetDuration(v int64) *GetMinuteHistoryListResponseBodyList {
+	s.Duration = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetIsCleared(v int32) *GetMinuteHistoryListResponseBodyList {
+	s.IsCleared = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetIsRedirected(v bool) *GetMinuteHistoryListResponseBodyList {
+	s.IsRedirected = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetLatestBeginTime(v int64) *GetMinuteHistoryListResponseBodyList {
+	s.LatestBeginTime = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetScene(v string) *GetMinuteHistoryListResponseBodyList {
+	s.Scene = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetSpaceSize(v int64) *GetMinuteHistoryListResponseBodyList {
+	s.SpaceSize = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetTitle(v string) *GetMinuteHistoryListResponseBodyList {
+	s.Title = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetUnionId(v string) *GetMinuteHistoryListResponseBodyList {
+	s.UnionId = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetUserName(v string) *GetMinuteHistoryListResponseBodyList {
+	s.UserName = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetUserRole(v string) *GetMinuteHistoryListResponseBodyList {
+	s.UserRole = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponseBodyList) SetUuid(v string) *GetMinuteHistoryListResponseBodyList {
+	s.Uuid = &v
+	return s
+}
+
+type GetMinuteHistoryListResponse struct {
+	Headers    map[string]*string                `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                            `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetMinuteHistoryListResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetMinuteHistoryListResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMinuteHistoryListResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetMinuteHistoryListResponse) SetHeaders(v map[string]*string) *GetMinuteHistoryListResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponse) SetStatusCode(v int32) *GetMinuteHistoryListResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetMinuteHistoryListResponse) SetBody(v *GetMinuteHistoryListResponseBody) *GetMinuteHistoryListResponse {
+	s.Body = v
+	return s
+}
+
+type GetResourceOverviewHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetResourceOverviewHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetResourceOverviewHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetResourceOverviewHeaders) SetCommonHeaders(v map[string]*string) *GetResourceOverviewHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetResourceOverviewHeaders) SetXAcsDingtalkAccessToken(v string) *GetResourceOverviewHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetResourceOverviewRequest struct {
+	// This parameter is required.
+	Business *string `json:"business,omitempty" xml:"business,omitempty"`
+}
+
+func (s GetResourceOverviewRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetResourceOverviewRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetResourceOverviewRequest) SetBusiness(v string) *GetResourceOverviewRequest {
+	s.Business = &v
+	return s
+}
+
+type GetResourceOverviewResponseBody struct {
+	Result []*GetResourceOverviewResponseBodyResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
+}
+
+func (s GetResourceOverviewResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetResourceOverviewResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetResourceOverviewResponseBody) SetResult(v []*GetResourceOverviewResponseBodyResult) *GetResourceOverviewResponseBody {
+	s.Result = v
+	return s
+}
+
+type GetResourceOverviewResponseBodyResult struct {
+	AvailableCount *string `json:"availableCount,omitempty" xml:"availableCount,omitempty"`
+	BizType        *string `json:"bizType,omitempty" xml:"bizType,omitempty"`
+	BizTypeName    *string `json:"bizTypeName,omitempty" xml:"bizTypeName,omitempty"`
+	Business       *string `json:"business,omitempty" xml:"business,omitempty"`
+	FreeType       *string `json:"freeType,omitempty" xml:"freeType,omitempty"`
+	Name           *string `json:"name,omitempty" xml:"name,omitempty"`
+	ResourceType   *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
+	TotalCount     *string `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
+	TotalFragment  *string `json:"totalFragment,omitempty" xml:"totalFragment,omitempty"`
+	UpdateType     *string `json:"updateType,omitempty" xml:"updateType,omitempty"`
+	ValidCount     *string `json:"validCount,omitempty" xml:"validCount,omitempty"`
+	ValidFragment  *string `json:"validFragment,omitempty" xml:"validFragment,omitempty"`
+}
+
+func (s GetResourceOverviewResponseBodyResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetResourceOverviewResponseBodyResult) GoString() string {
+	return s.String()
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetAvailableCount(v string) *GetResourceOverviewResponseBodyResult {
+	s.AvailableCount = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetBizType(v string) *GetResourceOverviewResponseBodyResult {
+	s.BizType = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetBizTypeName(v string) *GetResourceOverviewResponseBodyResult {
+	s.BizTypeName = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetBusiness(v string) *GetResourceOverviewResponseBodyResult {
+	s.Business = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetFreeType(v string) *GetResourceOverviewResponseBodyResult {
+	s.FreeType = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetName(v string) *GetResourceOverviewResponseBodyResult {
+	s.Name = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetResourceType(v string) *GetResourceOverviewResponseBodyResult {
+	s.ResourceType = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetTotalCount(v string) *GetResourceOverviewResponseBodyResult {
+	s.TotalCount = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetTotalFragment(v string) *GetResourceOverviewResponseBodyResult {
+	s.TotalFragment = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetUpdateType(v string) *GetResourceOverviewResponseBodyResult {
+	s.UpdateType = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetValidCount(v string) *GetResourceOverviewResponseBodyResult {
+	s.ValidCount = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponseBodyResult) SetValidFragment(v string) *GetResourceOverviewResponseBodyResult {
+	s.ValidFragment = &v
+	return s
+}
+
+type GetResourceOverviewResponse struct {
+	Headers    map[string]*string               `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                           `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetResourceOverviewResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetResourceOverviewResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetResourceOverviewResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetResourceOverviewResponse) SetHeaders(v map[string]*string) *GetResourceOverviewResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetResourceOverviewResponse) SetStatusCode(v int32) *GetResourceOverviewResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetResourceOverviewResponse) SetBody(v *GetResourceOverviewResponseBody) *GetResourceOverviewResponse {
+	s.Body = v
+	return s
+}
+
+type GetRightBookSumDataHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s GetRightBookSumDataHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetRightBookSumDataHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *GetRightBookSumDataHeaders) SetCommonHeaders(v map[string]*string) *GetRightBookSumDataHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *GetRightBookSumDataHeaders) SetXAcsDingtalkAccessToken(v string) *GetRightBookSumDataHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type GetRightBookSumDataRequest struct {
+	// This parameter is required.
+	Business *string `json:"business,omitempty" xml:"business,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-21
+	EndTime      *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	ResourceType *int32  `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 2026-12-01
+	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+}
+
+func (s GetRightBookSumDataRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetRightBookSumDataRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetRightBookSumDataRequest) SetBusiness(v string) *GetRightBookSumDataRequest {
+	s.Business = &v
+	return s
+}
+
+func (s *GetRightBookSumDataRequest) SetEndTime(v string) *GetRightBookSumDataRequest {
+	s.EndTime = &v
+	return s
+}
+
+func (s *GetRightBookSumDataRequest) SetResourceType(v int32) *GetRightBookSumDataRequest {
+	s.ResourceType = &v
+	return s
+}
+
+func (s *GetRightBookSumDataRequest) SetStartTime(v string) *GetRightBookSumDataRequest {
+	s.StartTime = &v
+	return s
+}
+
+type GetRightBookSumDataResponseBody struct {
+	AverageConcurrentUsed  *int32  `json:"averageConcurrentUsed,omitempty" xml:"averageConcurrentUsed,omitempty"`
+	AverageCount           *string `json:"averageCount,omitempty" xml:"averageCount,omitempty"`
+	AverageDuration        *string `json:"averageDuration,omitempty" xml:"averageDuration,omitempty"`
+	AverageMeetingDuration *int32  `json:"averageMeetingDuration,omitempty" xml:"averageMeetingDuration,omitempty"`
+	AveragePerson          *string `json:"averagePerson,omitempty" xml:"averagePerson,omitempty"`
+	MaxConcurrentUsed      *int32  `json:"maxConcurrentUsed,omitempty" xml:"maxConcurrentUsed,omitempty"`
+	SumConcurrentUsed      *int32  `json:"sumConcurrentUsed,omitempty" xml:"sumConcurrentUsed,omitempty"`
+	TotalCount             *int32  `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
+	TotalDuration          *int32  `json:"totalDuration,omitempty" xml:"totalDuration,omitempty"`
+	TotalMeetingDuration   *int32  `json:"totalMeetingDuration,omitempty" xml:"totalMeetingDuration,omitempty"`
+	TotalPerson            *int32  `json:"totalPerson,omitempty" xml:"totalPerson,omitempty"`
+}
+
+func (s GetRightBookSumDataResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetRightBookSumDataResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetRightBookSumDataResponseBody) SetAverageConcurrentUsed(v int32) *GetRightBookSumDataResponseBody {
+	s.AverageConcurrentUsed = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetAverageCount(v string) *GetRightBookSumDataResponseBody {
+	s.AverageCount = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetAverageDuration(v string) *GetRightBookSumDataResponseBody {
+	s.AverageDuration = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetAverageMeetingDuration(v int32) *GetRightBookSumDataResponseBody {
+	s.AverageMeetingDuration = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetAveragePerson(v string) *GetRightBookSumDataResponseBody {
+	s.AveragePerson = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetMaxConcurrentUsed(v int32) *GetRightBookSumDataResponseBody {
+	s.MaxConcurrentUsed = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetSumConcurrentUsed(v int32) *GetRightBookSumDataResponseBody {
+	s.SumConcurrentUsed = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetTotalCount(v int32) *GetRightBookSumDataResponseBody {
+	s.TotalCount = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetTotalDuration(v int32) *GetRightBookSumDataResponseBody {
+	s.TotalDuration = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetTotalMeetingDuration(v int32) *GetRightBookSumDataResponseBody {
+	s.TotalMeetingDuration = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponseBody) SetTotalPerson(v int32) *GetRightBookSumDataResponseBody {
+	s.TotalPerson = &v
+	return s
+}
+
+type GetRightBookSumDataResponse struct {
+	Headers    map[string]*string               `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                           `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetRightBookSumDataResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetRightBookSumDataResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetRightBookSumDataResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetRightBookSumDataResponse) SetHeaders(v map[string]*string) *GetRightBookSumDataResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetRightBookSumDataResponse) SetStatusCode(v int32) *GetRightBookSumDataResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetRightBookSumDataResponse) SetBody(v *GetRightBookSumDataResponseBody) *GetRightBookSumDataResponse {
 	s.Body = v
 	return s
 }
@@ -9975,6 +11831,528 @@ func (client *Client) GenerateFlashMinutesDocumentUrl(conferenceId *string, requ
 
 // Summary:
 //
+// 企业用量大盘汇总每日峰值明细统计
+//
+// @param request - GetAccountBarDataRequest
+//
+// @param headers - GetAccountBarDataHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAccountBarDataResponse
+func (client *Client) GetAccountBarDataWithOptions(request *GetAccountBarDataRequest, headers *GetAccountBarDataHeaders, runtime *util.RuntimeOptions) (_result *GetAccountBarDataResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Business)) {
+		query["business"] = request.Business
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.EndTime)) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ResourceType)) {
+		query["resourceType"] = request.ResourceType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StartTime)) {
+		query["startTime"] = request.StartTime
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetAccountBarData"),
+		Version:     tea.String("conference_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/conference/bmsStatistics/getAccountBarData"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetAccountBarDataResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 企业用量大盘汇总每日峰值明细统计
+//
+// @param request - GetAccountBarDataRequest
+//
+// @return GetAccountBarDataResponse
+func (client *Client) GetAccountBarData(request *GetAccountBarDataRequest) (_result *GetAccountBarDataResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetAccountBarDataHeaders{}
+	_result = &GetAccountBarDataResponse{}
+	_body, _err := client.GetAccountBarDataWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 指定权益类型企业会议并发明细查询
+//
+// @param request - GetAccountConcurrentDetailRequest
+//
+// @param headers - GetAccountConcurrentDetailHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAccountConcurrentDetailResponse
+func (client *Client) GetAccountConcurrentDetailWithOptions(request *GetAccountConcurrentDetailRequest, headers *GetAccountConcurrentDetailHeaders, runtime *util.RuntimeOptions) (_result *GetAccountConcurrentDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Business)) {
+		query["business"] = request.Business
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StatType)) {
+		query["statType"] = request.StatType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Time)) {
+		query["time"] = request.Time
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetAccountConcurrentDetail"),
+		Version:     tea.String("conference_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/conference/bmsStatistics/getAccountConcurrentDetail"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetAccountConcurrentDetailResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 指定权益类型企业会议并发明细查询
+//
+// @param request - GetAccountConcurrentDetailRequest
+//
+// @return GetAccountConcurrentDetailResponse
+func (client *Client) GetAccountConcurrentDetail(request *GetAccountConcurrentDetailRequest) (_result *GetAccountConcurrentDetailResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetAccountConcurrentDetailHeaders{}
+	_result = &GetAccountConcurrentDetailResponse{}
+	_body, _err := client.GetAccountConcurrentDetailWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 指定权益类型企业会议并发查询
+//
+// @param request - GetAccountGoodsConcurrentDataRequest
+//
+// @param headers - GetAccountGoodsConcurrentDataHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAccountGoodsConcurrentDataResponse
+func (client *Client) GetAccountGoodsConcurrentDataWithOptions(request *GetAccountGoodsConcurrentDataRequest, headers *GetAccountGoodsConcurrentDataHeaders, runtime *util.RuntimeOptions) (_result *GetAccountGoodsConcurrentDataResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.BizSubType)) {
+		query["bizSubType"] = request.BizSubType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.BizType)) {
+		query["bizType"] = request.BizType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Business)) {
+		query["business"] = request.Business
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.EndTime)) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ResourceType)) {
+		query["resourceType"] = request.ResourceType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StartTime)) {
+		query["startTime"] = request.StartTime
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetAccountGoodsConcurrentData"),
+		Version:     tea.String("conference_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/conference/bmsStatistics/getAccountGoodsConcurrentData"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetAccountGoodsConcurrentDataResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 指定权益类型企业会议并发查询
+//
+// @param request - GetAccountGoodsConcurrentDataRequest
+//
+// @return GetAccountGoodsConcurrentDataResponse
+func (client *Client) GetAccountGoodsConcurrentData(request *GetAccountGoodsConcurrentDataRequest) (_result *GetAccountGoodsConcurrentDataResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetAccountGoodsConcurrentDataHeaders{}
+	_result = &GetAccountGoodsConcurrentDataResponse{}
+	_body, _err := client.GetAccountGoodsConcurrentDataWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取企业购买音视频权益列表
+//
+// @param request - GetAccountLicenceRequest
+//
+// @param headers - GetAccountLicenceHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAccountLicenceResponse
+func (client *Client) GetAccountLicenceWithOptions(request *GetAccountLicenceRequest, headers *GetAccountLicenceHeaders, runtime *util.RuntimeOptions) (_result *GetAccountLicenceResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Business)) {
+		query["business"] = request.Business
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetAccountLicence"),
+		Version:     tea.String("conference_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/conference/bmsStatistics/getAccountLicence"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetAccountLicenceResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取企业购买音视频权益列表
+//
+// @param request - GetAccountLicenceRequest
+//
+// @return GetAccountLicenceResponse
+func (client *Client) GetAccountLicence(request *GetAccountLicenceRequest) (_result *GetAccountLicenceResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetAccountLicenceHeaders{}
+	_result = &GetAccountLicenceResponse{}
+	_body, _err := client.GetAccountLicenceWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询时长包消耗明细
+//
+// @param request - GetAccountResourceUsageDetailRequest
+//
+// @param headers - GetAccountResourceUsageDetailHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAccountResourceUsageDetailResponse
+func (client *Client) GetAccountResourceUsageDetailWithOptions(request *GetAccountResourceUsageDetailRequest, headers *GetAccountResourceUsageDetailHeaders, runtime *util.RuntimeOptions) (_result *GetAccountResourceUsageDetailResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Business)) {
+		query["business"] = request.Business
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.EndTime)) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ResourceType)) {
+		query["resourceType"] = request.ResourceType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StartTime)) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UnionId)) {
+		query["unionId"] = request.UnionId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetAccountResourceUsageDetail"),
+		Version:     tea.String("conference_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/conference/bmsStatistics/getAccountResourceUsageDetail"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetAccountResourceUsageDetailResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询时长包消耗明细
+//
+// @param request - GetAccountResourceUsageDetailRequest
+//
+// @return GetAccountResourceUsageDetailResponse
+func (client *Client) GetAccountResourceUsageDetail(request *GetAccountResourceUsageDetailRequest) (_result *GetAccountResourceUsageDetailResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetAccountResourceUsageDetailHeaders{}
+	_result = &GetAccountResourceUsageDetailResponse{}
+	_body, _err := client.GetAccountResourceUsageDetailWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 企业用量大盘汇总统计
+//
+// @param request - GetAccountStatDataRequest
+//
+// @param headers - GetAccountStatDataHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAccountStatDataResponse
+func (client *Client) GetAccountStatDataWithOptions(request *GetAccountStatDataRequest, headers *GetAccountStatDataHeaders, runtime *util.RuntimeOptions) (_result *GetAccountStatDataResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Business)) {
+		query["business"] = request.Business
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.EndTime)) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ResourceType)) {
+		query["resourceType"] = request.ResourceType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StartTime)) {
+		query["startTime"] = request.StartTime
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetAccountStatData"),
+		Version:     tea.String("conference_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/conference/bmsStatistics/getAccountStatData"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetAccountStatDataResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 企业用量大盘汇总统计
+//
+// @param request - GetAccountStatDataRequest
+//
+// @return GetAccountStatDataResponse
+func (client *Client) GetAccountStatData(request *GetAccountStatDataRequest) (_result *GetAccountStatDataResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetAccountStatDataHeaders{}
+	_result = &GetAccountStatDataResponse{}
+	_body, _err := client.GetAccountStatDataWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 通过conferenceId获取指定音视频会议信息
 //
 // @param request - GetConfDataByConferenceIdRequest
@@ -10225,6 +12603,279 @@ func (client *Client) GetHistoryConfDataList(request *GetHistoryConfDataListRequ
 	headers := &GetHistoryConfDataListHeaders{}
 	_result = &GetHistoryConfDataListResponse{}
 	_body, _err := client.GetHistoryConfDataListWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询听记明细
+//
+// @param tmpReq - GetMinuteHistoryListRequest
+//
+// @param headers - GetMinuteHistoryListHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMinuteHistoryListResponse
+func (client *Client) GetMinuteHistoryListWithOptions(tmpReq *GetMinuteHistoryListRequest, headers *GetMinuteHistoryListHeaders, runtime *util.RuntimeOptions) (_result *GetMinuteHistoryListResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
+	if _err != nil {
+		return _result, _err
+	}
+	request := &GetMinuteHistoryListShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.BizTypes)) {
+		request.BizTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.BizTypes, tea.String("bizTypes"), tea.String("simple"))
+	}
+
+	if !tea.BoolValue(util.IsUnset(tmpReq.UnionIds)) {
+		request.UnionIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.UnionIds, tea.String("unionIds"), tea.String("simple"))
+	}
+
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.BizTypesShrink)) {
+		query["bizTypes"] = request.BizTypesShrink
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.EndTime)) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Order)) {
+		query["order"] = request.Order
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Scene)) {
+		query["scene"] = request.Scene
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StartTime)) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.TranscribeStatus)) {
+		query["transcribeStatus"] = request.TranscribeStatus
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.UnionIdsShrink)) {
+		query["unionIds"] = request.UnionIdsShrink
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetMinuteHistoryList"),
+		Version:     tea.String("conference_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/conference/bmsStatistics/getMinuteHistoryList"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetMinuteHistoryListResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询听记明细
+//
+// @param request - GetMinuteHistoryListRequest
+//
+// @return GetMinuteHistoryListResponse
+func (client *Client) GetMinuteHistoryList(request *GetMinuteHistoryListRequest) (_result *GetMinuteHistoryListResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetMinuteHistoryListHeaders{}
+	_result = &GetMinuteHistoryListResponse{}
+	_body, _err := client.GetMinuteHistoryListWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 指定业务资源用量---按类型汇总统计
+//
+// @param request - GetResourceOverviewRequest
+//
+// @param headers - GetResourceOverviewHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetResourceOverviewResponse
+func (client *Client) GetResourceOverviewWithOptions(request *GetResourceOverviewRequest, headers *GetResourceOverviewHeaders, runtime *util.RuntimeOptions) (_result *GetResourceOverviewResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Business)) {
+		query["business"] = request.Business
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetResourceOverview"),
+		Version:     tea.String("conference_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/conference/bmsStatistics/getResourceOverview"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetResourceOverviewResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 指定业务资源用量---按类型汇总统计
+//
+// @param request - GetResourceOverviewRequest
+//
+// @return GetResourceOverviewResponse
+func (client *Client) GetResourceOverview(request *GetResourceOverviewRequest) (_result *GetResourceOverviewResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetResourceOverviewHeaders{}
+	_result = &GetResourceOverviewResponse{}
+	_body, _err := client.GetResourceOverviewWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 指定权益类型查看用量统计（区间累计/并发峰值）
+//
+// @param request - GetRightBookSumDataRequest
+//
+// @param headers - GetRightBookSumDataHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetRightBookSumDataResponse
+func (client *Client) GetRightBookSumDataWithOptions(request *GetRightBookSumDataRequest, headers *GetRightBookSumDataHeaders, runtime *util.RuntimeOptions) (_result *GetRightBookSumDataResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Business)) {
+		query["business"] = request.Business
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.EndTime)) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ResourceType)) {
+		query["resourceType"] = request.ResourceType
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.StartTime)) {
+		query["startTime"] = request.StartTime
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetRightBookSumData"),
+		Version:     tea.String("conference_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/conference/bmsStatistics/getRightBookSumData"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetRightBookSumDataResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 指定权益类型查看用量统计（区间累计/并发峰值）
+//
+// @param request - GetRightBookSumDataRequest
+//
+// @return GetRightBookSumDataResponse
+func (client *Client) GetRightBookSumData(request *GetRightBookSumDataRequest) (_result *GetRightBookSumDataResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &GetRightBookSumDataHeaders{}
+	_result = &GetRightBookSumDataResponse{}
+	_body, _err := client.GetRightBookSumDataWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

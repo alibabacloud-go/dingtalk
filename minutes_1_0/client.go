@@ -3197,6 +3197,105 @@ func (s *QueryMinutesKeywordResponse) SetBody(v *QueryMinutesKeywordResponseBody
 	return s
 }
 
+type QueryMinutesLocationHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryMinutesLocationHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryMinutesLocationHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryMinutesLocationHeaders) SetCommonHeaders(v map[string]*string) *QueryMinutesLocationHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryMinutesLocationHeaders) SetXAcsDingtalkAccessToken(v string) *QueryMinutesLocationHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryMinutesLocationRequest struct {
+	// This parameter is required.
+	UnionId *string `json:"unionId,omitempty" xml:"unionId,omitempty"`
+}
+
+func (s QueryMinutesLocationRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryMinutesLocationRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryMinutesLocationRequest) SetUnionId(v string) *QueryMinutesLocationRequest {
+	s.UnionId = &v
+	return s
+}
+
+type QueryMinutesLocationResponseBody struct {
+	FormattedAddress *string `json:"formattedAddress,omitempty" xml:"formattedAddress,omitempty"`
+	Latitude         *string `json:"latitude,omitempty" xml:"latitude,omitempty"`
+	Longitude        *string `json:"longitude,omitempty" xml:"longitude,omitempty"`
+}
+
+func (s QueryMinutesLocationResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryMinutesLocationResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryMinutesLocationResponseBody) SetFormattedAddress(v string) *QueryMinutesLocationResponseBody {
+	s.FormattedAddress = &v
+	return s
+}
+
+func (s *QueryMinutesLocationResponseBody) SetLatitude(v string) *QueryMinutesLocationResponseBody {
+	s.Latitude = &v
+	return s
+}
+
+func (s *QueryMinutesLocationResponseBody) SetLongitude(v string) *QueryMinutesLocationResponseBody {
+	s.Longitude = &v
+	return s
+}
+
+type QueryMinutesLocationResponse struct {
+	Headers    map[string]*string                `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                            `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryMinutesLocationResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryMinutesLocationResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryMinutesLocationResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryMinutesLocationResponse) SetHeaders(v map[string]*string) *QueryMinutesLocationResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryMinutesLocationResponse) SetStatusCode(v int32) *QueryMinutesLocationResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryMinutesLocationResponse) SetBody(v *QueryMinutesLocationResponseBody) *QueryMinutesLocationResponse {
+	s.Body = v
+	return s
+}
+
 type QueryMinutesPlayInfoHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -9350,6 +9449,79 @@ func (client *Client) QueryMinutesKeyword(taskUuid *string, request *QueryMinute
 	headers := &QueryMinutesKeywordHeaders{}
 	_result = &QueryMinutesKeywordResponse{}
 	_body, _err := client.QueryMinutesKeywordWithOptions(taskUuid, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询单篇听记的位置信息
+//
+// @param request - QueryMinutesLocationRequest
+//
+// @param headers - QueryMinutesLocationHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryMinutesLocationResponse
+func (client *Client) QueryMinutesLocationWithOptions(taskUuid *string, request *QueryMinutesLocationRequest, headers *QueryMinutesLocationHeaders, runtime *util.RuntimeOptions) (_result *QueryMinutesLocationResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.UnionId)) {
+		query["unionId"] = request.UnionId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryMinutesLocation"),
+		Version:     tea.String("minutes_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/minutes/" + tea.StringValue(taskUuid) + "/location"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryMinutesLocationResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询单篇听记的位置信息
+//
+// @param request - QueryMinutesLocationRequest
+//
+// @return QueryMinutesLocationResponse
+func (client *Client) QueryMinutesLocation(taskUuid *string, request *QueryMinutesLocationRequest) (_result *QueryMinutesLocationResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryMinutesLocationHeaders{}
+	_result = &QueryMinutesLocationResponse{}
+	_body, _err := client.QueryMinutesLocationWithOptions(taskUuid, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -6825,6 +6825,132 @@ func (s *QueryCityResponse) SetBody(v *QueryCityResponseBody) *QueryCityResponse
 	return s
 }
 
+type QueryCollectionClaimTradesHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s QueryCollectionClaimTradesHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryCollectionClaimTradesHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *QueryCollectionClaimTradesHeaders) SetCommonHeaders(v map[string]*string) *QueryCollectionClaimTradesHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *QueryCollectionClaimTradesHeaders) SetXAcsDingtalkAccessToken(v string) *QueryCollectionClaimTradesHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type QueryCollectionClaimTradesRequest struct {
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 202601011200000000001
+	BusinessId *string `json:"businessId,omitempty" xml:"businessId,omitempty"`
+}
+
+func (s QueryCollectionClaimTradesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryCollectionClaimTradesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryCollectionClaimTradesRequest) SetBusinessId(v string) *QueryCollectionClaimTradesRequest {
+	s.BusinessId = &v
+	return s
+}
+
+type QueryCollectionClaimTradesResponseBody struct {
+	ClaimTrades []*QueryCollectionClaimTradesResponseBodyClaimTrades `json:"claimTrades,omitempty" xml:"claimTrades,omitempty" type:"Repeated"`
+}
+
+func (s QueryCollectionClaimTradesResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryCollectionClaimTradesResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryCollectionClaimTradesResponseBody) SetClaimTrades(v []*QueryCollectionClaimTradesResponseBodyClaimTrades) *QueryCollectionClaimTradesResponseBody {
+	s.ClaimTrades = v
+	return s
+}
+
+type QueryCollectionClaimTradesResponseBodyClaimTrades struct {
+	ClaimAmount    *string `json:"claimAmount,omitempty" xml:"claimAmount,omitempty"`
+	DetailId       *string `json:"detailId,omitempty" xml:"detailId,omitempty"`
+	ReceiptId      *string `json:"receiptId,omitempty" xml:"receiptId,omitempty"`
+	VerificationId *string `json:"verificationId,omitempty" xml:"verificationId,omitempty"`
+}
+
+func (s QueryCollectionClaimTradesResponseBodyClaimTrades) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryCollectionClaimTradesResponseBodyClaimTrades) GoString() string {
+	return s.String()
+}
+
+func (s *QueryCollectionClaimTradesResponseBodyClaimTrades) SetClaimAmount(v string) *QueryCollectionClaimTradesResponseBodyClaimTrades {
+	s.ClaimAmount = &v
+	return s
+}
+
+func (s *QueryCollectionClaimTradesResponseBodyClaimTrades) SetDetailId(v string) *QueryCollectionClaimTradesResponseBodyClaimTrades {
+	s.DetailId = &v
+	return s
+}
+
+func (s *QueryCollectionClaimTradesResponseBodyClaimTrades) SetReceiptId(v string) *QueryCollectionClaimTradesResponseBodyClaimTrades {
+	s.ReceiptId = &v
+	return s
+}
+
+func (s *QueryCollectionClaimTradesResponseBodyClaimTrades) SetVerificationId(v string) *QueryCollectionClaimTradesResponseBodyClaimTrades {
+	s.VerificationId = &v
+	return s
+}
+
+type QueryCollectionClaimTradesResponse struct {
+	Headers    map[string]*string                      `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                  `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryCollectionClaimTradesResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryCollectionClaimTradesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryCollectionClaimTradesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryCollectionClaimTradesResponse) SetHeaders(v map[string]*string) *QueryCollectionClaimTradesResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryCollectionClaimTradesResponse) SetStatusCode(v int32) *QueryCollectionClaimTradesResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryCollectionClaimTradesResponse) SetBody(v *QueryCollectionClaimTradesResponseBody) *QueryCollectionClaimTradesResponse {
+	s.Body = v
+	return s
+}
+
 type QueryCollectionInfoListHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -15996,6 +16122,79 @@ func (client *Client) QueryCity(request *QueryCityRequest) (_result *QueryCityRe
 	headers := &QueryCityHeaders{}
 	_result = &QueryCityResponse{}
 	_body, _err := client.QueryCityWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 根据回款审批单号查询认领流水
+//
+// @param request - QueryCollectionClaimTradesRequest
+//
+// @param headers - QueryCollectionClaimTradesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryCollectionClaimTradesResponse
+func (client *Client) QueryCollectionClaimTradesWithOptions(request *QueryCollectionClaimTradesRequest, headers *QueryCollectionClaimTradesHeaders, runtime *util.RuntimeOptions) (_result *QueryCollectionClaimTradesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.BusinessId)) {
+		query["businessId"] = request.BusinessId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryCollectionClaimTrades"),
+		Version:     tea.String("bizfinance_2.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v2.0/bizfinance/me/collections/claimTrades"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryCollectionClaimTradesResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 根据回款审批单号查询认领流水
+//
+// @param request - QueryCollectionClaimTradesRequest
+//
+// @return QueryCollectionClaimTradesResponse
+func (client *Client) QueryCollectionClaimTrades(request *QueryCollectionClaimTradesRequest) (_result *QueryCollectionClaimTradesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &QueryCollectionClaimTradesHeaders{}
+	_result = &QueryCollectionClaimTradesResponse{}
+	_body, _err := client.QueryCollectionClaimTradesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

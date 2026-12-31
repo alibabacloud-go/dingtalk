@@ -8631,6 +8631,151 @@ func (s *ListConvNavTabResponse) SetBody(v *ListConvNavTabResponseBody) *ListCon
 	return s
 }
 
+type ListDigitalAvatarBindingsHeaders struct {
+	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s ListDigitalAvatarBindingsHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListDigitalAvatarBindingsHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *ListDigitalAvatarBindingsHeaders) SetCommonHeaders(v map[string]*string) *ListDigitalAvatarBindingsHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *ListDigitalAvatarBindingsHeaders) SetXAcsDingtalkAccessToken(v string) *ListDigitalAvatarBindingsHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type ListDigitalAvatarBindingsRequest struct {
+	// example:
+	//
+	// 0
+	Cursor *int64 `json:"cursor,omitempty" xml:"cursor,omitempty"`
+	// example:
+	//
+	// 100
+	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+}
+
+func (s ListDigitalAvatarBindingsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListDigitalAvatarBindingsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListDigitalAvatarBindingsRequest) SetCursor(v int64) *ListDigitalAvatarBindingsRequest {
+	s.Cursor = &v
+	return s
+}
+
+func (s *ListDigitalAvatarBindingsRequest) SetPageSize(v int32) *ListDigitalAvatarBindingsRequest {
+	s.PageSize = &v
+	return s
+}
+
+type ListDigitalAvatarBindingsResponseBody struct {
+	// example:
+	//
+	// true
+	HasMore *bool                                         `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
+	Items   []*ListDigitalAvatarBindingsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 84
+	NextCursor *int64 `json:"nextCursor,omitempty" xml:"nextCursor,omitempty"`
+}
+
+func (s ListDigitalAvatarBindingsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListDigitalAvatarBindingsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListDigitalAvatarBindingsResponseBody) SetHasMore(v bool) *ListDigitalAvatarBindingsResponseBody {
+	s.HasMore = &v
+	return s
+}
+
+func (s *ListDigitalAvatarBindingsResponseBody) SetItems(v []*ListDigitalAvatarBindingsResponseBodyItems) *ListDigitalAvatarBindingsResponseBody {
+	s.Items = v
+	return s
+}
+
+func (s *ListDigitalAvatarBindingsResponseBody) SetNextCursor(v int64) *ListDigitalAvatarBindingsResponseBody {
+	s.NextCursor = &v
+	return s
+}
+
+type ListDigitalAvatarBindingsResponseBodyItems struct {
+	// example:
+	//
+	// agent_example
+	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
+	// example:
+	//
+	// staff_example
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s ListDigitalAvatarBindingsResponseBodyItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListDigitalAvatarBindingsResponseBodyItems) GoString() string {
+	return s.String()
+}
+
+func (s *ListDigitalAvatarBindingsResponseBodyItems) SetAgentId(v string) *ListDigitalAvatarBindingsResponseBodyItems {
+	s.AgentId = &v
+	return s
+}
+
+func (s *ListDigitalAvatarBindingsResponseBodyItems) SetUserId(v string) *ListDigitalAvatarBindingsResponseBodyItems {
+	s.UserId = &v
+	return s
+}
+
+type ListDigitalAvatarBindingsResponse struct {
+	Headers    map[string]*string                     `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListDigitalAvatarBindingsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListDigitalAvatarBindingsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListDigitalAvatarBindingsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListDigitalAvatarBindingsResponse) SetHeaders(v map[string]*string) *ListDigitalAvatarBindingsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListDigitalAvatarBindingsResponse) SetStatusCode(v int32) *ListDigitalAvatarBindingsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListDigitalAvatarBindingsResponse) SetBody(v *ListDigitalAvatarBindingsResponseBody) *ListDigitalAvatarBindingsResponse {
+	s.Body = v
+	return s
+}
+
 type ListGroupTemplatesByOrgIdHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -25887,6 +26032,83 @@ func (client *Client) ListConvNavTab(request *ListConvNavTabRequest) (_result *L
 	headers := &ListConvNavTabHeaders{}
 	_result = &ListConvNavTabResponse{}
 	_body, _err := client.ListConvNavTabWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询企业内已开启数字分身的在职成员与智能体的绑定关系
+//
+// @param request - ListDigitalAvatarBindingsRequest
+//
+// @param headers - ListDigitalAvatarBindingsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDigitalAvatarBindingsResponse
+func (client *Client) ListDigitalAvatarBindingsWithOptions(request *ListDigitalAvatarBindingsRequest, headers *ListDigitalAvatarBindingsHeaders, runtime *util.RuntimeOptions) (_result *ListDigitalAvatarBindingsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Cursor)) {
+		query["cursor"] = request.Cursor
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.PageSize)) {
+		query["pageSize"] = request.PageSize
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListDigitalAvatarBindings"),
+		Version:     tea.String("im_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/im/organizations/digitalAvatarBindings"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListDigitalAvatarBindingsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询企业内已开启数字分身的在职成员与智能体的绑定关系
+//
+// @param request - ListDigitalAvatarBindingsRequest
+//
+// @return ListDigitalAvatarBindingsResponse
+func (client *Client) ListDigitalAvatarBindings(request *ListDigitalAvatarBindingsRequest) (_result *ListDigitalAvatarBindingsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &ListDigitalAvatarBindingsHeaders{}
+	_result = &ListDigitalAvatarBindingsResponse{}
+	_body, _err := client.ListDigitalAvatarBindingsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

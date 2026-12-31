@@ -9,6 +9,117 @@ import (
 	"github.com/alibabacloud-go/tea/tea"
 )
 
+type BatchQueryAppPermissionStatusesHeaders struct {
+	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	// This parameter is required.
+	XAcsDingtalkAccessToken *string `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
+}
+
+func (s BatchQueryAppPermissionStatusesHeaders) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryAppPermissionStatusesHeaders) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryAppPermissionStatusesHeaders) SetCommonHeaders(v map[string]*string) *BatchQueryAppPermissionStatusesHeaders {
+	s.CommonHeaders = v
+	return s
+}
+
+func (s *BatchQueryAppPermissionStatusesHeaders) SetXAcsDingtalkAccessToken(v string) *BatchQueryAppPermissionStatusesHeaders {
+	s.XAcsDingtalkAccessToken = &v
+	return s
+}
+
+type BatchQueryAppPermissionStatusesRequest struct {
+	// This parameter is required.
+	PermissionCodes []*string `json:"permissionCodes,omitempty" xml:"permissionCodes,omitempty" type:"Repeated"`
+}
+
+func (s BatchQueryAppPermissionStatusesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryAppPermissionStatusesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryAppPermissionStatusesRequest) SetPermissionCodes(v []*string) *BatchQueryAppPermissionStatusesRequest {
+	s.PermissionCodes = v
+	return s
+}
+
+type BatchQueryAppPermissionStatusesResponseBody struct {
+	Permissions []*BatchQueryAppPermissionStatusesResponseBodyPermissions `json:"permissions,omitempty" xml:"permissions,omitempty" type:"Repeated"`
+}
+
+func (s BatchQueryAppPermissionStatusesResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryAppPermissionStatusesResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryAppPermissionStatusesResponseBody) SetPermissions(v []*BatchQueryAppPermissionStatusesResponseBodyPermissions) *BatchQueryAppPermissionStatusesResponseBody {
+	s.Permissions = v
+	return s
+}
+
+type BatchQueryAppPermissionStatusesResponseBodyPermissions struct {
+	Code   *string `json:"code,omitempty" xml:"code,omitempty"`
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s BatchQueryAppPermissionStatusesResponseBodyPermissions) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryAppPermissionStatusesResponseBodyPermissions) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryAppPermissionStatusesResponseBodyPermissions) SetCode(v string) *BatchQueryAppPermissionStatusesResponseBodyPermissions {
+	s.Code = &v
+	return s
+}
+
+func (s *BatchQueryAppPermissionStatusesResponseBodyPermissions) SetStatus(v string) *BatchQueryAppPermissionStatusesResponseBodyPermissions {
+	s.Status = &v
+	return s
+}
+
+type BatchQueryAppPermissionStatusesResponse struct {
+	Headers    map[string]*string                           `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                       `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *BatchQueryAppPermissionStatusesResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s BatchQueryAppPermissionStatusesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BatchQueryAppPermissionStatusesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BatchQueryAppPermissionStatusesResponse) SetHeaders(v map[string]*string) *BatchQueryAppPermissionStatusesResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *BatchQueryAppPermissionStatusesResponse) SetStatusCode(v int32) *BatchQueryAppPermissionStatusesResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *BatchQueryAppPermissionStatusesResponse) SetBody(v *BatchQueryAppPermissionStatusesResponseBody) *BatchQueryAppPermissionStatusesResponse {
+	s.Body = v
+	return s
+}
+
 type CreateJsapiTicketHeaders struct {
 	CommonHeaders           map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	XAcsDingtalkAccessToken *string            `json:"x-acs-dingtalk-access-token,omitempty" xml:"x-acs-dingtalk-access-token,omitempty"`
@@ -1301,6 +1412,83 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 	}
 
 	return nil
+}
+
+// Summary:
+//
+// 批量查询第三方应用在授权企业的接口权限状态
+//
+// @param request - BatchQueryAppPermissionStatusesRequest
+//
+// @param headers - BatchQueryAppPermissionStatusesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchQueryAppPermissionStatusesResponse
+func (client *Client) BatchQueryAppPermissionStatusesWithOptions(request *BatchQueryAppPermissionStatusesRequest, headers *BatchQueryAppPermissionStatusesHeaders, runtime *util.RuntimeOptions) (_result *BatchQueryAppPermissionStatusesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.PermissionCodes)) {
+		body["permissionCodes"] = request.PermissionCodes
+	}
+
+	realHeaders := make(map[string]*string)
+	if !tea.BoolValue(util.IsUnset(headers.CommonHeaders)) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	if !tea.BoolValue(util.IsUnset(headers.XAcsDingtalkAccessToken)) {
+		realHeaders["x-acs-dingtalk-access-token"] = util.ToJSONString(headers.XAcsDingtalkAccessToken)
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("BatchQueryAppPermissionStatuses"),
+		Version:     tea.String("oauth2_1.0"),
+		Protocol:    tea.String("HTTP"),
+		Pathname:    tea.String("/v1.0/oauth2/apps/permissions/batchQuery"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("none"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &BatchQueryAppPermissionStatusesResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量查询第三方应用在授权企业的接口权限状态
+//
+// @param request - BatchQueryAppPermissionStatusesRequest
+//
+// @return BatchQueryAppPermissionStatusesResponse
+func (client *Client) BatchQueryAppPermissionStatuses(request *BatchQueryAppPermissionStatusesRequest) (_result *BatchQueryAppPermissionStatusesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := &BatchQueryAppPermissionStatusesHeaders{}
+	_result = &BatchQueryAppPermissionStatusesResponse{}
+	_body, _err := client.BatchQueryAppPermissionStatusesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
 }
 
 // Summary:
